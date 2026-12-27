@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mac 自带声音试听</title>
+<style>
+  body{font-family:-apple-system,"PingFang SC",sans-serif;max-width:720px;margin:32px auto;padding:0 18px;background:#f5f7fb;color:#1d2433}
+  h1{font-size:24px;margin:0 0 8px}
+  p.sub{color:#5c667a;margin:0 0 22px;font-size:15px;line-height:1.6}
+  h2{font-size:17px;margin:22px 0 10px;color:#394358}
+  .list{display:grid;gap:10px}
+  .item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid #e2e7f0;border-radius:14px;padding:12px 16px}
+  .meta b{font-size:16px;display:block}
+  .meta small{color:#6a7488;font-size:13px}
+  button{border:0;background:#6d3be6;color:#fff;font-size:15px;font-weight:600;padding:8px 16px;border-radius:10px;cursor:pointer;white-space:nowrap}
+  button:hover{background:#5a2cc9}
+  button.stop{background:#e2e7f0;color:#2c3445;margin-left:8px}
+  .ctrl{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:14px;color:#4a5468}
+  .empty{color:#8a94a8;font-size:14px;padding:10px 0}
+</style>
+</head>
+<body>
+  <h1>Mac 自带声音试听</h1>
+  <p class="sub">点击右侧「试听」按钮即可播放例句。选好喜欢的中文和英文声音后，把名字告诉我，我就帮你设成备用朗读音色。</p>
+  <div class="ctrl">
+    <label>语速：<input id="rate" type="range" min="0.7" max="1.3" step="0.05" value="0.95"> <span id="rv">0.95x</span></label>
+    <button class="stop" id="stop">停止播放</button>
+  </div>
+  <h2>中文声音</h2>
+  <div class="list" id="zh"><div class="empty">正在读取浏览器可用声音…</div></div>
+  <h2>英文声音（常用自然音色）</h2>
+  <div class="list" id="en"><div class="empty">正在读取浏览器可用声音…</div></div>
+<script>
+const ZH_SAMPLE = '同学们好，我是汤圆老师。打开课本第五页，我们一起来认识四个国家。';
+const EN_SAMPLE = 'Hello! I am from China. Nice to meet you!';
+const SKIP_EN = /^(Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Wobble|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Zarvox)$/;
+
+const rateEl = document.getElementById('rate'), rv = document.getElementById('rv');
+rateEl.oninput = () => rv.textContent = rateEl.value + 'x';
+document.getElementById('stop').onclick = () => speechSynthesis.cancel();
+
+function speak(voice, text) {
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.voice = voice;
+  u.lang = voice.lang;
+  u.rate = parseFloat(rateEl.value);
+  speechSynthesis.speak(u);
+}
+
+function render() {
+  const voices = speechSynthesis.getVoices();
+  if (!voices.length) return;
+  const zh = voices.filter(v => /^zh/i.test(v.lang));
+  const en = voices.filter(v => /^en[-_](US|GB)/i.test(v.lang) && !SKIP_EN.test(v.name));
+
+  const draw = (id, arr, sample) => {
+    const box = document.getElementById(id);
+    if (!arr.length) { box.innerHTML = '<div class="empty">当前浏览器未返回可用声音</div>'; return; }
+    box.innerHTML = '';
+    arr.forEach(v => {
+      const row = document.createElement('div');
+      row.className = 'item';
+      row.innerHTML = `<div class="meta"><b>${v.name}</b><small>${v.lang}</small></div>`;
+      const b = document.createElement('button');
+      b.textContent = '试听';
+      b.onclick = () => speak(v, sample);
+      row.appendChild(b);
+      box.appendChild(row);
+    });
+  };
+  draw('zh', zh, ZH_SAMPLE);
+  draw('en', en, EN_SAMPLE);
+}
+
+render();
+speechSynthesis.onvoiceschanged = render;
+</script>
+</body>
+</html>
