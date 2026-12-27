@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>搬学习记录</title>
+<style>body{font:20px/1.8 "LXGW WenKai Screen","Kaiti SC","STKaiti","KaiTi",system-ui,sans-serif;max-width:640px;margin:12vh auto;padding:0 24px}button{font:inherit;padding:8px 24px}</style></head>
+<body><h2>搬学习记录</h2><p id="t"></p><button id="b" hidden>开始搬</button>
+<script>
+// 从 file:// 复制到 http://localhost:18765。只复制，不删原来的；两边都有的，留较新的一条
+const TO = 'http://localhost:18765', t = document.getElementById('t'), b = document.getElementById('b');
+const KEY = 'yx3b.preview', mine = k => k === KEY || k.startsWith('yuxi-');
+const read = s => { try { return JSON.parse(s) || {}; } catch (e) { return {}; } };
+if (location.protocol === 'file:') {
+  const data = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (mine(k)) data[k] = localStorage.getItem(k); }
+  const n = Object.keys(read(data[KEY])).length;
+  if (!n) t.textContent = '这个浏览器里没有找到以前的学习记录，不用搬。';
+  else {
+    t.textContent = `找到 ${n} 条以前的学习记录。请先双击「打开预习课.command」，再点下面的按钮。`; b.hidden = false;
+    let w = null;
+    b.onclick = () => { w = window.open(TO + '/' + encodeURIComponent('搬学习记录.html')); t.textContent = '正在搬……如果新页面打不开，请先双击「打开预习课.command」，再点一次按钮。'; };
+    addEventListener('message', e => {
+      if (e.origin !== TO || e.source !== w) return;
+      if (e.data === 'ready') w.postMessage(data, TO);
+      if (e.data === 'done') { t.textContent = '搬好了。原来的记录还留在这里，没有删除。'; b.hidden = true; }
+    });
+  }
+} else if (location.origin === TO && window.opener) {
+  t.textContent = '正在接收……';
+  addEventListener('message', e => {
+    if (e.origin !== 'null' && e.origin !== 'file://') return;
+    if (e.source !== window.opener || !e.data || typeof e.data !== 'object') return;
+    const old = read(e.data[KEY]), now = read(localStorage.getItem(KEY)); let n = 0;
+    for (const id in old) if (!now[id] || (old[id].at || 0) > (now[id].at || 0)) { now[id] = old[id]; n++; }
+    try {
+      localStorage.setItem(KEY, JSON.stringify(now));
+      for (const k in e.data) if (k !== KEY && mine(k) && k !== 'yuxi-micno' && localStorage.getItem(k) === null) localStorage.setItem(k, e.data[k]);
+    } catch (err) { t.textContent = '没有搬成功：浏览器存不下了。'; return; }
+    t.innerHTML = `搬好了 ${n} 条。<a href="/">打开预习课</a>`; e.source.postMessage('done', '*');
+  });
+  window.opener.postMessage('ready', '*');
+} else t.textContent = '请直接在文件夹里双击「搬学习记录.html」，用平时看课件的那个浏览器打开。';
+</script></body></html>
