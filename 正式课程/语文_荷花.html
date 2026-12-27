@@ -1,0 +1,779 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file: blob:; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,"><title>荷花 · 三年级下册语文</title>
+<style>
+:root{color-scheme:light;--yw:#e0452b;--sx:#1d6fe0;--en:#7440c4;--sun:#ffc83d;--okc:#0e9f6e;--bad:#e0452b;
+--bg:#ffffff;--ink:#1d1b19;--mute:#6b645c;--line:#e7e1d8;--soft:#f6f2ec;--card:#ffffff;
+--c:var(--yw);--cs:#fde9e4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.yw{--c:var(--yw);--cs:light-dark(#fde9e4,#3a1d16)}.sx{--c:var(--sx);--cs:light-dark(#e4eefd,#13233d)}
+*{box-sizing:border-box;min-width:0}
+/* tangyuan */
+.ty .e-h,.ty .e-w,.ty .e-k,.ty .e-t{display:none}
+.ty.f-happy .e-n,.ty.f-wow .e-n,.ty.f-wink .e-n,.ty.f-think .e-n{display:none}
+.ty.f-happy .e-h,.ty.f-wow .e-w,.ty.f-wink .e-k,.ty.f-think .e-t{display:inline}
+.ty .mth{display:none}
+.ty:not([data-m]) .m-rest,.ty[data-m=rest] .m-rest,.ty[data-m=A] .m-A,.ty[data-m=E] .m-E,.ty[data-m=I] .m-I,.ty[data-m=O] .m-O,.ty[data-m=U] .m-U,.ty[data-m=M] .m-M,.ty[data-m=H] .m-H{display:inline}
+.ty .tyb{transform-origin:100px 183px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:scale(1.035,.965)}}
+.ty .e-n{transform-origin:100px 116px;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}
+/* video */
+.vstage{--ink:#1d1b19;--card:#fff;--soft:#f6f2ec;--line:#e7e1d8;--mute:#6b645c;color-scheme:light;color:#1d1b19;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;container-type:inline-size;background:linear-gradient(160deg,#fff6f0,#ffe3d8);user-select:none;-webkit-user-select:none}
+.vstage.sx{background:linear-gradient(160deg,#f3f8ff,#dce9ff)}
+.vstage:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
+.vboard{position:absolute;left:21%;right:2.5%;top:4%;bottom:17%;background:#fff;border-radius:2.2cqw;border:.45cqw solid var(--c);overflow:hidden}
+.vboard>div{position:absolute;inset:0}
+.vty{position:absolute;left:.5%;bottom:13%;width:21%}
+.vty svg{width:100%;display:block}
+.vsub{position:absolute;left:0;right:0;bottom:0;height:15%;display:grid;place-items:center;padding:0 4cqw;background:rgba(29,27,25,.82);color:#fff;font-size:2.6cqw;line-height:1.35;text-align:center}
+.nocc .vsub{visibility:hidden}
+.v-q{text-align:center;width:100%}.v-q .t{display:inline-block;background:#ffc83d;border-radius:1.4cqw;padding:.4cqw 1.6cqw;font-size:max(13px,2.6cqw);font-weight:700}
+.v-q p{font-size:max(15px,3.8cqw);margin:1.4cqw 0 2cqw}.v-q .o{display:flex;gap:1.6cqw;justify-content:center;flex-wrap:wrap}
+.v-q button{font-size:max(15px,3cqw);min-height:max(44px,7cqw);min-width:16cqw;padding:0 2cqw;border-radius:1.6cqw;border:.45cqw solid var(--c);background:#fff;color:#1d1b19}
+.v-q button.right{background:#e6f7ef;border-color:#0e9f6e}.v-q button.wrong{background:#fdebe6;border-color:#e0452b}
+.vcover{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:2.4cqw;background:rgba(255,255,255,.93);z-index:2}
+.vcover[hidden]{display:none}
+.vct{text-align:center;display:grid;gap:1cqw}.vcty{width:max(64px,13cqw);margin:0 auto}.vcty svg{width:100%;display:block}.vct b{font-size:6cqw;color:var(--c)}.vct span{font-size:max(13px,2.6cqw);color:#6b645c}
+.vbig{width:13cqw;height:13cqw;min-width:64px;min-height:64px;border-radius:50%;border:0;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 1cqw 3cqw rgba(0,0,0,.2)}
+.vbig .ico{width:45%;height:45%}
+:root{--ui:"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--big:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.yw{--c:#d2452d;--cd:#a32f1b;--cs:light-dark(#fdeae4,#3a1d16)}.sx{--c:#1766d6;--cd:#0d4699;--cs:light-dark(#e3eefd,#13233d)}.en{--cd:#532a94}
+html,body{height:100%}
+.vp{position:fixed;inset:0;z-index:80;overflow:hidden;container-type:size;display:grid;place-items:center;touch-action:manipulation;font-family:"LXGW WenKai Screen","Kaiti SC",STKaiti,KaiTi,system-ui,sans-serif;background:linear-gradient(160deg,#fff6f0,#ffe3d8);color:#1d1b19;color-scheme:light}
+.vp.sx{background:linear-gradient(160deg,#f3f8ff,#dce9ff)}.vp.en{background:linear-gradient(160deg,#faf6ff,#e8dcfb);--c:#7440c4}
+.vp:fullscreen{width:100%;height:100%}
+.vp .vstage{width:min(100cqw,177.78cqh);height:min(100cqh,75cqw);aspect-ratio:auto;border-radius:0;overflow:visible;background:none}
+.vp .vsub::before{content:"";position:absolute;inset:0 -60vw;background:inherit;z-index:-1}.vp .vsub{isolation:isolate}
+.vp .vcover{inset:0 -60vw;background:rgba(255,255,255,.94)}
+.vp button{font-family:var(--ui)}
+.vtopb,.vbot{position:absolute;z-index:10;color:#fff;font-family:var(--ui);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.vp.ctl .vtopb,.vp.ctl .vbot,.vp:has(.vcover:not([hidden])) .vtopb{opacity:1;visibility:visible}
+.vtopb{inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 46px max(18px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(10,16,30,.78),transparent)}
+.vtopb>div{flex:1;min-width:0;font-size:15px}.vtopb>div b{display:block;font:900 20px/1.3 var(--big);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp:not(.ctl):has(.vcover:not([hidden])) .vtopb{background:none;color:#1d1b19}.vp:not(.ctl):has(.vcover:not([hidden])) .vtopb>:not(#vx){visibility:hidden}
+.vcb{border:0;color:inherit;background:rgba(255,255,255,.18);border-radius:26px;min-width:52px;min-height:52px;padding:0 18px;font-weight:600;font-size:17px;display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap}
+.vcb .ico{width:26px;height:26px}.vcb.sq{padding:0}.vcb.off{opacity:.55}.vp:not(.ctl) #vx{background:rgba(20,30,50,.1)}
+.vmid{display:flex;align-items:center;gap:8px;margin-right:8px}
+.vmid button{border:0;border-radius:50%;width:56px;height:56px;background:none;color:#fff;display:grid;place-items:center}.vmid .ico{width:28px;height:28px}.vmid #vpp{width:64px;height:64px;background:#fff;color:#15243a}.vmid #vpp .ico{width:34px;height:34px}.vmid button:disabled{opacity:.4}
+.vmid button{border:0;border-radius:50%;width:68px;height:68px;background:rgba(10,16,30,.62);color:#fff;display:grid;place-items:center}.vmid .ico{width:32px;height:32px}.vmid #vpp{width:96px;height:96px}.vmid #vpp .ico{width:48px;height:48px}.vmid button:disabled{opacity:.4}
+.vbot{inset:auto 0 0;padding:64px max(24px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,rgba(10,16,30,.88) 45%)}
+.vscr{position:relative;height:36px;cursor:pointer;touch-action:none}
+.vscr::before,.vscr>i{content:"";position:absolute;left:0;top:14px;height:8px;border-radius:4px}.vscr::before{right:0;background:rgba(255,255,255,.32)}.vscr>i{width:var(--p,0%);background:var(--sun)}
+.vscr>s{position:absolute;top:14px;width:3px;height:8px;background:rgba(10,16,30,.75);margin-left:-1px}
+.vscr>b{position:absolute;left:var(--p,0%);top:7px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.vscr>span{position:absolute;bottom:40px;left:clamp(90px,var(--p,0%),calc(100% - 90px));transform:translateX(-50%);background:#fff;color:#15243a;border-radius:12px;padding:6px 14px;font-size:15px;font-weight:600;white-space:nowrap;display:none}.vscr.dr>span{display:block}
+.vrow{display:flex;align-items:center;gap:10px;margin-top:4px}.vp #vtm{margin:0 auto 0 0;font-size:17px;color:#fff}.vp.ctl .vsub{color:transparent}
+.vmenu{position:absolute;z-index:12;inset:0 0 0 auto;width:min(340px,82cqw);background:rgba(16,22,38,.96);color:#fff;font-family:var(--ui);padding:20px 14px;overflow:auto;display:flex;flex-direction:column;gap:4px}.vmenu[hidden]{display:none}
+.vmenu h4{margin:2px 12px 10px;font:900 20px/1.3 var(--big)}.vmenu button{border:0;background:none;color:inherit;min-height:54px;flex:none;border-radius:14px;text-align:left;padding:8px 14px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}.vmenu button.on{background:var(--sun);color:#1d1b19;font-weight:700}.vmenu button:disabled{opacity:.45}.vmenu small{font-variant-numeric:tabular-nums;opacity:.8}
+.vp #vback{position:absolute;z-index:9;left:50%;bottom:20%;transform:translateX(-50%)}.vp .hidsel,.vp [hidden]{display:none!important}
+.vturn{display:none}
+@media(orientation:portrait) and (max-width:600px){.vp .vturn{display:block;position:absolute;bottom:22%;left:0;right:0;text-align:center;color:#6b645c;font:15px var(--ui)}.vp.ctl .vturn{visibility:hidden}}
+@media(max-width:600px){ .vbot{padding-inline:14px}.vcb{min-height:46px;min-width:46px;padding:0 12px;font-size:15px}.vtopb{padding-inline:12px;gap:8px}.vtopb>div b{font-size:16px}.vrow{gap:6px}.vp #vtm{font-size:14px}}
+@media(max-width:600px) and (orientation:portrait){.vmid{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);gap:18px;margin:0}.vmid button{background:rgba(10,16,30,.62)}.vmid #vpp{background:var(--c);color:#fff}.vp.ctl .vsub{color:#fff}}
+@media(max-height:560px) and (orientation:landscape){.world{min-height:100svh}.guide .say{padding:12px 16px;margin-bottom:12px}.guide .say p{margin-bottom:8px;font-size:15px}.guide .say p b{font-size:19px}.guide>.who1{width:120px}.go1{min-height:46px;font-size:17px}.doors{padding-top:78px;gap:12px}.doors h1{font-size:24px}.doors h1 small{font-size:14px}.door{min-height:104px;padding:14px 18px}.door.main{min-height:118px}.door span.d{display:none}.vmid button{width:46px;height:46px}.vmid #vpp{width:52px;height:52px}.vbot{padding-top:34px}.vtopb{padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.go1,.door,.vtopb,.vbot{transition:none}}
+body{margin:0;background:#fbf9f4;color:#1d1b19;font:22px/1.5 "Kaiti SC",STKaiti,KaiTi,system-ui,sans-serif}
+button{font:600 20px/1.3 var(--ui);cursor:pointer;border:1px solid #dedbd4;background:white;color:inherit;border-radius:30px;padding:12px 23px}
+button:hover:enabled{filter:brightness(.965)}button:disabled{cursor:default}button:focus-visible,[tabindex]:focus-visible{outline:4px solid #ffb321;outline-offset:2px}
+[hidden]{display:none!important}.vmid button,.vbig{padding:0}.vbig{margin:0 auto}
+.vboard{left:21%;right:2.5%;background:radial-gradient(ellipse,#fff 60%,#fffbf3);container-type:size}
+.vty{left:.5%;right:auto;width:21%;pointer-events:none}
+.wave{transform-origin:176px 139px}
+#vb{display:grid;place-items:center}#vb>svg{width:100%;height:100%;display:block;stroke-linecap:round;stroke-linejoin:round}
+.vp .vsub{font-weight:500;padding:0 2cqw;font-size:2.6cqw;line-height:1.3;background:#363433}
+.vsub mark{color:#ffe98a;background:none}.vp.ctl .vsub mark{color:transparent}@media(max-width:600px) and (orientation:portrait){.vp.ctl .vsub mark{color:#ffe98a}}
+.vct{line-height:1.22}.vp .vcover{background:#fffdfb}.vcty{width:12cqw}.vcover{gap:1.7cqw}.vct b{font-family:var(--big)}
+.vtip{position:absolute;top:23%;left:50%;transform:translateX(-50%);background:#fff4da;padding:15px;z-index:11;border-radius:24px}
+.vp.quiz .vbot,.vp.quiz .vtopb{pointer-events:none}.vp.quiz :is(.vrow,.vscr,.vtopb button){pointer-events:auto}
+.vp.quiz .vbot{padding-top:10px}.vp.quiz .vmid button{height:48px;width:48px}.vp.quiz .vmid #vpp{height:58px;width:58px}
+.v-q{font-size:min(4.25cqw,8cqh);line-height:1.18}.v-q .o{flex-wrap:nowrap;gap:2cqw}
+.v-q .t{font:600 min(3cqw,6cqh) var(--ui)}.v-q p{font-size:1.05em;margin:1.5cqh 0;height:16cqh;display:flex;justify-content:center;align-items:center;gap:2cqw}
+.v-q p svg{height:100%;width:17cqw}.v-q button{position:relative;font:inherit;min-height:10cqh;min-width:0;padding:1cqh 2cqw;border-width:.36cqw;border-color:#dccfbd}
+.v-q .o button{width:26cqw;height:34cqh}.o button svg{display:block;width:100%;height:100%}
+.v-q button.sel{background:#fff4d6;border-color:#ea9e12}
+.v-q strong{position:absolute;right:.5cqw;top:.5cqh;font:900 4.3cqw/1 system-ui;z-index:2}
+.right strong{color:#088057}.wrong strong{color:#ce3720}
+.v-q .submit{margin-top:3cqh;background:#d2452d;color:white;font:600 min(3.25cqw,6cqh) var(--ui);padding:1.5cqh 4cqw;border:0;border-radius:5cqw}
+.submit:disabled{opacity:.43}.hint{color:#b44128}.ringword{padding:.05em .35em;border:.08em solid currentColor;border-radius:50%}.v-q .pair{display:flex;gap:4cqw;justify-content:center;margin-top:4cqh}
+.v-q .pair button{width:40cqw;border-style:dashed;height:25cqh;display:grid;place-items:center}
+.pair b{color:#256b60;font:600 .83em var(--ui)}.pair i{font-style:normal;min-height:1.1em}
+.v-q .cards button{width:34cqw;margin:4cqh 2cqw 1cqh}.v-q .cards button.used{opacity:.4}
+.v-q .pair .wrong{border-color:#cb452e}.v-q .pair .right{border-color:#15855e}
+.v-q .pair button strong{right:1cqw;top:50%}.pair .hint b{background:#ffe066}
+main{text-align:center;width:min(92%,760px);margin:8vh auto;background:white;border:1px solid #e7e1d8;border-radius:26px;padding:28px}
+main .ty{width:min(20vh,172px)}h1{font:700 32px var(--big);margin:8px}
+#score{margin:15px}#score .grade{display:block;color:var(--c);font:800 58px var(--big)}#actions button{margin:6px}.pri{background:var(--c);color:white}
+@media(max-width:600px) and (orientation:portrait){
+.vp .vstage{height:108cqw}.vboard{left:2%;right:2%;height:60%;top:0}.vty{width:19%;bottom:21%;left:1%;right:auto}
+.vp .vsub{height:19%;font-size:4.5cqw}.vcover{gap:4cqw}.vcty{width:22cqw}.vct b{font-size:9cqw}.vct span{font-size:4cqw}
+.vp .vturn{bottom:11%}.vp.quiz .vmid{position:static;transform:none;gap:4px}.vp.quiz #vtm{display:none}.vp.quiz .vrow{justify-content:center}.vp.quiz .vmid button{height:38px;width:38px}.vp.quiz .vmid #vpp{width:42px;height:42px}
+.vtopb>div{font-size:12px}.vcb{padding:0 9px}.vtopb #vchn{display:none}.v-q .submit{font-size:4cqw}.v-q .t{font-size:4cqw}
+}
+@media(max-height:490px) and (orientation:landscape){.vp.quiz .vbot{padding:0 12px 3px}.vp.quiz .vmid button,.vp.quiz .vmid #vpp{width:38px;height:38px}.vp.quiz .vcb{min-height:36px}.vp.quiz .vscr{height:25px}}
+.v-q.q2 p{height:auto;font-size:min(4.4cqw,8.4cqh);margin:2.4cqh 0 3cqh;line-height:1.35}.v-q.q2 .o button{width:25cqw;height:36cqh}.v-q.q2 .o button svg{width:100%;height:100%}.v-q.q2 .o button em{position:absolute;left:1cqw;top:.8cqh;font:700 3.4cqw/1 var(--ui);font-style:normal;color:#8b6a3c}.v-q.q2 .o button:has(>span){width:30cqw;height:18cqh;font-size:min(5cqw,9.5cqh)}.v-q.q2 .fb{min-height:7cqh;margin-top:2cqh;font-weight:700;color:#d2452d;font-size:min(4cqw,7.6cqh)}</style></head>
+<body class="yw"><main id="main" hidden><div id="home"><div id="face"></div><h1>荷花</h1><div id="score"></div><div id="actions"></div></div></main>
+<div class="vp yw" id="vp"><div class="vstage yw" id="vs"><div class="vboard"><div id="vb"></div></div><div class="vty"><svg viewBox="0 0 200 200" class="ty f-smile" aria-label="汤圆老师"><defs><radialGradient id="tyg-v" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f9f3eb"/><stop offset="1" stop-color="#e2d4c2"/></radialGradient></defs>
+<ellipse cx="100" cy="187" rx="64" ry="9" fill="#000" opacity=".13"/>
+<g class="tyb"><clipPath id="tyg-vk"><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z"/></clipPath><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="#fffaf0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#tyg-vk)"><path d="M4 146Q96 200 190 104V210H4Z" fill="#f3e2c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="wave" style="transform-origin:178px 146px"><path d="M184 136L201 100" fill="none" stroke="#5a3d28" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 136L201 100" fill="none" stroke="#d99b52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="201" cy="99" rx="4" ry="4" fill="#e4574c" stroke="#5a3d28" stroke-width="2"/><ellipse cx="183" cy="140" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/></g><ellipse cx="17" cy="144" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/><g transform="translate(100 43) scale(1.08)"><path d="M-23 4V19Q0 30 23 19V4L0 14Z" fill="#2f467a" stroke="#5a3d28" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 -3L0 -21L46 -3L0 15Z" fill="#3f5c9a" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3Q24 0 38 5V21" fill="none" stroke="#f0a92e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="24" rx="4.2" ry="5.2" fill="#ffc84a" stroke="#5a3d28" stroke-width="2.2"/></g><ellipse cx="53" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/></g><g class="e-h"><path d="M62 120Q71 109 80 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-w"><ellipse cx="71" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="71" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="129" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="129" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/></g><g class="e-k"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-t"><ellipse cx="74" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="76.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="132" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="134.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M62 100L80 97M120 97L138 100" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mouth"><g class="mth m-rest"><path d="M90 133Q100 143 110 133" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-M"><path d="M91 137Q100 139.5 109 137" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-H"><path d="M90 134Q100 132.500 110 134Q106 142 100 142Q94 142 90 134Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-A"><path d="M87 131Q100 128 113 131Q112 153 100 154Q88 153 87 131Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="148" rx="6.5" ry="3.6" fill="#f39a90" stroke="none" stroke-width="0"/></g><g class="mth m-E"><path d="M87 132Q100 130 113 132Q110 146 100 147Q90 146 87 132Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-I"><path d="M86 133Q100 131 114 133Q108 141 100 141Q92 141 86 133Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 133.8Q100 132.200 110 133.8L109 136Q100 135 91 136Z" fill="#fff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-O"><ellipse cx="100" cy="139" rx="7.5" ry="9.5" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g><g class="mth m-U"><ellipse cx="100" cy="138" rx="5.2" ry="6" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g></g></g></svg></div><div class="vsub" id="vsub"></div>
+      <div class="vtip" id="vtip" role="status" hidden></div><div class="vcover" id="vc"><div class="vct"><div class="vcty"><svg viewBox="0 0 200 200" class="ty f-happy" aria-label="汤圆老师"><defs><radialGradient id="tyg-c" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f9f3eb"/><stop offset="1" stop-color="#e2d4c2"/></radialGradient></defs>
+<ellipse cx="100" cy="187" rx="64" ry="9" fill="#000" opacity=".13"/>
+<g class="tyb"><clipPath id="tyg-ck"><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z"/></clipPath><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="#fffaf0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#tyg-ck)"><path d="M4 146Q96 200 190 104V210H4Z" fill="#f3e2c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="wave" style="transform-origin:178px 146px"><path d="M184 136L201 100" fill="none" stroke="#5a3d28" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 136L201 100" fill="none" stroke="#d99b52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="201" cy="99" rx="4" ry="4" fill="#e4574c" stroke="#5a3d28" stroke-width="2"/><ellipse cx="183" cy="140" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/></g><ellipse cx="17" cy="144" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/><g transform="translate(100 43) scale(1.08)"><path d="M-23 4V19Q0 30 23 19V4L0 14Z" fill="#2f467a" stroke="#5a3d28" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 -3L0 -21L46 -3L0 15Z" fill="#3f5c9a" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3Q24 0 38 5V21" fill="none" stroke="#f0a92e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="24" rx="4.2" ry="5.2" fill="#ffc84a" stroke="#5a3d28" stroke-width="2.2"/></g><ellipse cx="53" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/></g><g class="e-h"><path d="M62 120Q71 109 80 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-w"><ellipse cx="71" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="71" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="129" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="129" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/></g><g class="e-k"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-t"><ellipse cx="74" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="76.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="132" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="134.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M62 100L80 97M120 97L138 100" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mouth"><g class="mth m-rest"><path d="M90 133Q100 143 110 133" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-M"><path d="M91 137Q100 139.5 109 137" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-H"><path d="M90 134Q100 132.500 110 134Q106 142 100 142Q94 142 90 134Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-A"><path d="M87 131Q100 128 113 131Q112 153 100 154Q88 153 87 131Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="148" rx="6.5" ry="3.6" fill="#f39a90" stroke="none" stroke-width="0"/></g><g class="mth m-E"><path d="M87 132Q100 130 113 132Q110 146 100 147Q90 146 87 132Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-I"><path d="M86 133Q100 131 114 133Q108 141 100 141Q92 141 86 133Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 133.8Q100 132.200 110 133.8L109 136Q100 135 91 136Z" fill="#fff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-O"><ellipse cx="100" cy="139" rx="7.5" ry="9.5" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g><g class="mth m-U"><ellipse cx="100" cy="138" rx="5.2" ry="6" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g></g></g></svg></div><span>汤圆老师讲</span><b>荷花</b><span><i id="vmin" style="font-style:normal">约 12 分钟</i> · 会认字 · 读课文 · 形近字 · 小结</span></div><button type="button" class="vbig" id="v0" aria-label="播放"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button></div></div>
+      <div class="vtopb"><button type="button" class="vcb sq" id="vx" aria-label="退出播放"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>荷花</b><span id="vchn"></span></div><button type="button" class="vcb" id="vrs">重头看</button><button type="button" class="vcb" data-m="ch">目录</button><button type="button" class="vcb" data-m="vx">声音</button></div>
+      <div class="vbot"><div class="vscr" id="vpg" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100"><i></i><b></b><span></span></div><div class="vrow"><div class="vmid"><button type="button" id="vpv" aria-label="上一句"><svg class="ico" viewBox="0 0 24 24"><path d="M19 5v14L8 12zM5 5h2.500v14H5z" fill="currentColor"/></svg></button><button type="button" id="vpp" aria-label="播放或暂停"></button><button type="button" id="vnx" aria-label="下一句"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5v14l11-7zM16.500 5H19v14h-2.500z" fill="currentColor"/></svg></button></div><span class="vtm" id="vtm" aria-label="已播时间和总时间"></span><button type="button" class="vcb" data-m="sp" id="vsb" aria-label="播放速度"></button><button type="button" class="vcb" id="vcc">字幕</button><button type="button" class="vcb" id="vfs">全屏</button></div></div>
+      <div class="vmenu" id="vmenu" hidden></div><div class="vturn">把手机横过来，画面更大</div></div>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs id="collection"></defs></svg>
+<script>
+'use strict';
+const I={  play: '<svg class="ico" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
+  pause: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>',  back: '<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',};
+const RATES = [.8, 1, 1.25, 1.5, 1.75, 2];
+const D=[null, {"s": "同学们好，我是汤圆老师！请翻开语文课本第六页，今天我们一起读叶圣陶爷爷写的《荷花》。", "d": 10.968, "lip": "344444344444000244324424434444334400000000343432333443344432203334444442000000003444444300444333331334402444444244443433323320023332443000", "c": [0.03, 0.265, 0.5, 0.735, 0.853, 1.26, 1.498, 1.737, 1.975, 2.213, 2.452, 2.571, 3.4, 3.632, 3.864, 4.096, 4.328, 4.56, 4.792, 5.024, 5.256, 5.488, 5.604, 6.42, 6.646, 6.871, 7.097, 7.323, 7.549, 7.774, 8.0, 8.279, 8.557, 8.836, 9.114, 9.393, 9.671, 9.811, 10.15, 10.47, 10.63, 10.63]}, {"s": "开头，作者急急忙忙地跑，到了结尾，却在池边站了好一会儿。是什么把他留住了呢？", "d": 10.008, "lip": "244334443000024434323333234444343422343000000004433244344411024443334334304443344344133330000000004433444431034333433444443300", "c": [0.03, 0.435, 0.637, 1.07, 1.32, 1.57, 1.82, 2.07, 2.32, 2.57, 2.82, 2.945, 3.8, 4.058, 4.315, 4.572, 4.701, 4.83, 5.085, 5.34, 5.595, 5.93, 6.128, 6.327, 6.525, 6.723, 6.922, 7.021, 7.85, 8.08, 8.31, 8.54, 8.77, 9.0, 9.23, 9.46, 9.69, 9.805]}, null, null, null, null, null, null, null, null, null, {"s": "我们来看第一步，荷叶。先读一读“挨挨挤挤”，再用两只手来演一演。把手掌当成荷叶，先分开一点儿，再靠到一块儿。", "d": 14.64, "lip": "4444444444424424400000014343444400000010024444444444000044443434243233244000000344444442434420444142124441000000000004434444444004444422233444000000244304444444444300044322444442144000", "c": [0.0, 0.194, 0.389, 0.583, 0.777, 0.971, 1.166, 1.36, 1.87, 2.205, 2.54, 3.03, 3.309, 3.588, 3.867, 4.146, 4.425, 4.704, 4.983, 5.262, 5.541, 5.82, 6.37, 6.603, 6.837, 7.07, 7.303, 7.537, 7.77, 8.003, 8.237, 8.47, 9.15, 9.464, 9.779, 10.093, 10.407, 10.721, 11.036, 11.35, 11.88, 12.078, 12.277, 12.475, 12.673, 12.872, 13.07, 13.37, 13.557, 13.743, 13.93, 14.117, 14.303, 14.49]}, null, null, null, null, null, null, {"s": "再读“碧绿”。图里的盘子是白的，荷叶却是绿的。一个比喻让你看清了形状，一个词又给荷叶添上了颜色。", "d": 14.184, "lip": "0024444433044443443000000000244444432333344402343332344000002344444300344444444443000000000334433334443034332243343333334443000000444433444300444431343343001244332333334333344000", "c": [0.19, 0.505, 0.662, 0.82, 1.385, 1.667, 1.667, 2.29, 2.554, 2.817, 3.081, 3.345, 3.609, 3.873, 4.136, 4.268, 4.81, 5.065, 5.32, 5.575, 5.83, 6.19, 6.37, 7.3, 7.53, 7.76, 7.99, 8.22, 8.45, 8.68, 8.91, 9.14, 9.37, 9.63, 9.76, 10.13, 10.462, 10.794, 11.126, 11.458, 11.79, 12.122, 12.454, 12.786, 13.118, 13.45, 13.73, 13.87]}, {"s": "叶子挤得这么紧，花从哪儿出来呢？把“冒出来”换成长出来，读着一样吗？", "d": 9.216, "lip": "44443444001343421444443344310000144330014444332344444430000000003303444424443000444433002443233444100004443334434420", "c": [0.02, 0.33, 0.64, 0.95, 1.26, 1.57, 1.88, 2.035, 2.61, 2.863, 3.116, 3.369, 3.621, 3.874, 4.127, 4.254, 5.03, 5.303, 5.303, 5.575, 5.848, 5.984, 6.42, 6.635, 7.05, 7.32, 7.59, 7.725, 8.18, 8.374, 8.568, 8.762, 8.956, 9.053]}, null, null, null, {"s": "第一朵，“才展开两三片花瓣儿”。读一读，“展开”前面的哪个字告诉你，花瓣儿刚刚打开一点儿？", "d": 11.376, "lip": "14444343332000000000333333343333331343222333333133443000000011004444443000004433334334333434343344344444443000244444420044344434213433314333310", "c": [0.07, 0.323, 0.577, 0.703, 0.703, 1.65, 1.937, 2.223, 2.51, 2.797, 3.083, 3.37, 3.657, 3.943, 4.087, 4.087, 4.84, 5.107, 5.373, 5.507, 5.507, 6.08, 6.305, 6.531, 6.531, 6.756, 6.982, 7.207, 7.433, 7.658, 7.884, 8.109, 8.335, 8.447, 8.86, 9.103, 9.346, 9.589, 9.832, 10.075, 10.318, 10.561, 10.804, 11.047, 11.168]}, {"s": "是“才”。外面两三片刚打开，里面还合着呢。再画第二朵，花瓣儿“全展开了”，花心里藏着什么？", "d": 12.288, "lip": "2333323333420001000043333324322433332344443333300010344433311344444410000000003334323333444420000000044444320133444444433344400000000444444440033434344420", "c": [0.03, 0.28, 0.53, 0.935, 0.935, 1.61, 1.884, 2.158, 2.432, 2.706, 2.98, 3.227, 3.473, 3.597, 3.98, 4.225, 4.47, 4.715, 4.96, 5.205, 5.328, 6.24, 6.554, 6.868, 7.182, 7.496, 7.653, 8.09, 8.363, 8.637, 8.773, 8.91, 9.183, 9.455, 9.727, 9.864, 9.864, 10.62, 10.847, 11.074, 11.301, 11.529, 11.756, 11.983, 12.096]}, {"s": "中间露出个小莲蓬。它是什么颜色的？跟我读，“嫩黄色的小莲蓬”。", "d": 6.768, "lip": "4444444433444344332332430000024344433334443000023343343000044443444344443243233233430", "c": [0.02, 0.265, 0.51, 0.738, 0.967, 1.195, 1.423, 1.652, 1.766, 2.35, 2.503, 2.656, 2.809, 2.961, 3.114, 3.267, 3.344, 3.83, 4.003, 4.177, 4.263, 4.263, 4.75, 5.026, 5.301, 5.577, 5.853, 6.129, 6.404, 6.542, 6.542]}, {"s": "第三朵还是“花骨朵儿”。两手指尖合起来，掌心鼓起来。再往外撑一撑，指尖还挨在一起。", "d": 11.28, "lip": "333444344442001433441343233444344000000002433442434431333344443000002433333133444444100000000004444344234444344300000332444301343443443333340", "c": [0.02, 0.314, 0.608, 0.902, 1.196, 1.343, 1.49, 1.772, 2.055, 2.338, 2.479, 2.479, 3.32, 3.561, 3.803, 4.044, 4.286, 4.527, 4.769, 4.889, 5.5, 5.748, 5.996, 6.244, 6.492, 6.616, 7.64, 7.855, 8.07, 8.285, 8.5, 8.715, 8.822, 9.39, 9.649, 9.907, 10.166, 10.424, 10.683, 10.941, 11.071]}, {"s": "这就是“饱胀”。好像里面的花瓣儿马上就要把花苞撑开了。我真想再等一会儿，看看它开不开。", "d": 11.016, "lip": "024444434444343334441000000023322443334331444444331004433334444444433444443444344420000001100133224332333330433342443110233344332344434320", "c": [0.14, 0.427, 0.713, 0.857, 1.0, 1.31, 1.465, 1.465, 1.98, 2.223, 2.465, 2.708, 2.95, 3.192, 3.435, 3.678, 3.92, 4.197, 4.474, 4.751, 5.029, 5.306, 5.583, 5.86, 6.1, 6.34, 6.46, 7.13, 7.406, 7.683, 7.959, 8.235, 8.511, 8.787, 9.064, 9.202, 9.34, 9.6, 9.86, 10.12, 10.38, 10.64, 10.77]}, null, {"s": "翻开课本，找到“小莲蓬”。再往前读一读，看看花瓣儿怎么样了。", "d": 7.584, "lip": "04433434444440003444443044421044443440000000014444444444444444300000344444400044444444444444420", "c": [0.0, 0.26, 0.52, 0.78, 1.04, 1.18, 1.43, 1.68, 1.93, 2.18, 2.43, 2.68, 2.93, 3.66, 3.882, 4.103, 4.325, 4.547, 4.768, 4.99, 5.48, 5.703, 5.927, 6.15, 6.373, 6.597, 6.82, 7.043, 7.267, 7.49]}, {"s": "该选花瓣儿全展开的那一朵。你看，花瓣儿向四周打开，中间的小莲蓬就露出来了。", "d": 9.24, "lip": "44344334444433332234443432344444434342000003334320000044443333333344343332344300000343344333333343430034444424444420", "c": [0.03, 0.282, 0.534, 0.786, 1.038, 1.29, 1.531, 1.773, 2.014, 2.256, 2.497, 2.739, 2.859, 3.5, 3.685, 3.777, 4.31, 4.54, 4.77, 5.0, 5.244, 5.488, 5.732, 5.976, 6.098, 6.69, 6.914, 7.139, 7.363, 7.587, 7.811, 8.036, 8.26, 8.477, 8.695, 8.913, 9.021]}, null, null, {"s": "背的时候，先想花开了多少，再看荷叶，再看白花怎么出来。接下来按书上的顺序想，才开，全开，还是花骨朵儿。试着看图背一背。", "d": 18.936, "lip": "444434434430000034444324332334434333420000000044433332334440000000004424443333324320024433334443200000000000003434333300004433433443344333333100000000343232443000000133433334430000024434440001432233444000000000033434420003444313424444440", "c": [0.02, 0.237, 0.455, 0.672, 0.781, 1.27, 1.52, 1.77, 2.02, 2.27, 2.52, 2.77, 2.895, 3.68, 3.94, 4.2, 4.46, 4.59, 5.44, 5.725, 6.01, 6.295, 6.58, 6.865, 7.15, 7.435, 7.577, 8.81, 9.058, 9.306, 9.554, 9.802, 10.05, 10.298, 10.546, 10.794, 11.042, 11.166, 11.99, 12.335, 12.508, 13.27, 13.67, 13.87, 14.5, 14.763, 15.027, 15.29, 15.553, 15.817, 15.948, 16.88, 17.166, 17.451, 17.737, 18.023, 18.309, 18.594, 18.737]}, null, {"s": "第三自然段有个词叫“姿势”。你来摆一摆，同样是开着的荷花，一朵仰起脸，一朵低下头。你还想怎么摆？", "d": 12.624, "lip": "44324444433443333323440033302344343000004433434432000001002444444333344442331433100000033323333334443444333430000034444444100444322443000000044433444444443220", "c": [0.03, 0.276, 0.521, 0.767, 1.012, 1.258, 1.503, 1.749, 1.994, 2.117, 2.24, 2.52, 2.66, 2.66, 3.22, 3.376, 3.532, 3.688, 3.844, 3.922, 4.36, 4.616, 4.873, 5.129, 5.385, 5.641, 5.897, 6.154, 6.282, 6.98, 7.318, 7.656, 7.994, 8.332, 8.501, 9.12, 9.436, 9.752, 10.068, 10.384, 10.542, 11.32, 11.522, 11.723, 11.925, 12.127, 12.328, 12.429]}, {"s": "看看这一朵，再看看那一朵。读读“很美”和“也很美”，把“也”稍稍读重一点。哪一朵他都舍不得漏看。", "d": 14.256, "lip": "23432443344443324433200024424433433333433343000000000344444300023443344333100234430033433324334333000010044343444430134444333244333441000000003433344444103330433433444444444344200", "c": [0.03, 0.354, 0.678, 1.002, 1.326, 1.488, 1.97, 2.228, 2.487, 2.745, 3.003, 3.262, 3.391, 4.3, 4.525, 4.638, 5.03, 5.537, 6.043, 6.043, 6.297, 6.75, 7.113, 7.477, 7.658, 7.658, 8.14, 8.456, 8.456, 8.773, 8.773, 9.089, 9.405, 9.721, 10.037, 10.354, 10.512, 11.37, 11.644, 11.918, 12.192, 12.466, 12.74, 13.014, 13.288, 13.562, 13.836, 13.973]}, {"s": "站远一点儿看，这一池荷花像什么？作者说是“一大幅活的画”。荷叶有深有浅，白花有高有低，凑在一起，多像一幅好看的画呀！", "d": 16.224, "lip": "03444433244434441000004443333344244433443434300000000034433244430023313334443233323433433431000000002344344332332343444343320011343344400044424444424430000033444344433300000044444333133322332333434444420", "c": [0.12, 0.315, 0.51, 0.705, 0.9, 1.095, 1.192, 1.79, 2.064, 2.337, 2.611, 2.885, 3.159, 3.433, 3.706, 3.843, 4.34, 4.665, 4.99, 5.315, 5.477, 5.64, 5.922, 6.203, 6.485, 6.767, 7.048, 7.189, 7.189, 8.03, 8.335, 8.64, 8.945, 9.25, 9.555, 9.707, 10.07, 10.4, 10.73, 11.06, 11.39, 11.72, 11.885, 12.53, 12.77, 13.01, 13.25, 13.37, 13.95, 14.19, 14.43, 14.67, 14.91, 15.15, 15.39, 15.63, 15.87, 15.99]}, {"s": "这幅画的“画家”是谁呢？想想看，是谁让叶子长出来，让花儿一朵一朵开放的？", "d": 9.072, "lip": "243344134413334433233334433320000000233443343000002333334433333343243422344443000034314444313444444344424444344300", "c": [0.03, 0.287, 0.545, 0.802, 0.931, 1.06, 1.304, 1.548, 1.548, 1.792, 2.036, 2.158, 2.9, 3.133, 3.367, 3.483, 4.03, 4.303, 4.575, 4.848, 5.12, 5.393, 5.665, 5.938, 6.074, 6.6, 6.833, 7.066, 7.299, 7.532, 7.765, 7.998, 8.231, 8.464, 8.697, 8.813]}, {"s": "这位画家就是大自然。叶圣陶爷爷夸它的本领真大，读一读“可真了不起”，读出你心里的赞叹。", "d": 11.016, "lip": "344344343244310034333310433334444344000000044434334444343233344444333444343000004433344300000344414434443444332000004323433343333134223330", "c": [0.03, 0.295, 0.56, 0.825, 1.09, 1.355, 1.62, 2.037, 2.453, 2.662, 3.47, 3.681, 3.892, 4.103, 4.313, 4.524, 4.735, 4.946, 5.157, 5.367, 5.578, 5.789, 5.895, 6.45, 6.633, 6.817, 6.908, 7.44, 7.77, 8.1, 8.43, 8.76, 8.925, 8.925, 9.29, 9.495, 9.7, 9.905, 10.11, 10.315, 10.52, 10.725, 10.828]}, {"s": "背第三自然段，先看姿势，再看这一朵、那一朵，最后退远看整幅画，夸夸画家。试着把这三幅图连起来背。", "d": 13.728, "lip": "4433433433433333441000002444343344333441000144244300034443333333344333333300000034434301224444312344441213334200000244434413334400000000003444440044443443133344444443433430", "c": [0.02, 0.262, 0.503, 0.745, 0.987, 1.228, 1.349, 1.97, 2.263, 2.555, 2.848, 2.994, 3.51, 3.807, 4.105, 4.402, 4.7, 4.997, 4.997, 5.295, 5.592, 5.741, 6.45, 6.74, 7.03, 7.32, 7.61, 7.9, 8.19, 8.48, 8.625, 9.23, 9.48, 9.73, 9.98, 10.105, 11.04, 11.279, 11.518, 11.757, 11.996, 12.235, 12.475, 12.714, 12.953, 13.192, 13.431, 13.55]}, {"s": "先看第一句。读到“仿佛”，你就跟着作者想象，自己也成了池子里的一朵白荷花。", "d": 9.888, "lip": "2444443444440000000000244444410000443114442000000243443444444444444344442000001444433440044244444444444344344422043331444440", "c": [0.0, 0.192, 0.384, 0.576, 0.768, 0.96, 1.83, 2.088, 2.347, 2.605, 2.863, 3.122, 3.38, 3.98, 4.207, 4.435, 4.662, 4.89, 5.117, 5.345, 5.572, 5.8, 6.3, 6.556, 6.813, 7.069, 7.325, 7.581, 7.838, 8.094, 8.35, 8.607, 8.863, 9.119, 9.375, 9.632, 9.888]}, {"s": "低头看看，身上这件“雪白的衣裳”是什么做的？瞧，一片片白花瓣儿正围在我们身边呢。", "d": 10.68, "lip": "43334233443432000134444444344420233333333343343443023333233444432000000000134430010133324433443333344432003434333433443444444444320000", "c": [0.02, 0.295, 0.57, 0.845, 0.983, 1.12, 1.385, 1.65, 1.915, 2.048, 2.18, 2.481, 2.782, 3.083, 3.384, 3.685, 3.685, 3.986, 4.287, 4.588, 4.889, 5.04, 5.98, 6.24, 6.5, 6.773, 7.047, 7.32, 7.571, 7.822, 8.072, 8.323, 8.574, 8.825, 9.076, 9.327, 9.578, 9.828, 10.079, 10.205]}, {"s": "微风来了，跟着我轻轻摆一摆。读读“翩翩起舞”，多像在轻快地跳舞呀！往四周看，谁也跳起来了？", "d": 10.92, "lip": "34444434333300000444444333433434323443200000000434430224432433333434440001104444344334434443444343200000000343344443300000234444444444430", "c": [0.03, 0.262, 0.495, 0.728, 0.844, 1.41, 1.62, 1.83, 2.04, 2.25, 2.46, 2.67, 2.88, 2.985, 3.78, 4.06, 4.2, 4.34, 4.65, 4.96, 5.27, 5.425, 5.425, 5.86, 6.083, 6.307, 6.53, 6.753, 6.977, 7.2, 7.423, 7.647, 7.758, 8.62, 8.807, 8.995, 9.182, 9.276, 9.76, 9.943, 10.127, 10.31, 10.493, 10.677, 10.768]}, {"s": "一池荷花都跟着风轻轻地摇。风过去了，咱们也停下来，静静地站一会儿。读到“静静地”，声音轻一点，慢一点。", "d": 14.952, "lip": "4443333324433433300444344434443334443344444343330000000000244434433333100000444443133223344443200000004444333333303444332430000000000444443003444333433100013433333334344433000044443332000", "c": [0.02, 0.338, 0.655, 0.973, 1.29, 1.608, 1.925, 2.243, 2.56, 2.877, 3.195, 3.513, 3.671, 4.66, 4.9, 5.14, 5.38, 5.5, 6.1, 6.343, 6.587, 6.83, 7.073, 7.317, 7.438, 8.2, 8.519, 8.837, 9.156, 9.474, 9.793, 10.111, 10.271, 10.66, 10.948, 11.236, 11.236, 11.524, 11.812, 11.956, 11.956, 12.47, 12.73, 12.99, 13.25, 13.51, 13.64, 14.08, 14.29, 14.5, 14.605]}, null, {"s": "“好梦”后面的六个小点是省略号。故事还可以接着想。要是有只小青蛙蹲在荷叶上，它会告诉你什么呢？", "d": 12.264, "lip": "1334424444324433344444444334334330034434324433330000000044433431234343234434333000000000044434443243433343444311044443334444443200002334444423443333344200", "c": [0.04, 0.04, 0.33, 0.62, 0.62, 0.91, 1.2, 1.49, 1.78, 2.07, 2.36, 2.65, 2.94, 3.23, 3.52, 3.665, 4.48, 4.708, 4.935, 5.163, 5.39, 5.617, 5.845, 6.072, 6.186, 7.16, 7.405, 7.65, 7.895, 8.14, 8.395, 8.65, 8.905, 9.16, 9.415, 9.67, 9.925, 10.053, 10.6, 10.789, 10.977, 11.166, 11.355, 11.544, 11.732, 11.921, 12.016]}, null, null, {"s": "是想象的。小鱼游过，眼睛能看见。小鱼跟荷花说起自己的梦，这是作者想象出来的。", "d": 10.92, "lip": "14444441444344400000000044444444444444100344434442444344324400000000144433444431341444124344442222444200000044424244244413430144244444440", "c": [0.0, 0.307, 0.615, 0.922, 1.23, 1.9, 2.195, 2.49, 2.785, 3.08, 3.33, 3.62, 3.91, 4.2, 4.49, 4.78, 5.48, 5.723, 5.965, 6.208, 6.451, 6.694, 6.936, 7.179, 7.422, 7.665, 7.907, 8.15, 8.67, 8.911, 9.152, 9.393, 9.634, 9.876, 10.117, 10.358, 10.599, 10.84]}, null, null, {"s": "作者站在池边想了很久。请找到“过了好一会儿”和“才记起”。他记起什么来了？", "d": 9.336, "lip": "344444443444444444344410344344434444440000000344444444000004444234434144200014440033444443443400000014344444444444410", "c": [0.0, 0.303, 0.606, 0.909, 1.212, 1.515, 1.818, 2.121, 2.424, 2.727, 3.03, 3.63, 3.859, 4.088, 4.316, 4.545, 4.774, 5.003, 5.232, 5.461, 5.689, 5.918, 6.147, 6.376, 6.605, 6.834, 7.062, 7.291, 7.52, 7.75, 7.96, 8.17, 8.38, 8.59, 8.8, 9.01, 9.22]}, {"s": "他记起自己正在池边看荷花。开头急着跑来，这会儿却连自己是谁都快忘了。原来他这么喜欢荷花，看得入了迷！", "d": 14.328, "lip": "232444334333333433332333334323332443333000000000000233233333343242333000000444244400134444444333344343330044244443440000000000034444331002433444443444432334443000024444444443333410", "c": [0.03, 0.287, 0.545, 0.803, 1.06, 1.318, 1.575, 1.833, 2.09, 2.348, 2.605, 2.862, 2.991, 4.08, 4.322, 4.563, 4.805, 5.047, 5.288, 5.409, 5.76, 6.031, 6.302, 6.572, 6.843, 7.114, 7.385, 7.655, 7.926, 8.197, 8.468, 8.738, 9.009, 9.145, 10.21, 10.567, 10.923, 11.28, 11.512, 11.743, 11.975, 12.207, 12.438, 12.554, 13.06, 13.3, 13.54, 13.78, 14.02, 14.14]}, {"s": "看“饱胀”的“胀”，想想吃得太饱，肚子鼓起来的感觉，跟身体有关，左边是月字旁。", "d": 9.672, "lip": "2443000043333443334442000000023444320034343233444400134444134334444434444000000443444234434430000044344431344344443434430", "c": [0.02, 0.165, 0.65, 0.912, 1.175, 1.175, 1.438, 1.438, 1.569, 1.569, 2.3, 2.542, 2.783, 3.025, 3.267, 3.508, 3.629, 3.75, 4.011, 4.272, 4.534, 4.795, 5.056, 5.317, 5.579, 5.709, 6.32, 6.54, 6.76, 6.98, 7.2, 7.31, 7.84, 8.163, 8.487, 8.81, 9.07, 9.33, 9.46]}, {"s": "河水上涨，水面升高了，上涨的涨用三点水。瞧，胀的右边是长短的长，涨的右边是姓张的张，多了一个弓。", "d": 15.096, "lip": "233333244323444343233000022443333344444440000002344444434424333320343334444443443430000001344200000244444444444300233223344443332233440000002443234444443002343444243344443100004444322434440", "c": [0.03, 0.443, 0.855, 1.267, 1.474, 2.03, 2.28, 2.53, 2.78, 3.03, 3.155, 3.79, 4.125, 4.46, 4.795, 5.32, 5.64, 5.96, 6.28, 6.44, 7.18, 7.33, 7.95, 8.258, 8.566, 8.873, 9.181, 9.489, 9.797, 10.104, 10.412, 10.566, 11.25, 11.498, 11.745, 11.992, 12.45, 12.702, 12.954, 13.206, 13.458, 13.584, 14.09, 14.28, 14.47, 14.66, 14.85, 14.945], "retake": true}, null, {"s": "先看第一自然段。我读，你看着字听。清早，我到公园去玩，一进门就闻到一阵清香。我赶紧往荷花池边跑去。", "d": 13.752, "lip": "3444444344442444344100000044344442004434444342443000000000000044442444410000444424444344444440000000244444444400444444444444444444410000000004434444444441444434444434433440", "c": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1, 1.32, 1.54, 2.06, 2.365, 2.67, 2.93, 3.124, 3.318, 3.512, 3.706, 3.9, 4.92, 5.315, 5.71, 5.88, 6.14, 6.4, 6.66, 6.92, 7.18, 7.44, 8.0, 8.25, 8.5, 8.75, 9.0, 9.25, 9.5, 9.75, 10.0, 10.25, 10.5, 11.27, 11.518, 11.766, 12.015, 12.263, 12.511, 12.759, 13.007, 13.256, 13.504, 13.752], "a": 17}, null, {"s": "来看第三自然段，先听我读一遍。这么多的白荷花，一朵有一朵的姿势。看看这一朵，很美；看看那一朵，也很美。如果把眼前的一池荷花看作一大幅活的画，那画家的本领可真了不起。", "d": 24.12, "lip": "44444444444444444420000002442444424344444000000000000444444444444244414331000000044444444444344433324444430000000000244444444424442100012343444100000002444444442343200000023233442440000000000000002444444444334444424444444443000014444434144441444134442442100000044144444444444200003340034443442443441000", "c": [0.0, 0.207, 0.414, 0.621, 0.829, 1.036, 1.243, 1.45, 2.02, 2.227, 2.433, 2.64, 2.847, 3.053, 3.26, 4.27, 4.503, 4.736, 4.969, 5.201, 5.434, 5.667, 5.9, 6.49, 6.741, 6.992, 7.244, 7.495, 7.746, 7.998, 8.249, 8.5, 9.35, 9.582, 9.814, 10.046, 10.278, 10.51, 10.82, 11.145, 11.47, 11.92, 12.192, 12.464, 12.736, 13.008, 13.28, 13.67, 13.943, 14.217, 14.49, 15.73, 15.987, 16.244, 16.502, 16.759, 17.016, 17.273, 17.531, 17.788, 18.045, 18.302, 18.559, 18.817, 19.074, 19.331, 19.588, 19.846, 20.103, 20.36, 20.66, 20.955, 21.251, 21.546, 21.842, 22.137, 22.433, 22.728, 23.024, 23.319, 23.615, 23.91], "a": 15}, null, {"s": "来看最后一个自然段，先听我读一遍。过了好一会儿，我才记起我不是荷花，我是在看荷花呢。", "d": 11.832, "lip": "4444444444244444444444000001444444323444430000000000004444423332424444200000034444444444400003442344444144244420000002444441024444422444324432444441", "c": [0.0, 0.196, 0.391, 0.587, 0.782, 0.978, 1.173, 1.369, 1.564, 1.76, 2.22, 2.405, 2.59, 2.775, 2.96, 3.145, 3.33, 4.36, 4.633, 4.907, 5.18, 5.453, 5.727, 6.0, 6.21, 6.507, 6.803, 7.1, 7.397, 7.693, 7.99, 8.287, 8.583, 8.88, 9.43, 9.773, 10.116, 10.459, 10.803, 11.146, 11.489, 11.832], "a": 17}, null, {"s": "字音读准了，接下来我们一起看课文。先给自然段标上序号，一共五个自然段。我们一段一段地读。", "d": 12.336, "lip": "14444444444444424410000003444432200444244342203441444440000000012444431344434420034434444324400000003434430034314424411440000000004444100223444232442122200", "c": [0.0, 0.292, 0.584, 0.876, 1.168, 1.46, 2.05, 2.287, 2.524, 2.761, 2.998, 3.235, 3.472, 3.709, 3.946, 4.183, 4.42, 5.09, 5.35, 5.61, 5.87, 6.13, 6.39, 6.65, 6.91, 7.17, 7.43, 8.03, 8.261, 8.493, 8.724, 8.956, 9.187, 9.419, 9.65, 10.42, 10.643, 10.865, 11.088, 11.31, 11.532, 11.755, 11.977, 12.2]}, {"s": "第一自然段，写作者刚走进公园。先看第一句，请找到“闻到”。他闻到了什么？", "d": 9.0, "lip": "44342444444420001442443440444233444444444440000000444432444440000001244444444400244223444000000002444444442434410", "c": [0.0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.27, 1.536, 1.802, 2.069, 2.335, 2.601, 2.867, 3.134, 3.4, 3.97, 4.144, 4.318, 4.492, 4.666, 4.84, 5.32, 5.573, 5.826, 6.079, 6.331, 6.584, 6.837, 7.09, 7.78, 7.967, 8.153, 8.34, 8.527, 8.713, 8.9]}, {"s": "他闻到了一阵清香。清香，就是淡淡的、好闻的香气。还没看见荷花，他就先闻到了香味。", "d": 12.84, "lip": "24443444444444333444303324432444200000000000444442443200002443440000444424444444000023444444444444343000000000000000344442444414414440000144443444244444433444440", "c": [0.0, 0.328, 0.655, 0.983, 1.31, 1.638, 1.965, 2.292, 2.62, 3.57, 3.925, 4.28, 4.67, 4.974, 5.277, 5.581, 5.885, 6.188, 6.492, 6.795, 7.099, 7.403, 7.706, 8.01, 9.26, 9.49, 9.72, 9.95, 10.18, 10.41, 10.64, 11.01, 11.229, 11.447, 11.666, 11.885, 12.104, 12.322, 12.541, 12.76]}, {"s": "再看这一段的最后一句。这里有两个词，“赶紧”和“跑去”，写出了作者的心情。", "d": 10.056, "lip": "144443443244444401431444124410000000014444400443442144444400000004444444444000440001144214430000001444244430044444444444444420", "c": [0.0, 0.226, 0.452, 0.678, 0.904, 1.13, 1.356, 1.582, 1.808, 2.034, 2.26, 3.03, 3.29, 3.55, 3.81, 4.07, 4.33, 4.59, 5.09, 5.337, 5.583, 5.83, 6.077, 6.323, 6.57, 6.817, 7.063, 7.31, 7.89, 8.146, 8.402, 8.659, 8.915, 9.171, 9.428, 9.684, 9.94]}, {"s": "要是换成慢慢地走去，还一样吗？我们上下对着读一读。我赶紧往荷花池边跑去。我慢慢地往荷花池边走去。", "d": 14.448, "lip": "4444444444400444444444444344444400012311444444000000044442144334424444434444300000000000000444044444443044224444434444344144400000000034444400444434443444200444114434424444444202440", "c": [0.0, 0.286, 0.571, 0.857, 1.142, 1.428, 1.713, 1.999, 2.284, 2.57, 2.84, 3.045, 3.25, 3.455, 3.66, 4.29, 4.494, 4.699, 4.903, 5.108, 5.312, 5.517, 5.721, 5.926, 6.13, 7.33, 7.595, 7.86, 8.125, 8.39, 8.655, 8.92, 9.185, 9.45, 9.715, 9.98, 10.62, 10.968, 11.316, 11.664, 12.012, 12.36, 12.708, 13.056, 13.404, 13.752, 14.1, 14.448]}, {"s": "换成“慢慢地走去”，就看不出作者着急了。“赶紧”和“跑去”，写出他急着想看到荷花。所以，这里用“赶紧”和“跑去”更好。", "d": 15.72, "lip": "14444444001444344443443444300000144234444344444434443444000000000044444444430144410424421444400000003444444411044444444244441444440000000001444444114444244400044444442320144332414444000444244420000", "c": [0.0, 0.237, 0.473, 0.71, 0.947, 1.183, 1.42, 1.657, 1.893, 2.13, 2.59, 2.8, 3.01, 3.22, 3.43, 3.64, 3.85, 4.06, 4.27, 4.48, 5.05, 5.316, 5.581, 5.847, 6.112, 6.378, 6.643, 6.909, 7.174, 7.44, 7.99, 8.23, 8.47, 8.71, 8.95, 9.19, 9.43, 9.67, 9.91, 10.15, 10.39, 11.14, 11.81, 12.48, 12.56, 12.775, 12.99, 13.205, 13.42, 13.635, 13.85, 14.065, 14.28, 14.495, 14.71, 14.925, 15.14, 15.355, 15.57]}, null, null, {"s": "挨挨挤挤，这个词好在哪里？它写出荷叶又多又密，就像许多小朋友挤在一起，真热闹。", "d": 11.664, "lip": "44444444444444441133000003444444401344344434440000000000244444334114444444401444334444434430000010444444244444424423443444444344440000244444444440", "c": [0.0, 0.4, 0.8, 1.2, 1.6, 1.83, 2.1, 2.37, 2.64, 2.91, 3.18, 3.45, 3.72, 4.54, 4.841, 5.142, 5.443, 5.744, 6.046, 6.347, 6.648, 6.949, 7.25, 7.62, 7.873, 8.125, 8.378, 8.631, 8.884, 9.136, 9.389, 9.642, 9.895, 10.147, 10.4, 10.75, 11.055, 11.359, 11.664]}, {"s": "第一问，把什么比作什么？第二问，哪里像？第三问，写出了什么？三问都答出来，就知道这个比喻好在哪里了。", "d": 13.848, "lip": "432444444000000144224434441343443444400000000003404444444000003444444444100000000431444444100034442434444444000000134444442444444444400024444444004444431244213442444444443000", "c": [0.0, 0.233, 0.467, 0.7, 1.27, 1.511, 1.753, 1.994, 2.236, 2.477, 2.719, 2.96, 3.79, 4.04, 4.29, 4.54, 5.01, 5.267, 5.523, 5.78, 6.48, 6.73, 6.98, 7.23, 7.53, 7.75, 7.97, 8.19, 8.41, 8.63, 9.17, 9.413, 9.657, 9.9, 10.143, 10.387, 10.63, 10.92, 11.145, 11.37, 11.595, 11.82, 12.045, 12.27, 12.495, 12.72, 12.945, 13.17, 13.395, 13.62]}, {"s": "先答第一问，把什么比作什么？把荷叶比作大圆盘。", "d": 7.488, "lip": "1344244413244444440000044424443444334334444441000000000444113444444300044444441444214442244420", "c": [0.0, 0.288, 0.576, 0.864, 1.152, 1.44, 1.84, 2.097, 2.354, 2.611, 2.869, 3.126, 3.383, 3.64, 4.42, 4.803, 5.187, 5.571, 5.954, 6.338, 6.721, 7.104, 7.488]}, {"s": "再答第二问，哪里像？你看，荷叶和大圆盘，都又大又圆。", "d": 7.8, "lip": "44444444444200000344444444000000000444440000000144434442044444443444400004442444424444214433444400", "c": [0.0, 0.184, 0.368, 0.552, 0.736, 0.92, 1.42, 1.633, 1.847, 2.06, 2.82, 3.01, 3.2, 3.73, 4.023, 4.317, 4.61, 4.903, 5.197, 5.49, 5.89, 6.244, 6.598, 6.952, 7.306, 7.66]}, {"s": "最后答第三问，写出了什么？写出了荷叶一片片铺在水面上的样子。", "d": 8.736, "lip": "24434442000443133244444410000002444444444410000000044442444144434441002332144414442134434443134444444444444000", "c": [0.0, 0.323, 0.647, 0.97, 1.293, 1.617, 1.94, 2.53, 2.7, 2.87, 3.04, 3.21, 3.38, 4.08, 4.359, 4.639, 4.918, 5.197, 5.477, 5.756, 6.036, 6.315, 6.594, 6.874, 7.153, 7.433, 7.712, 7.991, 8.271, 8.55]}, null, {"s": "荷叶看完了。现在是第二步，看荷花怎么长出来。请看这一句，白荷花在这些大圆盘之间冒出来。", "d": 12.456, "lip": "124444442444444420000013444434334444443440000002441442444134424144412444200000000014444444344000000000044441444444000444444440444444424424344410004343244420", "c": [0.0, 0.262, 0.524, 0.786, 1.048, 1.31, 1.81, 2.068, 2.327, 2.585, 2.843, 3.102, 3.36, 3.78, 4.03, 4.28, 4.53, 4.78, 5.03, 5.28, 5.53, 5.78, 6.61, 6.774, 6.938, 7.102, 7.266, 7.43, 8.29, 8.579, 8.869, 9.158, 9.447, 9.736, 10.026, 10.315, 10.604, 10.894, 11.183, 11.472, 11.761, 12.051, 12.34]}, {"s": "两个词意思差不多，可是不一样好。“长出来”，只说花长在那里。“冒出来”，写出花使劲往上钻，像活的一样。所以，“冒”用得更好。", "d": 16.128, "lip": "4442443344004444134344444000000444444103434443344442000000000004442134444000044444044444244444410000000004444444444100244444144444440444444344244400034433444441440000000144423420004444430004444444444440", "c": [0.0, 0.251, 0.502, 0.754, 1.005, 1.256, 1.507, 1.759, 2.01, 2.34, 2.635, 2.93, 3.225, 3.52, 3.815, 4.11, 5.09, 5.282, 5.474, 5.666, 5.858, 6.05, 6.16, 6.37, 6.58, 6.79, 7.0, 7.21, 7.42, 7.63, 8.39, 8.592, 8.794, 8.996, 9.198, 9.4, 9.48, 9.754, 10.027, 10.301, 10.575, 10.849, 11.123, 11.396, 11.67, 11.9, 12.108, 12.316, 12.524, 12.732, 12.94, 13.34, 13.73, 14.12, 14.43, 14.659, 14.887, 15.116, 15.344, 15.573, 15.801, 16.03]}, {"s": "现在是第三步，看荷花的三种样子。这里有三个“有的”，一个“有的”写一种样子。我们来当小画家，画三朵荷花。", "d": 14.088, "lip": "244444443444434444440000002344244244443443443444441000000000000444444003434444443002442144100000001233144444440014444444444443000000000044444444442444440000004444444144414414410", "c": [0.0, 0.267, 0.533, 0.8, 1.067, 1.333, 1.6, 1.91, 2.172, 2.435, 2.697, 2.96, 3.222, 3.485, 3.747, 4.01, 5.03, 5.276, 5.521, 5.767, 6.012, 6.258, 6.503, 6.749, 6.994, 7.24, 7.74, 7.948, 8.156, 8.365, 8.573, 8.781, 8.989, 9.197, 9.405, 9.614, 9.822, 10.03, 10.9, 11.121, 11.343, 11.564, 11.786, 12.007, 12.229, 12.45, 12.6, 12.898, 13.195, 13.493, 13.79, 14.088]}, {"s": "三朵都画好了。有的刚开，有的全开了，有的还是花骨朵儿。连用三个“有的”，写出荷花的样子各不相同。", "d": 14.592, "lip": "114434444404444144444444100000000444443044432444200000444444004434444334444200000004444440003444422322444400000000000344444244444410144431244000000244243441444444244003434444344324430", "c": [0.0, 0.322, 0.643, 0.965, 1.287, 1.608, 1.93, 2.64, 2.953, 3.265, 3.578, 3.89, 4.35, 4.684, 5.018, 5.352, 5.686, 6.02, 6.67, 6.901, 7.133, 7.364, 7.595, 7.826, 8.057, 8.289, 8.52, 9.42, 9.652, 9.885, 10.117, 10.35, 10.582, 10.815, 11.047, 11.28, 11.77, 12.027, 12.283, 12.54, 12.796, 13.053, 13.309, 13.566, 13.822, 14.079, 14.335, 14.592]}, {"s": "再看这一段的最后一句，请找到“饱胀”。“饱胀”的“胀”，容易和“上涨”的“涨”写错，我们停下来比一比。", "d": 12.6, "lip": "44444444444444414441244432442000000024444444100004430014420000000000144434434104430000004444414430244444442440000444244004444244000000004441444444400442444300", "c": [0.0, 0.225, 0.45, 0.675, 0.9, 1.125, 1.35, 1.575, 1.8, 2.025, 2.25, 2.83, 3.081, 3.333, 3.584, 3.836, 4.087, 4.339, 4.59, 5.15, 5.326, 5.503, 5.679, 5.855, 6.031, 6.207, 6.384, 6.56, 7.05, 7.296, 7.542, 7.788, 8.035, 8.281, 8.527, 8.773, 9.019, 9.265, 9.512, 9.758, 10.004, 10.25, 10.92, 11.113, 11.305, 11.498, 11.69, 11.883, 12.075, 12.268, 12.46]}, {"s": "来做一道小题。课文里说，有一种荷花露出了嫩黄色的小莲蓬。是下面哪一朵？请你点一点。", "d": 10.608, "lip": "4444444444443124400000000044444443444400000144444431443444300344424444344440444444443333344000000001444444442444430000244444444444410", "c": [0.0, 0.225, 0.45, 0.675, 0.9, 1.125, 1.35, 2.08, 2.32, 2.56, 2.8, 3.04, 3.5, 3.752, 4.004, 4.256, 4.508, 4.76, 5.012, 5.264, 5.516, 5.768, 6.02, 6.272, 6.524, 6.776, 7.028, 7.28, 7.74, 7.967, 8.193, 8.42, 8.647, 8.873, 9.1, 9.5, 9.704, 9.908, 10.112, 10.316, 10.52]}, {"s": "第二自然段读完了。先写荷叶，又多又密，又大又圆。再写荷花，从荷叶中间冒出来，有三种样子。这一段要背下来。", "d": 14.448, "lip": "4414444444444441444444000000001344444213444440000003444434444444444100244443434443444400000003444441444440000001443144444432442044444444300034314424344443000000044444440134444444400", "c": [0.0, 0.221, 0.443, 0.664, 0.885, 1.106, 1.328, 1.549, 1.77, 2.43, 2.725, 3.02, 3.315, 3.61, 4.11, 4.425, 4.74, 5.055, 5.37, 5.64, 5.945, 6.25, 6.555, 6.86, 7.45, 7.69, 7.93, 8.17, 8.41, 8.88, 9.134, 9.388, 9.641, 9.895, 10.149, 10.402, 10.656, 10.91, 11.25, 11.456, 11.662, 11.868, 12.074, 12.28, 12.88, 13.086, 13.291, 13.497, 13.703, 13.909, 14.114, 14.32]}, {"s": "这一段写作者看着一池荷花，觉得它像一大幅活的画。我们先看荷花的姿势，再看这幅画。", "d": 10.968, "lip": "444434444002344444444144440433233233124444440000144442424440232044444124440032444414440000000444444441144244413432440000034444444442444300", "c": [0.0, 0.312, 0.625, 0.938, 1.25, 1.562, 1.875, 2.188, 2.5, 2.812, 3.125, 3.438, 3.75, 3.9, 4.191, 4.482, 4.773, 5.064, 5.355, 5.646, 5.937, 6.228, 6.519, 6.81, 7.2, 7.429, 7.658, 7.887, 8.116, 8.344, 8.573, 8.802, 9.031, 9.26, 9.69, 9.92, 10.15, 10.38, 10.61, 10.84]}, {"s": "第三自然段读完了。荷花的姿势各不相同，一池荷花像一大幅活的画。这一段也要背。", "d": 11.376, "lip": "01432444344444444444440000000144444444234444441444442434444244430000000144444444441444100444333334443124424332441034200000000044434430024444440", "c": [0.15, 0.351, 0.552, 0.754, 0.955, 1.156, 1.357, 1.559, 1.76, 2.3, 2.61, 2.92, 3.23, 3.54, 3.85, 4.16, 4.47, 4.78, 5.09, 5.54, 5.885, 6.231, 6.576, 6.922, 7.267, 7.613, 7.958, 8.304, 8.649, 8.995, 9.34, 10.06, 10.279, 10.499, 10.718, 10.937, 11.157, 11.376]}, {"s": "这一段写作者的想象。我们先看他把自己想成了什么，再看谁来跟他说话。", "d": 8.64, "lip": "4444444430244144444442134400000000044434444440002433144344444244444444400000044444410444344404444442444400000", "c": [0.0, 0.227, 0.453, 0.68, 0.907, 1.133, 1.36, 1.587, 1.813, 2.04, 2.5, 2.741, 2.982, 3.222, 3.463, 3.704, 3.945, 4.185, 4.426, 4.667, 4.908, 5.148, 5.389, 5.63, 6.18, 6.449, 6.717, 6.986, 7.255, 7.524, 7.793, 8.061, 8.33]}, {"s": "来做第二道小题。小鱼讲梦，是看见的，还是想象的？请你点一点。", "d": 7.68, "lip": "4444424444444443134400000000234443444433444300013434444444443002443444334444410000034443414444200", "c": [0.0, 0.221, 0.443, 0.664, 0.886, 1.107, 1.329, 1.55, 2.23, 2.55, 2.87, 3.19, 3.51, 3.79, 4.053, 4.315, 4.577, 4.84, 5.06, 5.284, 5.508, 5.732, 5.956, 6.18, 6.66, 6.836, 7.012, 7.188, 7.364, 7.54]}, {"s": "想一想，真的小鱼会说话吗？", "d": 3.792, "lip": "344444244420000024433434442444000444424444444410", "c": [0.0, 0.28, 0.56, 0.84, 1.29, 1.591, 1.893, 2.194, 2.495, 2.796, 3.098, 3.399, 3.7]}, null, {"s": "课文讲完了，我们来回顾一下。第一段，闻到清香，赶紧跑去。第二段，看荷叶，看三种样子的荷花。第三段，一池荷花像一大幅活的画。第四段，想象自己变成了荷花。第五段，回过神来，自己是在看荷花。", "d": 29.808, "lip": "1444444424444344000044444430044244423440000000000443444441000004444434442444200004344442344044400000000000044444444200000014441244444310000144422444444444423434420000000000000444444443000000044444442444444001444440212334441244401144444244410000000000014444444400000244444444433202444442444244444200000000003440334234430000001144444444444000000044344420344442044421144344400", "c": [0.0, 0.26, 0.52, 0.78, 1.04, 1.3, 1.62, 1.83, 2.04, 2.25, 2.46, 2.67, 2.88, 3.09, 3.95, 4.16, 4.37, 4.58, 5.05, 5.325, 5.6, 5.875, 6.15, 6.49, 6.808, 7.125, 7.442, 7.76, 8.56, 8.787, 9.013, 9.24, 9.8, 10.113, 10.427, 10.74, 11.16, 11.384, 11.607, 11.831, 12.055, 12.279, 12.502, 12.726, 12.95, 14.02, 14.25, 14.48, 14.71, 15.27, 15.625, 15.981, 16.336, 16.692, 17.047, 17.403, 17.758, 18.114, 18.469, 18.825, 19.18, 20.15, 20.36, 20.57, 20.78, 21.06, 21.348, 21.636, 21.923, 22.211, 22.499, 22.787, 23.074, 23.362, 23.65, 24.51, 24.807, 25.103, 25.4, 25.97, 26.223, 26.475, 26.727, 26.98, 27.52, 27.83, 28.14, 28.45, 28.76, 29.07, 29.38, 29.69]}, {"s": "合上书，挑你最喜欢的一段，讲给家里人听吧！", "d": 4.944, "lip": "14444434444000000344344444444214433444100001444444444443434400", "c": [0.0, 0.28, 0.56, 0.84, 1.36, 1.573, 1.785, 1.998, 2.21, 2.423, 2.635, 2.848, 3.06, 3.46, 3.654, 3.849, 4.043, 4.237, 4.431, 4.626, 4.82]}, {"s": "接着做课本第七页的小练笔。第二自然段写出了荷花不同的样子，请你照着写一种喜欢的植物。我们分三步来写。", "d": 14.832, "lip": "444443444000244444332444444444430134411444423134300000000000044444444443444001344444424444442043114434444444400000000034444404444444301444334434442334442444440000000000444144444443444420", "c": [0.0, 0.323, 0.645, 0.967, 1.29, 1.613, 1.935, 2.257, 2.58, 2.902, 3.225, 3.547, 3.87, 4.89, 5.143, 5.395, 5.648, 5.901, 6.153, 6.406, 6.659, 6.911, 7.164, 7.417, 7.669, 7.922, 8.175, 8.427, 8.68, 9.48, 9.74, 10.0, 10.26, 10.52, 10.78, 11.04, 11.3, 11.56, 11.82, 12.08, 12.34, 12.6, 13.45, 13.647, 13.845, 14.042, 14.24, 14.437, 14.635, 14.832]}, {"s": "再看后半句，“像一个个碧绿的大圆盘”。这是一个比喻句。想读懂比喻句，就问自己三个问题。", "d": 10.752, "lip": "444431444444400000034442022304444440444444444324432444224444000000004443444043244434400000001443444424244444000444434443024442444313400", "c": [0.0, 0.214, 0.428, 0.642, 0.856, 1.07, 1.53, 1.802, 2.073, 2.345, 2.617, 2.888, 3.16, 3.432, 3.703, 3.975, 4.247, 4.518, 4.79, 5.19, 5.457, 5.724, 5.991, 6.259, 6.526, 6.793, 7.06, 7.4, 7.605, 7.81, 8.015, 8.22, 8.425, 8.63, 8.91, 9.126, 9.343, 9.559, 9.775, 9.991, 10.207, 10.424, 10.64]}, {"s": "“挨挨挤挤”和“冒”，课本第六页的小泡泡也在夸。课后第三题，请你画出优美生动的语句。这两句话，现在就画下来吧。", "d": 14.784, "lip": "00014444444344424324400244424442000000424444324444434434424444440034304442444000000000000344444444444430000444444424440004444444444444444224442000000004444442444000444444400444444444420", "c": [0.31, 0.531, 0.752, 0.973, 1.194, 1.415, 1.636, 1.857, 2.078, 2.299, 2.52, 3.1, 3.354, 3.608, 3.863, 4.117, 4.371, 4.625, 4.879, 5.133, 5.388, 5.642, 5.896, 6.15, 7.13, 7.342, 7.554, 7.766, 7.978, 8.19, 8.57, 8.828, 9.086, 9.345, 9.603, 9.861, 10.119, 10.377, 10.635, 10.894, 11.152, 11.41, 12.09, 12.285, 12.48, 12.675, 12.87, 13.1, 13.329, 13.557, 13.786, 14.014, 14.243, 14.471, 14.7]}, {"s": "像这样连用三个“有的”，句子整整齐齐，读起来很顺口，很多老师叫它排比句。名字知道就行，要紧的是会照着写，等会儿的小练笔就用得上。", "d": 18.144, "lip": "14444444444100004444444444433344424422440000000014444442444444344444420000444444444334443431000000014434444434444444410011444332044400000000034344444444444410000000444443444441004344444443244100000004444444444444441024342344441", "c": [0.0, 0.293, 0.585, 0.878, 1.171, 1.464, 1.756, 2.049, 2.342, 2.635, 2.927, 3.22, 3.89, 4.167, 4.443, 4.72, 4.997, 5.273, 5.55, 5.92, 6.148, 6.377, 6.605, 6.833, 7.062, 7.29, 7.94, 8.23, 8.52, 8.81, 9.1, 9.39, 9.68, 9.97, 10.26, 10.55, 11.33, 11.527, 11.723, 11.92, 12.117, 12.313, 12.51, 13.12, 13.393, 13.665, 13.938, 14.21, 14.482, 14.755, 15.027, 15.3, 15.97, 16.168, 16.365, 16.563, 16.761, 16.958, 17.156, 17.353, 17.551, 17.749, 17.946, 18.144]}, {"s": "第一步，选一种植物，比如菊花。第二步，找出三种样子，有刚开的，有全开的，还有花苞。第三步，用三个“有的”，把三种样子连起来。", "d": 17.376, "lip": "44444444000013444444334344440000044444434440444000000000000444444410001443442444434444420000044441444424444410001444244444344440000244443004414440000000000000024444444000044324444400044431244000003444444444413334442200", "c": [0.0, 0.217, 0.433, 0.65, 0.99, 1.234, 1.478, 1.722, 1.966, 2.21, 2.65, 2.927, 3.205, 3.482, 3.76, 4.75, 4.94, 5.13, 5.32, 5.66, 5.882, 6.103, 6.325, 6.547, 6.768, 6.99, 7.44, 7.753, 8.065, 8.377, 8.69, 9.01, 9.3, 9.59, 9.88, 10.17, 10.49, 10.768, 11.045, 11.322, 11.6, 12.63, 12.863, 13.097, 13.33, 13.7, 13.921, 14.143, 14.364, 14.586, 14.807, 15.029, 15.25, 15.68, 15.883, 16.085, 16.288, 16.49, 16.692, 16.895, 17.098, 17.3]}, {"s": "听听我写的。菊花开了。有的才展开几片花瓣，像刚睡醒的娃娃在伸懒腰。有的全开了，像金黄的小绒球。有的还是花苞，花瓣紧紧地抱在一起。", "d": 17.928, "lip": "244444424444000000000001044444424444430000000344444410124444244423244144344100001444432344344444344441004444444344100000000144423444444444000024434440444441244443244400000000244444442444441000004444444004444344444444422443420", "c": [0.0, 0.192, 0.384, 0.576, 0.768, 0.96, 1.87, 2.15, 2.43, 2.71, 2.99, 3.62, 3.886, 4.151, 4.417, 4.682, 4.948, 5.213, 5.479, 5.744, 6.01, 6.25, 6.515, 6.779, 7.044, 7.308, 7.573, 7.837, 8.102, 8.366, 8.631, 8.895, 9.16, 9.91, 10.126, 10.342, 10.558, 10.774, 10.99, 11.18, 11.479, 11.777, 12.076, 12.374, 12.673, 12.971, 13.27, 13.6, 13.843, 14.087, 14.33, 14.573, 14.817, 15.06, 15.54, 15.805, 16.071, 16.336, 16.601, 16.867, 17.132, 17.397, 17.663, 17.928]}, {"s": "你看，三个“有的”，写出了三种样子，还用上了比喻。现在轮到你了。先选一种植物说一说，看完视频再写下来。", "d": 12.672, "lip": "444442000043444444024420044000044424444244444444444400000244444444424420000000004444441000444444442000000244444444443444434444444000003444444344400444443444100", "c": [0.0, 0.22, 0.44, 0.8, 1.028, 1.257, 1.485, 1.713, 1.942, 2.17, 2.39, 2.643, 2.896, 3.149, 3.401, 3.654, 3.907, 4.16, 4.58, 4.753, 4.927, 5.1, 5.273, 5.447, 5.62, 6.4, 6.645, 6.89, 7.135, 7.38, 7.625, 7.87, 8.29, 8.516, 8.741, 8.967, 9.192, 9.418, 9.643, 9.869, 10.094, 10.32, 10.72, 10.944, 11.168, 11.391, 11.615, 11.839, 12.062, 12.286, 12.51]}, null, null, null, {"s": "小青蛙告诉我，昨晚它在荷叶上唱了一夜的歌。这是我想出来的。你想的不一样也没关系，说得有道理就行。", "d": 12.504, "lip": "3444444444443444444440000144444444134441244344344213444442224444434440000000000044444444424444440000000004444444444444431044444444400000244444414444424444420", "c": [0.0, 0.282, 0.563, 0.845, 1.127, 1.408, 1.69, 1.98, 2.252, 2.525, 2.797, 3.069, 3.342, 3.614, 3.886, 4.158, 4.431, 4.703, 4.975, 5.248, 5.52, 5.97, 6.21, 6.45, 6.69, 6.93, 7.17, 7.41, 7.65, 8.4, 8.607, 8.814, 9.021, 9.228, 9.435, 9.642, 9.849, 10.056, 10.263, 10.47, 10.91, 11.138, 11.365, 11.593, 11.821, 12.049, 12.276, 12.504]}, null, null, {"s": "荷花已经开了不少了。荷叶挨挨挤挤的，像一个个碧绿的大圆盘。", "d": 9.19, "c": [0.11, 0.42, 0.73, 1.04, 1.35, 1.66, 1.97, 2.28, 2.59, 2.9, 3.64, 3.941, 4.243, 4.544, 4.846, 5.147, 5.449, 5.75, 6.07, 6.371, 6.672, 6.973, 7.274, 7.575, 7.876, 8.177, 8.478, 8.779, 9.08], "lip": "0124444144443204444434444434444222441000000001444444440444444444444324440001444244442444404433444444244444433222210", "para": 2, "a": 0}, {"s": "有的才展开两三片花瓣儿。有的花瓣儿全展开了，露出嫩黄色的小莲蓬。有的还是花骨朵儿，看起来饱胀得马上要破裂似的。", "d": 17.38, "c": [0.15, 0.441, 0.732, 1.023, 1.314, 1.605, 1.896, 2.187, 2.478, 2.769, 2.769, 3.06, 3.86, 4.206, 4.553, 4.899, 4.899, 5.245, 5.591, 5.938, 6.284, 6.63, 7.13, 7.407, 7.683, 7.96, 8.237, 8.513, 8.79, 9.067, 9.343, 9.62, 10.82, 11.117, 11.414, 11.711, 12.009, 12.306, 12.603, 12.603, 12.9, 13.37, 13.67, 13.97, 14.27, 14.57, 14.87, 15.17, 15.47, 15.77, 16.07, 16.37, 16.67, 16.97, 17.27], "lip": "00444444300244442234444411443244143244100000000044444440000444444244332444441344442000000443444443444444444013442431224410000000000000044444400034444414424444144100000444344440004444444444101444344444431444444444423300", "para": 2, "a": 0}, {"s": "来看第四自然段。", "d": 1.74, "c": [0.1, 0.319, 0.537, 0.756, 0.974, 1.193, 1.411, 1.63], "lip": "0441444444444444444420", "para": 4, "a": 8}, {"s": "我忽然觉得自己仿佛就是一朵荷花，穿着雪白的衣裳，站在阳光里。", "d": 7.56, "c": [0.12, 0.365, 0.609, 0.854, 1.099, 1.343, 1.588, 1.833, 2.077, 2.322, 2.567, 2.811, 3.056, 3.301, 3.545, 3.79, 4.27, 4.523, 4.776, 5.029, 5.281, 5.534, 5.787, 6.04, 6.26, 6.496, 6.732, 6.968, 7.204, 7.44], "lip": "04414444444344424444300014314444444344441442444100000444444444324344144444320014444442244214100", "para": 4, "a": 0}, {"s": "一阵微风吹过来，我就翩翩起舞，雪白的衣裳随风飘动。不光是我一朵，一池的荷花都在舞蹈。风过了，我停止了舞蹈，静静地站在那儿。", "d": 17.7, "c": [0.12, 0.334, 0.549, 0.763, 0.977, 1.191, 1.406, 1.62, 1.91, 2.2, 2.49, 2.78, 3.07, 3.36, 3.65, 3.78, 4.116, 4.451, 4.787, 5.122, 5.458, 5.793, 6.129, 6.464, 6.8, 7.8, 8.06, 8.32, 8.58, 8.84, 9.1, 9.36, 9.54, 9.844, 10.149, 10.453, 10.758, 11.062, 11.367, 11.671, 11.976, 12.28, 13.35, 13.627, 13.903, 14.18, 14.53, 14.755, 14.98, 15.205, 15.43, 15.655, 15.88, 16.23, 16.453, 16.677, 16.9, 17.123, 17.347, 17.347, 17.57], "lip": "044442444444344444320000444224443344444314432200004444344444444442244442204433343134200000000000034444444344244443442000004444444441444444104424441212242100000000000011442444444100014224444433444444100004442443244214444200", "para": 4, "a": 0}, {"s": "蜻蜓飞过来，告诉我清早飞行的快乐。小鱼在脚下游过，告诉我昨夜做的好梦……", "d": 10.07, "c": [0.11, 0.392, 0.674, 0.956, 1.238, 1.52, 1.64, 1.874, 2.108, 2.342, 2.576, 2.81, 3.044, 3.278, 3.512, 3.746, 3.98, 4.22, 4.527, 4.834, 5.141, 5.449, 5.756, 6.063, 6.37, 6.86, 7.201, 7.542, 7.883, 8.224, 8.566, 8.907, 9.248, 9.589, 9.93, 9.93], "lip": "044443320443444420004444444444444414424443443434310001004444444424444444233234420000044444444320004433444210044114324410142200", "para": 4, "a": 0}, {"s": "看课文前，先记住四个容易读错的词。挨挨挤挤的“挨”，读第一声。莲蓬的“蓬”，读轻声。衣裳的“裳”，也读轻声。花骨朵儿的“骨”，读第一声。", "d": 19.04, "c": [0.0, 0.273, 0.545, 0.818, 1.09, 1.39, 1.63, 1.87, 2.11, 2.35, 2.59, 2.83, 3.07, 3.31, 3.55, 3.79, 4.03, 4.88, 5.148, 5.417, 5.685, 5.953, 6.222, 6.222, 6.222, 6.49, 6.85, 7.115, 7.38, 7.645, 7.91, 8.96, 9.233, 9.505, 9.777, 9.777, 9.777, 10.05, 10.45, 10.723, 10.997, 11.27, 12.35, 12.62, 12.89, 13.16, 13.16, 13.16, 13.43, 13.87, 14.155, 14.44, 14.725, 15.01, 15.88, 16.182, 16.484, 16.484, 16.786, 17.088, 17.088, 17.088, 17.39, 17.77, 18.047, 18.325, 18.602, 18.88], "lip": "4444444444444310024444444434444344444324433444444400000010100444444444443441444420000444344444443310000000000000444434424444310000443444444420000001000000344443444434430000033433344444444200010000001444434444402420344000003434444444444400"}, {"s": "画上的花不会动，为什么说它是“活的画”呢？先把这个问题记在心里，读到第四段，我们就能找到答案。", "d": 11.05, "c": [0.0, 0.236, 0.471, 0.707, 0.943, 1.179, 1.414, 1.65, 1.88, 2.197, 2.514, 2.831, 3.148, 3.465, 3.782, 3.782, 4.099, 4.416, 4.416, 4.733, 5.05, 5.56, 5.778, 5.996, 6.214, 6.432, 6.65, 6.868, 7.086, 7.304, 7.522, 7.74, 8.31, 8.508, 8.706, 8.904, 9.102, 9.3, 9.58, 9.752, 9.925, 10.098, 10.27, 10.443, 10.615, 10.788, 10.96], "lip": "2444444434441444444410013330444434444444433310122332443434443330000000101444444424344442444443344000000344444444344400014434344344444444400"}, {"s": "现在来回答刚才的问题，为什么说是活的画？第一处在第二段，“白荷花在这些大圆盘之间冒出来”。一个“冒”字，让我们好像看见花正在使劲往上长。", "d": 19.2, "c": [0.0, 0.256, 0.512, 0.768, 1.024, 1.28, 1.536, 1.792, 2.048, 2.304, 2.56, 2.84, 3.171, 3.502, 3.834, 4.165, 4.496, 4.828, 5.159, 5.49, 6.31, 6.573, 6.836, 7.099, 7.361, 7.624, 7.887, 8.15, 8.93, 8.93, 9.238, 9.546, 9.854, 10.161, 10.469, 10.777, 11.085, 11.393, 11.701, 12.009, 12.316, 12.624, 12.932, 12.932, 13.24, 13.57, 13.883, 14.195, 14.195, 14.195, 14.508, 14.82, 15.02, 15.296, 15.572, 15.848, 16.124, 16.4, 16.676, 16.952, 17.228, 17.504, 17.78, 18.056, 18.332, 18.608, 18.884, 19.16], "lip": "444344444434444444434444434434430001333144444443134444443224443443441000000100044444444014443444444442000012100444443344441224444444442344443444444444444001444443444000012310444444444440111244444444444432044343344440444444444344444444444441"}, {"s": "第二处就在这里，“我就翩翩起舞，雪白的衣裳随风飘动”。风一吹，花瓣轻轻飘，像在跳舞。花会长，又会动，所以说这是一大幅活的画。课后第二题，就可以这样答。", "d": 21.86, "c": [0.0, 0.219, 0.437, 0.656, 0.874, 1.093, 1.311, 1.53, 2.21, 2.21, 2.568, 2.927, 3.285, 3.643, 4.002, 4.36, 4.67, 4.974, 5.279, 5.583, 5.888, 6.192, 6.497, 6.801, 7.106, 7.106, 7.41, 8.34, 8.62, 8.9, 9.18, 9.38, 9.682, 9.984, 10.286, 10.588, 10.89, 11.12, 11.422, 11.725, 12.027, 12.33, 12.91, 13.123, 13.337, 13.55, 13.7, 14.073, 14.447, 14.82, 15.29, 15.555, 15.821, 16.086, 16.352, 16.617, 16.883, 17.148, 17.414, 17.679, 17.945, 18.21, 19.02, 19.246, 19.472, 19.698, 19.924, 20.15, 20.3, 20.535, 20.77, 21.005, 21.24, 21.475, 21.71], "lip": "4444434444443444443000000004444444434443344444444344443111044444344444444432444334331344444410000000000024444444444231244444344434444444000244444444410344000000103444433444444104434344400000044444444232444433344444440443444434410000000000344444444444430344444304444323444100"}, {"s": "接着往后读，听听谁来跟荷花说话了。", "d": 4.48, "c": [0.0, 0.218, 0.436, 0.654, 0.872, 1.09, 1.62, 1.882, 2.144, 2.406, 2.668, 2.93, 3.192, 3.454, 3.716, 3.978, 4.24], "lip": "44444444343444000000334444344444344444344344444434444000"}, {"s": "我们再学会答一种题，作者表达了怎样的感情？先找夸奖的词，“很美”“真了不起”。再想一想，他看荷花，看得连自己是谁都快忘了。连起来答，表达了作者对荷花的喜爱，和对大自然的赞美。", "d": 22.33, "c": [0.0, 0.218, 0.436, 0.653, 0.871, 1.089, 1.307, 1.524, 1.742, 1.96, 2.51, 2.769, 3.028, 3.287, 3.546, 3.805, 4.064, 4.323, 4.582, 4.841, 5.1, 5.57, 5.86, 6.15, 6.44, 6.73, 7.02, 7.31, 7.86, 7.86, 8.235, 8.235, 9.05, 9.05, 9.288, 9.525, 9.762, 9.762, 10.0, 10.61, 10.81, 11.01, 11.21, 11.41, 11.8, 12.062, 12.325, 12.588, 12.85, 12.93, 13.161, 13.392, 13.623, 13.854, 14.085, 14.315, 14.546, 14.777, 15.008, 15.239, 15.47, 16.14, 16.345, 16.55, 16.755, 16.96, 17.62, 17.863, 18.105, 18.348, 18.591, 18.834, 19.076, 19.319, 19.562, 19.805, 20.047, 20.29, 20.57, 20.785, 21.0, 21.215, 21.43, 21.645, 21.86, 22.075, 22.29], "lip": "4444444444444444443444440000000444444440444444431444344444444444000000100444444434444434442100000034432444410001044444444444300000000444434444200211443444434334443344443444444444444433344344444100000000444444344400001110444444434444443244433333434443444300013434444443444444443430"}, {"s": "来看第二自然段。这一段先写荷叶，再写荷花，我们分三步看。第一步，看荷叶。第二步，看荷花怎么长出来。第三步，看荷花的三种样子。", "d": 17.96, "c": [0.0, 0.273, 0.546, 0.819, 1.091, 1.364, 1.637, 1.91, 2.65, 2.929, 3.207, 3.486, 3.764, 4.043, 4.321, 4.6, 4.96, 5.272, 5.585, 5.897, 6.21, 6.59, 6.813, 7.037, 7.26, 7.483, 7.707, 7.93, 8.75, 8.95, 9.15, 9.35, 9.73, 9.97, 10.21, 10.45, 11.12, 11.347, 11.573, 11.8, 12.15, 12.412, 12.675, 12.938, 13.2, 13.463, 13.725, 13.988, 14.25, 14.86, 15.103, 15.347, 15.59, 16.0, 16.242, 16.485, 16.727, 16.97, 17.213, 17.455, 17.698, 17.94], "lip": "444444434440444444444444000000001444424440144444443433443000044444444432443440001102444344444244443000000000044444343010034444344420000000024444344301003444334344324444244424444300000000344442342000004443334444444444334442440"}];
+// 白板按 1000 × 560 排版，池景原画 800 × 450。所有花以茎与花托相接处为原点。
+const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const g=(a,tr='',o=1,more='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${more}>${a}</g>`;
+const xy=(x,y,s=1,r=0,h=s)=>`translate(${x} ${y}) rotate(${r}) scale(${s} ${h})`;
+const u=(id,x=0,y=0,s=1,r=0,h=s,o=1)=>`<use href="#${id}" transform="${xy(x,y,s,r,h)}" opacity="${o}"/>`;
+const p=(d,f='none',c='none',w=1,o=1)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`;
+const e=(x,y,a,b,f,c='none',w=1,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`;
+const box=(x,y,w,h,f='#fff',c='#efdfd3',r=21,b=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${c}" stroke-width="${b}"/>`;
+const ink='#29241f',red='#d2452d',green='#196d57',blue='#306986',gold='#ed9823',pigment=id=>'url(#'+id+')';
+const grad=(id,stops,rad=false)=>{let tag=rad?'radialGradient':'linearGradient';return `<${tag} id="${id}" ${rad?'cx="39%" cy="34%" r="75%"':'x2="30%" y2="100%"'}>${stops.split(' ').map((c,i,a)=>`<stop offset="${i/(a.length-1)}" stop-color="#${c}"/>`).join('')}</${tag}>`};
+const def=(id,body)=>`<g id="${id}">${body}</g>`;
+let seed=87;function rnd(){seed=seed*16807%2147483647;return seed/2147483647}
+const petal=p('M0 0 C-29 -8 -41 -46 -17 -66 Q-5 -76 1 -90 C7 -73 38 -64 30 -30 Q23 -6 0 0Z',pigment('silk'),'#bd9098',1.15)+p('M0 -2 Q-40 -29 0 -87 C-16 -53 -2 -30 0 -2',pigment('blush'),'none',0,.52)+rep(5,i=>p(`M0 -3 Q${(i-2)*17} -41 ${i-2} ${-83+Math.abs(2-i)*4}`,'none','#df9ea6',.86,.43));
+const heart=p('M-19 -23 L-10 -2 Q0 5 11 -3 L19 -23Z',pigment('pod'),'#b7882c',1)+e(0,-23,20,9,'#ffe782','#dca441',1.2)+[[-12,-23],[-5,-27],[4,-26],[12,-22],[-4,-20],[4,-19]].map(([x,y])=>e(x,y,2.3,1.7,'#b6953c')+e(x-1,y-1,1,.8,'#fffad2')).join('');
+const filaments=rep(31,i=>{let a=i*2.399,x=Math.sin(a)*(22+rnd()*10),y=-12+Math.cos(a)*9-rnd()*6;return p(`M0 1 Q${x} 1 ${x} ${y}`,'none','#e0a43f',1.2)+e(x,y,2.1,3,'#ffca45','#cd8e35',.6)});
+const crown=[-97,99,-78,75,-53,47,-23,22,1].map((r,i)=>u('petal',0,0,1,r,[1.27,1.31,1.22,1.16,1.12,1.04,1.01,.97,1.12][i])).join('')+[-73,67,-41,37,-5].map(r=>u('petal',0,2,.89,r,.78)).join('');
+const front=[[-108,1.1],[110,1.1],[-129,.71],[135,.72],[178,.45]].map(([r,h])=>u('petal',0,1,.89,r,h)).join('');
+const bud=p('M0 0 C-51 -5 -42 -68 -10 -93 L2 -110 C7 -88 51 -58 34 -22 Q28 -5 0 0Z',pigment('silk'),'#b27e8a',1.4)+p('M-6 -1 Q-52 -32 2 -108 Q-16 -53 20 -12Z',pigment('blush'),'#d896a0',1)+p('M0 0 Q-39 -8 -36 -58 Q-26 -43 -6 -36 Q15 -28 22 -8Z',pigment('silk'),'#c89999',1.2)+p('M-12 -2 C16 -18 12 -49 35 -69 Q49 -13 0 2Z',pigment('silk'),'#bb9493',1.2)+p('M0 5 Q-29 -4 -34 -32 Q-7 -22 0 -6 Q23 -15 35 -36 Q26 -5 0 5',pigment('calyx'),'#809763',1)+p('M-15 -46 Q-25 -68 1 -105 M-4 -39 Q-18 -68 1 -102 M3 -10 Q14 -17 31 -54','none','#e698a5',1,.63);
+const opening=d=>u('bud',0,-5,1.05,0,.9)+u('petal',-1,0,1,-40-16*d,1.05)+u('petal',1,0,1,32+14*d,1.12)+u('petal',0,2,1.1,-12,.69-.09*d);
+const half=opening(1);
+const leafD='M-100 -3 Q-97 -39 -76 -60 Q-75 -71 -58 -76 Q-32 -103 -6 -98 Q22 -105 47 -87 Q74 -77 77 -60 Q99 -40 96 -19 Q107 5 95 26 Q94 58 66 71 Q53 91 30 92 Q10 105 -18 96 Q-48 97 -62 76 Q-89 66 -91 42 Q-107 22 -100 -3Z';
+function pad(j){
+ let veins=rep(21,i=>g(p('M2 0 Q42 6 95 0 Q52 10 2 0','#e6efae','none',1,.62)+p('M39 3 Q55 9 67 15 M62 3 Q77 -4 85 -9 M72 3 L89 10','none','#e8f3c3',1,.45),'rotate('+(i*360/21+rnd()*5)+')'));
+ return p(leafD,pigment('jade'+j),'#437e62',1.3)+g(rep(19,i=>e(124*rnd()-62,120*rnd()-60,8+rnd()*24,6+rnd()*22,i%3?'#e3eda3':'#135f56','none',0,.067)),'',1,'clip-path="url(#inside)"')+p('M-94 25 Q-56 69 -28 52 T24 55 Q70 70 96 19 Q88 64 62 71 Q47 102 11 96 Q-69 106 -94 25','#146554','none',0,.18)+veins+e(0,0,8,7,'#d7e39b')+e(1,0,4,4,'#8ba957')+p('M-76 -60 Q-38 -105 -6 -97 M22 -96 Q74 -79 77 -60 M-59 75 Q-78 63 -85 45','none','#d8ea9d',2.4,.76);
+}
+const dew=e(0,2,10,8,'#205e50','none',0,.4)+e(0,0,9,8,pigment('drop'),'#e6f5de',.8)+e(-3,-3,3,2,'white');
+const pondPads=[[18,219,.94,6,.31],[133,193,.71,-9,.26],[291,233,1.21,6,.48],[466,205,.78,-14,.32],[649,222,1.34,9,.48],[799,197,.84,8,.3],[70,288,1.34,-9,.48],[211,294,1.04,9,.48],[410,272,1.22,-8,.44],[562,277,1.01,6,.44],[755,308,1.47,-11,.58],[315,355,1.49,-7,.72],[506,375,1.36,9,.69],[96,393,1.57,7,.75],[691,425,1.52,-9,.68],[845,381,1.16,7,.55],[247,480,1.39,8,.67]];
+const padLayers=pondPads.map(([x,y,s,r,h],i)=>u('leaf'+[2,0,1,0,2,1,1,0,2,1,0,1,2,0,1,2,0][i],x,y,s,r,h)+(i%3===1?u('dew',x-31,y-6,.87)+u('dew',x-49,y-2,.43):''));
+const pads=padLayers.join(''),lowPads=padLayers.slice(0,6).join(''),highPads=padLayers.slice(6).join('');
+const reeds=rep(16,i=>{let x=rnd()*98,y=rnd()*134;return p(`M62 260 Q${x} 111 ${x-15} ${y} Q${x+10} 132 69 260`,i%2?'#568a63':'#91b976','none',0,.5)});
+const water=box(0,0,800,450,pigment('pondWash'),'none',0)+rep(54,i=>e(rnd()*800,rnd()*400,18+rnd()*90,8+rnd()*29,i%2?'#fffdea':'#78b6a6','none',1,.085))+rep(70,i=>e(rnd()*800,50+rnd()*400,6+rnd()*50,1.8,'white','none',1,.52))+u('reeds',-24,9,1)+u('reeds',821,-20,-1,0,1)+rep(15,i=>u('leaf'+i%3,i*62,140+rnd()*65,.44+rnd()*.38,rnd()*20-10,.17+rnd()*.15,.51));
+const plate=e(0,7,100,100,'#cddfdf')+e(0,0,100,100,pigment('china'),'#8faeb9',2)+e(0,0,94,94,'none','#7299ad',2)+e(0,0,74,74,'#fff','#c7d8db',2);
+const fly=rep(4,i=>g(p('M0 0 C-30 -2 -75 -25 -63 -35 C-50 -44 -18 -24 0 0Z','#f2fefa','#597d88',1.6,.88)+p('M-1 0 Q-44 -30 -60 -31 M-21 -14 L-35 -14 M-33 -22 L-46 -18','none','#738b92',1),xy(0,0,i%2?1:-1,0,i<2?1:-1)))+p('M-63 0 L4 0','none','#c54a29',5)+rep(8,i=>e(-9-i*7,0,1,2.8,'#8f412b'))+e(2,0,12,6,'#db6437')+e(13,0,7,7,'#8c3e31')+e(15,-3,2,2,'white');
+const fish=p('M-30 0 Q-45 -21 -70 -19 L-59 -2 L-73 21 Q-48 22 -30 0 M-5 5 Q-30 36 -32 15 L-20 3',pigment('scaleWash'),'#cb7040',1)+p('M-38 0 C-6 -31 32 -21 43 -2 Q22 30 -38 0',pigment('scaleWash'),'#c86638',1)+p('M17 -14 Q6 -4 16 10 M0 1 Q-14 18 -21 14','none','#fff3ce',3)+e(29,-4,4,4,'#3d362e')+e(30,-5,1,1,'white');
+const frog=e(-25,0,18,13,'#739c52')+e(25,0,18,13,'#739c52')+e(0,-9,30,25,'#94b858')+e(0,-5,22,15,'#ffefa8')+e(0,-28,33,19,'#94b858')+[-17,17].map(x=>e(x,-42,12,13,'white','#74a355',5)+e(x,-43,6,7,'#353d31')+e(x-2,-46,2,2,'white')+p(`M${x} -11 v23 m-9 2 h18`,'none','#80a94e',6)).join('')+p('M-13 -25 Q0 -14 13 -25','none','#3e5637',2.5);
+const tree=p('M0 0 Q9 -95 -20 -147 L2 -98 L28 -135 Q3 -79 15 0Z','#8b7353')+rep(44,i=>e(rnd()*120-60,-113-rnd()*90,14+rnd()*32,12+rnd()*32,['#539475','#85af61','#bacf73','#628e56'][i%4],'none',1,.48));
+const road=box(0,0,800,450,pigment('sky'),'none',0)+e(393,325,610,178,'#aecb7c')+rep(10,i=>u('tree',i*86,191+rnd()*29,.5+rnd()*.35,0,undefined,.68))+p('M-30 352 C332 300 199 235 623 223 L623 240 C297 239 370 373 134 467 H-30Z',pigment('path'))+u('tree',24,309,1.35)+u('tree',730,271,1.38)+rep(64,i=>e(rnd()*800,375+rnd()*74,5,3,i%3?'#fdf0b5':'white','none',1,.86));
+const gate=p('M66 320 V160 Q164 52 262 160 V294 H224 V172 Q164 112 104 172 V320Z','#fffae7','#b69875',3)+p('M31 159 Q93 151 164 79 Q227 139 296 159 Q245 172 164 127 Q80 180 31 159Z','#5a746f','#44645e',4)+p('M58 322 h54 M218 297 h52','none','#74857c',16);
+const branch=p('M10 395 Q305 281 529 44 Q425 190 347 245 Q563 218 655 126 Q557 234 316 267 Q125 378 30 435Z','#877552')+p('M21 403 Q326 271 465 117','none','#b3986c',5);
+const sprig=p('M0 0 Q-28 -101 78 -125 Q99 -25 0 0',pigment('jade0'),'#548958',2)+p('M0 0 L78 -125 M15 -24 L8 -64 M36 -58 L26 -91 M16 -26 L56 -39 M35 -56 L76 -78','none','#e3eca0',2);
+const assets=grad('silk','efa0b0 fff7f6 fffffb fffff9 f1e3d5')+grad('blush','eb88a3 ffe4e6 fffef5')+grad('calyx','d9d88b 679769')+grad('pod','fff189 e3a630')+grad('jade0','c8dc81 89b85d 318064',true)+grad('jade1','94cd90 51a17b 226f67',true)+grad('jade2','b6d77b 73ab72 43866c',true)+grad('drop','f2ffea 7cb6a8 d6f6ef',true)+grad('pondWash','edf5e8 b7ded5 8dc5be d2e7d1')+grad('sky','c2e4ee fdfcec f1edc3')+grad('china','ffffff ffffff e0e9ee',true)+grad('scaleWash','df5d32 f3974d fff7d6')+grad('path','efe1bb fff0c8')+grad('skin','fff1cc ffcca3')+'<clipPath id="inside">'+p(leafD,'white')+'</clipPath><clipPath id="view">'+box(0,0,800,450,'white','none',22)+'</clipPath>'+Object.entries({petal,heart,crown,front,bud,half,open:crown+filaments+heart+front,empty:crown+front,leaf0:pad(0),leaf1:pad(1),leaf2:pad(2),dew,plate,water,reeds,pads,lowPads,highPads,fly,fish,frog,tree,road,gate,branch,sprig}).map(([k,v])=>def(k,v)).join('');
+
+const art=(inside,x=100,y=89,s=1)=>g(g(inside,'',1,'clip-path="url(#view)"'),xy(x,y,s));
+const flowers=[[187,186,1.01,-11,'half'],[412,151,1.10,4,'open'],[624,203,1.01,11,'bud']];
+function lotus(x,y,s,r,id,tilt=0,base=x+12){
+ return p(`M${base} 455 Q${x-29} ${y+120} ${x} ${y-4}`,'none','#457c59',9*s)+p(`M${base-2} 455 Q${x-31} ${y+120} ${x-2} ${y}`,'none','#acbf72',3*s)+u(id,x,y,s,r+tilt);
+}
+function pond({rise=1,wind=0,t=0,solo=false,zoom=1,focus=-1,no=false,over='',frame=0,first=0}={}){
+ let part=flowers.map(([x,y,s,a,id],i)=>{
+   let w=solo&&i!==1?0:wind*Math.sin(t*2.36-i*.54),lift=i===1?150*(1-rise):0;
+   return g(lotus(x+w*20,y+lift,s,a,id,w*10,x+12),'',focus<0||focus===i?1:.45);
+ }).join('');
+ let scene=u('water')+u('lowPads')+(no?'':part)+u('highPads')+over;
+ return g(scene,`translate(400 201) scale(${zoom}) translate(-400 ${-201+Math.max(0,zoom-1)*85})`)+g(box(5,5,790,440,'none','#b48c50',20,10)+box(16,16,768,418,'none','#ffffec',14,4),'',frame);
+}
+function park(open=1,steps=0,scent=0,gateOn=false){
+ let path=u('road')+g(e(707,240,181,71,'#a2d8cb')+u('leaf2',581,265,.51,9,.2)+u('leaf0',685,244,.8,-7,.28)+u('leaf1',741,286,.9,-10,.29)+u('half',700,221,.43,8),'',open)+g(u('tree',538,261,1.3)+u('tree',660,252,1.1),'',1-open)+(gateOn?u('gate'):''),loc=[[68,411],[105,373],[159,379],[192,336],[249,333],[278,292],[333,294],[359,259],[416,262],[454,236],[501,248],[540,229]];
+ return path+loc.map(([x,y],i)=>g(e(0,0,10,6,'#955f38')+e(-14,0,4,5,'#955f38'),xy(x,y,1-i*.031,-18),smooth(steps-i))).join('')+g(p('M490 182 Q398 108 346 178 T253 191 Q204 166 239 145 Q264 136 259 164 T139 189','none','#fffcdf',7,.93)+p('M418 209 Q352 254 275 215 T143 234','none','#fffff9',4,.93),xy(158*(1-scent),0),scent);
+}
+const palm=p('M-52 -55 H45 Q81 -58 133 -98 Q158 -116 177 -106 Q189 -96 178 -83 L137 -53 L280 -73 Q311 -75 310 -55 Q309 -44 287 -39 L199 -24 L316 -37 Q343 -37 342 -18 Q342 -3 320 0 L203 11 L304 9 Q332 10 331 26 Q330 44 305 46 L196 49 L268 53 Q293 55 290 71 Q286 87 265 87 L141 84 Q87 82 49 60 H-52Z',pigment('skin'),'#bb7557',3)+p('M137 -53 Q152 -27 140 0 M91 -22 Q77 17 103 45','none','#df9978',3)+box(-203,-65,246,138,'#9cd3d2','#598f91',15,3)+box(16,-63,28,134,'#d2efdd','#598f91',8,2);
+function hands(left,up=0){return g(palm,xy(left,351-up,1.16,0,1.32))+g(palm,xy(1000-left,351+up,-1.16,0,1.32))}
+function cup(bend,show){
+ let one=p(`M0 0 Q${-42-bend*19} 28 ${-73-bend*25} 112 Q${-105-bend*40} 162 -85 215 L-86 304 H-14 L-17 202 Q${-45-39*bend} 139 16 48 Q27 16 0 0Z`,pigment('skin'),'#bf7558',3)+p('M-12 27 Q-54 72 -57 112 M-32 68 Q-13 74 -34 117','none','#dc9976',3)+box(-100,220,99,120,'#b4e0d3','#598f91',14,3);
+ return [-1,1].map(side=>g(one,xy(500+side*(13+127*(1-show)),253+329*(1-show),-side*1.14,0,1.14),show)).join('');
+}
+const outline=(x,y,w,h,d=1)=>g(`<ellipse rx="${w}" ry="${h}" stroke="${red}" fill="none" stroke-width="5" pathLength="1" stroke-dasharray="${d} 2"/>`,xy(x,y,1,-5));
+const tx=(s,x,y,size=47,color=ink,hot=false)=>{let w=[...s].reduce((v,c)=>v+(/[ -~āéīǎàí]/.test(c)?.54:1),0)*size;
+ return g((hot?box(-w/2-5,-size*.6,w+10,size*1.17,'#ffe066','none',11):'')+`<text y=".335em" fill="${color}" font-size="${size}" text-anchor="middle">${s}</text>`,xy(x,y,hot?1.043:1))};
+function line(s,x,y,z,word,col=ink){
+ let i=s.indexOf(word);if(i<0||!word)return tx(s,x,y,z,col);
+ let start=x-s.length*z/2;
+ return [s.slice(0,i),word,s.slice(i+word.length)].map((w,k)=>{let dx=w.length*z/2;start+=2*dx;return tx(w,start-dx,y,z,col,k===1)}).join('');
+}
+function frame0(n,t){
+ let data=D[n],s=data.s;
+ function time(k){
+   if(typeof k==='number')return k;
+   let a=k.startsWith('~')?s.lastIndexOf(k.slice(1)):s.indexOf(k);
+   if(a<0)throw Error(n+' 找不到 '+k);return data.c[a];
+ }
+ const f=(k,span=.36,delay=0)=>smooth((t-time(k)-delay)/span);
+ const show=(k,a,until=null)=>g(a,'',f(k)*(until===null?1:1-f(until)));
+ const on=(k,to=1.45)=>t>=time(k)&&t<time(k)+to;
+ // 前后两次读词很近时，前一个高亮在下一个词起音前结束。
+ const nextCue=({9:{书上:'赶紧',赶紧:'跑去'},16:{荷叶:'比作'},20:{冒出来:'换成'},40:{画家:'大自然'},41:{姿势:'再看'},42:{仿佛:'跟着'}}[n]||{});
+ const word=(k,v,x,y,z=48,c=ink,end=null,lit=v)=>show(k,line(v,x,y,z,on(k)&&(!nextCue[k]||t<time(nextCue[k]))?lit:'',c),end);
+ const title=(k,v,z=47,lit=v)=>word(k,v,500,55,z,ink,null,lit);
+ const pic=(a)=>art(a,100,95,1);
+ let o='',P=opts=>pic(pond(opts)),W=(k,v,y,z=47,c=ink)=>word(k,v,500,y,z,c);
+ if(n===1){
+   o=art(pond(),36,143,.613)+word(0,'第一单元　第3课',747,133,39,green,null,'')+word('叶圣陶','叶圣陶',747,407,50,'#725d51')+word('《荷花','荷花',747,264,108,red);
+ }else if(n===2||n===9||n===10||n===53||n===54){
+   let open=n===10?f('跑去',.9):1,steps=n===9?6*f('慢慢地',3):n===10?12*f('我赶紧',Math.max(.8,time('跑去')-time('我赶紧'))):0;
+   o=art(park(open,steps),100,104,.99);
+   if(n===2)o+=word('急急忙忙','跑去',351,56)+word('到了结尾','→',500,56,42,green,null,'')+word('站了','停留',649,56)+[[168,436],[285,389],[386,338],[520,317],[640,289]].map(([x,y],i)=>show(time('是什么')+.35*i,tx('①②③④⑤'[i],x,y,53,green,on(time('是什么')+.35*i,.35)))).join('');
+   if(n===9)o=art(park(0,steps),160,156,.85)+word(0,'老师试换',190,48,35,red)+word('慢慢地','慢慢地往荷花池边走去',580,48,42)+word('书上','课文',190,115,35,red,null,'')+word('赶紧','赶紧',435,115)+word('跑去','跑去',696,115);
+   if(n===10)o+=show(0,line('我赶紧往荷花池边跑去。',500,51,47,on('赶紧',.8)?'赶紧':on('跑去')?'跑去':''))+show('多想',box(343,438,314,76,'#fffff4','none')+tx('急着看花',500,478,44,red,true));
+   if(n===53)o=g(P({zoom:1.4-.4*f('过了',4)}),'',1-f('才记起',2))+g(o,'',f('才记起',2))+word('过了','过了好一会儿',359,53)+word('才记起','才记起',719,53);
+   if(n===54)o+=word('开头','赶紧',152,53)+word('这会儿','→',269,53,38,green,null,'')+word('这会儿','才',362,53)+word('这么喜欢','喜爱荷花，看入了迷',694,53,46,red);
+ }else if(n>=3&&n<=6){
+   let rows=[
+    [['挨挨挤挤','紧紧','挨 āi',u('leaf1',-55,0,.96,-7,.6)+u('leaf0',54,7,.96,9,.6),'挨，第一声'],['饱胀','饱胀的','胀 zhàng',u('bud',0,73,1.4),'饱胀的']],
+    [['莲蓬','蓬单独','蓬 péng',u('heart',0,65,4),'在莲蓬'],['衣裳','衣裳的','yī shang',u('open',0,43,1.18),'衣裳的']],
+    [['翩翩起舞','翩，','翩 piān',u('open',0,51,1.21,-14),'前鼻音'],['蜻蜓','蜻蜓，','qīng tíng',u('fly',0,0,1.9,-17),'后鼻音']],
+    [['花瓣儿','儿跟','',u('petal',-24,62,1.7,29),'儿跟'],['花骨朵儿','骨在','骨 gū',u('bud',0,74,1.42),'骨在']]
+   ][n-3];
+   o=tx('会认字 · 易错拼音带读',500,54,39,red);
+   rows.forEach(([v,k,py,a,h],i)=>{
+     let x=275+i*450,lit=on(v,Math.min(1.25,time(k)-time(v)))?v:'';
+     if(n===3&&on(h,2.2))lit=i?'胀':'挨';
+     if(n===4&&on(i?'~衣裳':'~莲蓬',1.05))lit=v;
+     if(n===5&&i&&on('~蜻蜓'))lit=v;
+     if(n===6&&on(i?'骨在':'儿跟',i?1.4:.77))lit=i?'骨':'儿';if(n===6&&i&&on(time('儿跟')+.77,.85))lit='儿';
+     let text=show(k,tx(py,x,428,45,green,n===4&&on(h)));
+     if(n===4&&!i)text=show(k,tx(py,x,400,42,green,on(k)))+word(h,'→ 莲蓬 lián peng',x,467,37,green);
+     if(n===5){
+       let hi=on(h,1.3);
+       let tag=(a,b,xx,hot)=>g((hot?box(i?1:45,-27,i?54:31,55,'#ffe066','none',8):'')+'<text y=".335em" fill="'+green+'" font-size="45" text-anchor="middle">'+a+'<tspan font-weight="'+(hot?700:400)+'">'+b+'</tspan></text>',xy(xx,420,hot?1.045:1));
+       text=show(k,i?tag('qī','ng',x-67,on('后鼻音',.61)||on('一个第一声',.82))+tag('tí','ng',x+67,on(time('后鼻音')+.62,.55)||on('一个第二声',.9)):tag('翩 piā','n',x,hi));
+     }
+     if(n===6)text+=show(time('儿跟')+i*.77,p(`M${x+(v.length-3)*30} 355 q30 47 60 0`,'none',red,5));
+     o+=box(x-206,110,412,405,'#fffcf6','#eadbc8',25)+show(v,g(a,xy(x,198,n===5?.73:n===4?.82:.91))+line(v,x,322,60,lit)+text);
+   });
+ }else if(n===7||n===8){
+   o=art(park(0,0,n===8?f('一阵',2.1):0,true),399,122,.72);
+   if(n===7)o+=word('一进门','一进门',214,228,64)+word('先用眼睛','先看见，还是先闻到？',218,331,36,red,null,'');
+   else o+=word('闻到','闻到',206,194,62)+word('一阵','↓',206,278,37,green,null,'')+word('淡淡','一阵清香',206,368,57,green);
+ }else if(n===11){
+   o=show('不少',art(pond(),376,117,.75))+show(0,line('开了不少了',200,220,52,on('不少')?'不少':''))+word('先仔细','先细看什么？',200,325,44,red,null,'');
+  }else if(n===12){
+   let offset=-465+483*f('两只手',1.2)+92*f('再靠',1.3);
+   o=g(hands(offset,0))+show(0,line('荷叶挨挨挤挤的',500,68,57,on('挨挨')?'挨挨挤挤':''));
+ }else if(n<=19){
+   let slide=n===14?f('挪到',1.6):1,draw=n===17?1-f('第三问'):0,back=n===18?f('这样一比',1.6):n===19?1:0;
+   let pair=u('leaf1',293,316,1.71)+g(u('plate',708+456*(1-slide),316,1.71),'',slide);
+   if(n===17)pair+=g(outline(293,316,174,174,f('两条线',1.35))+outline(708,316,174,174,f('两条线',1.35,1.35)),'',draw);
+   o=g(pair,'',1-back)+g(art(pond({no:true}),111,110,.97),'',back);
+   if(n===14)o+=show(0,line('像一个个碧绿的大圆盘',500,55,52,on('碧绿',.7)?'碧绿':on('大圆盘')?'大圆盘':''));
+   if(n===15)o+=title('先问','把什么比作什么？',48,'')+show('像',line('（　）像（　）',500,497,49,'像'));
+   if(n===16)o+=word('荷叶','荷叶',293,65,54)+word('比作','→',500,65,46,green,null,'')+word('大圆盘','大圆盘',708,65,54)+W('哪里像','哪里像？',511,48,red);
+   if(n===17)o+=title('大大的圆','又大又圆')+W('写出了','写出了什么？',510,48,red);
+   if(n===18)o+=word('作者','荷叶像大圆盘',163,55,40)+word('它们都','→ 又大又圆',402,55,36,green)+word('宽大的','→ 宽大的圆叶铺在水面上',736,55,36,green);
+   if(n===19)o+=show('盘子',box(613,144,242,243,'#f7fbfb')+u('plate',733,265,1), '荷叶却')+show('绿的',outline(417,453,145,69,f('绿的',1.25)),'一个比喻')+word('碧绿','碧绿',147,56,54,green)+word('颜色','→ 颜色',332,56,44,green)+word('盘子','大圆盘',618,56,52)+word('形状','→ 样子',830,56,44);
+ }else if(n<=22){
+   let rise=n===20?0:1;
+   let over=lotus(413,156+(1-rise)*257,1.27,2,'open');
+   o=pic(g(u('water')+u('lowPads')+over+u('highPads'),xy(-107,-28,1.24)));
+   if(n===20)o+=word('冒出来','课文　冒出来',278,57,48,green,null,'冒出来')+word('换成','试换　长出来',723,57,48,red,null,'长出来');
+   if(n===22)o+=word('小泡泡','挨挨挤挤',224,56,42)+word('喜欢','冒',407,56,47)+word('读给','我读到……好像看见……',720,56,39,green)+show('小泡泡',outline(224,54,105,35)+p('M198 92 Q91 226 232 413','none',red,3)+e(232,413,6,6,red),'喜欢')+show('喜欢',outline(407,52,39,36)+p('M410 93 C148 240 305 344 500 292','none',red,3)+e(500,292,6,6,red),'读给');
+ }
+
+ else if(n<=28){
+   let shrink=n===27?f('两手',1):n===28?1:0;
+   let cards=rep(3,i=>{
+     let x=185+i*315, v=box(-147,-160,294,330,'#f3faf5','#cfe3d6',24,3);
+     let draw=lotus(0,30,1.06,0,flowers[i][4],0,6);
+     if(i===0&&n<=25)draw=p('M6 170 Q-15 105 0 30','none','#457c59',8)+g(opening(n<=24?0:f('外面',1.6)),xy(0,30,1.06));
+     if(i===1&&n<=26)draw=lotus(0,30,1.06,0,'empty')+(n===26?show('露出',u('heart',0,30,1.06))+show('嫩黄',outline(0,12,36,27)):'');
+     let when=[n===24?'才展开':0,n===25?'全展开':0,n===27?'花骨':0][i];
+     if(n>=[24,25,27][i])v+=g(show(when,draw),'',1,'clip-path="url(#cardClip)"');
+     return g(v,xy(x,306),n===23?f('咱们',1,3.2):1);
+   });
+   o=g(cards,'',1-shrink)+g(u('bud',500,497,2.07+(n===28?.23*f('撑开',1):0),0,2.19),'',shrink);
+   if(n===23)o+=g(pic(g(u('water')+u('lowPads')+lotus(413,156,1.27,2,'open')+u('highPads'),xy(-107,-28,1.24))),'',1-f('有的',.8))+rep(3,i=>show(time('有的')+i*.96,line('有的……',185+i*315,64,48,on(time('有的')+i*.96,.91)?'有的':'')));
+   if(n===24)o+=show('才展开',line('才展开两三片花瓣儿',500,68,52,on('展开”')?'展开':''));
+   if(n===25)o+=word('才','才',123,65,54)+word('刚打开','→ 刚开',248,65,42,green)+word('全展开','全展开了',500,65,47);
+   if(n===26)o+=word('嫩黄色','嫩黄色的小莲蓬',500,70,53,ink,null,'嫩黄色');
+   if(n===27)o+=title('花骨','花骨朵儿')+cup(.6*f('掌心',1)+.4*f('再往外',1),f('两手',1.6));
+   if(n===28)o+=word('饱胀','饱胀',302,70,55)+word('马上','马上要破裂似的',635,70,48,green)+cup(1,1-f('好像',1.6));
+ }else if(n===31){
+   let merge=f('向四周',1.6);
+   o=u('empty',500,340,2.32)+u('heart',812-312*merge,172+168*merge,2.32)+word('全展开','全展开了',372,53,49,ink,null,'全')+word('露出来','→ 露出',644,53,49,green,null,'露出');
+ }else if(n>=32&&n<=35){
+   if(n===32)o=P()+title(0,'这一段描绘了怎样的景象？',44,'');
+   if(n===33)o=P({focus:t<time('白荷花')?3:on('有的刚',1.3)?0:on('已经',1.4)?1:t>=time('还有')?2:-1})+word(0,'说景象',126,53,38,red,null,'')+word('密密','绿叶密，',332,53,48,green)+word('白荷花','白花姿态各不相同',670,53,48);
+   if(n===34){
+    let items=['开了不少','荷叶','冒','才','全','还是'],starts=['先想','再看荷叶','再看白花','才开','全开','还是'],j=starts.filter(k=>time(k)<=t).length-1;
+    o=P({focus:t>=time('试着')?-1:([-1,3,-1,0,1,2][j]??-1)})+items.map((v,i)=>show(starts[i],line((i?'→ ':'')+v,[146,358,509,635,756,895][i],53,43,i===j?v:'',i===1?green:ink),'试着')).join('');
+   }
+   if(n===35){
+     let r=f('请你',1.8);
+     o=art(pond(),100-65*r,95+91*r,1-r*.64)+show('请你',art(u('branch')+show('小尖',u('sprig',514,64,.34,-16))+show('有的呢',u('sprig',491,224,1.26,16)+u('sprig',284,270,-1,4,1)),351,138,.77))+word(0,'小练笔',123,53,40,red)+word('同一棵','同一种植物，不同的样子',595,53,45)+W('有的刚','有的……有的……',516,45,green);
+   }
+ }else if(n>=36&&n<=42){
+   let l=n===36?f('仰起',1.1):1,r=n===36?f('低下',1.1):1;
+   let far=n<38?0:n===38?f(0,2.5):n===41?f('最后',1.9):1;
+   let scenery=u('water')+u('lowPads')+lotus(209,170,1.36,0,'open',-34*l)+lotus(591,170,1.27,0,'open',58*r)+u('highPads');
+   let border=n===38?f('一大幅',1.4):n===42?1-f('仿佛',1.6):far;
+   let z=n===42?1+.43*f('自己',2.4):1;
+   let pos=n===39?95-77*f(0,.82):n===40?18:n===41?18+77*f(0,.82):95;
+   o=art(g(scenery,'',1-far)+g(pond({frame:border,zoom:z}),'',far),100,pos,1);
+   if(n===36)o+=title('姿势','一朵有一朵的姿势',50,'姿势');
+   if(n===37)o+=word('很美','很美',314,52,54)+show('也很美',line('也很美',699,52,54,on('也很美',1.33)||on('也”稍稍')?'也':''))+show(0,outline(303,234,178,118),'再看看')+show('再看看',outline(708,244,168,141),'读读');
+   if(n===38)o+=title('一大幅','一大幅活的画',53,'活');
+   if(n===39)o+=word('画家','画家是谁？',500,516,48,ink,null,'画家');
+   if(n===40)o+=word('画家','画家',210,515,49)+word('大自然','→ 大自然',449,515,48,green)+word('可真','可真了不起',767,515,47,red);
+   if(n===41)o+=show('再看',outline(303,234,178,118),'那一朵')+show('那一朵',outline(708,244,168,141),'最后')+word('姿势','姿势',181,54,48,ink,'再看')+word('再看','→ 这朵、那朵',480,54,48,ink,'最后')+word('整幅','→ 画、画家',806,54,48,ink,'试着');
+   if(n===42)o+=word('仿佛','仿佛',384,54,53)+word('跟着','→ 好像',593,54,50,green);
+ }else if(n<=47){
+   if(n===43)o=P({zoom:1.43,over:g(rep(7,i=>u('petal',408,442,2.25,i*26-78,3.28)),'',f('瞧',1.8))})+word('雪白','雪白的衣裳',319,57,52)+word('白花瓣','→ 白花瓣儿',689,57,51,green);
+   if(n===44)o=P({over:g(rep(7,i=>u('petal',408,442,2.25,i*26-78,3.28)),'',1-f(0,.98)),wind:f('微风',1),solo:true,t,zoom:1.43-.43*f('往四周',1.75)})+word('翩翩','翩翩起舞',295,54,52)+word('谁也','谁也跳起来了？',681,54,46,red);
+   if(n===45)o=P({wind:1-f('风过去',2.9),t:t+D[44].d+gap(44)})+word(0,'一池的荷花',326,54,50)+show('静静地',tx('静静地',702,54,53,green,on('静静地')||on('~静静地')));
+   if(n===46){
+    let a=f('蜻蜓',5.4),b=f('小鱼',3.55);
+    o=P({over:u('fly',-95+995*a,19+91*Math.sin(a*3.14),1.19,13*Math.cos(a*5))+g(p('M-30 350 Q160 320 387 363 T840 345 V465 H-30Z',pigment('pondWash'))+p('M89 389 h82 M300 413 h155 M670 402 h80','none','#f4ffff',3)+u('fish',-85+1040*b,397+8*Math.sin(b*8),1.47,9*Math.cos(b*9)),'',f('小鱼',.51)*(1-f('小鱼',.6,3.12)))})+show(0,tx('告诉我',296,53,51,ink,on('蜻蜓')||on('小鱼')))+word('蜻蜓','蜻蜓',605,54,47,green,'小鱼','')+word('清早','清早',759,54,47,green,'小鱼')+word('小鱼','小鱼',605,54,47,blue,null,'')+word('昨晚','昨夜',759,54,47,blue);
+   }
+   if(n===47){
+    let j=f('小青蛙',1.6);
+    o=P({over:u('frog',313,433-83*j-116*Math.sin(j*Math.PI),1.17,0,1.17,j)})+word(0,'好梦……',185,54,53,ink,null,'……')+word('接着想','接着想',421,54,38,red)+word('小青蛙','小青蛙告诉我……',721,54,44,green,null,'');
+   }
+ }else if(n===50){
+   o=box(43,64,442,415,'#f4fbfa')+box(515,64,442,415,'#fffaf2')+u('fish',170+195*f(0,3),265,1.53)+word(0,'小鱼游过',260,408,52)+word('眼睛','能看见',260,135,46,green)+show('小鱼跟',u('fish',644,310,1.29)+e(697,273,6,6,blue)+e(719,258,9,9,blue)+'<rect x="729" y="175" width="184" height="103" rx="42" fill="white" stroke="#84aec2" stroke-width="3" stroke-dasharray="8 5"/>'+u('open',822,244,.64))+word('梦','小鱼讲梦',732,408,52)+word('作者想象','想象',737,135,46,green);
+ }else if(n===51){
+   o=P()+word('默读','哪里让你觉得画是活的？',500,53,48,ink,'挑一处','活')+word('挑一处','我读到……仿佛看见……',500,53,48,green,null,'');
+ }else if(n===52){
+   let w=f('风一吹',1)*(1-f('真是',1));
+   o=P({rise:f('冒出来',4.4),wind:w,t})+word('冒出来','冒出来',317,54,51,ink,'跳起舞')+word('往上长','→ 在长',618,54,51,green,'跳起舞')+word('跳起舞','翩翩起舞',317,54,51,ink,'真是')+word('还能动','→ 在动',618,54,51,green,'真是')+title('活的画','活',62);
+ }else if(n===55||n===56){
+   let both=n===56;
+   o=rep(both?2:1,i=>{
+     let x=267+466*i,txt=i?'涨':'胀';
+     const hl=both?(i?on('三点水',1.5):0):on('月字旁',3);
+     let rk=i?'涨的右边':'胀的右边',rhs=both&&on(rk,3);
+     let glyph=tx(txt,x,242,201);
+     return box(x-204,46,408,both?484:467,'#fffcf6')+g(box(x+(i?-39:-25),147,i?139:125,193,'#ffe066','none',10),'',+rhs)+glyph+g(box(x-97,147,i?56:74,193,'#ffe066','none',10)+glyph,'',+hl,'clip-path="url(#rad'+i+')"')+word(i?'河水':0,i?'上涨':'饱胀',x,433,54,ink,null,both&&!i?'':i?'上涨':'饱胀')+show(i?'三点水':both?0:'月字旁',tx(i?'三点水':'月字旁',x,105,42,green))+(both?show(rk,tx(i?'zhǎng':'zhàng',x,370,39,blue)+tx(i?'右边：张 ＝ 弓 ＋ 长':'右边：长',x,484,37,red)):'')+(i?g(show('水面',p(`M${x-163} ${491-24*f('水面',1.5)} q40 -14 80 0 t80 0 t80 0 t80 0`,'none','#4eabc5',6),'上涨的涨')):'');
+   })+(both?'':show('鼓起来',u('bud',735,414,2.6)));
+ }else if(n===57){
+   let items=['闻花香','看荷花','想象自己是荷花','回到池边'],starts=[0,'看见','想象','最后'];
+   o=items.map((v,i)=>{let x=253+494*(i%2),y=14+272*Math.floor(i/2);
+     return show(starts[i],art([park(0,0,1,true),pond(),pond({zoom:1.74}),park()][i],x-174,y,.435)+line((i?'→ ':'')+v,x,y+228,39,t<time(starts[i+1]??999)?v:'',ink))}).join('');
+ }
+ return o;
+}
+const masks='<clipPath id="cardClip">'+box(-147,-160,294,330)+'</clipPath>'+[267,733].map((x,i)=>`<clipPath id="rad${i}">${box(x-99,140,i?58:76,201,'white','none',0)}</clipPath>`).join('');
+
+
+// ===== 整段课文：分段朗读，讲解时留在上面，讲到哪标到哪（和《燕子》一样的排法） =====
+const PARA=["清早，我到公园去玩，一进门就闻到一阵清香。我赶紧往荷花池边跑去。", "荷花已经开了不少了。荷叶挨挨挤挤的，像一个个碧绿的大圆盘。白荷花在这些大圆盘之间冒出来。有的才展开两三片花瓣儿。有的花瓣儿全展开了，露出嫩黄色的小莲蓬。有的还是花骨朵儿，看起来饱胀得马上要破裂似的。", "这么多的白荷花，一朵有一朵的姿势。看看这一朵，很美；看看那一朵，也很美。如果把眼前的一池荷花看作一大幅活的画，那画家的本领可真了不起。", "我忽然觉得自己仿佛就是一朵荷花，穿着雪白的衣裳，站在阳光里。一阵微风吹过来，我就翩翩起舞，雪白的衣裳随风飘动。不光是我一朵，一池的荷花都在舞蹈。风过了，我停止了舞蹈，静静地站在那儿。蜻蜓飞过来，告诉我清早飞行的快乐。小鱼在脚下游过，告诉我昨夜做的好梦……", "过了好一会儿，我才记起我不是荷花，我是在看荷花呢。"];
+const PY={挨:'āi',蓬:'peng',胀:'zhàng',裳:'shang',蹈:'dǎo',蜻:'qīng',蜓:'tíng'};
+// 每幅讲第几段、标哪几个字：[从哪个词起, 标的句子, 重点词]
+const SPOT={7:[1,[0,'一进门就闻到一阵清香。','一进门']],8:[1,[0,'一进门就闻到一阵清香。','闻到一阵清香']],9:[1,[0,'我赶紧往荷花池边跑去。','赶紧 跑去']],10:[1,[0,'我赶紧往荷花池边跑去。','赶紧 跑去']],
+ 11:[2,[0,'荷花已经开了不少了。','不少']],12:[2,[0,'荷叶挨挨挤挤的，','挨挨挤挤']],
+ 14:[2,[0,'像一个个碧绿的大圆盘。','碧绿的大圆盘']],15:[2,[0,'荷叶挨挨挤挤的，像一个个碧绿的大圆盘。','像']],16:[2,[0,'荷叶挨挨挤挤的，像一个个碧绿的大圆盘。','荷叶 大圆盘']],17:[2,[0,'荷叶挨挨挤挤的，像一个个碧绿的大圆盘。','大圆盘']],18:[2,[0,'荷叶挨挨挤挤的，像一个个碧绿的大圆盘。','荷叶 大圆盘']],19:[2,[0,'像一个个碧绿的大圆盘。','碧绿']],
+ 20:[2,[0,'白荷花在这些大圆盘之间冒出来。','冒出来']],22:[2,[0,'荷叶挨挨挤挤的，','挨挨挤挤'],['喜欢','白荷花在这些大圆盘之间冒出来。','冒']],
+ 23:[2,[0,'有的才展开两三片花瓣儿。有的花瓣儿全展开了，露出嫩黄色的小莲蓬。有的还是花骨朵儿，看起来饱胀得马上要破裂似的。','有的']],
+ 24:[2,[0,'有的才展开两三片花瓣儿。','展开两三片']],25:[2,[0,'有的才展开两三片花瓣儿。','才'],['再画第二朵','有的花瓣儿全展开了，露出嫩黄色的小莲蓬。','全展开了']],26:[2,[0,'有的花瓣儿全展开了，露出嫩黄色的小莲蓬。','嫩黄色的小莲蓬']],
+ 27:[2,[0,'有的还是花骨朵儿，看起来饱胀得马上要破裂似的。','花骨朵儿']],28:[2,[0,'有的还是花骨朵儿，看起来饱胀得马上要破裂似的。','饱胀']],31:[2,[0,'有的花瓣儿全展开了，露出嫩黄色的小莲蓬。','全展开了 露出']],
+ 36:[3,[0,'一朵有一朵的姿势。','姿势']],37:[3,[0,'看看这一朵，很美；看看那一朵，也很美。','很美 也']],38:[3,[0,'如果把眼前的一池荷花看作一大幅活的画，','一大幅活的画']],39:[3,[0,'那画家的本领可真了不起。','画家']],40:[3,[0,'那画家的本领可真了不起。','可真了不起']],
+ 42:[4,[0,'我忽然觉得自己仿佛就是一朵荷花，','仿佛']],43:[4,[0,'穿着雪白的衣裳，','雪白的衣裳']],44:[4,[0,'一阵微风吹过来，我就翩翩起舞，雪白的衣裳随风飘动。','翩翩起舞'],['往四周看','不光是我一朵，一池的荷花都在舞蹈。','一池的荷花']],
+ 45:[4,[0,'不光是我一朵，一池的荷花都在舞蹈。','一池的荷花'],['风过去','风过了，我停止了舞蹈，静静地站在那儿。','静静地']],46:[4,[0,'','' ],['蜻蜓','蜻蜓飞过来，告诉我清早飞行的快乐。','告诉我'],['小鱼','小鱼在脚下游过，告诉我昨夜做的好梦……','告诉我']],47:[4,[0,'小鱼在脚下游过，告诉我昨夜做的好梦……','……']],50:[4,[0,'小鱼在脚下游过，告诉我昨夜做的好梦……','小鱼在脚下游过'],['小鱼跟','小鱼在脚下游过，告诉我昨夜做的好梦……','告诉我昨夜做的好梦']],
+ 52:[2,[0,'白荷花在这些大圆盘之间冒出来。','冒出来'],['风一吹','一池的荷花都在舞蹈。','舞蹈',4]],53:[5,[0,'过了好一会儿，我才记起我不是荷花，我是在看荷花呢。','过了好一会儿 才记起']],54:[5,[0,'我才记起我不是荷花，我是在看荷花呢。','才记起']]};
+function para(k,z,hot,key,py){                       // 画一段课文：z 字号，hot 标黄的句子，key 红字
+ const txt='　　'+PARA[k-1],W=920,per=Math.floor(W/z),lh=z*(py?1.52:1.3),top=py?64:50,L=[];let cur='';
+ for(const ch of txt){if(cur.length>=per&&!/[，。；！？…]/.test(ch)){L.push(cur);cur=''}cur+=ch}if(cur)L.push(cur);
+ const from=hot?txt.indexOf(hot):-1,to=from+(hot||'').length;if(hot&&from<0)throw Error('课文里没有：'+hot);
+ const red_=new Set;if(from>=0&&key)for(const w of key.split(' ')){const part=txt.slice(from,to);let i=-1,hit=0;while((i=part.indexOf(w,i+1))>=0){hit=1;for(let j=0;j<w.length;j++)red_.add(from+i+j)}if(!hit)throw Error('句子里没有：'+w)}
+ let i=0,bg='',tt='',pp='';const x0=40;
+ L.forEach((l,r)=>{const y=top+lh*r+z*.62;let a=-1,b=-1;
+  [...l].forEach((ch,c)=>{const n=i+c;if(n>=from&&n<to&&from>=0){if(a<0)a=c;b=c}});
+  if(a>=0){bg+=`<rect x="${x0+a*z-2}" y="${y-z*.62}" width="${(b-a+1)*z+4}" height="${z*1.2}" rx="6" fill="#fff0b8"/><path d="M${x0+a*z} ${y+z*.6}H${x0+(b+1)*z}" stroke="${red}" stroke-width="${z*.08}"/>`}
+  const run=(cls,f)=>{const xs=[],cs=[];[...l].forEach((ch,c)=>{if(ch!=='　'&&f(i+c)){xs.push(x0+c*z);cs.push(ch)}});return cs.length?`<text x="${xs.join(' ')}" y="${y+z*.36}" font-size="${z}" ${cls}>${cs.join('')}</text>`:''};
+  tt+=run(`fill="${ink}"`,n=>!red_.has(n))+run(`fill="${red}" font-weight="700"`,n=>red_.has(n));
+  if(py)[...l].forEach((ch,c)=>{const q=ch==='翩'&&l[c-1]!=='翩'?'piān':ch==='挨'&&l[c-1]==='挨'?'':PY[ch];if(q)pp+=`<text x="${x0+c*z+z/2}" y="${y-z*.6}" font-size="${z*.36}" text-anchor="middle" fill="${green}">${q}</text>`});
+  i+=l.length});
+ const h=top+lh*L.length+(py?8:4);
+ return [box(18,12,964,h-8,'#fffbf0','#ecd9ae',16,3)+`<text x="40" y="37" font-size="19" fill="#94602c">《荷花》第 ${k} 自然段</text>`+bg+tt+pp,h+6];
+}
+const READ=[[52,()=>park(0,0,1,true)],[43],[45,()=>pond()],[39],[52,()=>pond()]];
+function readAll(n,t){
+ const d=D[n],k=d.para||n-57,P=d.para?d.s:PARA[k-1];let j=-1;for(let q=d.a;q<d.c.length;q++)if(d.c[q]<=t+.05)j=q-d.a;
+ let hot='';if(j>=0&&t<d.d-.05){let a=j,b=j;const E=/[，。；！？…]/;while(a>0&&!E.test(P[a-1]))a--;if(E.test(P[j])){a=j;while(a>0&&E.test(P[a]))a--;while(a>0&&!E.test(P[a-1]))a--}while(b<P.length-1&&!E.test(P[b]))b++;while(b<P.length-1&&E.test(P[b+1]))b++;hot=P.slice(a,b+1)}
+ const [z,pic]=READ[k-1],[card,h]=para(k,z,hot,'',true);
+ if(!pic)return g(card,`translate(0 ${Math.max(0,(560-h)/2-6)})`);
+ const s=Math.min(.95,(552-h)/450);return card+art(pic(),500-400*s,h+2,s);
+}
+// 分段朗读仍显示完整自然段。讲解时在课文卡片下方画图。
+// 新画面直接画在课文卡片下面：h 是卡片底边，整块宽 1000，高到 558
+const S1='一进门就闻到一阵清香。',S2='我赶紧往荷花池边跑去。',Y1='荷叶挨挨挤挤的，像一个个碧绿的大圆盘。',Y2='白荷花在这些大圆盘之间冒出来。',Z1='有的才展开两三片花瓣儿。',Z2='有的花瓣儿全展开了，露出嫩黄色的小莲蓬。',Z3='有的还是花骨朵儿，看起来饱胀得马上要破裂似的。';
+Object.assign(SPOT,{65:[1,[0,'',''],['先看第一句','一进门就闻到','闻到']],66:[1,[0,S1,'闻到 一阵清香']],67:[1,[0,S2,'赶紧 跑去']],68:[1,[0,S2,'赶紧 跑去']],69:[1,[0,S2,'赶紧 跑去']],
+ 12:[2,[0,'',''],['先读','荷叶挨挨挤挤的，','挨挨挤挤']],53:[5,[0,'',''],['请找到','过了好一会儿，我才记起','过了好一会儿 才记起']],118:[2,[0,'',''],['先写荷叶',Y1,''],['再写荷花',Y2+Z1+Z2+Z3,''],['我们分三步','',''],['第一步',Y1,''],['第二步',Y2,''],['第三步',Z1+Z2+Z3,'']],72:[2,[0,'荷叶挨挨挤挤的，','挨挨挤挤']],94:[2,[0,'像一个个碧绿的大圆盘。','像']],73:[2,[0,Y1,'像']],74:[2,[0,Y1,'荷叶 大圆盘']],75:[2,[0,Y1,'荷叶 大圆盘']],76:[2,[0,Y1,'荷叶']],78:[2,[0,'',''],['请看这一句',Y2,'冒出来']],79:[2,[0,Y2,'冒出来']],95:[2,[0,Y1+Y2,'挨挨挤挤 冒']],96:[2,[0,Z1+Z2+Z3,'有的']],82:[2,[0,'',''],['请找到',Z3,'饱胀']],80:[2,[0,'',''],['三个“有的”',Z1+Z2+Z3,'有的']],81:[2,[0,'',''],['有的刚开',Z1,'有的'],['有的全开',Z2,'有的'],['有的还是',Z3,'有的'],['连用',Z1+Z2+Z3,'有的']],84:[2,[0,'',''],['先写荷叶',Y1,''],['再写荷花',Y2+Z1+Z2+Z3,'']],
+ 85:[3,[0,'',''],['先看','一朵有一朵的姿势。',''],['再看','如果把眼前的一池荷花看作一大幅活的画，','']],86:[3,[0,'',''],['荷花的姿势','一朵有一朵的姿势。','姿势'],['一池荷花','如果把眼前的一池荷花看作一大幅活的画，','一大幅活的画']],
+ 87:[4,[0,'','']],31:[2,[0,'有的花瓣儿全展开了，露出嫩黄色的小莲蓬。','全展开 露出']],44:[4,[0,'一阵微风吹过来，我就翩翩起舞，雪白的衣裳随风飘动。','翩翩起舞'],['往四周看','不光是我一朵，一池的荷花都在舞蹈。','']],50:[4,[0,'',''],['小鱼游过','小鱼在脚下游过，','小鱼在脚下游过'],['小鱼跟','小鱼在脚下游过，告诉我昨夜做的好梦……','告诉我昨夜做的好梦']],52:[2,[0,'白荷花在这些大圆盘之间冒出来。','冒出来'],['跳起舞','一池的荷花都在舞蹈。','舞蹈',4]]});
+function frame1(n,t,h){
+ const s=D[n].s,time=k=>{if(typeof k==='number')return k;const a=s.indexOf(k);if(a<0)throw Error(n+' 找不到 '+k);return D[n].c[a]};
+ const f=(k,span=.36)=>smooth((t-time(k))/span),show=(k,a)=>g(a,'',f(k)),on=(k,to=1.6)=>t>=time(k)&&t<time(k)+to,A=558-h;
+ const L=(k,v,x,y,z=44,col=ink,hot='',hk=k)=>show(k,line(v,x+[...v].reduce((a,c)=>a+('“”‘’'.includes(c)?.43:1),0)*z/2,y,z,hot&&on(hk)?hot:'',col));
+ // 一行一行往下排：[什么时候出来, 字, 颜色]
+ const rows=(R,z=48,x=150)=>{const st=Math.min(104,(A-24)/R.length),y0=h+(A-st*R.length)/2+st/2;z=Math.min(z,st*.62);return R.map(([k,a,b,col,kb],i)=>L(k,a,x,y0+i*st,z,b?red:col||red)+(b?L(kb||k,b,x+(a.length+.6)*z,y0+i*st,z,col||ink):'')).join('')};
+ const half=a=>art(a,24,h+(A-450*Math.min(.52,(A-12)/450))/2,Math.min(.52,(A-12)/450)),rowsR=(R,z)=>rows(R,z,462);
+ const ask3=y=>tx('读懂比喻句，问三个问题',500,y+30,40,green),ex=(y,v,k)=>show(k,box(60,y+8,880,64,'#eaf5ee','#8fc3a8',32,3)+tx(v,500,y+40,38,green));
+ const mark2=(v,x,y,z,ks)=>{const x0=x-v.length*z/2;return [...v].map((c,i)=>{const hit=ks.some(k=>k&&v.slice(Math.max(0,i-k.length+1),i+k.length).includes(k)&&k.includes(c)&&(v.startsWith(k,i-k.indexOf(c))));return tx(c,x0+(i+.5)*z,y,z,hit?red:ink,hit)}).join('')};
+ // 菊花：0 刚开，1 全开，2 花苞
+ const mum=(k,x,y,q)=>{const pe=(a,l,w,c)=>`<ellipse cx="0" cy="${-l/2}" rx="${w}" ry="${l/2}" transform="rotate(${a})" fill="${c}" stroke="#c98a12" stroke-width="1.5"/>`,ring=(n_,l,w,c,o=0,sp=360)=>rep(n_,i=>pe(o+(sp===360?i*360/n_:-sp/2+i*sp/(n_-1)),l,w,c));
+  return g(p('M0 8 Q8 50 0 96','none','#457c59',8)+`<path d="M3 62 Q40 30 58 52 Q36 74 3 66Z" fill="#6fa578"/>`+(k===1?ring(20,78,9,'#f6c62f')+ring(16,60,9,'#fbd54c',9)+ring(12,42,8,'#ffe27a',4)+'<circle r="13" fill="#f0b429"/>':k===0?g(ring(7,70,11,'#f6c62f',0,120)+ring(5,52,10,'#ffe27a',0,70),xy(0,20))+p('M-20 22 Q0 42 20 22 Q14 4 0 8 Q-14 4 -20 22Z','#6fa578'):g(ring(5,54,11,'#f6c62f',0,44)+ring(3,46,9,'#ffe27a',0,18),xy(0,22))+p('M-24 22 Q0 46 24 22 Q20 -8 8 4 Q0 -10 -8 4 Q-20 -8 -24 22Z','#6fa578')),xy(x,y,q))};
+ const pic=(a,x,s_)=>art(a,x,h+(A-450*s_)/2,s_),ps=Math.min(.82,(A-12)/450);
+ if(n===112){
+  const words=[['挨挨挤挤',0,'āi'],['莲蓬',1,'peng'],['衣裳',1,'shang'],['花骨朵儿',1,'gū']];
+  return tx('四个容易读错的词',500,40,44,green)+words.map(([word,idx,py],i)=>{
+   const y=150+i*115,x=j=>500+(j-(word.length-1)/2)*62;
+   return show(word,box(242,y-71,516,108,'#fffcf6')+tx(py,x(idx),y-48,30,red)
+    +[...word].map((ch,j)=>tx(ch,x(j),y,54,j===idx?red:ink)).join(''));
+  }).join('');
+ }
+ if(n===64){const W=['清早，我到公园去玩……','荷花已经开了不少了……','这么多的白荷花……','我忽然觉得自己仿佛就是……','过了好一会儿，我才记起……'];return W.map((w,i)=>{const y=70+104*i,k=time('标上序号')+i*.45;return show('接下来',box(70,y-42,860,84,'#fffcf6')+line(w,190+w.length*22,y,44,''))+show(k,tx('①②③④⑤'[i],128,y,62,red,on(k,.5)))}).join('')}
+ if(n===65||n===66)return pic(park(0,0,1,true),40,ps)+L(n===65?'请找到':0,'闻到',800,h+A*.22,58,ink,'闻到')+show(n===65?'他闻到了':0,tx('↓',858,h+A*.47,44,green))+(n===65?show('他闻到了',tx('？',858,h+A*.72,70,red)):L('一阵清香','一阵清香',752,h+A*.72,54,green,'清香','清香，就是'));
+ if(n===67)return pic(park(1,12*f('最后一句',4)),40,ps)+L('赶紧','赶紧',800,h+A*.3,60,ink,'赶紧')+L('跑去','跑去',800,h+A*.62,60,ink,'跑去');
+ if(n===68||n===69){const q=n===69,y1=h+A*(q?.2:.3),y2=h+A*(q?.48:.68),W=(k,tag_,v,y,hot,hk)=>show(k,box(60,y-46,880,92,'#fffcf6'))+L(k,tag_,84,y,36,green)+L(k,v,236,y,46,ink,hot,hk);
+  return W(q?0:'我赶紧','课文','我赶紧往荷花池边跑去。',y1,q?'赶紧':on('跑去',1.2)&&t>time('跑去')?'跑去':'赶紧',q?'“赶紧”':'我赶紧')+W(q?0:'我慢慢地','换一换','我慢慢地往荷花池边走去。',y2,q?'慢慢地':t>D[68].d-1.5&&!q?'走去':'慢慢地',q?0:'我慢慢地')+(q?L('看不出','不着急',805,y2,40,green)+L('写出他','“赶紧”“跑去” → 急着看荷花',70,h+A*.8,40,red)+L('用“赶紧”','用得更好 ✓',715,h+A*.8,40,green):'')}
+ if(n===118&&t<time('第一步'))return tx('第 2 自然段',500,h+A*.32,46,green)+tx('荷叶和荷花',500,h+A*.64,60,ink);
+ if(n===118)return rows([['第一步','第一步','荷叶'],['第二步','第二步','荷花怎么长出来'],['第三步','第三步','荷花的三种样子']],50,210);
+ if(n===72)return half(pond({no:true}))+rowsR([[0,'挨挨挤挤',''],['又多又密','→ 又多又密','',green],['许多小朋友','→ 像小朋友挤在一起','',green]],48);
+ if(n===94)return L('比喻句','比喻句',420,h+A*.24,60,green)+show('想读懂',ask3(h+A*.42))+show('三个问题',tx('？　？　？',500,h+A*.8,64,red));
+ if(n>=73&&n<=76){const y=i=>h+88+i*52,q=['把什么比作什么？','哪里像？','写出了什么？'],a=['荷叶→大圆盘','都又大又圆','荷叶铺在水面上的样子'],qk=['第一问','第二问','第三问'],ak=['把荷叶','都又大','写出了荷叶'];
+  return ask3(h)+q.map((v,i)=>(n===73?L(qk[i],'①②③'[i]+v,40,y(i),36,ink):line('①②③'[i]+v,40+(v.length+1)*18,y(i),36,n===74+i?v:'',ink))+(n===74+i?L(ak[i],a[i],384,y(i),i>1?34:38,red):n>74+i?line(a[i],384+a[i].length*(i>1?17:19),y(i),i>1?34:38,'',red):'')).join('')
+   +show(n===73?99:n===74?'把荷叶':0,u('leaf1',812,h+118,.6)+u('plate',930,h+118,.48)+(n===75?outline(812,h+118,64,64,f('荷叶和大圆盘',1.2))+outline(930,h+118,52,52,f('大圆盘',1.2)):'')+tx('荷叶',812,h+202,26,green)+tx('大圆盘',930,h+202,26,green))}
+ if(n===41){const two=u('water')+u('lowPads')+lotus(209,170,1.36,0,'open',-34)+lotus(591,170,1.27,0,'open',58)+u('highPads'),q=Math.min(.38,(A-70)/450),w=800*q,Y=h+(A-450*q-60)/2;
+  return [['姿势',two,'姿势'],['再看',pond({zoom:1.5,focus:1}),'这一朵、那一朵'],['最后',pond({frame:1}),'整幅画']].map(([k,a,v],i)=>{const x=175+i*325;return show(k,art(a,x-w/2,Y,q)+tx('①②③'[i]+' '+v,x,Y+450*q+34,34,red))+(i<2?show(['再看','最后'][i],tx('→',x+162,Y+225*q,40,green)):'')}).join('')}
+ if(n===78)return pic(pond({rise:0}),40,ps)+L('现在是','第二步',745,h+A*.3,46,red)+L('看荷花','荷花怎么长出来',652,h+A*.6,44);
+ if(n===79)return half(g(u('water')+u('lowPads')+lotus(413,156+(1-f('写出花',2))*200,1.27,2,'open')+u('highPads'),xy(-107,-28,1.24)))+L('长出来','长出来',462,h+A*.2,44)+L('花长在','→ 花长在那里',608,h+A*.2,44,green)+L('冒出来','冒出来',462,h+A*.47,44)+L('使劲往上','→ 使劲往上钻',608,h+A*.47,44,green)+L('所以，','“冒”用得更好 ✓',500,h+A*.78,50,red);
+ if(n===95)return ex(h,'课后第 3 题　画出优美生动的语句','课后第三题')+L(0,'挨挨挤挤',150,h+A*.42,50,red)+L('课本第六','→ 又多又密，真热闹',370,h+A*.42,46,green)+L('冒”','冒',150,h+A*.68,50,red)+L('课本第六','→ 使劲往上钻，像活的',370,h+A*.68,46,green)+show('现在就',tx('✎ 画下来',500,h+A*.92,36,red));
+ if(n===96)return ['才展开两三片花瓣儿','花瓣儿全展开了','还是花骨朵儿'].map((v,i)=>show('连用',line('有的'+v,190+(v.length+2)*23,h+A*(.16+i*.21),46,'有的'))).join('')+L('排比句','排比句',760,h+A*.37,52,green)+L('照着写','要紧的是会照着写',310,h+A*.86,46,red);
+ if(n===97||n===93){const R=[['第一步','① 选一种植物'],['第二步','② 找三种样子'],['第三步','③ 用三个“有的”连起来']];return tx('小练笔',500,56,54,red)+(n===93?show('第二自然段',tx('照着第 2 自然段，写一种你喜欢的植物',500,150,42,ink))+show('三步',rep(3,i=>tx('①②③'[i],220+i*280,300,90,green)+tx(['选植物','找样子','连起来'][i],220+i*280,410,50,ink))):R.map(([k,v],i)=>L(k,v,60,150+i*66,44,ink,'')).join('')+show('比如菊花',tx('菊花',560,150,44,red))+rep(3,i=>show(['刚开','全开','花苞'][i],mum(i,220+i*280,430,.95)+tx(['刚开','全开','花苞'][i],220+i*280,535,34,green))))}
+ if(n===98||n===99){const R=[['菊花开了。','菊花开了'],['有的才展开几片花瓣，像刚睡醒的娃娃在伸懒腰。','有的才展开'],['有的全开了，像金黄的小绒球。','有的全开了'],['有的还是花苞，花瓣紧紧地抱在一起。','有的还是']];
+  return rep(3,i=>mum(i,250+i*250,118,.8))+box(40,225,920,325,'#fffbf0','#ecd9ae',18,3)+R.map(([v,k],i)=>{const y=272+i*76,x=80+v.length*19,q=n===98?time(k):0,e=n===98?(i<3?time(R[i+1][1]):999):0,lit=n===98&&t>=q&&t<e;return show(n===98?k:0,(lit?box(68,y-33,v.length*38+24,66,'#fff0b8','none',8):'')+(n===99?mark2(v,x,y,38,[t>=time('三个')?'有的':'',t>=time('用上了比喻')?'像':'']):line(v,x,y,38,'')))}).join('')}
+ if(n===80&&t<time('这里有'))return rows([[0,'第三步','荷花的三种样子']],60,190);
+ if(n===80||n===81){const cs=Math.min(1,(A-(n===81?160:96))/330),ks=['有的刚开','有的全开','有的还是'],nm=['刚开','全开了','花骨朵儿'],hh=330*cs,yy=h+6+160*cs;
+  return [0,1,2].map(i=>{const x=[210,500,790][i],k=n===80?time('三个“有的”')+i*.6:0;return show(k,g(box(-147,-160,294,330,'#f3faf5','#cfe3d6',24,3)+(n===81?g(i?i===1?lotus(0,30,1.06,0,'open',0,6):lotus(0,30,1.06,0,'bud',0,6):p('M6 170 Q-15 105 0 30','none','#457c59',8)+g(opening(1),xy(0,30,1.06)),'',f(ks[i]),'clip-path="url(#cardClip)"'):''),xy(x,yy,cs)))+(n===80?show(k,tx('有的……',x,h+hh+36,40,ink,on(k,.55))):show(ks[i],tx(nm[i],x,h+hh+36,42,ink,on(ks[i],1.2))))}).join('')+(n===81?L('连用','三个“有的”，样子各不相同',305,h+hh+90,30,green):'')}
+ if(n===82)return h?g(u('bud',500,h+A*.62,Math.min(1.9,A/190)),'',1):[['胀','饱胀',290,0],['涨','上涨',710,'上涨']].map(([a,b,x,k])=>show(k,box(x-170,70,340,350,'#fffcf6','#eadbc8',30,3)+tx(a,x,245,230)+tx(b,x,480,60,red))).join('');
+ if(n===84)return half(pond())+rowsR([['先写荷叶','荷叶','又多又密，又大又圆'],['再写荷花','荷花','冒出来，有三种样子'],['这一段','背一背','',green]],42);
+ if(n===113)return art(pond({frame:1}),24,155,.55)+tx('？',733,144,150,red)
+  +show('为什么说',tx('为什么说是活的画？',730,282,52))
+  +show('读到第四段',tx('读到第四段，找答案',730,379,42,green));
+ if(n===114||n===115){
+  const first=n===114,rise=first?f('冒出来',2.6):1;
+  const grow=g(u('water')+u('lowPads')+lotus(413,156+(1-rise)*230,1.27,2,'open')+u('highPads'),xy(-107,-28,1.24));
+  const quote=(v,w,y)=>tx(v.replace(w,'<tspan fill="'+red+'">'+w+'</tspan>'),636,y,38);
+  const topRow=art(grow,18,18,.32)+quote(Y2,'冒出来',59)+tx('→ 花会长',636,126,40,green);
+  if(first)return tx('为什么说是活的画？',500,76,54,green)
+   +show('第一处',art(grow,24,172,.48))
+   +show('白荷花',tx('白荷花在这些大圆盘',700,211,48))
+   +show('之间',tx('之间<tspan fill="'+red+'">冒出来</tspan>。',700,281,48))
+   +show('使劲往上长',tx('→ 花会长',700,385,48,green));
+  return topRow+show('第二处',art(pond({wind:1.2*f('我就',1),t}),18,193,.32))
+   +show('我就',quote('我就翩翩起舞，雪白的衣裳随风飘动','翩翩起舞',232))
+   +show('又会动',tx('→ 花会动',636,302,40,green))
+   +show('一大幅活的画',tx('所以，这是一大幅活的画 ✓',500,399,46,red))
+   +show('课后第二题',box(54,458,892,78,'#eaf5ee','#8fc3a8',30,3)+tx('课后第 2 题：从哪些地方体会到是活的画？',500,497,38,green));
+ }
+ if(n===116){
+  const [card,height]=para(4,READ[3][0],D[111].s,'',true);
+  return g(card,xy(0,Math.max(0,(560-height)/2-6)));
+ }
+ if(n===117){
+  const item=(k,i,label,y)=>show(k,tx('①②③'[i],92,y,50,green))+L(k,label,141,y,42,ink);
+  return tx('作者表达了怎样的感情？',500,63,52,green)
+   +item('先找',0,'找夸奖的词：',167)+L('很美','很美',393,167,42,red)+L('真了不起','、真了不起',477,167,42,red)
+   +item('再想',1,'想一想：',268)+L('看得连','看得忘了自己是谁',309,268,42)
+   +show('连起来答',box(35,338,930,190,'#eaf5ee','#8fc3a8',26,3))
+   +item('连起来答',2,'连起来答：',395)+L('表达了作者','表达了作者对荷花的喜爱，',351,395,42,green)
+   +L('和对大自然','和对大自然的赞美。',351,472,42,green);
+ }
+ if(n===103)return art(pond({no:true,over:u('frog',313,350,1.17,0,1.17,1)}),30,60,.98)+show(0,box(470,60,500,190,'white','#84aec2',40,3)+p('M560 246 L500 320 L630 248','white','#84aec2',3)+box(556,238,80,12,'white','none',0))+L('昨晚','昨晚我在荷叶上',545,122,48,ink)+L('唱了','唱了一夜的歌！',545,190,48,ink)+show('你想的',tx('说得有道理，都可以',500,525,42,red));
+ if(n===104)return tx('课后题回头看',500,38,44,red)+[['第一题','第 1 题','有感情地读课文','背第二','背第 2、3 自然段'],['第二题','第 2 题','从哪里看出画是活的','花会往上长','花会长，会跳舞'],['第三题','第 3 题','优美生动的语句','“挨挨挤挤”','挨挨挤挤、冒、翩翩起舞'],['小练笔','小练笔','写一种喜欢的植物','用三个“有的”','有的……有的……有的……']].map(([k,a,b,k2,c],i)=>{const y=130+i*122;return show(k,box(50,y-56,900,112,'#fffcf6')+line(a,140,y,42,'',red)+line(b,250+b.length*19,y-25,38,'',ink))+L(k2,c,250,y+27,36,green)}).join('');
+ if(n===85)return half(pond())+rowsR([['先看','①','荷花的姿势'],['再看','②','一大幅活的画']],50);
+ if(n===86)return half(pond({frame:1}))+rowsR([['荷花的姿势','荷花','姿势各不相同'],['一池荷花','整池','像一大幅活的画'],['这一段','背一背','',green]],46);
+ if(n===87)return rows([['先看','①','把自己想成了什么？'],['再看','②','谁来跟他说话？']],54,240);
+ if(n===91){const W=['闻到清香，赶紧跑去','看荷叶，看三种样子的荷花','一池荷花像一大幅活的画','想象自己变成了荷花','回过神来，自己是在看荷花'],K=['第一段','第二段','第三段','第四段','第五段'];return show('我们来',tx('回顾一下',500,46,44,red))+W.map((w,i)=>{const y=128+92*i,now=t>=time(K[i])&&(i>4||t<(i<4?time(K[i+1]):999));return show(K[i],box(70,y-40,860,80,now?'#fff0b8':'#fffcf6')+line(K[i],170,y,42,'',red)+line(w,265+w.length*21,y,42,'',ink))}).join('')}
+ if(n===92)return art(pond({wind:.6,t}),60,34,1.1);
+ throw Error('没画 '+n);
+}
+function frame(n,t){
+ if(D[n].para||[58,60,62].includes(n))return readAll(n,t);
+ const m=SPOT[n];if(!m)return n>62||n===41?frame1(n,t,0):frame0(n,t);
+ const S=D[n].s,ix=k=>typeof k==='number'?0:S.indexOf(k),at_=k=>typeof k==='number'?k:D[n].c[ix(k)];
+ let now=m[1];for(const r of m.slice(1)){if(typeof r[0]!=='number'&&ix(r[0])<0)throw Error(n+' 没有 '+r[0]);if(t>=at_(r[0]))now=r}
+ // 念到哪个词，才标红哪个词；台词里没念的词，跟着那一句一起标
+ const key=(now[2]||'').split(' ').filter(w=>{if(!w)return false;const i=S.indexOf(w,ix(now[0]));return i<0||t>=D[n].c[i]-.05}).join(' ');
+ const k=now[3]||m[0],z=[0,40,31,37,27.8,40][k],[card,h]=para(k,z,now[1],key,false);
+ if(n===82&&t>=at_('容易'))return frame1(n,t,0);
+ const st=[12,72,94,73,74,75,76,19].includes(n)?0:[78,20,79,95].includes(n)?1:[80,24,25,26,27,28,81,96].includes(n)?2:-1;
+ const steps=st<0?'':['第一步 荷叶','第二步 长出来','第三步 三种样子'].map((v,i)=>tx(v,[470,650,850][i],32,22,i===st?red:'#b9a98c',i===st)).join('');
+ if(n>62||n===41)return card+steps+frame1(n,t,h);
+ if(n===12&&t<at_('先读'))return card+steps+tx('第一步',330,h+(558-h)/2,64,red)+tx('荷叶',610,h+(558-h)/2,64,ink);
+ const s=(558-h)/560;return card+steps+g(frame0(n,t),`translate(${500-500*s} ${h}) scale(${s})`);
+}
+
+const $=q=>document.querySelector(q),vp=$('#vp'),board=$('#vb'),stage=$('#vs'),cover=$('#vc'),sub=$('#vsub'),bar=$('#vpg'),menu=$('#vmenu'),teacher=$('.vty .ty');
+const aud=new Audio(),files={"1": "录音/语文_荷花/H01.mp3", "2": "录音/语文_荷花/H02.mp3", "112": "录音/语文_荷花/H112.mp3", "64": "录音/语文_荷花/H64.mp3", "58": "录音/语文_荷花/H58.mp3", "65": "录音/语文_荷花/H65.mp3", "66": "录音/语文_荷花/H66.mp3", "67": "录音/语文_荷花/H67.mp3", "68": "录音/语文_荷花/H68.mp3", "69": "录音/语文_荷花/H69.mp3", "118": "录音/语文_荷花/H118.mp3", "106": "录音/语文_荷花/H106.wav", "12": "录音/语文_荷花/H12.mp3", "72": "录音/语文_荷花/H72.mp3", "94": "录音/语文_荷花/H94.mp3", "73": "录音/语文_荷花/H73.mp3", "74": "录音/语文_荷花/H74.mp3", "75": "录音/语文_荷花/H75.mp3", "76": "录音/语文_荷花/H76.mp3", "19": "录音/语文_荷花/H19.mp3", "78": "录音/语文_荷花/H78.mp3", "20": "录音/语文_荷花/H20.mp3", "79": "录音/语文_荷花/H79.mp3", "95": "录音/语文_荷花/H95.mp3", "80": "录音/语文_荷花/H80.mp3", "107": "录音/语文_荷花/H107.wav", "24": "录音/语文_荷花/H24.mp3", "25": "录音/语文_荷花/H25.mp3", "26": "录音/语文_荷花/H26.mp3", "27": "录音/语文_荷花/H27.mp3", "28": "录音/语文_荷花/H28.mp3", "81": "录音/语文_荷花/H81.mp3", "96": "录音/语文_荷花/H96.mp3", "82": "录音/语文_荷花/H82.mp3", "55": "录音/语文_荷花/H55.mp3", "56": "录音/语文_荷花/H56.mp3", "83": "录音/语文_荷花/H83.mp3", "31": "录音/语文_荷花/H31.mp3", "84": "录音/语文_荷花/H84.mp3", "34": "录音/语文_荷花/H34.mp3", "93": "录音/语文_荷花/H93.mp3", "97": "录音/语文_荷花/H97.mp3", "98": "录音/语文_荷花/H98.mp3", "99": "录音/语文_荷花/H99.mp3", "60": "录音/语文_荷花/H60.mp3", "85": "录音/语文_荷花/H85.mp3", "36": "录音/语文_荷花/H36.mp3", "37": "录音/语文_荷花/H37.mp3", "38": "录音/语文_荷花/H38.mp3", "39": "录音/语文_荷花/H39.mp3", "40": "录音/语文_荷花/H40.mp3", "113": "录音/语文_荷花/H113.mp3", "86": "录音/语文_荷花/H86.mp3", "41": "录音/语文_荷花/H41.mp3", "108": "录音/语文_荷花/H108.wav", "87": "录音/语文_荷花/H87.mp3", "109": "录音/语文_荷花/H109.wav", "42": "录音/语文_荷花/H42.mp3", "43": "录音/语文_荷花/H43.mp3", "110": "录音/语文_荷花/H110.wav", "44": "录音/语文_荷花/H44.mp3", "45": "录音/语文_荷花/H45.mp3", "114": "录音/语文_荷花/H114.mp3", "115": "录音/语文_荷花/H115.mp3", "116": "录音/语文_荷花/H116.mp3", "111": "录音/语文_荷花/H111.wav", "47": "录音/语文_荷花/H47.mp3", "103": "录音/语文_荷花/H103.mp3", "88": "录音/语文_荷花/H88.mp3", "50": "录音/语文_荷花/H50.mp3", "62": "录音/语文_荷花/H62.mp3", "53": "录音/语文_荷花/H53.mp3", "54": "录音/语文_荷花/H54.mp3", "117": "录音/语文_荷花/H117.mp3", "91": "录音/语文_荷花/H91.mp3", "92": "录音/语文_荷花/H92.mp3", "30": "录音/语文_荷花/H30.mp3", "89": "录音/语文_荷花/H89.mp3"},path=n=>files[n];
+const keys='yuxi-pg-yw1-l3';
+// 放在预习课里时：把看到哪里、看完了告诉外面；按“返回”由外面收起来
+const host=parent!==window&&parent,tell=(t,x)=>host&&host.postMessage({yx:1,t,...x},'*');let goName='返回目录';
+if(host)history.pushState=()=>{};
+addEventListener('message',e=>{if(host&&e.source===host&&e.data?.yx&&e.data.go){goName=e.data.go;const b=document.querySelector('.goout');if(b)b.textContent=goName}});
+['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>tell('act'),true));
+let memo={last:1,seen:[],marks:{},done:false};
+try{Object.assign(memo,JSON.parse(localStorage.getItem(keys)||'{}'))}catch{}
+function save(){try{localStorage.setItem(keys,JSON.stringify(memo))}catch{}}
+
+$('#collection').innerHTML=assets+masks;
+const seq=[1, 2, 112, 64, 58, 65, 66, 67, 68, 69, 118, 106, 12, 72, 94, 73, 74, 75, 76, 19, 78, 20, 79, 95, 80, 107, 24, 25, 26, 27, 28, 81, 96, 82, 55, 56, 83, 31, 84, 34, 93, 97, 98, 99, 60, 85, 36, 37, 38, 39, 40, 113, 86, 41, 108, 87, 109, 42, 43, 110, 44, 45, 114, 115, 116, 111, 47, 103, 88, 50, 62, 53, 54, 117, 91, 92];
+const chapters=[[1, "开场"], [112, "易错字音"], [64, "给自然段标序号"], [58, "第 1 段　闻到清香，跑去看"], [118, "第 2 段　荷叶和荷花"], [12, "第一步　看荷叶"], [94, "读懂比喻句"], [78, "第二步　荷花怎么长出来"], [80, "第三步　荷花的三种样子"], [82, "胀和涨"], [83, "小题 1"], [84, "第 2 段　背一背"], [93, "小练笔"], [60, "第 3 段　一大幅活的画"], [86, "第 3 段　背一背"], [108, "第 4 段　想象自己是荷花"], [114, "为什么是活的画"], [116, "第 4 段　蜻蜓和小鱼"], [88, "小题 2"], [62, "第 5 段　回过神来"], [117, "感情题怎么答"], [91, "回顾"]];
+if(!seq.includes(memo.last))memo.last=({"70": 118, "59": 118, "13": 72, "77": 19, "21": 79, "105": 83, "61": 108, "90": 62, "104": 92, "63": 112, "3": 112, "4": 112, "5": 112, "6": 112, "71": 118, "100": 113, "101": 114, "102": 115, "46": 47})[memo.last]||1;
+const gap=n=>({"2": 1.2, "12": 1.3, "20": 1.5, "24": 1.6, "25": 1.5, "28": 1.0, "34": 4.0, "36": 2.0, "39": 2.0, "41": 4.0, "44": 1.8, "45": 1.7, "47": 2.5, "53": 1.5, "64": 0.8, "93": 0.8, "94": 0.8, "95": 1.0, "96": 0.9, "97": 0.9, "98": 1.0, "99": 2.2, "103": 0.9, "65": 1.4, "68": 1.0, "72": 0.7, "73": 0.9, "74": 0.8, "75": 0.8, "76": 0.8, "80": 1.0, "81": 0.9, "84": 0.9, "85": 0.8, "86": 0.8, "87": 0.8, "91": 0.9, "58": 1.2, "60": 1.2, "62": 1.2, "106": 1.2, "107": 1.2, "108": 0.35, "109": 1.2, "110": 1.2, "111": 1.2, "112": 1.5, "113": 0.9, "114": 0.9, "115": 2.4, "117": 0.9, "118": 0.8}[n]??.35);
+const at={};let total=0;
+for(let i of seq){at[i]=total;total+=D[i].d+gap(i)}
+const chapter=i=>chapters.filter(([n])=>at[n]<=at[i]).pop();
+const clock=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const duration=()=>clock(total/rate);
+const qa=i=>i===83||i===88;
+let mode='cover',shot=1,clip=0,rate=1,run=false,token=0,drag=false,ctlT,elapsed=0,rest=0,tick=0,phase='idle',quiz=null,retry=null;
+$('#vmin').textContent='约 '+Math.round(total/60)+' 分钟';
+for(let [n] of chapters.slice(1))bar.insertAdjacentHTML('afterbegin','<s style="left:'+100*at[n]/total+'%"></s>');
+$('#face').innerHTML=$('.vcty').innerHTML.replaceAll('tyg-c','tyg-h');
+function btn(title,action,cls=''){
+ const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=title;b.onclick=action;return b;
+}
+function arm(){clearTimeout(ctlT);if(!drag&&menu.hidden&&mode==='video'&&(run||quiz&&quiz.ready))ctlT=setTimeout(()=>controls(false),3000)}
+function controls(on){vp.classList.toggle('ctl',on&&mode==='video');if(!on)menu.hidden=true;arm()}
+function ui(){
+ $('#vpp').innerHTML=run?I.pause:I.play;$('#vpp').disabled=phase==='loading'||!!quiz&&phase==='idle';
+ $('#vsb').textContent=rate===1?'倍速':rate+' 倍';
+ $('#vchn').textContent=chapter(shot)[1];
+ $('#vnx').disabled=!!quiz&&!quiz.done;
+ $('#vpp').setAttribute('aria-label',run?'暂停':'播放');
+ $('#vfs').textContent=full()?'退出全屏':'全屏';
+ arm();
+}
+function progress(){
+ const now=Math.min(total,at[shot]+Math.min(D[shot].d+gap(shot),clip===shot?elapsed:D[shot].d));
+ let percent=100*now/total;
+ $('#vtm').textContent=clock(now/rate)+' / '+duration();
+ if(!drag)bar.style.setProperty('--p',percent+'%');
+ bar.setAttribute('aria-valuenow',Math.round(percent));
+}
+function ask(n){
+ const pic=n===83,A=pic?1:1,hint=pic?30:89,T=['看见的','想象的'];
+ const q=quiz={done:false,tries:[],ready:true};
+ board.innerHTML=`<div class="v-q q2"><span class="t">课中小题 ${pic?1:2}</span><p><span>${pic?'课文里说，有一种荷花露出了嫩黄色的小莲蓬。<br>是下面哪一朵？点一点。':'小鱼讲梦，是看见的，还是想象的？点一点。'}</span></p><div class="o"></div><div class="fb" aria-live="polite"></div></div>`;
+ const o=$('.v-q .o'),fb=$('.v-q .fb'),mark=(b,yes)=>{b.classList.add(yes?'right':'wrong');b.insertAdjacentHTML('beforeend','<strong>'+(yes?'✓':'×')+'</strong>')};
+ (pic?[0,1,2]:[0,1]).forEach(j=>{const b=btn('',()=>{
+   if(q.done||q.tries.includes(j))return;const ok=j===A;q.tries.push(j);
+   if(q.tries.length===1){if(!(n in memo.marks)||retry)memo.marks[n]=ok;save()}
+   mark(b,ok);b.disabled=true;
+   if(!ok&&q.tries.length===1){fb.textContent='再想一想';speak(hint,()=>{ui();controls(false)},.1);return}
+   q.done=true;[...o.children].forEach((x,i)=>{x.disabled=true;if(!ok&&i===A)mark(x,true)});fb.textContent=ok?'答对啦！':'看打勾的这个';stop();ui();
+   setTimeout(()=>{if(quiz===q&&mode==='video')play(seq[seq.indexOf(n)+1])},1500);
+ });
+ b.innerHTML=pic?`<em>${'ABC'[j]}</em><svg viewBox="-138 -132 276 202" aria-label="第 ${j+1} 朵">${u(['half','empty','bud'][j],0,11,1.02)}</svg>`:`<span>${T[j]}</span>`;o.append(b)});
+ speak(n,()=>{ui();controls(false)},.1);
+}
+function quizPaint(){}
+function paint(n,t,live=false){
+ if(mode!=='video')return;
+ if(!quiz){
+   let svg=board.firstElementChild;
+   let a=frame(n,t);
+   if(a!==board._frame){svg.innerHTML=a;board._frame=a}
+ }
+ let a=D[n],i=a.c.findLastIndex(x=>x<=t);
+ let b=0;
+ while(b+22<=i&&a.s.length-b>25){
+   let k=b+22;
+   while(k>b+8&&!/[，。！？、]/.test(a.s[k-1]))k--;
+   b=k<=b+8?b+22:k;
+ }
+ let html=i<0?'':'<span>'+a.s.slice(b,i)+'<mark>'+a.s[i]+'</mark></span>';
+ if(sub.innerHTML!==html)sub.innerHTML=html;
+ animate(n,t,live);progress();
+}
+function animate(n,t,live){
+ const amp=live?+D[n].lip[Math.floor(t/.08)]||0:0;
+ teacher.setAttribute('data-m',!amp?'rest':amp<3?'M':['E','A','H','O','I'][Math.floor(t*7)%5]);
+ let greet=n===1||n===92;
+ teacher.setAttribute('class','ty f-'+(greet?'happy':D[n].s.includes('？')?'think':'smile'));
+ teacher.querySelector('.wave').style.transform='rotate('+(greet?12*Math.sin(7*t):0)+'deg)';
+}
+function stop(){
+ ++token;aud.onended=aud.onerror=aud.onloadedmetadata=null;aud.pause();phase='idle';run=false;rest=0;
+ teacher.setAttribute('data-m','rest');$('#vtip').hidden=true;
+}
+const seekSources=new Map();
+let stuck=0;
+function speak(n,end,delay=0,offset=0){
+ stop();let id=token;clip=n;elapsed=offset;phase='voice';run=true;
+ // 本机静态服务没有分段读取功能。拖进一句中间时，先把这一小段读到内存里。
+ if(offset>0&&location.protocol!=='file:'&&!seekSources.has(n)){
+   phase='loading';paint(n,offset);ui();
+   fetch(path(n)).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>{
+    if(!seekSources.has(n))seekSources.set(n,URL.createObjectURL(b));
+    if(token===id)speak(n,end,delay,offset);
+   }).catch(()=>{if(id===token)speak(n,end,delay,0)});
+   return;
+ }
+ aud.src=seekSources.get(n)||path(n);aud.defaultPlaybackRate=rate;aud.playbackRate=rate;
+ const fail=()=>{
+   if(id!==token)return;
+   run=false;phase='failed';
+   if(mode==='video'){$('#vtip').hidden=false;$('#vtip').innerHTML='原音还没录好　<button id="again">重试声音</button>';$('#again').onclick=()=>speak(n,end,delay);controls(true);ui()}
+   
+ };
+ aud.onerror=fail;
+ // 系统暂停音频时，画面、口形和播放键也切到暂停。
+ aud.onpause=()=>{
+  if(id===token&&run&&phase==='voice'&&aud.paused&&!aud.ended&&aud.currentTime>0&&aud.duration-aud.currentTime>.05){
+   run=false;animate(n,elapsed,false);controls(true);ui();
+  }
+ };
+ aud.onloadedmetadata=()=>{if(id===token&&offset)aud.currentTime=Math.min(offset,aud.duration-.03)};
+ aud.onended=()=>{
+   if(id!==token)return;
+   elapsed=D[n].d;paint(n,elapsed,false);
+   rest=delay;phase='gap';tick=performance.now();
+ };
+ paint(n,elapsed);ui();
+ let seenAt=performance.now(),seen=-1;
+ function loop(){
+   if(id!==token||phase==='failed')return;
+   const now=performance.now();
+   if(!run||phase!=='voice'||document.hidden)seenAt=now;
+   else if(aud.currentTime!==seen){if(seen>=0&&aud.currentTime>offset+.5)stuck=0;seen=aud.currentTime;seenAt=now}
+   else if(now-seenAt>2500&&!aud.ended){if(++stuck>3){stuck=0;aud.pause();fail();return}speak(n,end,delay,Math.max(elapsed,.01));return}
+   if(run&&phase==='voice'){
+     if(!offset||aud.readyState>=2){elapsed=aud.currentTime;paint(n,elapsed,!aud.paused&&!aud.ended)}
+   }else if(run&&phase==='gap'){
+     rest-=Math.max(0,now-tick)*rate/1000;elapsed=D[n].d+delay-Math.max(0,rest);
+     paint(n,elapsed,false);
+     if(rest<=0){phase='idle';run=false;end();return}
+   }
+   tick=now;
+   setTimeout(loop,38);
+ }
+ aud.play().catch(()=>{if(id===token&&run)fail()});loop();
+}
+function toggle(){
+ if(phase==='failed'){$('#again').click();return}
+ if(phase==='idle'||phase==='loading')return;
+ if(run){run=false;aud.pause();if(mode==='video')animate(clip,elapsed,false)}
+ else{run=true;tick=performance.now();if(phase==='voice')aud.play().catch(()=>{run=false;ui()})}
+ 
+ controls(!run);ui()
+}
+function enter(view){
+ mode=view;const video=view==='video'||view==='cover';
+ vp.hidden=!video;cover.hidden=view!=='cover';$('#main').hidden=video;
+ $('#home').hidden=view!=='home';
+ controls(false);
+}
+function play(n,offset=0){
+ if(!seq.includes(n))return;
+ const Q={31:83,50:88}[n];if(Q&&!(Q in memo.marks)){n=Q;offset=0}
+ enter('video');shot=n;memo.last=n;save();tell('act');quiz=null;
+ vp.classList.toggle('quiz',qa(n));board._frame=null;board.innerHTML='<svg viewBox="0 0 1000 560"></svg>';sub.textContent='';
+ if(qa(n))return ask(n);
+ speak(n,()=>advance(),gap(n),offset);
+}
+function advance(){
+ if(retry&&[31,50].includes(shot)){if(retry.length)play(retry.shift());else home(true);return}let i=seq.indexOf(shot)+1;
+ if(i<seq.length)play(seq[i]);else{memo.done=true;save();home(true);tell('done')}
+}
+function shuffled(a){
+ const b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b;
+}
+function full(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fs(leave=false){
+ const target=full()?document:vp,fn=full()?document.exitFullscreen||document.webkitExitFullscreen:vp.requestFullscreen||vp.webkitRequestFullscreen;
+ if(fn&&(!leave||full())){try{fn.call(target)?.catch(()=>{})}catch{}}
+}
+function start(n=1,reset=false){
+ retry=null;
+ if(reset){memo.marks={};memo.done=false;memo.last=1;save()}
+ if(location.hash!=='#video')history.pushState(null,'','#video');
+ play(n);
+}
+const pct=()=>Math.round(at[memo.last]/total*100);
+function home(finished=false,push=true){
+ stop();quiz=null;retry=null;if(full())fs(true);
+ if(host&&!finished)return tell('exit',{p:pct()});
+ enter('home');if(push&&location.hash!=='#lesson')history.pushState(null,'','#lesson');
+ const missed=[83,88].filter(n=>memo.marks[n]===false),left=[83,88].filter(n=>!(n in memo.marks));
+
+ $('#score').innerHTML=finished?'<div class="grade">看完啦！</div>':'<small>第 6～7 页 · 学习视频 '+clock(total)+'</small>';
+ const area=$('#actions');area.replaceChildren();
+ if(!finished)area.append(btn('继续播放',()=>start(memo.last),'pri'));
+ area.append(btn('重新播放',()=>start(1,true)));
+ if(host)area.append(btn(finished?goName:'返回目录',()=>tell('exit',{p:memo.done?0:pct(),fin:finished}),(finished?'pri ':'')+'goout'));
+
+}
+$('#v0').onclick=()=>{if(!full())fs();start(memo.done?1:memo.last,memo.done)};
+$('#vx').onclick=()=>home();
+$('#vrs').onclick=()=>start(1,true);
+$('#vpp').onclick=toggle;
+function skip(d){retry=null;play(seq[Math.max(0,Math.min(seq.length-1,seq.indexOf(shot)+d))])}
+$('#vpv').onclick=()=>skip(-1);$('#vnx').onclick=()=>skip(1);
+$('#vcc').onclick=e=>e.currentTarget.classList.toggle('off',stage.classList.toggle('nocc'));
+$('#vfs').onclick=()=>{const want=!full();fs();if(want)setTimeout(()=>{if(full())return;const tip=$('#vtip'),m='这个小窗口不能全屏，用 Safari 或 Chrome 打开就可以';tip.textContent=m;tip.hidden=false;setTimeout(()=>{if(tip.textContent===m)tip.hidden=true},5000)},900)};
+for(let ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,ui);
+document.addEventListener('fullscreenerror',()=>{
+ if(mode!=='video'||phase==='failed')return;
+ const tip=$('#vtip');tip.textContent='浏览器未允许全屏，已铺满窗口';tip.hidden=false;
+ setTimeout(()=>{if(tip.textContent==='浏览器未允许全屏，已铺满窗口')tip.hidden=true},2200)
+});
+if(!vp.requestFullscreen&&!vp.webkitRequestFullscreen)$('#vfs').hidden=true;
+function spot(x){
+ const r=bar.getBoundingClientRect(),v=clamp((x-r.left)/r.width),time=total*v;
+ let n=seq.filter(i=>at[i]<=time).pop();
+ bar.style.setProperty('--p',v*100+'%');bar.querySelector('span').textContent=clock(time/rate)+'　'+chapter(n)[1];
+ return [n,Math.min(D[n].d-.1,time-at[n])];
+}
+bar.onpointerdown=e=>{e.preventDefault();drag=true;bar.classList.add('dr');try{bar.setPointerCapture(e.pointerId)}catch{}spot(e.clientX);arm()};
+bar.onpointermove=e=>{if(drag)spot(e.clientX)};
+bar.onpointerup=e=>{if(drag){drag=false;bar.classList.remove('dr');retry=null;play(...spot(e.clientX))}};
+bar.onpointercancel=()=>{drag=false;bar.classList.remove('dr');progress();arm()};
+function openMenu(m){
+ menu.innerHTML='<h4>'+({ch:'目录',sp:'播放速度',vx:'老师的声音'})[m]+'</h4>';
+ const add=(s,on,action)=>menu.append(btn(s,()=>{controls(false);action();ui()},on?'on':''));
+ if(m==='ch')for(let [i,s] of chapters)add(s+'　'+clock(at[i]/rate),chapter(shot)[0]===i,()=>{retry=null;play(i)});
+ if(m==='sp')for(let v of RATES)add(v+' 倍',rate===v,()=>{aud.playbackRate=rate=v;progress()});
+ if(m==='vx'){add('1 号声音',!aud.muted,()=>aud.muted=false);add('静音',aud.muted,()=>aud.muted=true)}
+ menu.hidden=false;arm();
+}
+for(let b of document.querySelectorAll('[data-m]'))b.onclick=e=>{e.stopPropagation();openMenu(b.dataset.m)};
+vp.addEventListener('click',e=>{
+ if(mode!=='video'||e.composedPath().includes(menu))return;
+ if(!menu.hidden){controls(false);return}
+ if(e.composedPath().some(x=>x.matches?.('button,.v-q,.vscr,.vcover')))return;
+ controls(!vp.classList.contains('ctl'));
+});
+vp.onpointermove=e=>{
+ if(mode==='video'&&e.pointerType==='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>2&&(!quiz||e.clientY<95||e.clientY>innerHeight-95))controls(true)
+};
+addEventListener('keydown',e=>{
+ if(mode!=='video')return;
+ if(e.key==='Escape'){if(!menu.hidden)controls(false);else if(!full())home();return}
+ if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('#vpp').click()}
+ if(e.key==='ArrowLeft')$('#vpv').click();
+ if(e.key==='ArrowRight')$('#vnx').click();
+});
+
+addEventListener('popstate',()=>{
+ if(location.hash==='#video'){stop();quiz=null;enter('cover')}
+ else home(memo.done,false);
+});
+addEventListener('pagehide',stop);
+ui();progress();
+
+</script></body></html>
