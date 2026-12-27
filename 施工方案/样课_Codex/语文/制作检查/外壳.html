@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file: blob:; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,"><title>荷花 · 三年级下册语文</title>
+<style>
+/*base*/
+body{margin:0;background:#fbf9f4;color:#1d1b19;font:22px/1.5 "Kaiti SC",STKaiti,KaiTi,system-ui,sans-serif}
+button{font:600 20px/1.3 var(--ui);cursor:pointer;border:1px solid #dedbd4;background:white;color:inherit;border-radius:30px;padding:12px 23px}
+button:hover:enabled{filter:brightness(.965)}button:disabled{cursor:default}button:focus-visible,[tabindex]:focus-visible{outline:4px solid #ffb321;outline-offset:2px}
+[hidden]{display:none!important}.vmid button,.vbig{padding:0}.vbig{margin:0 auto}
+.vboard{left:2.5%;right:21%;background:radial-gradient(ellipse,#fff 60%,#fffbf3);container-type:size}
+.vty{left:auto;right:.65%;width:19.9%;transform:scaleX(-1);pointer-events:none}
+.wave{transform-origin:176px 139px}
+#vb{display:grid;place-items:center}#vb>svg{width:100%;height:100%;display:block;stroke-linecap:round;stroke-linejoin:round}
+.vp .vsub{font-weight:500;padding:0 2cqw;font-size:2.6cqw;line-height:1.3;background:#363433}
+.vsub mark{color:#ffe98a;background:none}.vp.ctl .vsub mark{color:transparent}
+.vct{line-height:1.22}.vp .vcover{background:#fffdfb}.vcty{width:12cqw}.vcover{gap:1.7cqw}.vct b{font-family:var(--big)}
+.vtip{position:absolute;top:23%;left:50%;transform:translateX(-50%);background:#fff4da;padding:15px;z-index:11;border-radius:24px}
+.vp.quiz .vbot,.vp.quiz .vtopb{pointer-events:none}.vp.quiz :is(.vrow,.vscr,.vtopb button){pointer-events:auto}
+.vp.quiz .vbot{padding-top:10px}.vp.quiz .vmid button{height:48px;width:48px}.vp.quiz .vmid #vpp{height:58px;width:58px}
+.v-q{font-size:min(4.25cqw,8cqh);line-height:1.18}.v-q .o{flex-wrap:nowrap;gap:2cqw}
+.v-q .t{font:600 min(3cqw,6cqh) var(--ui)}.v-q p{font-size:1.05em;margin:1.5cqh 0;height:16cqh;display:flex;justify-content:center;align-items:center;gap:2cqw}
+.v-q p svg{height:100%;width:17cqw}.v-q button{position:relative;font:inherit;min-height:10cqh;min-width:0;padding:1cqh 2cqw;border-width:.36cqw;border-color:#dccfbd}
+.v-q .o button{width:26cqw;height:34cqh}.o button svg{display:block;width:100%;height:100%}
+.v-q button.sel{background:#fff4d6;border-color:#ea9e12}
+.v-q strong{position:absolute;right:.5cqw;top:.5cqh;font:900 4.3cqw/1 system-ui;z-index:2}
+.right strong{color:#088057}.wrong strong{color:#ce3720}
+.v-q .submit{margin-top:3cqh;background:#d2452d;color:white;font:600 min(3.25cqw,6cqh) var(--ui);padding:1.5cqh 4cqw;border:0;border-radius:5cqw}
+.submit:disabled{opacity:.43}.hint{color:#b44128}.ringword{padding:.05em .35em;border:.08em solid currentColor;border-radius:50%}.v-q .pair{display:flex;gap:4cqw;justify-content:center;margin-top:4cqh}
+.v-q .pair button{width:40cqw;border-style:dashed;height:25cqh;display:grid;place-items:center}
+.pair b{color:#256b60;font:600 .83em var(--ui)}.pair i{font-style:normal;min-height:1.1em}
+.v-q .cards button{width:34cqw;margin:4cqh 2cqw 1cqh}.v-q .cards button.used{opacity:.4}
+.v-q .pair .wrong{border-color:#cb452e}.v-q .pair .right{border-color:#15855e}
+.v-q .pair button strong{right:1cqw;top:50%}.pair .hint b{background:#ffe066}
+main{text-align:center;width:min(92%,760px);margin:8vh auto;background:white;border:1px solid #e7e1d8;border-radius:26px;padding:28px}
+main .ty{width:min(20vh,172px)}h1{font:700 32px var(--big);margin:8px}
+#score{margin:15px}#score .grade{display:block;color:var(--c);font:800 58px var(--big)}#actions button{margin:6px}.pri{background:var(--c);color:white}
+@media(max-width:600px) and (orientation:portrait){
+.vp .vstage{height:108cqw}.vboard{left:2%;right:2%;height:60%;top:0}.vty{width:19%;bottom:21%;right:1%}
+.vp .vsub{height:19%;font-size:4.5cqw}.vcover{gap:4cqw}.vcty{width:22cqw}.vct b{font-size:9cqw}.vct span{font-size:4cqw}
+.vp .vturn{bottom:11%}.vp.quiz .vmid{position:static;transform:none;gap:4px}.vp.quiz #vtm{display:none}.vp.quiz .vrow{justify-content:center}.vp.quiz .vmid button{height:38px;width:38px}.vp.quiz .vmid #vpp{width:42px;height:42px}
+.vtopb>div{font-size:12px}.vcb{padding:0 9px}.vtopb #vchn{display:none}.v-q .submit{font-size:4cqw}.v-q .t{font-size:4cqw}
+}
+@media(max-height:490px) and (orientation:landscape){.vp.quiz .vbot{padding:0 12px 3px}.vp.quiz .vmid button,.vp.quiz .vmid #vpp{width:38px;height:38px}.vp.quiz .vcb{min-height:36px}.vp.quiz .vscr{height:25px}}
+</style></head>
+<body class="yw"><main id="main" hidden><div id="home"><div id="face"></div><h1>荷花</h1><div id="score"></div><div id="actions"></div></div></main>
+<!--player-->
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs id="collection"></defs></svg>
+<script>
+'use strict';
+/*app*/
+</script></body></html>

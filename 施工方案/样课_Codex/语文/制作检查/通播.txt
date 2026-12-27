@@ -1,0 +1,11 @@
+200 [
+  732.7440000000001,
+  'preview.codex.yw1.hehua.lesson3.v1',
+  '荷花 · 三年级下册语文'
+]
+ERROR lastPaint is not defined ReferenceError: lastPaint is not defined
+    at speak (http://localhost:18765/%E6%96%BD%E5%B7%A5%E6%96%B9%E6%A1%88/%E6%A0%B7%E8%AF%BE_Codex/%E8%AF%AD%E6%96%87/%E8%AF%AD%E6%96%87%E8%8D%B7%E8%8A%B1_Codex.html:551:53)
+    at play (http://localhost:18765/%E6%96%BD%E5%B7%A5%E6%96%B9%E6%A1%88/%E6%A0%B7%E8%AF%BE_Codex/%E8%AF%AD%E6%96%87/%E8%AF%AD%E6%96%87%E8%8D%B7%E8%8A%B1_Codex.html:601:2)
+    at start (http://localhost:18765/%E6%96%BD%E5%B7%A5%E6%96%B9%E6%A1%88/%E6%A0%B7%E8%AF%BE_Codex/%E8%AF%AD%E6%96%87/%E8%AF%AD%E6%96%87%E8%8D%B7%E8%8A%B1_Codex.html:619:2)
+    at $.onclick (http://localhost:18765/%E6%96%BD%E5%B7%A5%E6%96%B9%E6%A1%88/%E6%A0%B7%E8%AF%BE_Codex/%E8%AF%AD%E6%96%87/%E8%AF%AD%E6%96%87%E8%8D%B7%E8%8A%B1_Codex.html:635:39)
+1798267844104 1 idle video 0 1

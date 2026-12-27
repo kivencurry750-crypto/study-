@@ -1,0 +1,63 @@
+200 [
+  732.7440000000001,
+  'preview.codex.yw1.hehua.lesson3.v1',
+  '荷花 · 三年级下册语文'
+]
+播放 [ 'video', 1, 1, 'voice', true, 1, true, 0, 0 ]
+暂停 [
+  'video', 1,
+  1,       'voice',
+  false,   1,
+  true,    0,
+  0
+]
+退出全屏 [
+  'video', 1,
+  1,       'voice',
+  false,   1,
+  false,   0,
+  0
+]
+全屏 [
+  'video', 1,
+  1,       'voice',
+  false,   1,
+  true,    0,
+  0
+]
+目录 [
+  'video', 42,
+  42,      'voice',
+  true,    1.5,
+  false,   0,
+  0
+]
+拖动 [
+  'video', 16,
+  16,      'voice',
+  true,    1.5,
+  false,   0,
+  0
+]
+继续 [
+  'video', 16,
+  16,      'voice',
+  true,    1.5,
+  false,   0,
+  0
+]
+浏览器后退 [
+  'home', 1,     1,
+  'idle', false, 1.5,
+  false,  0,     0
+]
+按钮通过。存储键 [ 'preview.codex.yw1.hehua.lesson3.v1' ]
+page.waitForFunction: Timeout 4000ms exceeded.
+    at expect (<anonymous>:4:37)
+    at endClip (<anonymous>:5:144)
+    at async go (<anonymous>:8:43)
+    at async eval (<anonymous>:22:35)
+    at async /Users/yulan/协作/三下预习/施工方案/样课_Codex/语文/制作检查/验证.cjs:32:2 {
+  log: [],
+  name: 'TimeoutError'
+}

@@ -1,0 +1,49 @@
+200 [
+  732.7440000000001,
+  'preview.codex.yw1.hehua.lesson3.v1',
+  '荷花 · 三年级下册语文'
+]
+tick 1798268110768 1 voice 0 [ 0, NaN, false, 0, true, 'visible' ]
+1798268110769 1 voice video 0 1
+tick 1798268119335 1 voice 8.293703 [ 8.328457, 10.91, false, 4, true, 'visible' ]
+1798268122538 2 voice video 0.144993 1
+tick 1798268127889 2 voice 5.515424 [ 5.521148, 9.95, false, 4, true, 'visible' ]
+1798268133567 3 voice video 0 1
+tick 1798268136413 3 voice 2.784765 [ 2.810938, 16.38, false, 4, true, 'visible' ]
+tick 1798268144948 3 voice 11.303912 [ 11.346066, 16.38, false, 4, true, 'visible' ]
+1798268151347 4 voice video 0.022272 1
+tick 1798268153476 4 voice 2.135651 [ 2.159017, 18.95, false, 4, true, 'visible' ]
+tick 1798268161991 4 voice 10.64332 [ 10.672373, 18.95, false, 4, true, 'visible' ]
+tick 1798268170513 4 gap 19.23640000003576 [ 18.95, 18.95, true, 4, true, 'visible' ]
+1798268171576 5 voice video 0 1
+tick 1798268179042 5 voice 7.419978 [ 7.437135, 18.83, false, 4, true, 'visible' ]
+tick 1798268187567 5 voice 15.931884 [ 15.963119, 18.83, false, 4, true, 'visible' ]
+1798268191831 6 voice video 0.025668 1
+tick 1798268196089 6 voice 4.268124 [ 4.31103, 14.47, false, 4, true, 'visible' ]
+tick 1798268204610 6 voice 12.820143 [ 12.830016, 14.47, false, 4, true, 'visible' ]
+1798268207815 7 voice video 0 1
+tick 1798268213155 7 voice 5.257546 [ 5.294059, 9.89, false, 4, true, 'visible' ]
+1798268219546 8 voice video 0.097344 1
+tick 1798268221674 8 voice 2.207555 [ 2.240802, 10.81, false, 4, true, 'visible' ]
+tick 1798268230182 8 voice 10.714682 [ 10.748977, 10.81, false, 4, true, 'visible' ]
+1798268230891 9 voice video 0.183028 1
+tick 1798268238680 9 voice 7.990589 [ 7.994055, 11.15, false, 4, true, 'visible' ]
+1798268243631 10 voice video 0.152286 1
+tick 1798268247170 10 voice 3.708745 [ 3.734207, 8.95, false, 4, true, 'visible' ]
+1798268252838 11 voice video 0.02 1
+tick 1798268255677 11 voice 2.827863 [ 2.833366, 10.11, false, 4, true, 'visible' ]
+tick 1798268264183 11 gap 11.380099999964237 [ 10.11, 10.11, true, 4, true, 'visible' ]
+1798268264892 12 voice video 0.268095 1
+tick 1798268272689 12 voice 8.030022 [ 8.066784, 12.86, false, 4, true, 'visible' ]
+1798268279061 13 voice video 0.182121 1
+tick 1798268281190 13 voice 2.298276 [ 2.332422, 11.62, false, 4, true, 'visible' ]
+tick 1798268289693 13 voice 10.816598 [ 10.835, 11.62, false, 4, true, 'visible' ]
+1798268291105 14 voice video 0.190048 1
+tick 1798268298196 14 voice 7.299836 [ 7.312925, 9.65, false, 4, true, 'visible' ]
+1798268301037 15 voice video 0.069338 1
+tick 1798268306713 15 voice 5.735495 [ 5.761035, 8.68, false, 4, true, 'visible' ]
+1798268311678 16 voice video 0 1
+tick 1798268315223 16 voice 3.499614 [ 3.524056, 8.76, false, 4, true, 'visible' ]
+1798268322303 17 voice video 0.07069 1
+tick 1798268323717 17 voice 1.466336 [ 1.485666, 10.41, false, 4, true, 'visible' ]
+tick 1798268332196 17 voice 9.930532 [ 9.965186, 10.41, false, 4, true, 'visible' ]

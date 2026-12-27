@@ -1,0 +1,9 @@
+200 [
+  732.7440000000001,
+  'preview.codex.yw1.hehua.lesson3.v1',
+  '荷花 · 三年级下册语文'
+]
+tick 1798268052251 1 voice 0 [ 0, NaN, false, 0, true, 'visible' ]
+1798268052251 1 voice video 0 1
+tick 1798268060747 1 voice 3.821745 [ 3.821745, 10.91, true, 4, true, 'visible' ]
+tick 1798268069259 1 voice 3.821745 [ 3.821745, 10.91, true, 4, true, 'visible' ]
