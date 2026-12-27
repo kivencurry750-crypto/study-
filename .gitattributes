@@ -1,0 +1,4 @@
+* -text
+*.py filter=weizhi
+*.sh filter=weizhi
+*.txt filter=weizhi
