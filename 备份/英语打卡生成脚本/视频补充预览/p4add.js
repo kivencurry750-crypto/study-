@@ -1,0 +1,3 @@
+  EN1N({ t: 'qa', head: '问年龄，答年龄', items: [['How old are you?', 'I\'m nine.', '你几岁了？', '我九岁。']], tip: '你几岁，就把 nine 换成几' }, ['回答的时候，先说 I\'m，再说自己几岁。', 'Amy：I\'m nine.'], { f: 'happy' }),
+  EN1N(G(5, p5b, [[.22, .352, .325, .082]], 'We have two new friends today.', '今天我们有两位新朋友。'), ['翻到课本第五页。老师向大家介绍，今天我们有两位新朋友。', 'We have two new friends today.', 'We have two new friends today.'], { c: '介绍新朋友' }),
+  EN1N({ ...G(5, p5b, [[.415, .453, .19, .03], [.385, .484, .245, .03]], 'Hi! I\'m Amy. I\'m from the UK.', '嗨！我是埃米。我来自英国。'), fl: [[[1170, [0]], [2730, [1]]], [[0, [0]], [1700, [1]]], [[0, [0]], [1700, [1]]]] }, ['新朋友先说自己是谁，再说从哪里来。', 'Amy：Hi! I\'m Amy. I\'m from the UK.', 'Amy：Hi! I\'m Amy. I\'m from the UK.'], { f: 'happy' }),

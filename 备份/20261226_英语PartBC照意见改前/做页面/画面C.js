@@ -1,0 +1,61 @@
+// Part C 的画面。sc 放一幅图和气泡，n 是放出几个气泡，blank 时没说出来的气泡先空着
+const SCV=[0,0,1040,560],BC={
+ c1:[{r:[30,20,520,190],t:[385,245],s:'b',x:["Hi! I'm John.",'Where are you from?']},{r:[545,20,1024,190],t:[668,225],s:'b',x:["I'm from Henan, China.",'My name is Linlin.']}],
+ c2:[{r:[20,14,740,180],t:[320,222],s:'b',x:["Sawat di kha! Hello! I'm from Thailand.",'Do you like pineapple rice?']},{r:[800,60,990,170],t:[790,240],s:'b',x:['Yes.']}],
+ c3:[{r:[440,50,740,170],t:[590,240],s:'b',x:['After you.']},{r:[770,50,1030,170],t:[860,240],s:'b',x:['Thank you.']}],
+ r0:[{r:[60,20,500,170],t:[405,215],s:'b',x:['Zoom, look!','This book is so cool!']},{r:[770,24,960,130],t:[745,172],s:'b',x:['Wow!']}],
+ r1:[{r:[20,14,480,150],t:[250,228],s:'b',x:['Welcome to Russia!','Where are you from?']},{r:[590,24,1024,124],t:[832,192],s:'b',x:["We're from China."]}],
+ r2:[{r:[20,14,470,150],t:[178,276],s:'b',x:["Hello! I'm Zip.","What's your name?"]},{r:[560,14,1020,150],t:[690,238],s:'b',x:["Hi! I'm Ra.",'Nice to meet you.']},{r:[380,400,650,530],t:[318,430],s:'l',x:['Nice to meet','you too.']}],
+ r3:[{r:[20,60,430,160],t:[262,340],s:'b',x:["Bear, who's that?"]},{r:[560,20,1024,160],t:[880,180],s:'b',x:["That's my neighbour,",'Beaver.']}],
+ r4:[{r:[620,96,1030,226],t:[588,186],s:'l',x:['Look! Pandas!',"We're back in China!"]},{r:[420,400,700,530],t:[372,340],s:'l',x:['East or west,','home is best!']}],
+ r5:[{r:[310,70,660,176],t:[530,250],s:'b',x:['What a trip!']},{r:[690,20,960,126],t:[800,168],s:'b',x:['What fun!']}]};
+for(const k in BC)for(const b of BC[k]){b.z=k==='c2'?36:42;b.k=6}
+const NAT=['Russia','Egypt','Canada','China'],NATZ=['俄罗斯','埃及','加拿大','中国'];
+const scArt=(p,d,{a=-1,n=9,blank,rings=[],hide}={},t=9)=>art(p,SCV,d,(BC[p]||[]).map((b,i)=>i<n||blank?bubble({...b,x:i<n?b.x:[],line:1},i===a):'').join('')+rings.map(x=>g(ringR(x,1.1),smooth(t/.6))).join('')+(hide?box(590,232,430,96,'#fff','#a8443c',22,6)+zh(805,280,'？',76,red):''));
+const PO=[[150,130,152,228,106],[688,130,648,258,124],[484,130,390,316,118],[165,0,165,502,102],[600,0,572,504,98]];
+// 海报：人物圈里的话亮
+const poArt=(d,i=-1,vb=[0,0,780,605])=>art('poster',vb,d,i<0?'':dot(PO[i][2],PO[i][3],PO[i][4],'none',ORG,11))+(vb[2]>700?frm(d,'#b9d4c6'):'');
+const NAMES=['Mary','Malee','Linlin','Amy','Mike'],ZOOMV=[[0,30,290,310],[500,30,280,360],[250,120,290,430],[0,290,330,315],[440,340,330,265]];
+Object.assign(K,{
+ proj({note},r,t){
+  return en(450,40,'Project: Make a poster for the food festival',34,{c:VIO,w:700,max:840})+['c1','c2','c3'].map((p,i)=>scArt(p,[14+i*294,90,284,176],{n:0})+frm([14+i*294,90,284,176])).join('')
+   +(note?pill(450,316,'第 1 题　上课听了录音再做',26,'#eee','#8a8078')+en(450,374,'What happens at the food festival?',40,{c:VIO,w:700,max:820})+zh(450,424,'美食节上发生了什么？',30):zh(450,330,'做一张美食节海报',40)+pill(450,400,'课本第 10 页',28))
+ },
+ sc({p,a=-1,n,blank,rings,s,z,note,you:y,hide,key},r,t){
+  return scArt(p,[104,4,692,373],{a,n,blank,rings,hide},t)+(s?en(r.j===1?400:450,410,s,42,{key,max:r.j===1?650:820})+zh(r.j===1?400:450,456,z,27):'')+(note?note.map((l,i)=>/[\u4e00-\u9fff]/.test(l)&&!/^[A-Za-z]/.test(l)?zh(450,408+i*44,l,30):pill(450,408+i*46,l,30)).join(''):'')+(y?you(450,434,y===1?'轮到你读':y):'')
+ },
+ nest(f,r,t,o){
+  const h=on2(r,'河南',t),c=on2(r,'再说中国',t);
+  return en(450,56,"I'm from Henan, China.",56,{w:700})+oval(450,270,300,140,c?'#fff0cf':'#f7f5f1',c?ORG:'#cfc8bd',c?7:3)+en(600,230,'China',50,{c:c?red:'#8a8078',w:800})+zh(600,284,'中国',30)
+   +oval(330,280,120,76,h?'#ffe48a':'#fff',h?ORG:'#cfc8bd',h?7:3)+en(330,264,'Henan',42,{c:h?red:'#8a8078',w:800})+zh(330,310,'河南',27)+pill(450,454,'小地方 → 大地方',32)
+ },
+ pic({s,z},r,t){return art('pine',[0,0,400,240],[200,20,500,300])+en(450,364,s,60,{c:VIO,w:800})+zh(450,424,z,36)},
+ three({you:y},r,t){return ['c1','c2','c3'].map((p,i)=>scArt(p,i<2?[14+i*438,8,430,232]:[235,246,430,232])).join('')+(y?you(780,400):'')},
+ poster({i=-1,s,z,zoom,you:y},r,t){
+  if(zoom)return poArt([30,20,300,440],i,ZOOMV[i])+wrap(s,12).map((l,k)=>en(610,170+k*66,l,58,{w:800,c:'#c8402c'})).join('')+zh(610,310,z,34)+(y?you(610,410):'');
+  return poArt([8,6,s?600:624,484],i)+(s?s.split('|').map((l,k)=>en(752,64+k*54,l,34,{w:700,max:270})).join('')+z.split('|').map((l,k)=>zh(752,78+s.split('|').length*54+k*38,l,25)).join(''):zh(765,230,'美食节',40,VIO)+zh(765,280,'海报',40,VIO))
+ },
+ make({},r,t){
+  return box(40,30,440,420,'#fffdf6','#b9d4c6',16,6)+'<g stroke-dasharray="12 10">'+oval(190,180,100,110,'#fff','#b9b2a6',4)+oval(370,250,84,60,'#fff','#b9b2a6',4)+'</g>'+zh(190,180,'画自己',28,'#8a8078')+zh(370,250,'画食物',25,'#8a8078')
+   +en(500,150,"Hi! I'm",42,{a:'start',w:700,c:VIO})+seg(640,170,860,170,'#8a8078',4)+zh(750,196,'你的名字',21,'#8a8078')+en(500,280,"I'm from",42,{a:'start',w:700,c:VIO})+seg(674,300,800,300,'#8a8078',4)+zh(737,326,'你的城市',21,'#8a8078')+en(808,284,', China.',36,{a:'start',w:700,c:VIO,max:86})
+ },
+ qa({w,n,a=-1,blank},r,t){
+  const b=w==='boy',i=b?4:0,L=b?[["What's this boy's name?",'这个男孩叫什么名字？',"boy's"],["He's Mike.",'他是 Mike。','He'],['Where is he from?','他来自哪里？','he'],["He's from Canada.",'他来自加拿大。','Canada']]:[["What's this girl's name?",'这个女孩叫什么名字？',"girl's"],["She's Mary.",'她是 Mary。','She'],['Where is she from?','她来自哪里？','she'],["She's from the USA.",'她来自美国。','USA']];
+  if(blank){L[0][0]="What's this ______ name?";L[2][0]='Where is ____ from?'}
+  return poArt([10,70,288,340],i,ZOOMV[i])+L.map(([s,z,k],q)=>(blank?q%2===0:q<n)?box(310,14+q*118,456,106,q===a?'#fff3c9':q%2?'#eef7f6':'#f4effd',q===a?ORG:'none',20,5)+en(538,54+q*118,s,36,{w:700,key:blank?'':k,max:426})+zh(538,94+q*118,z,23):'').join('')
+ },
+ pos({},r,t){return [['boy','男孩'],["boy's",'男孩的']].map(([s,z],i)=>box(150+i*320,110,280,190,'#f4effd','none',24)+(i?en(290+i*320,180,'boy',70,{w:800,c:VIO,a:'end'})+en(292+i*320,180,"'s",70,{w:800,c:red,a:'start'}):en(290,180,s,70,{w:800,c:VIO}))+zh(290+i*320,254,z,34)).join('')+en(450,390,"boy's name",54,{w:700,key:"boy's"})+zh(450,444,'男孩的名字',30)},
+ self({},r,t){
+  const S=[['I can greet new people and politely offer help.','我会和新朋友打招呼，会有礼貌地帮忙'],['I can say the name of different countries.','我会说不同国家的名字'],['I can introduce my teachers and classmates.','我会介绍老师和同学'],['I can read and spell words with "a-e".','我会读、会拼有 a-e 的单词']],C=['#a88ad8','#5cc0c4','#f8d458'],m=picks();
+  return ['还需要帮忙','大部分会了','我会了！'].map((s,i)=>{const on=on2(r,['点紫色','点蓝色','点黄色'][i],t);return art('monsters',[i*320,20,280,220],[540+i*118,4,112,88])+zh(596+i*118,106,s,20,on?ink:'#b9b2a6')}).join('')+en(24,60,'Self-assessment',42,{a:'start',c:VIO,w:800})
+   +S.map(([s,z],q)=>box(14,126+q*90,872,82,'#f7f3fd','none',16)+en(30,154+q*90,(q+1)+'. '+s,27,{a:'start',w:600,max:490})+'<text x="54" y="'+(190+q*90)+'" font-size="20" fill="#6b625a" dy=".2em">'+z+'</text>'+C.map((c,i)=>'<g class="pk" role="button" style="cursor:pointer" onclick="event.stopPropagation();pick('+q+','+i+')">'+box(546+i*118,130+q*90,100,74,m[q]===i?'#fff':'transparent',m[q]===i?c:'none',14,6)+'<g opacity="'+(m[q]===undefined||m[q]===i?1:.35)+'">'+art('monsters',[i*320,20,280,220],[552+i*118,133+q*90,88,68])+'</g></g>').join('')).join('')
+ },
+ cover({q},r,t){return scArt('r0',[60,6,780,420],{n:0})+(q?box(270,150,360,120,'#fff','#e0a828',26,6)+zh(450,210,'几个国家？',54,VIO):pill(330,60,'Zip 小松鼠',30)+pill(600,60,'Zoom 小熊',30))+zh(450,456,'Reading time　课本第 12～13 页',28)},
+ four({q,cue,talk:tk,end},r,t){
+  if(end&&on2(r,'读完',t))return zh(450,210,'看完啦！',84,VIO)+pill(450,320,'去打卡吧！',36);
+  return ['r1','r2','r3','r4'].map((p,i)=>{const d=[20+(i%2)*436,8+(i>>1)*242,424,232];if(q)return box(...d,'#efe9fa','#c9b8ea',18,4)+zh(d[0]+212,d[1]+116,'？',90,'#a48fd0');const v=!cue||on2(r,NAT[i],t);
+   return scArt(p,[d[0],d[1],424,228],{n:0})+(v?box(d[0]+90,d[1]+176,244,50,'#fff',ORG,24,4)+en(d[0]+170,d[1]+201,NAT[i],30,{w:800,c:VIO})+zh(d[0]+274,d[1]+201,NATZ[i],25):box(...d,'#fff','none',18).replace('/>',' opacity=".62"/>'))}).join('')+(q?box(320,196,260,88,'#fff',ORG,24,5)+zh(450,240,'几个国家？',42,VIO):'')
+ }
+});
+function picks(){try{return JSON.parse(localStorage.getItem('en1c-self')||'{}')}catch(e){return {}}}
+function pick(q,i){const m=picks();m[q]=i;try{localStorage.setItem('en1c-self',JSON.stringify(m))}catch(e){}board.firstElementChild.outerHTML=frame(shot,elapsed)}

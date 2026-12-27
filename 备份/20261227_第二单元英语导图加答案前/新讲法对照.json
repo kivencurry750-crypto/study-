@@ -1,0 +1,692 @@
+[
+ {
+  "id": "y001",
+  "page": 1,
+  "after": "It has a long body and short legs.",
+  "s": "它有长长的身体和短短的腿。"
+ },
+ {
+  "id": "y002",
+  "page": 1,
+  "after": "His tail is long.",
+  "s": "他的尾巴很长。"
+ },
+ {
+  "id": "y003",
+  "page": 1,
+  "after": "His legs are short.",
+  "s": "他的腿很短。"
+ },
+ {
+  "id": "y004",
+  "page": 1,
+  "after": "Yes, that's right.",
+  "s": "对，说得没错。"
+ },
+ {
+  "id": "y005",
+  "page": 1,
+  "after": "He's old and fat,",
+  "s": "他又老又胖。"
+ },
+ {
+  "id": "y006",
+  "page": 1,
+  "after": "And he's also very slow.",
+  "s": "而且他也很慢。"
+ },
+ {
+  "id": "y007",
+  "page": 1,
+  "after": "I love my rabbit.",
+  "s": "我爱我的兔子。"
+ },
+ {
+  "id": "y008",
+  "page": 1,
+  "after": "It has long ears and a short tail.",
+  "s": "它有长长的耳朵，还有一条短短的尾巴。"
+ },
+ {
+  "id": "y009",
+  "page": 1,
+  "after": "改：short 的意思",
+  "s": "身体长长的，腿却短短的。short，短的。说人个子矮，也用 short。"
+ },
+ {
+  "id": "y010",
+  "page": 2,
+  "after": "You are happy.",
+  "s": "你很快乐。"
+ },
+ {
+  "id": "y011",
+  "page": 2,
+  "after": "Jump and dance.",
+  "s": "跳一跳，跳支舞。"
+ },
+ {
+  "id": "y012",
+  "page": 2,
+  "after": "Smile and sing.",
+  "s": "笑一笑，唱首歌。"
+ },
+ {
+  "id": "y013",
+  "page": 2,
+  "after": "Love makes you happy,",
+  "s": "爱让你快乐。"
+ },
+ {
+  "id": "y014",
+  "page": 2,
+  "after": "And love is everything!",
+  "s": "爱就是一切！"
+ },
+ {
+  "id": "y015",
+  "page": 2,
+  "after": "Your dog is cute.",
+  "s": "绿衣服的男孩说，你的狗真可爱。cute，就是可爱的。"
+ },
+ {
+  "id": "y016",
+  "page": 2,
+  "after": "改 t15",
+  "s": "说一只小狗有什么，用 It has。a long body，长长的身体。short legs，短短的腿。"
+ },
+ {
+  "id": "y017",
+  "page": 2,
+  "after": "Do you like dogs?",
+  "s": "紫衣服的男孩问，你喜欢狗吗？"
+ },
+ {
+  "id": "y018",
+  "page": 2,
+  "after": "Yes, I do.",
+  "s": "绿衣服的男孩回答，是的，我喜欢。"
+ },
+ {
+  "id": "y019",
+  "page": 2,
+  "after": "Dogs are friendly.",
+  "s": "狗很友好。"
+ },
+ {
+  "id": "y020",
+  "page": 2,
+  "after": "They can help us too.",
+  "s": "它们还能帮助我们。"
+ },
+ {
+  "id": "y021",
+  "page": 2,
+  "after": "It's orange.",
+  "s": "它是橙色的。"
+ },
+ {
+  "id": "y022",
+  "page": 2,
+  "after": "It has a long tail and big ears.",
+  "s": "它有长长的尾巴，还有大大的耳朵。"
+ },
+ {
+  "id": "y023",
+  "page": 2,
+  "after": "It's the fox.",
+  "s": "是狐狸。金鱼没有大耳朵，狐狸有，所以选狐狸。"
+ },
+ {
+  "id": "y024",
+  "page": 2,
+  "after": "It's white. It has long ears and a short tail.",
+  "s": "它是白色的。它有长长的耳朵，还有一条短短的尾巴。"
+ },
+ {
+  "id": "y025",
+  "page": 2,
+  "after": "long, short, fat, thin, slow",
+  "s": "兔子的耳朵长，尾巴短。猫胖胖的，狗瘦瘦的，乌龟慢慢的。"
+ },
+ {
+  "id": "y026",
+  "page": 2,
+  "after": "I have a cat.",
+  "s": "我有一只猫。"
+ },
+ {
+  "id": "y027",
+  "page": 2,
+  "after": "But I love him, don't you know?",
+  "s": "可是我很爱他，你不知道吗？"
+ },
+ {
+  "id": "y028",
+  "page": 2,
+  "after": "改：歌谣读完",
+  "s": "猫又老、又胖、又慢，可是小主人还是很爱他。"
+ },
+ {
+  "id": "y029",
+  "page": 3,
+  "after": "He likes to run.",
+  "s": "他喜欢跑步。"
+ },
+ {
+  "id": "y030",
+  "page": 3,
+  "after": "She likes to jump.",
+  "s": "她喜欢跳。"
+ },
+ {
+  "id": "y031",
+  "page": 3,
+  "after": "We sing and dance.",
+  "s": "我们唱歌，跳舞。"
+ },
+ {
+  "id": "y032",
+  "page": 3,
+  "after": "Be happy and have fun!",
+  "s": "开开心心，玩个痛快！"
+ },
+ {
+  "id": "y033",
+  "page": 3,
+  "after": "五个词拼完以后",
+  "s": "be，是，像刚才的 Be happy，就是开开心心。he，他。me，我。she，她。we，我们。"
+ },
+ {
+  "id": "y034",
+  "page": 4,
+  "after": "No, I don't. I often make her gifts.",
+  "s": "不，我不常说。我常常给她做礼物。"
+ },
+ {
+  "id": "y035",
+  "page": 4,
+  "after": "Draw a picture.",
+  "s": "画一幅画。"
+ },
+ {
+  "id": "y036",
+  "page": 4,
+  "after": "Let's make a card.",
+  "s": "我们来做一张贺卡吧。"
+ },
+ {
+  "id": "y037",
+  "page": 4,
+  "after": "Let's sing and dance.",
+  "s": "我们来唱歌跳舞吧。"
+ },
+ {
+  "id": "y038",
+  "page": 4,
+  "after": "Dance together.",
+  "s": "一起跳舞。"
+ },
+ {
+  "id": "y039",
+  "page": 4,
+  "after": "Our mouth, face and body can all \"talk\".",
+  "s": "我们的嘴巴、脸和身体，都会“说话”。"
+ },
+ {
+  "id": "y040",
+  "page": 4,
+  "after": "We all like to smile.",
+  "s": "我们都喜欢微笑。"
+ },
+ {
+  "id": "y041",
+  "page": 4,
+  "after": "A smile can say so much!",
+  "s": "一个微笑，能表达这么多！"
+ },
+ {
+  "id": "y042",
+  "page": 4,
+  "after": "We talk.",
+  "s": "我们说话。"
+ },
+ {
+  "id": "y043",
+  "page": 4,
+  "after": "Sing a song.",
+  "s": "唱一首歌。"
+ },
+ {
+  "id": "y044",
+  "page": 4,
+  "after": "We sing songs or dance.",
+  "s": "我们唱歌，或者跳舞。"
+ },
+ {
+  "id": "y045",
+  "page": 4,
+  "after": "改：her 的意思",
+  "s": "吴斌斌给妈妈做了礼物。说给“她”，用 her。说“她的”，也用 her。"
+ },
+ {
+  "id": "y046",
+  "page": 5,
+  "after": "Bye, Mum. Love you!",
+  "s": "John 说，再见，妈妈。爱你！"
+ },
+ {
+  "id": "y047",
+  "page": 5,
+  "after": "Bye, Dad.",
+  "s": "吴斌斌说，再见，爸爸。"
+ },
+ {
+  "id": "y048",
+  "page": 5,
+  "after": "Do you often say that to your mum?",
+  "s": "吴斌斌问 John，你常常对妈妈说这句话吗？"
+ },
+ {
+  "id": "y049",
+  "page": 5,
+  "after": "Yes, I do. What about you?",
+  "s": "John 说，是的，我常说。你呢？"
+ },
+ {
+  "id": "y050",
+  "page": 5,
+  "after": "That's nice.",
+  "s": "真好。"
+ },
+ {
+  "id": "y051",
+  "page": 5,
+  "after": "How do you show your love to your parents?",
+  "s": "你怎样向爸爸妈妈表达爱？"
+ },
+ {
+  "id": "y052",
+  "page": 5,
+  "after": "Do you often do this, John?",
+  "s": "John，你常常这样做吗？"
+ },
+ {
+  "id": "y053",
+  "page": 5,
+  "after": "No, I don't.",
+  "s": "不，我不常做。"
+ },
+ {
+  "id": "y054",
+  "page": 5,
+  "after": "make a card",
+  "s": "做一张贺卡。"
+ },
+ {
+  "id": "y055",
+  "page": 5,
+  "after": "sing and dance",
+  "s": "唱歌，跳舞。"
+ },
+ {
+  "id": "y056",
+  "page": 5,
+  "after": "Let's draw a picture.",
+  "s": "我们来画一幅画吧。"
+ },
+ {
+  "id": "y057",
+  "page": 5,
+  "after": "歌谣 Make your mum smile.",
+  "s": "让妈妈笑一笑。"
+ },
+ {
+  "id": "y058",
+  "page": 5,
+  "after": "改：歌谣读完",
+  "s": "妈妈笑啦！为家人做一件小事，他们就会很开心。"
+ },
+ {
+  "id": "y059",
+  "page": 5,
+  "after": "We express ourselves in many ways.",
+  "s": "我们用很多种方式表达自己。"
+ },
+ {
+  "id": "y060",
+  "page": 5,
+  "after": "We draw pictures or make cards.",
+  "s": "我们画画，或者做贺卡。"
+ },
+ {
+  "id": "y061",
+  "page": 5,
+  "after": "Smile!",
+  "s": "笑一笑！"
+ },
+ {
+  "id": "y062",
+  "page": 5,
+  "after": "给照片标号1",
+  "s": "现在给照片标号。第一张，她伸出手，和小狗打招呼。想一想，是第几条？"
+ },
+ {
+  "id": "y063",
+  "page": 5,
+  "after": "给照片标号2",
+  "s": "第一条里有 body，身体。她用手打招呼，就是身体在“说话”，所以写一。第二张，草地上的小朋友在做什么？"
+ },
+ {
+  "id": "y064",
+  "page": 5,
+  "after": "给照片标号3",
+  "s": "他们笑得真开心。第四条有 smile，微笑，所以写四。第三张，男孩举着自己的画，写几？"
+ },
+ {
+  "id": "y065",
+  "page": 5,
+  "after": "给照片标号4",
+  "s": "第二条有 draw pictures，画画，所以写二。最后一张，大家张着嘴在唱歌。第三条有 sing songs，唱歌，所以写三。"
+ },
+ {
+  "id": "y066",
+  "page": 5,
+  "after": "选词写句子1",
+  "s": "下面请拿出笔。I love my dog，我爱我的狗。It has a，它有，后面空着，要写身体是什么样，腿是什么样。"
+ },
+ {
+  "id": "y067",
+  "page": 5,
+  "after": "选词写句子2",
+  "s": "灰色的词有六个。big，大的。fat，胖的。long，长的。short，短的。slow，慢的。thin，瘦的。看看小狗，选两个词写上。"
+ },
+ {
+  "id": "y068",
+  "page": 5,
+  "after": "选词写句子3",
+  "s": "小狗的身体长长的，选 long。腿短短的，选 short。课本第十六页也有这一句，a long body and short legs。"
+ },
+ {
+  "id": "y069",
+  "page": 5,
+  "after": "选词写句子4",
+  "s": "我爱我的狗。它有长长的身体和短短的腿。"
+ },
+ {
+  "id": "y070",
+  "page": 5,
+  "after": "写自己的话1",
+  "s": "我常常给爸爸做贺卡。你呢？"
+ },
+ {
+  "id": "y071",
+  "page": 5,
+  "after": "写自己的话2",
+  "s": "你常常为家人做什么？dance，跳舞。draw a picture，画一幅画。make a card，做一张贺卡。sing，唱歌。选一个，写一句自己的话。"
+ },
+ {
+  "id": "y072",
+  "page": 5,
+  "after": "写自己的话3",
+  "s": "比如这样写，I often draw a picture for my mum. 我常常给妈妈画一幅画。你写的和我不一样，也是对的。"
+ },
+ {
+  "id": "y073",
+  "page": 6,
+  "after": "I have a pet friend.",
+  "s": "我有一个宠物朋友。"
+ },
+ {
+  "id": "y074",
+  "page": 6,
+  "after": "Do you have a pet?",
+  "s": "吴斌斌问，你有宠物吗？"
+ },
+ {
+  "id": "y075",
+  "page": 6,
+  "after": "Yes, I have a dog.",
+  "s": "Mike 说，有，我有一只狗。"
+ },
+ {
+  "id": "y076",
+  "page": 6,
+  "after": "It's thin.",
+  "s": "它瘦瘦的。"
+ },
+ {
+  "id": "y077",
+  "page": 6,
+  "after": "It has a long body.",
+  "s": "它有长长的身体。"
+ },
+ {
+  "id": "y078",
+  "page": 6,
+  "after": "I like it.",
+  "s": "我喜欢它。"
+ },
+ {
+  "id": "y079",
+  "page": 6,
+  "after": "big, fast, fat, long, short, slow, small, tall, thin",
+  "s": "大的，快的，胖的，长的，短的，慢的，小的，高的，瘦的。"
+ },
+ {
+  "id": "y080",
+  "page": 6,
+  "after": "It's slow. It has short legs.",
+  "s": "乌龟爬得慢，选 slow，它慢慢的。腿短短的，选 short，它有短短的腿。"
+ },
+ {
+  "id": "y081",
+  "page": 6,
+  "after": "I am a good friend.",
+  "s": "我是一个好朋友。"
+ },
+ {
+  "id": "y082",
+  "page": 6,
+  "after": "Do you listen to your friend with care?",
+  "s": "你会认真听朋友说话吗？"
+ },
+ {
+  "id": "y083",
+  "page": 6,
+  "after": "Yes, I do.",
+  "s": "会的。"
+ },
+ {
+  "id": "y084",
+  "page": 6,
+  "after": "Do you often play together?",
+  "s": "你们常常一起玩吗？"
+ },
+ {
+  "id": "y085",
+  "page": 6,
+  "after": "改：六件事开头",
+  "s": "做个好朋友，可以做这六件事，我们来看一看。"
+ },
+ {
+  "id": "y086",
+  "page": 6,
+  "after": "listen with care",
+  "s": "认真听。"
+ },
+ {
+  "id": "y087",
+  "page": 6,
+  "after": "make a birthday card",
+  "s": "做一张生日贺卡。"
+ },
+ {
+  "id": "y088",
+  "page": 6,
+  "after": "play together",
+  "s": "一起玩。"
+ },
+ {
+  "id": "y089",
+  "page": 6,
+  "after": "share my toys",
+  "s": "分享我的玩具。"
+ },
+ {
+  "id": "y090",
+  "page": 6,
+  "after": "改：第一张导图",
+  "s": "第一张，说宠物。我们用 Mike 的小狗试一试。左边已经印了 I have，框里只写 a dog，连起来就是 I have a dog，我有一只狗。"
+ },
+ {
+  "id": "y091",
+  "page": 6,
+  "after": "It is thin. It has a long body. We often play together.",
+  "s": "它瘦瘦的。它有长长的身体。我们常常一起玩。"
+ },
+ {
+  "id": "y092",
+  "page": 6,
+  "after": "John is my friend. We share. We often draw pictures together.",
+  "s": "John 是我的朋友。我们会分享。我们常常一起画画。"
+ },
+ {
+  "id": "y093",
+  "page": 6,
+  "after": "I have a dog. It's thin. It has a long body. We often play together.",
+  "s": "我有一只狗。它瘦瘦的，有长长的身体。我们常常一起玩。"
+ },
+ {
+  "id": "y094",
+  "page": 7,
+  "after": "改 r02",
+  "s": "这篇短文有五小段，说的是水果可以用来做什么。我们一段一段看。"
+ },
+ {
+  "id": "y095",
+  "page": 7,
+  "after": "We like fruit.",
+  "s": "我们喜欢水果。"
+ },
+ {
+  "id": "y096",
+  "page": 7,
+  "after": "We can have fun with fruit.",
+  "s": "我们可以用水果来玩。"
+ },
+ {
+  "id": "y097",
+  "page": 7,
+  "after": "We can make animals with fruit.",
+  "s": "我们可以用水果做小动物。"
+ },
+ {
+  "id": "y098",
+  "page": 7,
+  "after": "It has a long body.",
+  "s": "说的是这条蛇，它有长长的身体。"
+ },
+ {
+  "id": "y099",
+  "page": 7,
+  "after": "It has a big mouth.",
+  "s": "说的是西瓜鲨鱼，它有大大的嘴巴。"
+ },
+ {
+  "id": "y100",
+  "page": 7,
+  "after": "It has short legs.",
+  "s": "说的是小乌龟，它有短短的腿。"
+ },
+ {
+  "id": "y101",
+  "page": 7,
+  "after": "We have friends.",
+  "s": "我们有朋友。"
+ },
+ {
+  "id": "y102",
+  "page": 7,
+  "after": "We can make fruit friends too.",
+  "s": "我们也可以做水果朋友。"
+ },
+ {
+  "id": "y103",
+  "page": 7,
+  "after": "We dance.",
+  "s": "香蕉皮说，我们跳舞。"
+ },
+ {
+  "id": "y104",
+  "page": 7,
+  "after": "We sing.",
+  "s": "橙子说，我们唱歌。"
+ },
+ {
+  "id": "y105",
+  "page": 7,
+  "after": "We talk.",
+  "s": "樱桃说，我们说话。"
+ },
+ {
+  "id": "y106",
+  "page": 7,
+  "after": "We can act as fruit.",
+  "s": "我们可以扮成水果。"
+ },
+ {
+  "id": "y107",
+  "page": 7,
+  "after": "We can be tall or short.",
+  "s": "我们可以高，也可以矮。说个子的时候，short 就是矮。"
+ },
+ {
+  "id": "y108",
+  "page": 7,
+  "after": "We can be fat or thin.",
+  "s": "我们可以胖，也可以瘦。"
+ },
+ {
+  "id": "y109",
+  "page": 7,
+  "after": "We can also \"write\" with fruit.",
+  "s": "我们还可以用水果“写字”。"
+ },
+ {
+  "id": "y110",
+  "page": 7,
+  "after": "We can express our ideas in different ways!",
+  "s": "我们可以用不同的办法表达想法！"
+ },
+ {
+  "id": "y111",
+  "page": 7,
+  "after": "It is fun!",
+  "s": "真好玩！"
+ },
+ {
+  "id": "y112",
+  "page": 7,
+  "after": "改：回想",
+  "s": "五段都读完了。回想一下，水果可以用来做什么？"
+ },
+ {
+  "id": "y113",
+  "page": 7,
+  "after": "加：完整听",
+  "s": "现在，我们完整地听一遍。"
+ },
+ {
+  "id": "y114",
+  "page": 7,
+  "after": "改：考考你的答案",
+  "s": "mouth 是嘴巴，big 是大的。中间这只西瓜鲨鱼，嘴巴张得最大，所以选它。"
+ },
+ {
+  "id": "y115",
+  "page": 2,
+  "after": "改：宠物展带英文",
+  "s": "兔子的耳朵长，long。尾巴短，short。猫胖胖的，fat。狗瘦瘦的，thin。乌龟慢慢的，slow。"
+ }
+]

@@ -1,0 +1,241 @@
+  // ================= 三个实验。照 第3课_定稿.md 的“动手实验设计”写；写法照第 1 课 模板/src/实验.js 的实验一 =================
+  const labTodo = (A, name) => ({ S: { drag: '' }, step() {}, down() {}, move() {}, up() {}, act() {}, cue: () => null, tasks: () => [false], panel: () => '', ask: () => null, draw: H => H.room() + H.txt(590, 380, name + ' 还没做', 80, '#dc2626') });
+  // 实验二专用大室温温度计：15℃ 到 30℃，一小格 1℃，标出 15、20、25、30，红线顶拉虚线对准刻度
+  const thCool = (H, x, top, h, T) => {
+    const Y = v => top + 20 + (30 - v) / 15 * (h - 28), yb = top + h + 32, ticks = [];
+    for (let v = 15; v <= 30; v++) {
+      ticks.push(`<path d="M${x + 26} ${n(Y(v))}h${v % 5 ? 14 : 26}" stroke="${H.INK}" stroke-width="${v % 5 ? 2.5 : 5}"/>` +
+        (v % 5 ? '' : H.txt(x + 82, Y(v), String(v), 28, H.INK)));
+    }
+    return `<rect x="${x - 32}" y="${top - 8}" width="144" height="${h + 26}" rx="18" fill="#fffefb" stroke="#8b5a2b" stroke-width="5"/>` +
+      `<rect x="${x + 24}" y="${top + 4}" width="30" height="${h + 6}" rx="5" fill="#fef9c3"/>` +
+      `<rect x="${x - 18}" y="${top}" width="36" height="${h + 36}" rx="18" fill="#fff" stroke="${H.INK}" stroke-width="4.5"/>` +
+      `<rect x="${x - 10}" y="${n(Y(T))}" width="20" height="${n(yb - Y(T))}" rx="3" fill="#ef4444"/>` +
+      `<circle cx="${x}" cy="${yb}" r="28" fill="#ef4444" stroke="${H.INK}" stroke-width="4.5"/><circle cx="${x - 9}" cy="${yb - 9}" r="7" fill="#fff" opacity=".6"/>` +
+      ticks.join('') + `<path d="M${x - 10} ${n(Y(T))}H${x + 56}" stroke="#dc2626" stroke-width="4.5" stroke-dasharray="7 5"/>`;
+  };
+  // 实验三实时温度线图（边烧边画，横轴“时间”，纵轴“温度”，只画水的温度线）
+  const liveChart = (H, x, y, w, h, pts) => {
+    const x0 = x + 76, y0 = y + h - 42, cw = w - 102, ch = h - 70;
+    const yV = v => y0 - (v - 70) / 42 * ch, y100 = yV(100), y80 = yV(80);
+    const d = pts.length > 1 ? 'M' + pts.map(([tm, tv]) => `${n(x0 + Math.min(1, tm / 14) * cw)} ${n(yV(tv))}`).join('L') : '';
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="20" fill="#fffefb" stroke="#8b5a2b" stroke-width="5"/>` +
+      `<path d="M${x0} ${y + 22}V${y0}H${x0 + cw + 14}" fill="none" stroke="${H.INK}" stroke-width="5" stroke-linecap="round"/>` +
+      `<path d="M${x0} ${n(y100)}H${x0 + cw}" stroke="#fca5a5" stroke-width="4" stroke-dasharray="10 8"/>` +
+      H.txt(x0 - 38, y100, '100℃', 22, '#dc2626') + H.txt(x0 - 34, y80, '80℃', 22, H.INK) +
+      H.txt(x0 + cw - 16, y0 + 24, '时间', 24, '#6f5f50') + H.txt(x0 - 32, y + 24, '温度', 24, '#6f5f50') +
+      (d ? `<path d="${d}" fill="none" stroke="#dc2626" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>` : '');
+  };
+  const LABS = {
+    dry: { name: '晾一晾', sub: '怎么让湿手帕干得最快？', vb: [0, 0, 1200, 800], tasks: ['比一比：晒一晒', '比一比：摊一摊', '比一比：吹一吹', '看看记录'], hello: 'd_hello',
+      cover: H => H.yard() + H.hanky(420, 435, .95, .8, 1) + H.hanky(860, 435, .95, .2, 1),
+      make(A) {
+        const S = { r: 0, ready: false, run: false, p: 0, rec: [null, null, null], drag: '', pos: [540, 470], off: [0, 0], p0: { x: 0, y: 0 }, mv: false };
+        const recRow = [['晒一晒', '晒太阳的先干'], ['摊一摊', '摊开的先干'], ['吹一吹', '吹风的先干']];
+        const startRun = () => { if (S.r >= 3 || S.run) return; if (!S.ready) { sfx('no'); return A.say('d_same'); } S.run = true; S.p = 0; sfx('ok'); };
+        return { S,
+          step(dt) {
+            if (!S.run || S.r >= 3) return;
+            S.p = clamp(S.p + dt / 3.4);
+            if (S.p >= 1) {
+              S.run = false; S.rec[S.r] = recRow[S.r];
+              if (S.r === 0) { S.r = 1; S.ready = false; S.p = 0; A.say('d_r1', 'd_two'); }
+              else if (S.r === 1) { S.r = 2; S.ready = false; S.p = 0; A.say('d_r2', 'd_three'); }
+              else { S.r = 3; S.ready = false; A.say('d_r3', 'd_end'); A.star(); }
+            }
+          },
+          down(p) {
+            if (S.r >= 3 || S.run) return;
+            // 点画布下方的“开始观察”按钮
+            if (near(p, 600, 690, 145, 44)) return startRun();
+            if (S.r === 0 && !S.ready && near(p, S.pos[0], S.pos[1], 130, 90)) {
+              S.off = [S.pos[0] - p.x, S.pos[1] - p.y]; S.p0 = p; S.mv = false; return S.drag = 'hk';
+            }
+            if (S.r === 1 && !S.ready && near(p, 840, 475, 130, 95)) {
+              S.ready = true; sfx('tap'); return A.say('d_go2');
+            }
+            if (S.r === 2 && !S.ready && near(p, 1020, 455, 125, 115)) {
+              S.ready = true; sfx('tap'); return A.say('d_go3');
+            }
+          },
+          move(p) { if (!S.mv && Math.hypot(p.x - S.p0.x, p.y - S.p0.y) < 10) return; S.mv = true; S.pos = [clamp(p.x + S.off[0], 90, 1110), clamp(p.y + S.off[1], 140, 620)]; },
+          up() {
+            if (S.drag !== 'hk') return;
+            S.drag = '';
+            const ok = !S.mv || near({ x: S.pos[0], y: S.pos[1] }, 875, 470, 185, 135);
+            if (!ok) { S.pos = [540, 470]; return A.say('d_miss'); }
+            S.pos = [875, 470]; S.ready = true; sfx('tap'); A.say('d_go1');
+          },
+          act(a) { if (a === 'go') startRun(); },
+          cue: () => {
+            if (S.drag || S.run || S.r >= 3) return null;
+            if (S.ready) return [600, 616, '点我开始观察', true, 600, 690];
+            if (S.r === 0) return [540, 358, '拖到太阳底下', true, 540, 470];
+            if (S.r === 1) return [840, 362, '点我摊开', true, 840, 475];
+            return [1020, 326, '点我扇风', true, 1020, 455];
+          },
+          tasks: () => [S.r >= 1, S.r >= 2, S.r >= 3, S.r >= 3],
+          panel: () => {
+            const btn = S.r < 3 && !S.run ? `<div><button type="button" data-a="go">开始观察</button></div>` : '';
+            const rows = ['晒一晒', '摊一摊', '吹一吹'].map((nm, i) => `<tr><td>${nm}</td><td>${S.rec[i] ? S.rec[i][1] : '—'}</td></tr>`).join('');
+            return btn + `<table><tr><th>比什么</th><th>哪块先干</th></tr>${rows}</table>`;
+          },
+          ask: () => S.r >= 3 ? LABQ.dry : null,
+          draw(H) {
+            const wetL = S.run ? (S.r === 0 ? H.mix(1, .72, S.p) : S.r === 1 ? H.mix(1, .86, S.p) : H.mix(1, .78, S.p)) : 1;
+            const wetR = S.run ? H.mix(1, .06, S.p) : (S.r >= 3 ? .06 : 1);
+            const goBtn = S.r < 3 && !S.run ? H.tag(600, 690, '开始观察', '#fff', S.ready ? '#16a34a' : '#94a3b8', 32) : '';
+            const clk = S.run ? H.wallClock(600, 175, 10, S.p * 45, .95) : '';
+            if (S.r === 0) {
+              const rx = S.ready ? 875 : S.pos[0], ry = S.ready ? 470 : S.pos[1];
+              const box = !S.ready ? `<rect x="735" y="385" width="280" height="170" rx="22" fill="#fef08a44" stroke="#f59e0b" stroke-width="6" stroke-dasharray="14 10"/>` : '';
+              return `<g transform="translate(-40,40)">${H.yard()}</g>` + box + clk +
+                H.hanky(310, 470, .92, wetL, 1) + H.hanky(rx, ry, .92, wetR, 1) +
+                H.tag(310, 585, '阴凉', '#0369a1', '#f0f9ff', 32) + H.tag(875, 585, '太阳底下', '#c2410c', '#fff7ed', 32) + goBtn;
+            }
+            if (S.r === 1) {
+              return `<g transform="translate(-40,40)">${H.room(365)}</g>` + clk +
+                H.hanky(340, 475, .96, wetL, 0) + H.hanky(840, 475, .96, wetR, S.ready ? 1 : 0) +
+                H.tag(340, 585, '揉成团', '#c2410c', '#fff7ed', 32) + H.tag(840, 585, S.ready ? '摊开' : '揉成团', '#0369a1', '#f0f9ff', 32) + goBtn;
+            }
+            const wind = S.ready || S.r >= 3 ? [0, 1, 2].map(i => { const q = ((H.t / 1300) + i * .33) % 1; return H.op(Math.sin(q * Math.PI) * .8, `<path d="M${n(955 - q * 210)} ${425 + i * 32}Q${n(910 - q * 210)} ${413 + i * 32} ${n(865 - q * 210)} ${425 + i * 32}" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>`); }).join('') : '';
+            return `<g transform="translate(-40,40)">${H.winRoom()}</g>` + clk +
+              H.hanky(350, 475, .94, wetL, 1) + H.hanky(810, 475, .94, wetR, 1) +
+              H.fanHand(1020, 455, .92, S.ready || S.r >= 3 ? 1 : 0) + wind +
+              H.tag(350, 585, '没风', '#0369a1', '#f0f9ff', 32) + H.tag(810, 585, S.ready || S.r >= 3 ? '吹风' : '没风', '#c2410c', '#fff7ed', 32) + goBtn;
+          }
+        };
+      } },
+    cool: { name: '凉一凉', sub: '水蒸发的时候，温度会怎么变？', vb: [0, 0, 1200, 800], tasks: ['包上湿棉球', '点扇子，一起吹风', '看红线怎么变'], hello: 'c_hello',
+      cover: H => H.room(560) + thCool(H, 420, 160, 320, 26) + thCool(H, 800, 160, 320, 22),
+      make(A) {
+        const HOME = [1045, 595], BULB = [740, 560];
+        const S = { wrapped: false, fan: false, t: 0, T: 26, wet: 1, end: false, told: {}, drag: '', pos: [...HOME], off: [0, 0], p0: { x: 0, y: 0 }, mv: false };
+        const once = (k, ...s) => { if (!S.told[k]) { S.told[k] = 1; A.say(s[0], ...s.slice(1)); } };
+        return { S,
+          step(dt) {
+            if (!S.fan || S.end) return;
+            S.t += dt;
+            if (S.t < 4.2) {
+              S.T = H_mix(26, 22, S.t / 4.2); S.wet = H_mix(1, .35, S.t / 4.2);
+              if (S.T <= 22.4) once('down', 'c_down', 'c_left');
+            } else if (S.t < 6.4) {
+              S.T = 22; S.wet = H_mix(.35, .05, (S.t - 4.2) / 2.2);
+            } else if (S.t < 10.4) {
+              once('up', 'c_up'); S.wet = 0; S.T = H_mix(22, 26, (S.t - 6.4) / 4);
+            } else {
+              S.T = 26; S.wet = 0; S.fan = false; S.end = true; A.say('c_end'); A.star();
+            }
+          },
+          down(p) {
+            if (S.end) return;
+            if (!S.wrapped && near(p, S.pos[0], S.pos[1], 105, 105)) {
+              S.off = [S.pos[0] - p.x, S.pos[1] - p.y]; S.p0 = p; S.mv = false; return S.drag = 'cot';
+            }
+            if (near(p, 540, 640, 125, 105)) {
+              if (!S.wrapped) { sfx('no'); return A.say('c_dry'); }
+              if (!S.fan) { S.fan = true; sfx('ok'); return A.say('c_look'); }
+            }
+          },
+          move(p) { if (!S.mv && Math.hypot(p.x - S.p0.x, p.y - S.p0.y) < 10) return; S.mv = true; S.pos = [clamp(p.x + S.off[0], 80, 1120), clamp(p.y + S.off[1], 80, 720)]; },
+          up() {
+            if (S.drag !== 'cot') return;
+            S.drag = '';
+            const ok = !S.mv || Math.hypot(S.pos[0] - BULB[0], S.pos[1] - BULB[1]) < 150;
+            if (!ok) { S.pos = [...HOME]; return A.say('c_miss'); }
+            S.wrapped = true; S.pos = [...BULB]; sfx('tap'); A.say('c_on');
+          },
+          act() {},
+          cue: () => S.drag || S.end || S.fan ? null : !S.wrapped ? [HOME[0], HOME[1] - 120, '包到右边红球上', true, HOME[0], HOME[1]] : [540, 520, '点我一起吹风', true, 540, 640],
+          tasks: () => [S.wrapped, S.wrapped && (S.fan || S.end), S.end],
+          panel: () => '',
+          ask: () => S.end ? LABQ.cool : null,
+          draw(H) {
+            const cotton = (x, y, w) => H.at(x, y, `<path d="M-38 -12C-44 -34 -18 -46 0 -36C18 -46 44 -34 38 -12C48 10 30 34 6 30C-18 36 -48 14 -38 -12Z" fill="#f8fafc" stroke="${H.INK}" stroke-width="5"/>` +
+              H.op(w, `<path d="M-38 -12C-44 -34 -18 -46 0 -36C18 -46 44 -34 38 -12C48 10 30 34 6 30C-18 36 -48 14 -38 -12Z" fill="#7dd3fc" opacity=".62"/>`));
+            const wind = S.fan ? [-1, 1].map(dir => [0, 1].map(i => {
+              const q = ((H.t / 1200) + i * .5) % 1;
+              return H.op(Math.sin(q * Math.PI) * .8, `<path d="M${n(540 + dir * (60 + q * 165))} ${565 - i * 38}Q${n(540 + dir * (95 + q * 165))} ${553 - i * 38} ${n(540 + dir * (130 + q * 165))} ${565 - i * 38}" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round"/>`);
+            }).join('')).join('') : '';
+            const evap = S.fan && S.wet > .08 ? [0, 1, 2].map(i => {
+              const q = ((H.t / 1600) + i * .33) % 1;
+              return H.op(Math.min(1, q * 5) * (1 - q * .8), H.heat(740 + (i - 1) * 32, 545 - q * 115, .45, false) + H.mol(760 + (i - 1) * 36, 535 - q * 125, .62));
+            }).join('') : '';
+            const tray = !S.wrapped ? `<rect x="955" y="510" width="180" height="175" rx="22" fill="#fffefb" stroke="#d6b98a" stroke-width="5" stroke-dasharray="14 10"/>` + H.txt(1045, 660, '湿棉球', 28, '#0369a1') : '';
+            return `<g transform="translate(-40,130)">${H.room()}</g>` + tray +
+              thCool(H, 320, 128, 400, 26) + H.tag(360, 74, '干：26℃', '#0369a1', '#f0f9ff', 36) +
+              thCool(H, 740, 128, 400, S.T) + H.tag(780, 74, `湿：${Math.round(S.T)}℃`, S.T < 24.5 ? '#0284c7' : '#0369a1', '#f0f9ff', 36) +
+              (S.wrapped ? cotton(BULB[0], BULB[1], S.wet) : cotton(S.pos[0], S.pos[1], 1)) +
+              evap + H.fan(540, 650, 1.05, S.fan ? 1 : 0) + wind +
+              (S.T <= 22.5 ? H.tag(975, 360, '变凉了！', '#0284c7', '#f0f9ff', 38) : '');
+          }
+        };
+      } },
+    boil: { name: '烧开水', sub: '水烧开了，继续加热会更烫吗？', vb: [0, 0, 1200, 800], tasks: ['放好温度计', '点炉子，开火', '看水沸腾', '看温度线走平', '点炉子，关火'], hello: 'f_hello',
+      cover: H => H.room(560) + H.burner(580, 560) + H.glass(580, 490, 230, 240, .6, '#7dd3fc', H.boilBubbles(580, 480, 170, 120, 1)),
+      make(A) {
+        const CX = 380, CY = 620, HOME = [945, 535];
+        const S = { in: false, fire: false, offDone: false, end: false, T: 80, lv: .66, time: 0, boilT: 0, flatOk: false, offT: 0, bPow: 0, pts: [[0, 80]], told: {}, drag: '', pos: [...HOME], off: [0, 0], p0: { x: 0, y: 0 }, mv: false };
+        const once = (k, ...s) => { if (!S.told[k]) { S.told[k] = 1; A.say(s[0], ...s.slice(1)); } };
+        return { S,
+          step(dt) {
+            if (!S.in) return;
+            if (S.fire) {
+              S.time += dt;
+              if (S.T < 100) { S.T = Math.min(100, S.T + dt * 5.2); S.bPow = S.T > 95 ? .4 : .08; }
+              else { S.boilT += dt; S.bPow = 1.15; S.lv = Math.max(.38, S.lv - dt * .022); once('boil', 'f_boil'); if (S.boilT >= 3.4) { S.flatOk = true; once('flat', 'f_flat'); } }
+              if (S.time - S.pts[S.pts.length - 1][0] >= .25) S.pts.push([S.time, S.T]);
+            } else if (S.offDone && !S.end) {
+              S.offT += dt; S.bPow = Math.max(0, S.bPow - dt * .55); S.T = Math.max(88, S.T - dt * 3.8);
+              if (S.offT >= 2.6) { S.end = true; A.say('f_end'); A.star(); }
+            }
+          },
+          down(p) {
+            if (S.end) return;
+            if (!S.in && near(p, S.pos[0], S.pos[1], 115, 210)) {
+              S.off = [S.pos[0] - p.x, S.pos[1] - p.y]; S.p0 = p; S.mv = false; return S.drag = 'th';
+            }
+            if (Math.abs(p.x - CX) <= 190 && p.y >= CY) {
+              if (!S.in) { sfx('no'); return A.say('f_first'); }
+              if (!S.fire && !S.offDone) { S.fire = true; sfx('ok'); return A.say('f_fast'); }
+              if (S.fire) {
+                if (!S.flatOk) { sfx('no'); return A.say('f_wait'); }
+                S.fire = false; S.offDone = true; sfx('ok'); return A.say('f_off');
+              }
+            }
+          },
+          move(p) { if (!S.mv && Math.hypot(p.x - S.p0.x, p.y - S.p0.y) < 10) return; S.mv = true; S.pos = [clamp(p.x + S.off[0], 80, 1120), clamp(p.y + S.off[1], 120, 700)]; },
+          up() {
+            if (S.drag !== 'th') return;
+            S.drag = '';
+            const ok = !S.mv || near({ x: S.pos[0], y: S.pos[1] }, CX, 500, 210, 190);
+            if (!ok) { S.pos = [...HOME]; return A.say('f_miss'); }
+            S.in = true; S.pos = [CX + 56, 568]; sfx('tap'); A.say('f_fire');
+          },
+          act() {},
+          cue: () => {
+            if (S.drag || S.end || S.offDone) return null;
+            if (!S.in) return [HOME[0] - 165, HOME[1] - 40, '拖进烧杯里', 'r', HOME[0], HOME[1]];
+            if (!S.fire) return [CX, CY + 24, '点我开火', true, CX, 710];
+            if (S.flatOk) return [CX, CY + 24, '点我关火', true, CX, 710];
+            return null;
+          },
+          tasks: () => [S.in, S.in && (S.fire || S.offDone), S.boilT > .3 || S.offDone, S.flatOk, S.offDone],
+          panel: () => '',
+          ask: () => S.end ? LABQ.boil : null,
+          draw(H) {
+            const stove = `<path d="M${CX - 155} ${CY + 8}H${CX + 155}M${CX - 130} ${CY + 8}L${CX - 148} ${CY + 106}M${CX + 130} ${CY + 8}L${CX + 148} ${CY + 106}" stroke="${H.INK}" stroke-width="10" stroke-linecap="round"/><rect x="${CX - 76}" y="${CY + 86}" width="152" height="22" rx="9" fill="#94a3b8" stroke="${H.INK}" stroke-width="5"/>` +
+              (S.fire ? [-48, 0, 48].map((d, j) => H.heat(CX + d, CY + 56, j === 1 ? 1.7 : 1.35, false)).join('') : '');
+            const tray = !S.in ? `<rect x="845" y="210" width="215" height="390" rx="22" fill="#fffefb" stroke="#d6b98a" stroke-width="5" stroke-dasharray="14 10"/>` : '';
+            const tx = S.in ? CX + 62 : S.pos[0], ty = S.in ? 588 : S.pos[1];
+            return `<g transform="translate(-40,130)">${H.room()}</g>` +
+              liveChart(H, 120, 16, 540, 230, S.pts) + tray + stove +
+              H.glass(CX, CY, 280, 290, S.lv, '#7dd3fc', H.boilBubbles(CX, CY - 10, 210, Math.max(20, 250 * S.lv - 20), S.bPow)) +
+              H.th100(tx, ty, S.T, 300, { lit: S.T >= 99.5 ? 100 : -1 }) +
+              H.tag(790, 96, `${Math.round(S.T)}℃`, S.T >= 99.5 ? '#dc2626' : '#0369a1', '#fffaf0', 44) +
+              (S.fire ? H.tag(790, 174, '快进', '#c2410c', '#fff7ed', 32) : '');
+          }
+        };
+      } }
+  };
+  const H_mix = (a, b, k) => a + (b - a) * clamp(k);

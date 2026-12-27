@@ -1,0 +1,6 @@
+// 走完家长预览，收集每个出现过的单词图，检查有没有露出整页
+window.__im=(async()=>{window.__pics={};window.__sh=[];const zz=n=>new Promise(r=>setTimeout(r,n)),w=()=>[...document.querySelectorAll('.walk.ckin')].pop();
+const col=x=>x.querySelectorAll('.wpap .pgc.ph').forEach(e=>{const i=e.querySelector('img'),a=e.getBoundingClientRect(),b=i.getBoundingClientRect(),st=i.style;const ew=a.width*parseFloat(st.width)/100;const ok=Math.abs(b.width-ew)<2&&b.bottom>=a.bottom-1&&b.top<=a.top+1&&b.left<=a.left+1&&b.right>=a.right-1&&a.height>30&&Math.abs(b.height/b.width-1.4125)<.03;const k=x.querySelector('.ckt').innerText+'|'+e.parentElement.className+'|'+e.style.aspectRatio;__pics[k]=(__pics[k]??true)&&ok});
+for(const d of [1,2,4,7,15])for(const lap of [0,1]){location.hash='#en1-map';await zz(500);document.querySelector('#meye').click();await zz(150);document.querySelector(`.eyg [data-d="${d}"]`).click();const t=Date.now();while(Date.now()-t<60000){await zz(200);const x=w();if(!x)break;col(x);const h=x.querySelector('.we');if(h&&/UK/.test(h.innerText)&&__sh.length<60)__sh.push(x.querySelector('.ckt').innerText+':'+h.innerText);const rn=x.querySelector('.wbtn #rn');if(rn){rn.click();await zz(300);continue}x.querySelector('.eys').click()}
+[...document.querySelectorAll('.walk')].pop()?.querySelector('.wx')?.click();await zz(200)}
+window.__imd=1})();

@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>小学物理启蒙 · 第1课 水分子的变身</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --soft: #eef3fa;
+  --line: #dde5f0;
+  --ink: #1b2436;
+  --mute: #5c6b82;
+  --pri: #2563eb;
+  --pri-d: #1d4ed8;
+  --pri-s: #e8f0fe;
+  --ice: #0ea5e9;
+  --ice-s: #e0f2fe;
+  --warm: #f97316;
+  --warm-s: #ffedd5;
+  --ok: #10b981;
+  --ok-s: #d1fae5;
+  --bad: #ef4444;
+  --bad-s: #fee2e2;
+  --sun: #f59e0b;
+  --ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--ui); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+/* 顶栏 */
+.top {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 20px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line); min-height: 60px;
+}
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.brand-badge {
+  background: linear-gradient(135deg, #2563eb, #0ea5e9); color: #fff;
+  font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 99px;
+}
+.brand h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: .01em; }
+.tabs { display: flex; gap: 6px; background: var(--soft); padding: 4px; border-radius: 99px; }
+.tab {
+  border: 0; background: none; padding: 7px 16px; border-radius: 99px;
+  font-weight: 700; font-size: 14px; color: var(--mute); transition: all .15s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.tab.on { background: var(--card); color: var(--pri); box-shadow: 0 2px 8px rgba(37,99,235,.12); }
+.tab .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.tab.done .dot { background: var(--ok); }
+.nav-btn {
+  border: 1.5px solid var(--line); background: var(--card); border-radius: 99px;
+  padding: 6px 14px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;
+}
+.nav-btn:hover { border-color: var(--pri); color: var(--pri); }
+.nav-btn.on { background: var(--pri-s); border-color: var(--pri); color: var(--pri); }
+
+/* 主舞台：单屏居中 */
+main {
+  max-width: 1120px; margin: 0 auto; padding: 16px 20px 24px;
+  min-height: calc(100dvh - 60px); display: flex; flex-direction: column;
+}
+.panel { display: none; flex: 1; flex-direction: column; gap: 14px; }
+.panel.on { display: flex; }
+
+/* 通用按钮 */
+.btn {
+  border: 2px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 16px; padding: 10px 20px; font-weight: 700; font-size: 15px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform .1s, border-color .15s, background .15s;
+}
+.btn:hover { border-color: var(--pri); color: var(--pri); }
+.btn:active { transform: translateY(1px); }
+.btn.pri { background: var(--pri); border-color: var(--pri); color: #fff; box-shadow: 0 4px 0 var(--pri-d); }
+.btn.pri:hover { background: var(--pri-d); color: #fff; }
+.btn.pri:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--pri-d); }
+.btn.ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ===== 1. 明亮绘本风 16:9 实时动画讲课舞台 ===== */
+.video-wrap {
+  background: linear-gradient(160deg, #f3f8ff 0%, #e4efff 100%);
+  border: 1.5px solid #d4e4fb; border-radius: 26px;
+  padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 10px 30px rgba(37,99,235,.08); flex: 1; color: #1d1b19;
+}
+.prog-row { display: flex; align-items: center; gap: 10px; }
+.chap-pill {
+  background: #ffffff; color: #1d6fe0; border: 1.5px solid #cfe0fb;
+  font-weight: 800; font-size: 13px; padding: 4px 14px; border-radius: 99px; white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(29,111,224,.08);
+}
+.prog-bar { flex: 1; height: 8px; background: rgba(255,255,255,.78); border-radius: 99px; overflow: hidden; border: 1px solid #d4e4fb; }
+.prog-bar i { display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #1d6fe0); border-radius: 99px; transition: width .35s cubic-bezier(.22,1,.36,1); }
+.prog-num { font-size: 13px; font-weight: 700; color: #5c6b82; white-space: nowrap; }
+
+.cinema-box {
+  position: relative; border-radius: 22px; overflow: hidden; container-type: size;
+  width: 100%; aspect-ratio: 16 / 9; max-height: 540px; margin: 0 auto;
+  background: linear-gradient(160deg, #eef6ff, #dbeafe);
+  box-shadow: 0 8px 28px rgba(29,111,224,.12), inset 0 0 0 2px rgba(255,255,255,.85);
+}
+.cinema-box:fullscreen, .cinema-box:-webkit-full-screen {
+  width: 100vw; height: 100vh; max-height: none; border-radius: 0;
+  display: grid; place-items: center; background: linear-gradient(160deg, #f3f8ff, #dce9ff);
+}
+.cinema-box canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
+
+/* 左下角汤圆小老师 + 全宽字幕条 */
+.vty {
+  position: absolute; left: 1%; bottom: 14.5%; width: 14.5%; max-width: 150px;
+  pointer-events: none; z-index: 4; filter: drop-shadow(0 6px 14px rgba(20,40,80,.18));
+}
+.vty svg { width: 100%; height: auto; display: block; }
+.vty.talking { animation: tyBob .48s ease-in-out infinite alternate; }
+@keyframes tyBob {
+  from { transform: translateY(0) rotate(-1.5deg); }
+  to { transform: translateY(-5px) rotate(1.5deg); }
+}
+
+.vsub {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 15%; z-index: 5;
+  display: grid; place-items: center; padding: 0 4cqw;
+  background: rgba(29, 27, 25, .84); color: #ffffff;
+  font: 600 clamp(14px, 2.25cqw, 25px)/1.35 "LXGW WenKai Screen","Kaiti SC","STKaiti","KaiTi",var(--ui);
+  text-align: center; pointer-events: none;
+}
+.cinema-box.nocc .vsub { visibility: hidden; }
+
+/* 视频全屏悬浮控制条 */
+.vfs-bar {
+  display: none; position: absolute; top: 14px; left: 16px; right: 16px; z-index: 8;
+  align-items: center; justify-content: space-between; gap: 8px;
+}
+.cinema-box:fullscreen .vfs-bar, .cinema-box:-webkit-full-screen .vfs-bar { display: flex; }
+.vfs-bar button {
+  border: 0; border-radius: 99px; padding: 8px 16px; font-weight: 700; font-size: 14px;
+  background: rgba(15,23,42,.72); color: #fff; backdrop-filter: blur(6px);
+}
+.vfs-bar button:hover { background: rgba(29,111,224,.92); }
+
+/* 课中互动弹窗 */
+.pop-q {
+  position: absolute; inset: 0; background: rgba(21,36,58,.46); backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10;
+}
+.pop-q[hidden] { display: none; }
+.pop-card {
+  background: #ffffff; color: #1d1b19; border-radius: 26px; padding: 24px 28px; max-width: 560px; width: 100%;
+  box-shadow: 0 20px 48px rgba(20,40,80,.22); border: 2px solid #e4efff;
+  animation: popIn .22s cubic-bezier(.22,1,.36,1);
+}
+@keyframes popIn { from { transform: scale(.93) translateY(8px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+.pop-badge { display: inline-block; background: #fff3c9; color: #b45309; font-weight: 800; font-size: 13px; padding: 4px 12px; border-radius: 99px; margin-bottom: 10px; }
+.pop-card h3 { margin: 0 0 14px; font-size: 20px; line-height: 1.45; }
+.pop-opts { display: grid; gap: 10px; }
+.pop-opt {
+  text-align: left; border: 2px solid var(--line); background: var(--card); border-radius: 16px;
+  padding: 12px 16px; font-size: 16px; font-weight: 600; transition: all .15s;
+}
+.pop-opt:hover:not(:disabled) { border-color: var(--pri); background: var(--pri-s); }
+.pop-opt.ok { border-color: var(--ok); background: var(--ok-s); color: #065f46; }
+.pop-opt.bad { border-color: var(--bad); background: var(--bad-s); color: #991b1b; }
+.pop-fb { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--soft); font-size: 15px; line-height: 1.55; }
+
+.ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ctrl-g { display: flex; gap: 8px; flex-wrap: wrap; }
+.video-wrap .btn { background: #ffffff; border: 2px solid #d4e4fb; color: #1d1b19; }
+.video-wrap .btn:hover:not(:disabled) { border-color: #1d6fe0; color: #1d6fe0; background: #f8fbff; }
+.video-wrap .btn.pri { background: #1d6fe0; border-color: #1d6fe0; color: #fff; box-shadow: 0 4px 0 #1554b0; }
+.video-wrap .btn.pri:hover { background: #1760c7; color: #fff; }
+
+/* ===== 2. 互动实验室 ===== */
+.lab-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1;
+}
+.lab-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+  padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 6px 24px rgba(27,36,54,.05);
+}
+.lab-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lab-hd h2 { margin: 0; font-size: 19px; font-weight: 800; }
+.state-tag {
+  padding: 5px 14px; border-radius: 99px; font-weight: 800; font-size: 14px;
+}
+.state-tag.solid { background: var(--ice-s); color: #0369a1; }
+.state-tag.liquid { background: var(--pri-s); color: #1d4ed8; }
+.state-tag.gas { background: var(--warm-s); color: #c2410c; }
+.canvas-box {
+  flex: 1; min-height: 290px; border-radius: 18px; border: 1.5px solid var(--line);
+  background: linear-gradient(180deg, #f8fbff 0%, #edf4ff 100%);
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+}
+.canvas-box canvas { width: 100%; height: 100%; display: block; }
+.lab-ctrl {
+  background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+  padding: 16px 22px; display: flex; flex-direction: column; gap: 12px;
+}
+.slider-row { display: flex; align-items: center; gap: 16px; }
+.temp-val {
+  min-width: 96px; text-align: center; font-size: 28px; font-weight: 900;
+  font-variant-numeric: tabular-nums; padding: 6px 12px; border-radius: 14px;
+  background: var(--soft); color: var(--pri);
+}
+input[type=range] {
+  flex: 1; height: 12px; -webkit-appearance: none; appearance: none;
+  border-radius: 99px; outline: none; cursor: pointer;
+  background: linear-gradient(90deg, #38bdf8 0%, #3b82f6 25%, #60a5fa 78%, #f97316 100%);
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; border: 4px solid var(--pri); box-shadow: 0 3px 10px rgba(0,0,0,.2);
+}
+.preset-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; }
+.preset {
+  border: 1.5px solid var(--line); background: var(--soft); border-radius: 99px;
+  padding: 6px 14px; font-size: 14px; font-weight: 700; color: var(--ink);
+}
+.preset:hover { border-color: var(--pri); color: var(--pri); background: var(--pri-s); }
+.lab-note {
+  background: var(--soft); border-radius: 14px; padding: 10px 14px;
+  font-size: 15px; font-weight: 600; color: var(--ink);
+}
+
+/* ===== 3. 生活小测 ===== */
+.quiz-box {
+  background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+  padding: 24px 28px; max-width: 780px; width: 100%; margin: 0 auto;
+  box-shadow: 0 6px 24px rgba(27,36,54,.05); display: flex; flex-direction: column; gap: 16px;
+}
+.q-meta { display: flex; justify-content: space-between; align-items: center; }
+.q-title { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.45; }
+.q-opts { display: grid; gap: 12px; }
+.q-opt {
+  text-align: left; border: 2px solid var(--line); background: var(--card); border-radius: 16px;
+  padding: 14px 18px; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 12px;
+  transition: all .15s;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--pri); background: var(--pri-s); }
+.q-opt .k {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--soft); color: var(--pri);
+  display: grid; place-items: center; font-weight: 800; flex: none;
+}
+.q-opt.ok { border-color: var(--ok); background: var(--ok-s); color: #065f46; }
+.q-opt.ok .k { background: var(--ok); color: #fff; }
+.q-opt.bad { border-color: var(--bad); background: var(--bad-s); color: #991b1b; }
+.q-opt.bad .k { background: var(--bad); color: #fff; }
+.q-ex { padding: 14px 16px; border-radius: 14px; background: #f8fafc; border-left: 4px solid var(--pri); font-size: 15px; line-height: 1.6; }
+
+/* ===== 4. 知识总结卡 ===== */
+.sum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sum-card {
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 22px;
+  padding: 20px; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 0 4px 16px rgba(27,36,54,.04);
+}
+.sum-card h3 { margin: 0; font-size: 20px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+.sum-card p { margin: 0; font-size: 15px; color: var(--mute); line-height: 1.6; }
+.sum-card .hl { background: var(--soft); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 700; color: var(--ink); }
+
+.phase-map {
+  background: linear-gradient(135deg, #f0f7ff, #eef6ff); border: 1.5px solid #bfdbfe;
+  border-radius: 20px; padding: 16px 22px; display: flex; flex-direction: column; gap: 10px;
+}
+.phase-map h3 { margin: 0; color: #1d4ed8; font-size: 18px; }
+.phase-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.phase-pill {
+  border-radius: 14px; padding: 12px 14px; font-size: 14px; line-height: 1.55;
+}
+.phase-pill.heat { background: #fff7ed; border: 1.5px solid #fdba74; color: #7c2d12; }
+.phase-pill.cool { background: #f0f9ff; border: 1.5px solid #7dd3fc; color: #0c4a6e; }
+
+.trap-box {
+  background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1.5px solid #fdba74;
+  border-radius: 20px; padding: 18px 22px; display: flex; flex-direction: column; gap: 6px;
+}
+.trap-box h3 { margin: 0; color: #c2410c; font-size: 18px; }
+.trap-box p { margin: 0; font-size: 15px; color: #7c2d12; line-height: 1.6; }
+
+@media (max-width: 820px) {
+  .lab-grid, .sum-grid, .phase-row { grid-template-columns: 1fr; }
+  .brand h1 { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="brand-badge">小学物理 · 一单元</span>
+    <h1>第1课 水分子的变身</h1>
+  </div>
+  <nav class="tabs" aria-label="学习步骤">
+    <button type="button" class="tab on" data-tab="vid"><span class="dot"></span>1. 动画讲课</button>
+    <button type="button" class="tab" data-tab="lab"><span class="dot"></span>2. 互动实验室</button>
+    <button type="button" class="tab" data-tab="quiz"><span class="dot"></span>3. 生活小测</button>
+    <button type="button" class="tab" data-tab="sum"><span class="dot"></span>4. 知识卡</button>
+  </nav>
+  <button type="button" class="nav-btn on" id="voiceBtn" title="开关语音讲解">🔊 语音开</button>
+  <button type="button" class="nav-btn" id="fsBtn" title="切换全屏">⛶ 全屏</button>
+</header>
+
+<main>
+  <!-- 1. 动画讲课 -->
+  <section class="panel on" id="p-vid">
+    <div class="video-wrap">
+      <div class="prog-row">
+        <span class="chap-pill" id="vChap">开场悬念</span>
+        <div class="prog-bar"><i id="vBar" style="width:12%"></i></div>
+        <span class="prog-num" id="vNum">1 / 8</span>
+      </div>
+
+      <div class="cinema-box" id="cinemaBox">
+        <canvas id="vidCanvas" width="1280" height="720"></canvas>
+        <div class="vfs-bar">
+          <div style="display:flex;gap:8px">
+            <button type="button" id="fsPrev">← 上一幕</button>
+            <button type="button" id="fsAuto">▶ 自动播放</button>
+            <button type="button" id="fsNext">下一幕 →</button>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button type="button" id="fsCc">字幕：开</button>
+            <button type="button" id="fsExit">⛶ 退出全屏</button>
+          </div>
+        </div>
+        <div class="vty" id="tyWrap"></div>
+        <div class="vsub" id="vSub"></div>
+
+        <!-- 课中互动弹窗 -->
+        <div class="pop-q" id="popQ" hidden>
+          <div class="pop-card">
+            <span class="pop-badge">💡 课中思考 · 停下来猜一猜</span>
+            <h3 id="pqTitle"></h3>
+            <div class="pop-opts" id="pqOpts"></div>
+            <div class="pop-fb" id="pqFb" hidden></div>
+            <div style="margin-top:16px;text-align:right">
+              <button type="button" class="btn pri" id="pqGo" hidden>继续听课 ›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ctrl-row">
+        <div class="ctrl-g">
+          <button type="button" class="btn" id="vPrev">← 上一幕</button>
+          <button type="button" class="btn" id="vReplay">🔊 重听本幕</button>
+          <button type="button" class="btn" id="vAuto">▶ 自动播放</button>
+        </div>
+        <div class="ctrl-g">
+          <button type="button" class="btn" id="vCc">字幕：开</button>
+          <button type="button" class="btn" id="vFs">⛶ 视频全屏</button>
+          <button type="button" class="btn pri" id="vNext">下一幕 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 互动实验室 -->
+  <section class="panel" id="p-lab">
+    <div class="lab-grid">
+      <div class="lab-card">
+        <div class="lab-hd">
+          <h2>🔬 宏观现象：烧杯里的水</h2>
+          <span class="state-tag solid" id="labState">固态 · 冰</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="macroCanvas" width="480" height="300"></canvas>
+        </div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-hd">
+          <h2>⚛️ 微观放大镜：水分子（H₂O）</h2>
+          <span class="state-tag solid" id="labMotion">手拉手原地抖动</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="microCanvas" width="480" height="300"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-ctrl">
+      <div class="slider-row">
+        <div class="temp-val" id="tempVal">-10℃</div>
+        <input type="range" id="tempRange" min="-20" max="120" value="-10" step="1" aria-label="调节温度">
+      </div>
+      <div class="preset-row">
+        <div class="presets">
+          <button type="button" class="preset" data-t="-15">🧊 冰箱冷冻 -15℃</button>
+          <button type="button" class="preset" data-t="0">💧 冰水混合 0℃</button>
+          <button type="button" class="preset" data-t="25">🥤 室温水 25℃</button>
+          <button type="button" class="preset" data-t="100">♨️ 烧开沸腾 100℃</button>
+          <button type="button" class="preset" data-t="115">💨 高温水蒸气 115℃</button>
+        </div>
+        <button type="button" class="btn pri" id="labToQuiz">玩明白了，去闯关小测 →</button>
+      </div>
+      <div class="lab-note" id="labNote"></div>
+    </div>
+  </section>
+
+  <!-- 3. 生活小测 -->
+  <section class="panel" id="p-quiz">
+    <div class="quiz-box" id="quizBox"></div>
+  </section>
+
+  <!-- 4. 知识总结卡 -->
+  <section class="panel" id="p-sum">
+    <div class="sum-grid">
+      <div class="sum-card">
+        <h3>🧊 固态（冰）</h3>
+        <p>0℃ 以下，水分子能量很低，像手拉手排好队的小朋友，只能在原地轻轻抖动。</p>
+        <div class="hl">特点：有固定形状、有固定体积</div>
+      </div>
+      <div class="sum-card">
+        <h3>💧 液态（水）</h3>
+        <p>0℃～100℃，温度升高，水分子松开手，彼此挤在一起滑来滑去，所以水会流动。</p>
+        <div class="hl">特点：没有固定形状、有固定体积</div>
+      </div>
+      <div class="sum-card">
+        <h3>💨 气态（水蒸气）</h3>
+        <p>到达 100℃ 沸腾（或平时蒸发），水分子彻底挣脱束缚，到处高速乱跑，肉眼看不见。</p>
+        <div class="hl">特点：没有固定形状、没有固定体积</div>
+      </div>
+    </div>
+
+    <div class="phase-map">
+      <h3>🔄 初中物理主线：物态变化与吸热、放热</h3>
+      <div class="phase-row">
+        <div class="phase-pill heat">
+          <b>🔥 吸热变“自由”（升温）</b><br>
+          <b>熔化</b>：固态（冰）→ 液态（水），如冰块熔化<br>
+          <b>汽化</b>：液态（水）→ 气态（水蒸气），包括<b>蒸发</b>和<b>沸腾</b>
+        </div>
+        <div class="phase-pill cool">
+          <b>❄️ 放热变“抱团”（降温）</b><br>
+          <b>凝固</b>：液态（水）→ 固态（冰），如水结成冰<br>
+          <b>液化</b>：气态（水蒸气）→ 液态（水），如白气、冰可乐“出汗”
+        </div>
+      </div>
+    </div>
+
+    <div class="trap-box">
+      <h3>⚠️ 初中物理必考易错坑（提前避坑！）</h3>
+      <p><b>1. “白气”不是水蒸气！</b> 水蒸气是无色透明、肉眼完全看不见的气体。烧水壶嘴冒出的“白气”、冬天嘴里呼出的“白气”、雪糕周围冒的“白气”，全都是<b>水蒸气遇冷液化成的小水滴</b>！</p>
+      <p><b>2. 两个关键温度点：</b> 在标准大气压下，冰熔化/水凝固的温度是 <b>0℃</b>；水沸腾的温度是 <b>100℃</b>（熔化和沸腾时继续吸热，温度保持不变，热量用来让水分子变身）。</p>
+      <p><b>3. 家庭小实验建议：</b> 周末拿一瓶刚从冰箱冷藏室拿出的冰可乐放桌上，3 分钟后摸摸瓶壁——为什么外面湿漉漉的？让孩子用今天学的“液化”讲给家长听！</p>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:12px;margin-top:6px">
+      <button type="button" class="btn" id="sumToLab">回实验室再玩玩</button>
+      <button type="button" class="btn pri" id="sumToQuiz">再测一遍拿满分</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// ===== 语音与轻量提示音 =====
+let voiceOn = true;
+const player = new Audio();
+let playTok = 0;
+let isAudioPlaying = false;
+function stopVoice() {
+  playTok++;
+  isAudioPlaying = false;
+  player.pause();
+  player.onended = player.onerror = null;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function speak(text, onEnd, clipId) {
+  stopVoice();
+  if (!voiceOn) { onEnd?.(); return; }
+  const tok = playTok;
+  if (clipId) {
+    player.src = `audio/${clipId}.m4a`;
+    player.currentTime = 0;
+    isAudioPlaying = true;
+    player.onended = () => { if (tok === playTok) { isAudioPlaying = false; onEnd?.(); } };
+    player.onerror = () => {
+      if (tok !== playTok) return;
+      isAudioPlaying = false;
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; u.rate = 1.02; u.onend = () => { if (tok === playTok) onEnd?.(); }; speechSynthesis.speak(u);
+      } else onEnd?.();
+    };
+    player.play().catch(() => { if (tok === playTok) isAudioPlaying = false; });
+    return;
+  }
+  if (!('speechSynthesis' in window)) { onEnd?.(); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 1.02; u.pitch = 1.06;
+  u.onend = () => { if (tok === playTok) onEnd?.(); };
+  speechSynthesis.speak(u);
+}
+function beep(ok) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = ok ? 660 : 240;
+    g.gain.setValueAtTime(0.12, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+    o.start(); o.stop(ctx.currentTime + 0.18);
+  } catch (e) {}
+}
+
+// ===== 顶部导航 & 全屏 =====
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+let curTab = 'vid';
+function switchTab(id) {
+  curTab = id;
+  stopVoice();
+  autoPlay = false; updateAutoBtn();
+  $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  if (id === 'vid') renderSlide(false);
+  if (id === 'quiz') renderQuiz();
+}
+$$('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+$('#voiceBtn').onclick = () => {
+  voiceOn = !voiceOn;
+  $('#voiceBtn').classList.toggle('on', voiceOn);
+  $('#voiceBtn').textContent = voiceOn ? '🔊 语音开' : '🔇 语音关';
+  if (!voiceOn) stopVoice();
+};
+$('#fsBtn').onclick = () => {
+  const f = document.fullscreenElement || document.webkitFullscreenElement;
+  if (f) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+  else (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);
+};
+document.addEventListener('fullscreenchange', () => {
+  $('#fsBtn').textContent = document.fullscreenElement ? '⛶ 退出全屏' : '⛶ 全屏';
+});
+
+// ===== 1. 动画讲课脚本（8幕纯实时 Canvas 动画 + 声音进度联动高亮） =====
+const SLIDES = [
+  {
+    chap: '开场悬念', mode: 'intro', estDur: 13.5,
+    title: '冰块、自来水、水蒸气，其实是一家子！',
+    sub: '同学们好！欢迎来到小学物理启蒙课。你有没有想过：冬天硬邦邦的冰块、杯子里会流动的水、还有烧开水时跑掉的水蒸气，它们其实全都是同一种物质——水！'
+  },
+  {
+    chap: '微观世界', mode: 'micro_intro', estDur: 12.0,
+    title: '放大一亿倍：水分子（H₂O）和温度的秘密',
+    sub: '如果我们有一台超级放大镜，把一滴水放大一亿倍，就会看到无数个可爱的小圆球，科学家叫它“水分子”。温度越高，水分子就越兴奋、跑得越快！'
+  },
+  {
+    chap: '第一变：固态', mode: 'solid', estDur: 11.5,
+    title: '固态 · 冰（0℃ 以下）：手拉手站成方阵',
+    sub: '当温度降到 0℃ 以下，水分子冷得直哆嗦，只好紧紧拉着手排成整齐的方阵，只能在原地轻轻抖动。这就是硬邦邦的固态——冰！'
+  },
+  {
+    chap: '第二变：液态', mode: 'liquid', estDur: 12.5,
+    title: '液态 · 水（0℃ 熔化 · 吸热）：松开手滑来滑去',
+    sub: '给冰块加热到 0℃，冰就开始熔化啦！水分子暖和起来，松开死死拉住的手，挤在一起自由滑动。水没有固定形状，倒进方杯变方形，倒进圆杯变圆形！',
+    ask: {
+      q: '想一想：冰块本来硬邦邦的，熔化成水后为什么就能流动了？',
+      opts: ['A. 水分子松开手，挤在一起自由滑动', 'B. 水分子全都飞到空气里去了', 'C. 水分子变成了别的物质'],
+      a: 0,
+      fb: '答对啦！加热到 0℃ 后，水分子松开拉住的手，挤在一起自由滑动，所以液态的水就会流动啦！',
+      wrongFb: '没关系，记住这个原理：加热到 0℃ 后，水分子松开拉住的手，挤在一起自由滑动，所以液态的水就会流动啦！'
+    }
+  },
+  {
+    chap: '第三变：气态', mode: 'gas', estDur: 13.0,
+    title: '气态 · 水蒸气（100℃ 沸腾 / 汽化 · 吸热）',
+    sub: '继续加热到 100℃，水就咕嘟咕嘟沸腾了！水分子彻底挣脱束缚，变成水蒸气飞向四面八方。记住一个大秘密：真正的水蒸气是无色透明、肉眼完全看不见的！'
+  },
+  {
+    chap: '必考避坑', mode: 'whitefog', estDur: 6.5,
+    title: '大揭秘：水壶嘴冒出的“白气”到底是什么？',
+    sub: '等等！那烧水壶嘴冒出来的白雾是什么呢？先别急，我们来猜一猜！',
+    ask: {
+      q: '烧开水时，壶嘴上方冒出滚滚“白气”，你觉得“白气”是什么？',
+      opts: ['A. 滚烫的水蒸气（气体）', 'B. 水蒸气遇冷变成的无数小水滴（液体）', 'C. 烧水产生的白烟（固体灰尘）'],
+      a: 1,
+      fb: '太棒了！这是初中物理必考大坑：水蒸气是看不见的！“白气”是热的水蒸气遇到冷空气，液化形成的无数微小液态水滴！',
+      wrongFb: '没关系，这正是初中物理最容易踩的坑：水蒸气是看不见的！“白气”其实是热的水蒸气遇到冷空气，液化形成的无数微小液态水滴！'
+    }
+  },
+  {
+    chap: '生活联系', mode: 'life', estDur: 13.5,
+    title: '身边的物态变化：蒸发（汽化）与液化',
+    sub: '其实不用烧到 100℃，水也在悄悄变水蒸气，这叫“蒸发”，湿衣服就是这样晒干的。而夏天冰可乐瓶外面“出汗”，也是空气里的水蒸气撞到冰瓶子液化成的小水珠！'
+  },
+  {
+    chap: '总结与出发', mode: 'ready', estDur: 10.5,
+    title: '物态变化总图：记住吸热与放热',
+    sub: '讲课部分完成啦！接下来点击“去互动实验室”，自己动手拖动温度计，从零下 20 度一路加热到 120 度，亲眼观察水分子的变身吧！'
+  }
+];
+
+let vi = 0, autoPlay = false, askedSet = new Set(), sceneT0 = performance.now();
+let p5Revealed = false;
+const vCanvas = $('#vidCanvas'), vCtx = vCanvas.getContext('2d');
+
+function tySVG(mood = 'smile') {
+  const eyes = mood === 'happy'
+    ? '<path d="M36 62q6-8 12 0M66 62q6-8 12 0" fill="none" stroke="#1d1b19" stroke-width="4" stroke-linecap="round"/>'
+    : '<circle cx="42" cy="62" r="5" fill="#1d1b19"/><circle cx="72" cy="62" r="5" fill="#1d1b19"/><circle cx="44" cy="60" r="1.8" fill="#fff"/><circle cx="74" cy="60" r="1.8" fill="#fff"/>';
+  const mouth = mood === 'wow'
+    ? '<circle cx="57" cy="76" r="5.5" fill="#e0452b"/>'
+    : mood === 'think'
+    ? '<path d="M50 76h14" stroke="#1d1b19" stroke-width="3.8" stroke-linecap="round"/>'
+    : '<path d="M46 73q11 10 22 0" fill="none" stroke="#1d1b19" stroke-width="4" stroke-linecap="round"/>';
+  return `<svg viewBox="0 0 130 120" aria-hidden="true">
+    <ellipse cx="57" cy="108" rx="34" ry="7" fill="rgba(29,111,224,.16)"/>
+    <circle cx="57" cy="66" r="40" fill="#fffdf8" stroke="#e5ddd0" stroke-width="3"/>
+    <ellipse cx="32" cy="72" rx="7.5" ry="4.5" fill="#ff9eb5" opacity=".72"/>
+    <ellipse cx="82" cy="72" rx="7.5" ry="4.5" fill="#ff9eb5" opacity=".72"/>
+    ${eyes}${mouth}
+    <path d="M22 32L57 14l35 18-35 15z" fill="#2c3e55"/>
+    <path d="M37 38v11c0 6 40 6 40 0V38" fill="#233347"/>
+    <path d="M88 34v20" stroke="#ffc83d" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="88" cy="56" r="4.5" fill="#ffc83d"/>
+    <path d="M96 76l26-26" stroke="#b4763c" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="96" cy="76" r="7" fill="#fffdf8" stroke="#e5ddd0" stroke-width="2.5"/>
+  </svg>`;
+}
+
+// ===== 动画辅助工具 =====
+function clamp(x, a = 0, b = 1) { return Math.min(b, Math.max(a, x)); }
+function easeOutBack(x) { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+function easeOut(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+
+function getSceneProgress(t) {
+  const S = SLIDES[vi];
+  if (isAudioPlaying && player.duration && isFinite(player.duration) && player.duration > 0.5) {
+    return clamp(player.currentTime / player.duration, 0, 1);
+  }
+  const dt = (t - sceneT0) / 1000;
+  return clamp(dt / (S.estDur || 12), 0, 1);
+}
+
+function drawCuteMol(ctx, x, y, r, color, face = true, mood = 'happy') {
+  ctx.save();
+  ctx.fillStyle = 'rgba(29,111,224,.11)';
+  ctx.beginPath(); ctx.ellipse(x, y + r * 1.05, r * .78, r * .22, 0, 0, Math.PI * 2); ctx.fill();
+  // 两个氢原子小白耳 (H)
+  [-1, 1].forEach(dir => {
+    const hx = x + dir * r * .74, hy = y - r * .68, hr = r * .38;
+    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = color; ctx.lineWidth = Math.max(1.8, r * .09);
+    ctx.beginPath(); ctx.arc(hx, hy, hr, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  });
+  // 氧原子主体 (O)
+  const g = ctx.createRadialGradient(x - r * .3, y - r * .32, r * .12, x, y, r);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(.38, color); g.addColorStop(1, color);
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.55)';
+  ctx.beginPath(); ctx.ellipse(x - r * .3, y - r * .36, r * .24, r * .13, -0.5, 0, Math.PI * 2); ctx.fill();
+  if (face) {
+    [-1, 1].forEach(d => {
+      ctx.fillStyle = '#1d1b19'; ctx.beginPath(); ctx.arc(x + d * r * .28, y - r * .04, r * .12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(x + d * r * .31, y - r * .08, r * .05, 0, Math.PI * 2); ctx.fill();
+    });
+    ctx.fillStyle = 'rgba(255,140,170,.52)';
+    ctx.beginPath(); ctx.ellipse(x - r * .46, y + r * .16, r * .14, r * .08, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x + r * .46, y + r * .16, r * .14, r * .08, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = '#1d1b19'; ctx.lineWidth = Math.max(1.8, r * .09); ctx.lineCap = 'round';
+    if (mood === 'cold') {
+      ctx.beginPath(); ctx.moveTo(x - r * .2, y + r * .24); ctx.lineTo(x - r * .08, y + r * .18); ctx.lineTo(x + r * .04, y + r * .24); ctx.lineTo(x + r * .16, y + r * .18); ctx.stroke();
+    } else if (mood === 'wow') {
+      ctx.fillStyle = '#e0452b'; ctx.beginPath(); ctx.arc(x, y + r * .24, r * .13, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.arc(x, y + r * .14, r * .22, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+    }
+  }
+  ctx.restore();
+}
+
+function drawPill(ctx, text, x, y, bg = 'rgba(255,255,255,.95)', fg = '#1d1b19', bd = '#cfe0fb', fs = 21, scale = 1) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(scale, scale);
+  ctx.font = `800 ${fs}px "PingFang SC","Microsoft YaHei",sans-serif`;
+  const w = ctx.measureText(text).width + 36, h = fs + 22;
+  ctx.fillStyle = bg; ctx.strokeStyle = bd; ctx.lineWidth = 2.5;
+  ctx.shadowColor = 'rgba(20,40,80,.13)'; ctx.shadowBlur = 14; ctx.shadowOffsetY = 4;
+  ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, h / 2); ctx.fill();
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0; ctx.stroke();
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, 0, 1);
+  ctx.restore();
+}
+
+function drawCard(ctx, x, y, w, h, r, active, dim, accent = '#2563eb', t = 0) {
+  ctx.save();
+  ctx.globalAlpha = dim ? 0.36 : 1;
+  ctx.fillStyle = '#ffffff';
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+  ctx.shadowColor = active ? accent + '44' : 'rgba(20,40,80,.08)';
+  ctx.shadowBlur = active ? 26 + Math.sin(t / 220) * 6 : 12;
+  ctx.shadowOffsetY = active ? 6 : 3;
+  ctx.fill();
+  ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+  ctx.strokeStyle = active ? accent : '#d4e4fb';
+  ctx.lineWidth = active ? 4.5 : 2;
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawThermometer(ctx, x, y, h, temp, label = '') {
+  const frac = clamp((temp + 20) / 140, 0.04, 1);
+  const col = temp < 0 ? '#0ea5e9' : temp < 100 ? '#2563eb' : '#ef4444';
+  ctx.save();
+  // 外管
+  ctx.fillStyle = '#e2e8f0'; ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.roundRect(x - 11, y, 22, h, 11); ctx.fill(); ctx.stroke();
+  // 刻度
+  ctx.fillStyle = '#475569'; ctx.font = 'bold 14px "PingFang SC",sans-serif'; ctx.textAlign = 'right';
+  const y100 = y + h * (1 - 120 / 140);
+  const y0 = y + h * (1 - 20 / 140);
+  ctx.fillRect(x - 18, y100, 7, 2); ctx.fillText('100℃', x - 22, y100 + 5);
+  ctx.fillRect(x - 18, y0, 7, 2); ctx.fillText('0℃', x - 22, y0 + 5);
+  // 液柱
+  const fillH = Math.max(12, h * frac);
+  ctx.fillStyle = col;
+  ctx.beginPath(); ctx.roundRect(x - 6.5, y + h - fillH + 4, 13, fillH, 6.5); ctx.fill();
+  // 底部球
+  ctx.beginPath(); ctx.arc(x, y + h + 14, 19, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,.45)';
+  ctx.beginPath(); ctx.arc(x - 6, y + h + 8, 5, 0, Math.PI * 2); ctx.fill();
+  // 数字徽章
+  ctx.fillStyle = col;
+  ctx.beginPath(); ctx.roundRect(x - 38, y - 34, 76, 26, 13); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = '800 15px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(label || `${Math.round(temp)}℃`, x, y - 20.5);
+  ctx.restore();
+}
+
+function drawStageHeader(ctx, title, badgeText, badgeBg, badgeFg) {
+  // 顶部安全区标题条
+  drawPill(ctx, title, 640, 46, 'rgba(255,255,255,.96)', '#1b2436', '#cfe0fb', 23, 1);
+  if (badgeText) {
+    drawPill(ctx, badgeText, 1110, 46, badgeBg || '#e8f0fe', badgeFg || '#1d4ed8', badgeFg || '#93c5fd', 16, 1);
+  }
+}
+
+function drawStageBg(ctx, W, H, c1, c2) {
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, c1); g.addColorStop(1, c2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // 柔和装饰圆点网格
+  ctx.fillStyle = 'rgba(37,99,235,.045)';
+  for (let gx = 40; gx < W; gx += 64) {
+    for (let gy = 40; gy < H - 100; gy += 64) {
+      ctx.beginPath(); ctx.arc(gx, gy, 2.5, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+}
+
+// 场景粒子状态
+const sMols = Array.from({ length: 12 }, (_, i) => ({
+  col: i % 4, row: Math.floor(i / 4),
+  bx: 740 + (i % 4) * 116, by: 230 + Math.floor(i / 4) * 98,
+  x: 740 + (i % 4) * 116, y: 230 + Math.floor(i / 4) * 98,
+  vx: (Math.random() - .5) * 6.5, vy: (Math.random() - .5) * 6.5, ph: Math.random() * 6.28
+}));
+const sBubbles = Array.from({ length: 14 }, () => ({ x: 350 + Math.random() * 140, y: 460 - Math.random() * 80, r: 4 + Math.random() * 5, sp: 1.5 + Math.random() * 2.5 }));
+const sIntroMols = Array.from({ length: 10 }, (_, i) => ({
+  x: 780 + (i % 5) * 68, y: 265 + Math.floor(i / 5) * 68,
+  vx: (Math.random() - .5) * 3.5, vy: (Math.random() - .5) * 3.5, ph: Math.random() * 6.28
+}));
+const sVapors = Array.from({ length: 16 }, (_, i) => ({ ph: i / 16, drift: (Math.random() - .5) * 30 }));
+const sDrops = Array.from({ length: 12 }, (_, i) => ({ x: 790 + (i % 4) * 40 + (i * 7 % 15), y: 260 + Math.random() * 170, sp: 0.4 + Math.random() * 0.6 }));
+
+function drawVidFrame(t) {
+  const S = SLIDES[vi], mode = S.mode, W = 1280, H = 720;
+  const p = getSceneProgress(t);
+  const dt = (t - sceneT0) / 1000;
+
+  if (mode === 'intro') {
+    drawStageBg(vCtx, W, H, '#eef7ff', '#dcebff');
+    drawStageHeader(vCtx, '🧊 冰块、💧 自来水、💨 水蒸气，其实是一家子！', '第1课 · 导入', '#e8f0fe', '#1d4ed8');
+    // 三个并排卡片，随旁白顺序高亮
+    const activeIdx = p < 0.28 ? 0 : p < 0.50 ? 1 : p < 0.72 ? 2 : 3;
+    const cards = [
+      { x: 110, y: 185, w: 320, h: 315, acc: '#0ea5e9', tag: '固态 · 冰 (-10℃)' },
+      { x: 480, y: 185, w: 320, h: 315, acc: '#2563eb', tag: '液态 · 水 (25℃)' },
+      { x: 850, y: 185, w: 320, h: 315, acc: '#f97316', tag: '气态 · 水蒸气' }
+    ];
+    cards.forEach((c, idx) => {
+      const isAct = activeIdx === 3 || activeIdx === idx;
+      const isDim = activeIdx !== 3 && activeIdx !== idx;
+      drawCard(vCtx, c.x, c.y, c.w, c.h, 28, isAct, isDim, c.acc, t);
+      vCtx.save();
+      if (isDim) vCtx.globalAlpha = 0.36;
+      const cx = c.x + c.w / 2;
+      if (idx === 0) {
+        // 冰块闪光动画
+        vCtx.fillStyle = '#bae6fd'; vCtx.strokeStyle = '#0ea5e9'; vCtx.lineWidth = 4;
+        vCtx.beginPath(); vCtx.roundRect(cx - 64, 245, 128, 120, 22); vCtx.fill(); vCtx.stroke();
+        vCtx.fillStyle = 'rgba(255,255,255,.7)';
+        vCtx.beginPath(); vCtx.moveTo(cx - 42, 265); vCtx.lineTo(cx - 10, 265); vCtx.lineTo(cx - 42, 315); vCtx.fill();
+        vCtx.fillStyle = '#0284c7'; vCtx.font = '800 18px sans-serif'; vCtx.textAlign = 'center';
+        vCtx.fillText('硬邦邦 · 会发光', cx, 405);
+      } else if (idx === 1) {
+        // 流动的蓝水波纹
+        vCtx.save();
+        vCtx.beginPath(); vCtx.roundRect(cx - 66, 250, 132, 118, 16); vCtx.clip();
+        vCtx.fillStyle = '#dbeafe'; vCtx.fillRect(cx - 70, 250, 140, 120);
+        vCtx.fillStyle = '#3b82f6';
+        vCtx.beginPath(); vCtx.moveTo(cx - 70, 300);
+        for (let x = -70; x <= 70; x += 14) vCtx.lineTo(cx + x, 300 + Math.sin(x / 18 + t / 260) * 7);
+        vCtx.lineTo(cx + 70, 380); vCtx.lineTo(cx - 70, 380); vCtx.fill();
+        vCtx.restore();
+        vCtx.strokeStyle = '#2563eb'; vCtx.lineWidth = 4;
+        vCtx.beginPath(); vCtx.moveTo(cx - 66, 250); vCtx.lineTo(cx - 66, 352); vCtx.quadraticCurveTo(cx - 66, 368, cx - 50, 368);
+        vCtx.lineTo(cx + 50, 368); vCtx.quadraticCurveTo(cx + 66, 368, cx + 66, 352); vCtx.lineTo(cx + 66, 250); vCtx.stroke();
+        vCtx.fillStyle = '#1d4ed8'; vCtx.font = '800 18px sans-serif'; vCtx.textAlign = 'center';
+        vCtx.fillText('会流动 · 无固定形状', cx, 405);
+      } else {
+        // 气态水蒸气：无色透明虚线上升箭头（绝对不画白雾！）
+        vCtx.setLineDash([7, 7]); vCtx.strokeStyle = '#fb923c'; vCtx.lineWidth = 3.5;
+        [-38, 0, 38].forEach((ox, k) => {
+          const shift = ((t / 900 + k * 0.3) % 1) * 24;
+          vCtx.beginPath();
+          vCtx.moveTo(cx + ox, 365 - shift * 0.4);
+          vCtx.bezierCurveTo(cx + ox - 14, 325 - shift * 0.6, cx + ox + 14, 290 - shift * 0.6, cx + ox, 252 - shift * 0.6);
+          vCtx.stroke();
+          // 小箭头
+          vCtx.setLineDash([]);
+          vCtx.beginPath(); vCtx.moveTo(cx + ox - 7, 263 - shift * 0.6); vCtx.lineTo(cx + ox, 250 - shift * 0.6); vCtx.lineTo(cx + ox + 7, 263 - shift * 0.6); vCtx.stroke();
+          vCtx.setLineDash([7, 7]);
+        });
+        vCtx.setLineDash([]);
+        vCtx.fillStyle = '#c2410c'; vCtx.font = '800 18px sans-serif'; vCtx.textAlign = 'center';
+        vCtx.fillText('无色透明 · 肉眼看不见', cx, 405);
+      }
+      drawPill(vCtx, c.tag, cx, 456, c.acc + '18', c.acc, c.acc + '88', 18, 1);
+      vCtx.restore();
+    });
+    // 汇聚到中央 H2O 徽章
+    if (activeIdx === 3) {
+      const s = easeOutBack(clamp((p - 0.72) * 5));
+      vCtx.save();
+      vCtx.strokeStyle = '#2563eb'; vCtx.lineWidth = 4; vCtx.setLineDash([8, 6]);
+      vCtx.beginPath(); vCtx.moveTo(270, 185); vCtx.quadraticCurveTo(440, 125, 640, 126); vCtx.stroke();
+      vCtx.beginPath(); vCtx.moveTo(1010, 185); vCtx.quadraticCurveTo(840, 125, 640, 126); vCtx.stroke();
+      vCtx.setLineDash([]);
+      drawPill(vCtx, '✨ 全都是同一种物质：水（H₂O）', 640, 128, '#2563eb', '#ffffff', '#1d4ed8', 22, s);
+      vCtx.restore();
+    }
+  } else if (mode === 'micro_intro') {
+    drawStageBg(vCtx, W, H, '#f0f7ff', '#e0ecff');
+    drawStageHeader(vCtx, S.title, '放大 ×一亿倍', '#fff3c9', '#b45309');
+    const step = p < 0.36 ? 0 : p < 0.68 ? 1 : 2;
+    // 左卡：水滴 -> 放大镜
+    drawCard(vCtx, 110, 120, 480, 420, 28, step === 0, step !== 0, '#2563eb', t);
+    vCtx.save(); if (step !== 0) vCtx.globalAlpha = 0.38;
+    // 大水滴
+    vCtx.fillStyle = '#38bdf8';
+    vCtx.beginPath(); vCtx.moveTo(235, 225); vCtx.bezierCurveTo(185, 300, 175, 385, 235, 385); vCtx.bezierCurveTo(295, 385, 285, 300, 235, 225); vCtx.fill();
+    vCtx.fillStyle = 'rgba(255,255,255,.55)'; vCtx.beginPath(); vCtx.ellipse(216, 320, 11, 22, -0.3, 0, Math.PI * 2); vCtx.fill();
+    // 放大镜圆框
+    const pulse = 1 + Math.sin(t / 280) * 0.04;
+    vCtx.strokeStyle = '#1d4ed8'; vCtx.lineWidth = 8;
+    vCtx.beginPath(); vCtx.arc(430, 315, 92 * pulse, 0, Math.PI * 2); vCtx.fillStyle = '#ffffff'; vCtx.fill(); vCtx.stroke();
+    vCtx.beginPath(); vCtx.moveTo(494, 380); vCtx.lineTo(548, 434); vCtx.lineWidth = 14; vCtx.lineCap = 'round'; vCtx.stroke();
+    drawCuteMol(vCtx, 430, 322, 42, '#3b82f6', true, 'happy');
+    vCtx.fillStyle = '#1d4ed8'; vCtx.font = '800 19px sans-serif'; vCtx.textAlign = 'center';
+    vCtx.fillText('1 滴水 → 放大一亿倍', 350, 488);
+    vCtx.restore();
+
+    // 箭头连接
+    vCtx.fillStyle = '#2563eb'; vCtx.font = '900 40px sans-serif'; vCtx.textAlign = 'center'; vCtx.fillText('→', 640, 340);
+
+    // 右卡：温度越高，水分子跑得越快
+    drawCard(vCtx, 690, 120, 480, 420, 28, step >= 1, step === 0, '#f97316', t);
+    vCtx.save(); if (step === 0) vCtx.globalAlpha = 0.38;
+    const simTemp = step === 2 ? -5 + easeOut(clamp((p - 0.68) / 0.28)) * 105 : 20;
+    drawThermometer(vCtx, 1110, 210, 200, simTemp);
+    // 分子运动框
+    vCtx.fillStyle = simTemp > 60 ? '#fff7ed' : '#f0f9ff';
+    vCtx.strokeStyle = simTemp > 60 ? '#fdba74' : '#93c5fd'; vCtx.lineWidth = 3;
+    vCtx.beginPath(); vCtx.roundRect(726, 175, 316, 260, 22); vCtx.fill(); vCtx.stroke();
+    const spd = step === 2 ? 0.4 + ((simTemp + 5) / 105) * 2.4 : 0.45;
+    sIntroMols.forEach(m => {
+      m.x += m.vx * spd; m.y += m.vy * spd;
+      if (m.x < 758 || m.x > 1010) m.vx *= -1;
+      if (m.y < 208 || m.y > 406) m.vy *= -1;
+      drawCuteMol(vCtx, m.x, m.y, 18, simTemp > 60 ? '#fb923c' : '#3b82f6', true, simTemp > 60 ? 'wow' : 'happy');
+    });
+    vCtx.fillStyle = simTemp > 60 ? '#c2410c' : '#1d4ed8'; vCtx.font = '800 19px sans-serif'; vCtx.textAlign = 'center';
+    vCtx.fillText(step === 1 ? '小圆球就是“水分子（H₂O）”' : '温度越高 → 水分子跑得越快！', 900, 488);
+    vCtx.restore();
+    // 底部要点条
+    drawPill(vCtx, '记住：分子怎么排队，决定了它是冰、水还是气！', 690, 575, '#e8f0fe', '#1d4ed8', '#93c5fd', 18, 1);
+  } else if (mode === 'solid') {
+    drawStageBg(vCtx, W, H, '#eaf8ff', '#d0ecff');
+    drawStageHeader(vCtx, S.title, '0℃ 以下 · 固态', '#e0f2fe', '#0369a1');
+    const step = p < 0.45 ? 0 : 1;
+    // 左：温度计 + 冰块烧杯
+    drawCard(vCtx, 130, 118, 430, 410, 28, step === 0, step !== 0 && p < 0.78, '#0ea5e9', t);
+    drawThermometer(vCtx, 230, 210, 200, -10);
+    // 烧杯
+    vCtx.fillStyle = '#e0f2fe';
+    vCtx.beginPath(); vCtx.roundRect(305, 255, 190, 190, 18); vCtx.fill();
+    vCtx.fillStyle = '#bae6fd'; vCtx.strokeStyle = '#0ea5e9'; vCtx.lineWidth = 4;
+    vCtx.beginPath(); vCtx.roundRect(335, 290, 130, 128, 18); vCtx.fill(); vCtx.stroke();
+    vCtx.fillStyle = '#0369a1'; vCtx.font = '800 19px sans-serif'; vCtx.textAlign = 'center';
+    vCtx.fillText('固定形状 · 固定体积', 400, 492);
+    // 右：手拉手方阵抖动
+    drawCard(vCtx, 610, 118, 560, 410, 28, step === 1, step === 0, '#0ea5e9', t);
+    vCtx.save(); if (step === 0) vCtx.globalAlpha = 0.36;
+    vCtx.strokeStyle = 'rgba(14,165,233,.45)'; vCtx.lineWidth = 4.5; vCtx.setLineDash([7, 5]);
+    for (let i = 0; i < sMols.length; i++) {
+      const m = sMols[i];
+      if (m.col < 3) { vCtx.beginPath(); vCtx.moveTo(m.bx, m.by); vCtx.lineTo(sMols[i + 1].bx, sMols[i + 1].by); vCtx.stroke(); }
+      if (m.row < 2) { vCtx.beginPath(); vCtx.moveTo(m.bx, m.by); vCtx.lineTo(sMols[i + 4].bx, sMols[i + 4].by); vCtx.stroke(); }
+    }
+    vCtx.setLineDash([]);
+    sMols.forEach(m => {
+      drawCuteMol(vCtx, m.bx + Math.sin(t / 65 + m.ph) * 4, m.by + Math.cos(t / 70 + m.ph) * 4, 24, '#38bdf8', true, 'cold');
+    });
+    vCtx.fillStyle = '#0369a1'; vCtx.font = '800 19px sans-serif'; vCtx.textAlign = 'center';
+    vCtx.fillText('紧紧拉着手 · 原地微微发抖', 890, 492);
+    vCtx.restore();
+    if (p > 0.72) drawPill(vCtx, '🧊 固态 · 冰（固定形状、固定体积）', 690, 575, '#0ea5e9', '#ffffff', '#0284c7', 19, easeOutBack(clamp((p - 0.72) * 5)));
+  } else if (mode === 'liquid') {
+    drawStageBg(vCtx, W, H, '#eef6ff', '#d6e7ff');
+    drawStageHeader(vCtx, S.title, '0℃ 熔化 · 吸热', '#dbeafe', '#1d4ed8');
+    const step = p < 0.34 ? 0 : p < 0.68 ? 1 : 2;
+    const melt = clamp((p - 0.05) / 0.45);
+    const curTemp = Math.round(-5 + melt * 30);
+    // 左：宏观加热熔化 / 换杯子
+    drawCard(vCtx, 130, 118, 440, 410, 28, step === 0 || step === 2, step === 1, '#2563eb', t);
+    drawThermometer(vCtx, 225, 200, 190, Math.min(25, curTemp), `${Math.min(25, curTemp)}℃`);
+    if (step < 2) {
+      // 火焰
+      vCtx.fillStyle = '#f97316';
+      vCtx.beginPath(); vCtx.ellipse(395, 456, 26, 14 + Math.sin(t / 70) * 3, 0, 0, Math.PI * 2); vCtx.fill();
+      vCtx.fillStyle = '#fde047';
+      vCtx.beginPath(); vCtx.ellipse(395, 458, 13, 8, 0, 0, Math.PI * 2); vCtx.fill();
+      // 水位上升，冰块变小
+      vCtx.fillStyle = 'rgba(59,130,246,.45)';
+      const wh = 20 + melt * 120;
+      vCtx.fillRect(318, 434 - wh, 154, wh);
+      const isz = Math.max(0, 1 - melt * 0.95);
+      if (isz > 0.08) {
+        vCtx.fillStyle = '#bae6fd'; vCtx.strokeStyle = '#0ea5e9'; vCtx.lineWidth = 3;
+        const w = 96 * isz, h = 84 * isz;
+        vCtx.beginPath(); vCtx.roundRect(395 - w / 2, 410 - h, w, h, 14 * isz); vCtx.fill(); vCtx.stroke();
+      }
+      vCtx.strokeStyle = '#334155'; vCtx.lineWidth = 4;
+      vCtx.beginPath(); vCtx.moveTo(316, 268); vCtx.lineTo(316, 436); vCtx.lineTo(474, 436); vCtx.lineTo(474, 268); vCtx.stroke();
+      vCtx.fillStyle = '#1d4ed8'; vCtx.font = '800 18px sans-serif'; vCtx.textAlign = 'center';
+      vCtx.fillText('0℃ 吸热熔化：冰 → 水', 395, 498);
+    } else {
+      // 倒进方杯变方形，倒进圆杯变圆形
+      const isSquare = (Math.floor(dt / 1.4) % 2) === 0;
+      vCtx.fillStyle = 'rgba(59,130,246,.42)';
+      if (isSquare) {
+        vCtx.fillRect(330, 320, 130, 110);
+        vCtx.strokeStyle = '#1d4ed8'; vCtx.lineWidth = 4;
+        vCtx.strokeRect(326, 270, 138, 162);
+      } else {
+        vCtx.beginPath(); vCtx.arc(395, 360, 74, 0, Math.PI * 1.0); vCtx.fill();
+        vCtx.strokeStyle = '#1d4ed8'; vCtx.lineWidth = 4;
+        vCtx.beginPath(); vCtx.arc(395, 360, 78, -0.05 * Math.PI, 1.05 * Math.PI); vCtx.stroke();
+      }
+      vCtx.fillStyle = '#1d4ed8'; vCtx.font = '800 19px sans-serif'; vCtx.textAlign = 'center';
+      vCtx.fillText(isSquare ? '倒进方杯 → 变方形！' : '倒进圆杯 → 变圆形！', 395, 492);
+    }
+
+    // 右：松开手自由滑动
+    drawCard(vCtx, 610, 118, 560, 410, 28, step === 1, step === 0, '#2563eb', t);
+    vCtx.save(); if (step === 0) vCtx.globalAlpha = 0.36;
+    vCtx.beginPath(); vCtx.roundRect(622, 132, 536, 330, 22); vCtx.clip();
+    vCtx.fillStyle = 'rgba(59,130,246,.1)';
+    vCtx.beginPath(); vCtx.moveTo(620, 240);
+    for (let x = 620; x <= 1170; x += 32) vCtx.lineTo(x, 240 + Math.sin(x / 65 + t / 360) * 10);
+    vCtx.lineTo(1170, 500); vCtx.lineTo(620, 500); vCtx.fill();
+    sMols.forEach((m, i) => {
+      m.x += Math.sin(t / 290 + m.ph) * 2.1; m.y += Math.cos(t / 260 + i) * 1.6;
+      m.x = clamp(m.x, 675, 1105); m.y = clamp(m.y, 265, 425);
+      drawCuteMol(vCtx, m.x, m.y, 23, '#3b82f6', true, 'happy');
+    });
+    vCtx.restore();
+    vCtx.fillStyle = '#1d4ed8'; vCtx.font = '800 19px sans-serif'; vCtx.textAlign = 'center';
+    vCtx.fillText('松开手 · 彼此贴着自由滑动', 890, 498);
+    drawPill(vCtx, '💧 液态 · 水（无固定形状、有固定体积）', 690, 575, '#2563eb', '#ffffff', '#1d4ed8', 18, 1);
+  } else if (mode === 'gas') {
+    drawStageBg(vCtx, W, H, '#fff9f0', '#ffecd6');
+    drawStageHeader(vCtx, S.title, '100℃ 沸腾 · 汽化吸热', '#ffedd5', '#c2410c');
+    const step = p < 0.45 ? 0 : 1;
+    // 左：100℃ 沸腾烧杯，水位缓缓下降
+    drawCard(vCtx, 130, 118, 440, 410, 28, step === 0, step !== 0 && p < 0.78, '#f97316', t);
+    drawThermometer(vCtx, 225, 200, 190, 100, '100℃');
+    const drop = clamp(p * 36);
+    const wl = 295 + drop;
+    vCtx.fillStyle = 'rgba(59,130,246,.45)';
+    vCtx.fillRect(318, wl, 154, 434 - wl);
+    vCtx.fillStyle = 'rgba(255,255,255,.88)';
+    sBubbles.forEach(b => {
+      b.y -= b.sp * 1.6;
+      if (b.y < wl + 6) { b.y = 428; b.x = 330 + Math.random() * 130; }
+      vCtx.beginPath(); vCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); vCtx.fill();
+    });
+    // 烧杯外框
+    vCtx.strokeStyle = '#334155'; vCtx.lineWidth = 4;
+    vCtx.beginPath(); vCtx.moveTo(316, 250); vCtx.lineTo(316, 436); vCtx.lineTo(474, 436); vCtx.lineTo(474, 250); vCtx.stroke();
+    // 火焰
+    vCtx.fillStyle = '#f97316'; vCtx.beginPath(); vCtx.ellipse(395, 456, 30, 15 + Math.sin(t / 60) * 3, 0, 0, Math.PI * 2); vCtx.fill();
+    vCtx.fillStyle = '#fde047'; vCtx.beginPath(); vCtx.ellipse(395, 458, 14, 8, 0, 0, Math.PI * 2); vCtx.fill();
+    // 虚线表示看不见的水蒸气飞出
+    vCtx.setLineDash([6, 6]); vCtx.strokeStyle = 'rgba(249,115,22,.65)'; vCtx.lineWidth = 3;
+    [355, 395, 435].forEach((ox, i) => {
+      const sy = ((t / 700 + i * 0.3) % 1) * 45;
+      vCtx.beginPath(); vCtx.moveTo(ox, 260 - sy * 0.3); vCtx.lineTo(ox, 195 - sy * 0.5); vCtx.stroke();
+    });
+    vCtx.setLineDash([]);
+    vCtx.fillStyle = '#c2410c'; vCtx.font = '800 18px sans-serif'; vCtx.textAlign = 'center';
+    vCtx.fillText('水位下降：水变成水蒸气跑啦！', 395, 498);
+
+    // 右：高速挣脱并变半透明
+    drawCard(vCtx, 610, 118, 560, 410, 28, step === 1, step === 0, '#f97316', t);
+    vCtx.save(); if (step === 0) vCtx.globalAlpha = 0.36;
+    sMols.forEach(m => {
+      m.x += m.vx * 1.4; m.y += m.vy * 1.4;
+      if (m.x < 658 || m.x > 1122) m.vx *= -1;
+      if (m.y < 165 || m.y > 445) m.vy *= -1;
+      vCtx.save();
+      // 越往上方越透明，形象体现“无色透明看不见”
+      vCtx.globalAlpha = (step === 0 ? 0.36 : 1) * clamp(0.32 + (m.y - 165) / 280, 0.28, 1);
+      vCtx.strokeStyle = 'rgba(249,115,22,.28)'; vCtx.lineWidth = 5; vCtx.lineCap = 'round';
+      vCtx.beginPath(); vCtx.moveTo(m.x, m.y); vCtx.lineTo(m.x - m.vx * 4, m.y - m.vy * 4); vCtx.stroke();
+      drawCuteMol(vCtx, m.x, m.y, 21, '#fb923c', true, 'wow');
+      vCtx.restore();
+    });
+    vCtx.fillStyle = '#c2410c'; vCtx.font = '800 19px sans-serif'; vCtx.textAlign = 'center';
+    vCtx.fillText('挣脱束缚高速乱跑 · 肉眼看不见！', 890, 498);
+    vCtx.restore();
+    drawPill(vCtx, '👻 秘密：真正的水蒸气无色透明、看不见！', 690, 575, '#f97316', '#ffffff', '#ea580c', 18, 1);
+  } else if (mode === 'whitefog') {
+    drawStageBg(vCtx, W, H, '#fffaf2', '#ffedd5');
+    drawStageHeader(vCtx, S.title, p5Revealed ? '答案揭秘' : '猜一猜', p5Revealed ? '#d1fae5' : '#fef3c7', p5Revealed ? '#065f46' : '#b45309');
+    // 左侧：烧水壶动画
+    drawCard(vCtx, 130, 120, 490, 410, 28, !p5Revealed, false, '#f97316', t);
+    // 灶火
+    vCtx.fillStyle = '#f97316'; vCtx.beginPath(); vCtx.ellipse(340, 476, 62, 16 + Math.sin(t / 70) * 3, 0, 0, Math.PI * 2); vCtx.fill();
+    // 水壶身体
+    vCtx.fillStyle = '#64748b'; vCtx.beginPath(); vCtx.roundRect(235, 320, 200, 140, 50); vCtx.fill();
+    vCtx.fillStyle = '#94a3b8'; vCtx.beginPath(); vCtx.roundRect(250, 336, 170, 54, 24); vCtx.fill();
+    // 壶把手 & 壶盖
+    vCtx.strokeStyle = '#334155'; vCtx.lineWidth = 14; vCtx.lineCap = 'round';
+    vCtx.beginPath(); vCtx.arc(335, 322, 86, Math.PI, 0); vCtx.stroke();
+    vCtx.fillStyle = '#334155'; vCtx.beginPath(); vCtx.roundRect(295, 305, 80, 18, 8); vCtx.fill();
+    // 壶嘴
+    vCtx.fillStyle = '#475569';
+    vCtx.beginPath(); vCtx.moveTo(420, 365); vCtx.lineTo(492, 305); vCtx.lineTo(506, 322); vCtx.lineTo(432, 396); vCtx.closePath(); vCtx.fill();
+    // ① 刚离开壶嘴的透明段
+    vCtx.strokeStyle = '#0ea5e9'; vCtx.lineWidth = 3; vCtx.setLineDash([5, 5]);
+    vCtx.beginPath(); vCtx.arc(516, 286, 26, 0, Math.PI * 2); vCtx.stroke();
+    vCtx.setLineDash([]);
+    // ② 上方白气云团（动态漂浮）
+    sVapors.forEach((v, i) => {
+      const pr = (v.ph + t / 1800) % 1;
+      const vx = 528 + v.drift * pr + Math.sin(t / 400 + i) * 6;
+      const vy = 262 - pr * 105;
+      const rad = 14 + pr * 22;
+      vCtx.fillStyle = `rgba(255,255,255,${(1 - pr) * 0.9})`;
+      vCtx.beginPath(); vCtx.arc(vx, vy, rad, 0, Math.PI * 2); vCtx.fill();
+    });
+    // 如果还没回答，显示大号问号，绝不剧透！
+    if (!p5Revealed) {
+      drawPill(vCtx, '① 透明小空隙', 525, 355, '#e0f2fe', '#0369a1', '#7dd3fc', 15, 1);
+      vCtx.save();
+      const qs = 1 + Math.sin(t / 260) * 0.08;
+      vCtx.translate(525, 198); vCtx.scale(qs, qs);
+      vCtx.fillStyle = '#f97316'; vCtx.beginPath(); vCtx.arc(0, 0, 38, 0, Math.PI * 2); vCtx.fill();
+      vCtx.fillStyle = '#fff'; vCtx.font = '900 44px sans-serif'; vCtx.textAlign = 'center'; vCtx.textBaseline = 'middle'; vCtx.fillText('?', 0, 2);
+      vCtx.restore();
+      drawCard(vCtx, 660, 120, 510, 410, 28, true, false, '#f59e0b', t);
+      vCtx.fillStyle = '#b45309'; vCtx.font = '900 32px "PingFang SC",sans-serif'; vCtx.textAlign = 'center';
+      vCtx.fillText('🤔 先别急着看答案！', 915, 250);
+      vCtx.fillStyle = '#475569'; vCtx.font = '700 22px "PingFang SC",sans-serif';
+      vCtx.fillText('点击下方弹出的小问题', 915, 315);
+      vCtx.fillText('猜猜那团“白气”是什么？', 915, 355);
+      drawPill(vCtx, '💡 回答后立刻揭晓放大镜真相！', 915, 435, '#fef3c7', '#b45309', '#fcd34d', 18, 1);
+    } else {
+      // 回答后：展示清晰放大镜揭秘！
+      drawCard(vCtx, 660, 120, 510, 410, 28, true, false, '#10b981', t);
+      drawPill(vCtx, '① 透明间隙 = 真正水蒸气（看不见）', 915, 185, '#e0f2fe', '#0369a1', '#7dd3fc', 18, 1);
+      vCtx.fillStyle = '#0ea5e9'; vCtx.font = '800 20px sans-serif'; vCtx.textAlign = 'center';
+      vCtx.fillText('↓  遇到周围冷空气（放热液化）  ↓', 915, 240);
+      // 放大镜动画：透明分子变成小水滴
+      vCtx.fillStyle = '#f0f9ff'; vCtx.strokeStyle = '#10b981'; vCtx.lineWidth = 3.5;
+      vCtx.beginPath(); vCtx.roundRect(705, 270, 420, 145, 22); vCtx.fill(); vCtx.stroke();
+      for (let i = 0; i < 6; i++) {
+        const x = 755 + i * 64, y = 342 + Math.sin(t / 280 + i) * 8;
+        if (i < 2) {
+          vCtx.globalAlpha = 0.45;
+          drawCuteMol(vCtx, x, y, 16, '#fb923c', true, 'wow');
+          vCtx.globalAlpha = 1;
+        } else if (i === 2) {
+          vCtx.fillStyle = '#0284c7'; vCtx.font = '800 26px sans-serif'; vCtx.fillText('❄️→', x, y + 4);
+        } else {
+          // 蓝色小水滴
+          vCtx.fillStyle = '#38bdf8';
+          vCtx.beginPath(); vCtx.moveTo(x, y - 16); vCtx.bezierCurveTo(x - 16, y + 2, x - 14, y + 20, x, y + 20); vCtx.bezierCurveTo(x + 14, y + 20, x + 16, y + 2, x, y - 16); vCtx.fill();
+        }
+      }
+      drawPill(vCtx, '② “白气” = 遇冷液化的小水滴！', 915, 470, '#d1fae5', '#065f46', '#6ee7b7', 19, 1);
+    }
+  } else if (mode === 'life') {
+    drawStageBg(vCtx, W, H, '#f0f9ff', '#e0f2fe');
+    drawStageHeader(vCtx, S.title, '生活物理', '#e8f0fe', '#1d4ed8');
+    const step = p < 0.48 ? 0 : 1;
+    // 左：湿衣服晒干（蒸发）
+    drawCard(vCtx, 115, 118, 505, 415, 28, step === 0, step !== 0, '#f97316', t);
+    vCtx.save(); if (step !== 0) vCtx.globalAlpha = 0.36;
+    // 太阳
+    vCtx.fillStyle = '#fbbf24'; vCtx.beginPath(); vCtx.arc(205, 195, 34, 0, Math.PI * 2); vCtx.fill();
+    vCtx.fillStyle = '#b45309'; vCtx.font = '800 18px sans-serif'; vCtx.textAlign = 'center'; vCtx.fillText('28℃', 205, 201);
+    // 晾衣绳与衬衫
+    vCtx.strokeStyle = '#64748b'; vCtx.lineWidth = 4; vCtx.beginPath(); vCtx.moveTo(180, 260); vCtx.lineTo(560, 260); vCtx.stroke();
+    vCtx.fillStyle = '#93c5fd'; vCtx.strokeStyle = '#2563eb'; vCtx.lineWidth = 3;
+    vCtx.beginPath();
+    vCtx.moveTo(315, 272); vCtx.lineTo(265, 308); vCtx.lineTo(288, 340); vCtx.lineTo(315, 322);
+    vCtx.lineTo(315, 422); vCtx.lineTo(425, 422); vCtx.lineTo(425, 322); vCtx.lineTo(452, 340);
+    vCtx.lineTo(475, 308); vCtx.lineTo(425, 272); vCtx.closePath(); vCtx.fill(); vCtx.stroke();
+    // 悄悄蒸发的透明虚线箭头
+    vCtx.setLineDash([6, 6]); vCtx.strokeStyle = '#f97316'; vCtx.lineWidth = 3;
+    [330, 370, 410].forEach((ox, i) => {
+      const sy = ((t / 950 + i * 0.35) % 1) * 35;
+      vCtx.beginPath(); vCtx.moveTo(ox, 355 - sy * 0.4); vCtx.lineTo(ox, 285 - sy * 0.7); vCtx.stroke();
+    });
+    vCtx.setLineDash([]);
+    drawPill(vCtx, '👕 蒸发（汽化）：没到100℃也悄悄跑！', 368, 480, '#ffedd5', '#c2410c', '#fdba74', 18, 1);
+    vCtx.restore();
+
+    // 右：冰可乐“出汗”（液化）
+    drawCard(vCtx, 660, 118, 505, 415, 28, step === 1, step === 0, '#0ea5e9', t);
+    vCtx.save(); if (step === 0) vCtx.globalAlpha = 0.36;
+    // 冰可乐瓶
+    vCtx.fillStyle = '#7c2d12'; vCtx.beginPath(); vCtx.roundRect(855, 225, 110, 200, 28); vCtx.fill();
+    vCtx.fillStyle = '#ef4444'; vCtx.fillRect(855, 295, 110, 56);
+    vCtx.fillStyle = '#fff'; vCtx.font = '800 18px sans-serif'; vCtx.textAlign = 'center'; vCtx.fillText('4℃ 冰可乐', 910, 329);
+    // 空气里的水蒸气遇冷飘向瓶子
+    vCtx.strokeStyle = 'rgba(14,165,233,.55)'; vCtx.lineWidth = 2.5; vCtx.setLineDash([5, 5]);
+    [760, 1060].forEach(sx => {
+      vCtx.beginPath(); vCtx.moveTo(sx, 270); vCtx.lineTo(sx < 910 ? 848 : 972, 315); vCtx.stroke();
+    });
+    vCtx.setLineDash([]);
+    // 瓶壁滑落的小水珠
+    vCtx.fillStyle = '#38bdf8';
+    sDrops.forEach((d, i) => {
+      d.y += d.sp * 0.45;
+      if (d.y > 410) d.y = 248;
+      const dx = (i % 2 === 0) ? 856 + (i % 3) * 10 : 950 - (i % 3) * 10;
+      vCtx.beginPath(); vCtx.arc(dx, d.y, 4.5, 0, Math.PI * 2); vCtx.fill();
+    });
+    drawPill(vCtx, '🥤 液化（放热）：空气水蒸气变小水珠', 912, 480, '#e0f2fe', '#0369a1', '#7dd3fc', 18, 1);
+    vCtx.restore();
+    drawPill(vCtx, '🌟 蒸发（吸热）与液化（放热）在生活里天天见！', 690, 575, '#1d4ed8', '#ffffff', '#1e40af', 18, 1);
+  } else {
+    // ready：独家总结全景图（物态变化总图 + 吸热/放热 + 凝固/汽化）
+    drawStageBg(vCtx, W, H, '#eef6ff', '#e0ecff');
+    drawStageHeader(vCtx, S.title, '知识总图', '#d1fae5', '#065f46');
+    const nodes = [
+      { x: 245, y: 315, w: 220, h: 120, bg: '#e0f2fe', bd: '#0ea5e9', fg: '#0369a1', t1: '🧊 固态', t2: '冰（0℃ 以下）' },
+      { x: 640, y: 315, w: 220, h: 120, bg: '#dbeafe', bd: '#2563eb', fg: '#1d4ed8', t1: '💧 液态', t2: '水（0～100℃）' },
+      { x: 1035, y: 315, w: 230, h: 120, bg: '#ffedd5', bd: '#f97316', fg: '#c2410c', t1: '💨 气态', t2: '水蒸气（看不见）' }
+    ];
+    // 上方橙色吸热曲线箭头
+    vCtx.strokeStyle = '#f97316'; vCtx.lineWidth = 6;
+    vCtx.beginPath(); vCtx.moveTo(285, 245); vCtx.quadraticCurveTo(445, 130, 600, 245); vCtx.stroke();
+    vCtx.beginPath(); vCtx.moveTo(680, 245); vCtx.quadraticCurveTo(840, 130, 995, 245); vCtx.stroke();
+    // 箭头头部
+    [[598, 245, 0.6], [993, 245, 0.6]].forEach(([ax, ay]) => {
+      vCtx.fillStyle = '#f97316'; vCtx.beginPath(); vCtx.moveTo(ax, ay); vCtx.lineTo(ax - 18, ay - 4); vCtx.lineTo(ax - 8, ay - 18); vCtx.closePath(); vCtx.fill();
+    });
+    drawPill(vCtx, '🔥 熔化（吸热）', 442, 168, '#fff7ed', '#c2410c', '#fb923c', 19, 1);
+    drawPill(vCtx, '🔥 汽化：蒸发 + 沸腾（吸热）', 838, 168, '#fff7ed', '#c2410c', '#fb923c', 19, 1);
+
+    // 下方蓝色放热曲线箭头
+    vCtx.strokeStyle = '#0ea5e9'; vCtx.lineWidth = 6;
+    vCtx.beginPath(); vCtx.moveTo(995, 385); vCtx.quadraticCurveTo(840, 495, 680, 385); vCtx.stroke();
+    vCtx.beginPath(); vCtx.moveTo(600, 385); vCtx.quadraticCurveTo(445, 495, 285, 385); vCtx.stroke();
+    [[682, 385], [287, 385]].forEach(([ax, ay]) => {
+      vCtx.fillStyle = '#0ea5e9'; vCtx.beginPath(); vCtx.moveTo(ax, ay); vCtx.lineTo(ax + 18, ay + 4); vCtx.lineTo(ax + 8, ay + 18); vCtx.closePath(); vCtx.fill();
+    });
+    drawPill(vCtx, '❄️ 凝固（放热）', 442, 462, '#f0f9ff', '#0369a1', '#38bdf8', 19, 1);
+    drawPill(vCtx, '❄️ 液化（放热）', 838, 462, '#f0f9ff', '#0369a1', '#38bdf8', 19, 1);
+
+    nodes.forEach(n => {
+      vCtx.save();
+      vCtx.fillStyle = n.bg; vCtx.strokeStyle = n.bd; vCtx.lineWidth = 4;
+      vCtx.shadowColor = 'rgba(20,40,80,.1)'; vCtx.shadowBlur = 14; vCtx.shadowOffsetY = 4;
+      vCtx.beginPath(); vCtx.roundRect(n.x - n.w / 2, n.y - n.h / 2, n.w, n.h, 24); vCtx.fill();
+      vCtx.shadowBlur = 0; vCtx.stroke();
+      vCtx.fillStyle = n.fg; vCtx.font = '900 28px "PingFang SC",sans-serif'; vCtx.textAlign = 'center';
+      vCtx.fillText(n.t1, n.x, n.y - 6);
+      vCtx.font = '700 18px "PingFang SC",sans-serif';
+      vCtx.fillText(n.t2, n.x, n.y + 30);
+      vCtx.restore();
+    });
+    const ctaS = 1 + Math.sin(t / 280) * 0.04;
+    drawPill(vCtx, '👉 下一步：去互动实验室亲手拖动温度计！', 720, 565, '#2563eb', '#ffffff', '#1d4ed8', 20, ctaS);
+  }
+}
+
+function showPopQ(ask) {
+  $('#tyWrap').classList.remove('talking');
+  $('#tyWrap').innerHTML = tySVG('think');
+  $('#popQ').hidden = false;
+  $('#pqTitle').textContent = ask.q;
+  $('#pqFb').hidden = true;
+  $('#pqGo').hidden = true;
+  $('#pqOpts').innerHTML = ask.opts.map((o, i) => `<button type="button" class="pop-opt" data-i="${i}">${o}</button>`).join('');
+  $$('.pop-opt').forEach(b => b.onclick = () => {
+    const idx = +b.dataset.i, ok = idx === ask.a;
+    beep(ok);
+    if (vi === 5) p5Revealed = true;
+    $('#tyWrap').innerHTML = tySVG(ok ? 'happy' : 'smile');
+    $$('.pop-opt').forEach((x, j) => { x.disabled = true; if (j === ask.a) x.classList.add('ok'); else if (j === idx) x.classList.add('bad'); });
+    const fbText = ok ? ask.fb : ask.wrongFb;
+    $('#pqFb').hidden = false;
+    $('#pqFb').textContent = (ok ? '🎉 ' : '💡 ') + fbText;
+    $('#pqGo').hidden = false;
+    // 修复：答错时不播放带“答对啦/太棒了”的录音，改用中性鼓励播报
+    if (ok) {
+      speak(fbText, null, 'p' + vi);
+    } else {
+      speak(fbText, null, null);
+    }
+  });
+  $('#pqGo').onclick = () => {
+    $('#popQ').hidden = true;
+    askedSet.add(vi);
+    if (vi < SLIDES.length - 1) { vi++; renderSlide(true); }
+  };
+}
+
+function renderSlide(doSpeak = true) {
+  sceneT0 = performance.now();
+  if (vi === 5 && !askedSet.has(5)) p5Revealed = false;
+  const S = SLIDES[vi];
+  const moods = ['happy', 'wow', 'think', 'smile', 'wow', 'think', 'happy', 'happy'];
+  $('#tyWrap').innerHTML = tySVG(moods[vi] || 'smile');
+  $('#tyWrap').classList.toggle('talking', doSpeak && voiceOn);
+  $('#vChap').textContent = S.chap;
+  $('#vBar').style.width = ((vi + 1) / SLIDES.length * 100) + '%';
+  $('#vNum').textContent = `${vi + 1} / ${SLIDES.length}`;
+  $('#vSub').textContent = S.sub;
+  $('#vPrev').disabled = vi === 0;
+  $('#vNext').textContent = vi === SLIDES.length - 1 ? '去互动实验室 →' : '下一幕 →';
+  $('#popQ').hidden = true;
+  if (vi === SLIDES.length - 1) $('[data-tab="vid"]').classList.add('done');
+
+  if (doSpeak) {
+    speak(S.sub, () => {
+      $('#tyWrap').classList.remove('talking');
+      if (S.ask && !askedSet.has(vi)) { showPopQ(S.ask); return; }
+      if (autoPlay && vi < SLIDES.length - 1) { vi++; renderSlide(true); }
+      else if (autoPlay) { autoPlay = false; updateAutoBtn(); }
+    }, 's' + vi);
+  }
+}
+function updateAutoBtn() {
+  $('#vAuto').textContent = autoPlay ? '⏸ 暂停播放' : '▶ 自动播放';
+  $('#fsAuto').textContent = autoPlay ? '⏸ 暂停' : '▶ 自动播放';
+}
+$('#vPrev').onclick = () => { if (vi > 0) { vi--; renderSlide(true); } };
+$('#vNext').onclick = () => {
+  const S = SLIDES[vi];
+  if (S.ask && !askedSet.has(vi)) { showPopQ(S.ask); return; }
+  if (vi < SLIDES.length - 1) { vi++; renderSlide(true); }
+  else switchTab('lab');
+};
+$('#vReplay').onclick = () => { sceneT0 = performance.now(); $('#tyWrap').classList.add('talking'); speak(SLIDES[vi].sub, () => $('#tyWrap').classList.remove('talking'), 's' + vi); };
+$('#vAuto').onclick = () => {
+  autoPlay = !autoPlay; updateAutoBtn();
+  if (autoPlay) renderSlide(true); else { stopVoice(); $('#tyWrap').classList.remove('talking'); }
+};
+const toggleCc = () => {
+  const off = $('#cinemaBox').classList.toggle('nocc');
+  $('#vCc').textContent = off ? '字幕：关' : '字幕：开';
+  $('#fsCc').textContent = off ? '字幕：关' : '字幕：开';
+};
+const toggleVidFs = () => {
+  const box = $('#cinemaBox'), f = document.fullscreenElement || document.webkitFullscreenElement;
+  if (f) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+  else (box.requestFullscreen || box.webkitRequestFullscreen)?.call(box);
+};
+$('#vCc').onclick = toggleCc;
+$('#fsCc').onclick = toggleCc;
+$('#vFs').onclick = toggleVidFs;
+$('#fsExit').onclick = toggleVidFs;
+$('#fsPrev').onclick = () => $('#vPrev').click();
+$('#fsNext').onclick = () => $('#vNext').click();
+$('#fsAuto').onclick = () => $('#vAuto').click();
+document.addEventListener('fullscreenchange', () => {
+  const inVid = (document.fullscreenElement || document.webkitFullscreenElement) === $('#cinemaBox');
+  $('#vFs').textContent = inVid ? '⛶ 退出全屏' : '⛶ 视频全屏';
+});
+
+// ===== 2. 互动实验室（宏观烧杯 + 微观分子实时物理模拟） =====
+let labT = -10;
+const mCanvas = $('#macroCanvas'), mCtx = mCanvas.getContext('2d');
+const uCanvas = $('#microCanvas'), uCtx = uCanvas.getContext('2d');
+const labMols = Array.from({ length: 32 }, (_, i) => ({
+  bx: 85 + (i % 8) * 44, by: 75 + Math.floor(i / 8) * 46,
+  x: 85 + (i % 8) * 44, y: 75 + Math.floor(i / 8) * 46,
+  vx: (Math.random() - .5) * 4, vy: (Math.random() - .5) * 4, ph: Math.random() * 6.28
+}));
+const bubbles = Array.from({ length: 18 }, () => ({ x: 165 + Math.random() * 150, y: 240 - Math.random() * 90, r: 3 + Math.random() * 5, sp: 1 + Math.random() * 2 }));
+
+function setLabTemp(t) {
+  labT = t;
+  $('#tempRange').value = t;
+  $('#tempVal').textContent = `${t}℃`;
+  const st = t < 0 ? 'solid' : t < 100 ? 'liquid' : 'gas';
+  $('#labState').className = 'state-tag ' + st;
+  $('#labMotion').className = 'state-tag ' + st;
+  if (t < 0) {
+    $('#labState').textContent = '固态 · 冰块';
+    $('#labMotion').textContent = '手拉手原地轻轻抖动';
+    $('#labNote').textContent = `当前 ${t}℃（低于 0℃）：水分子能量低、排列整齐，水凝固成了硬邦邦的冰块！试试把温度往右拖过 0℃。`;
+  } else if (t === 0) {
+    $('#labState').textContent = '0℃ · 冰水混合物';
+    $('#labMotion').textContent = '开始松手、冰正在熔化';
+    $('#labNote').textContent = '当前正好 0℃（冰点/熔点）：冰正在吸热熔化成水！标准大气压下，冰水混合物的温度始终保持 0℃。';
+  } else if (t < 100) {
+    $('#labState').textContent = '液态 · 流动的水';
+    $('#labMotion').textContent = t > 60 ? '快速滑来滑去（蒸发加快）' : '彼此贴着自由滑动';
+    $('#labNote').textContent = `当前 ${t}℃：水分子已经松开手自由滑动，所以水能流动。${t >= 60 ? '温度越高，水面悄悄蒸发（汽化）成水蒸气的速度越快！' : '继续往右拖到 100℃，看看水沸腾的样子！'}`;
+  } else {
+    $('#labState').textContent = t === 100 ? '100℃ · 剧烈沸腾' : '气态 · 高温水蒸气';
+    $('#labMotion').textContent = '挣脱束缚，高速到处乱跑！';
+    $('#labNote').textContent = `当前 ${t}℃：水剧烈沸腾（汽化），水分子获得巨大能量飞向空中变成看不见的水蒸气！（壶口上方遇冷才液化成“白气”哦）`;
+    $('[data-tab="lab"]').classList.add('done');
+  }
+}
+$('#tempRange').oninput = e => setLabTemp(+e.target.value);
+$$('.preset').forEach(b => b.onclick = () => { setLabTemp(+b.dataset.t); beep(true); });
+$('#labToQuiz').onclick = () => { $('[data-tab="lab"]').classList.add('done'); switchTab('quiz'); };
+
+function drawLab(t) {
+  const W = mCanvas.width, H = mCanvas.height;
+  mCtx.clearRect(0, 0, W, H);
+  if (labT > 25) {
+    const f = Math.min(1, (labT - 25) / 75);
+    mCtx.fillStyle = '#f97316';
+    mCtx.beginPath(); mCtx.ellipse(240, 272, 16 * f + 6, 10 * f + 4 + Math.sin(t / 80) * 2, 0, 0, Math.PI * 2); mCtx.fill();
+    mCtx.fillStyle = '#fde047';
+    mCtx.beginPath(); mCtx.ellipse(240, 273, 8 * f + 3, 5 * f + 2, 0, 0, Math.PI * 2); mCtx.fill();
+  }
+  if (labT <= 0) {
+    mCtx.fillStyle = '#bae6fd'; mCtx.strokeStyle = '#38bdf8'; mCtx.lineWidth = 2;
+    [[172, 175, 58, 52], [234, 180, 62, 48], [198, 134, 56, 46]].forEach(([x, y, w, h]) => {
+      mCtx.beginPath(); mCtx.roundRect(x, y, w, h, 10); mCtx.fill(); mCtx.stroke();
+    });
+    if (labT === 0) {
+      mCtx.fillStyle = 'rgba(59,130,246,.35)';
+      mCtx.fillRect(156, 198, 168, 52);
+    }
+  } else {
+    const lvl = labT >= 100 ? 185 + Math.min(35, (labT - 100) * 1.5) : 145;
+    mCtx.fillStyle = labT >= 100 ? 'rgba(59,130,246,.52)' : 'rgba(59,130,246,.42)';
+    mCtx.fillRect(156, lvl, 168, 250 - lvl);
+    if (labT >= 85) {
+      mCtx.fillStyle = 'rgba(255,255,255,.85)';
+      bubbles.forEach(b => {
+        b.y -= b.sp * (labT >= 100 ? 1.8 : 0.7);
+        if (b.y < lvl + 6) { b.y = 244; b.x = 166 + Math.random() * 148; }
+        mCtx.beginPath(); mCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); mCtx.fill();
+      });
+    }
+    if (labT >= 60) {
+      const cnt = labT >= 100 ? 12 : 5;
+      for (let i = 0; i < cnt; i++) {
+        const p = ((t / 1200 + i / cnt) % 1);
+        mCtx.fillStyle = `rgba(148,197,255,${(1 - p) * (labT >= 100 ? .55 : .25)})`;
+        mCtx.beginPath(); mCtx.arc(185 + (i * 37) % 110 + Math.sin(t / 300 + i) * 8, lvl - 10 - p * 95, 7 + p * 14, 0, Math.PI * 2); mCtx.fill();
+      }
+    }
+  }
+  mCtx.strokeStyle = '#334155'; mCtx.lineWidth = 4;
+  mCtx.beginPath(); mCtx.moveTo(154, 96); mCtx.lineTo(154, 246); mCtx.quadraticCurveTo(154, 254, 164, 254);
+  mCtx.lineTo(316, 254); mCtx.quadraticCurveTo(326, 254, 326, 246); mCtx.lineTo(326, 96); mCtx.stroke();
+  mCtx.fillStyle = '#e2e8f0'; mCtx.beginPath(); mCtx.roundRect(74, 58, 16, 170, 8); mCtx.fill();
+  const hFrac = (labT + 20) / 140;
+  mCtx.fillStyle = labT < 0 ? '#0ea5e9' : labT < 100 ? '#2563eb' : '#ef4444';
+  mCtx.beginPath(); mCtx.roundRect(77, 224 - hFrac * 155, 10, hFrac * 155, 5); mCtx.fill();
+  mCtx.beginPath(); mCtx.arc(82, 234, 16, 0, Math.PI * 2); mCtx.fill();
+  mCtx.fillStyle = '#334155'; mCtx.font = 'bold 13px sans-serif'; mCtx.textAlign = 'right';
+  mCtx.fillText('100℃', 66, 92); mCtx.fillText('0℃', 66, 206);
+
+  const UW = uCanvas.width, UH = uCanvas.height;
+  uCtx.clearRect(0, 0, UW, UH);
+  if (labT < 0) {
+    const jitter = 1.2 + (labT + 20) * 0.1;
+    uCtx.strokeStyle = 'rgba(14,165,233,.25)'; uCtx.lineWidth = 2;
+    for (let i = 0; i < labMols.length; i++) {
+      const m = labMols[i];
+      if (i % 8 < 7) { uCtx.beginPath(); uCtx.moveTo(m.bx, m.by); uCtx.lineTo(labMols[i + 1].bx, labMols[i + 1].by); uCtx.stroke(); }
+      if (i + 8 < labMols.length) { uCtx.beginPath(); uCtx.moveTo(m.bx, m.by); uCtx.lineTo(labMols[i + 8].bx, labMols[i + 8].by); uCtx.stroke(); }
+    }
+    labMols.forEach(m => {
+      m.x += (m.bx - m.x) * 0.15; m.y += (m.by - m.y) * 0.15;
+      drawCuteMol(uCtx, m.x + Math.sin(t / 65 + m.ph) * jitter, m.y + Math.cos(t / 70 + m.ph) * jitter, 11, '#0284c7', true);
+    });
+  } else if (labT < 100) {
+    const sp = 0.6 + (labT / 100) * 2.2;
+    labMols.forEach((m, i) => {
+      m.x += Math.sin(t / (380 - labT * 2) + m.ph) * sp;
+      m.y += Math.cos(t / (360 - labT * 2) + i) * sp * 0.9;
+      if (m.x < 32) m.x = 32; if (m.x > UW - 32) m.x = UW - 32;
+      if (m.y < 105) m.y = 105; if (m.y > UH - 26) m.y = UH - 26;
+      drawCuteMol(uCtx, m.x, m.y, 11, '#2563eb', true);
+    });
+  } else {
+    const sp = 1.6 + (labT - 100) * 0.08;
+    labMols.forEach(m => {
+      m.x += m.vx * sp; m.y += m.vy * sp;
+      if (m.x < 22 || m.x > UW - 22) m.vx *= -1;
+      if (m.y < 22 || m.y > UH - 22) m.vy *= -1;
+      drawCuteMol(uCtx, m.x, m.y, 11, '#ea580c', true);
+    });
+  }
+}
+
+// ===== 3. 生活小测（4道核心题） =====
+const QUIZZES = [
+  {
+    q: '夏天从冰箱里拿出一瓶冰可乐，过一会儿瓶子外面出现很多小水珠，这些小水珠是从哪儿来的？',
+    opts: ['可乐从瓶子里渗出来的', '空气里看不见的水蒸气遇到冷瓶壁液化成的', '冰箱里的冰块粘在瓶子上的'],
+    a: 1,
+    ex: '空气中一直藏着看不见的水蒸气，它们撞到冰冷的瓶壁，放热“液化”成了液态小水珠。'
+  },
+  {
+    q: '关于烧开水时壶嘴冒出的“白气”，下面说法正确的是（　）。',
+    opts: ['“白气”就是滚烫的水蒸气', '“白气”是水蒸气遇冷液化形成的小水滴', '“白气”是白色的灰尘'],
+    a: 1,
+    ex: '记住初中必考易错点：水蒸气是无色透明、肉眼看不见的！能看到的“白气”都是液态小水滴。'
+  },
+  {
+    q: '水分子在哪种状态下运动得最快、最自由？',
+    opts: ['固态（-10℃ 的冰块）', '液态（25℃ 的自来水）', '气态（110℃ 的水蒸气）'],
+    a: 2,
+    ex: '温度越高，水分子的能量越大、跑得越快。气态水蒸气里的水分子完全挣脱束缚，到处高速乱跑。'
+  },
+  {
+    q: '把一盆湿衣服晾在阳光下，温度只有 30℃ 并没有烧到 100℃，衣服也干了，这是因为（　）。',
+    opts: ['水在任何温度下都能悄悄“蒸发”成水蒸气', '太阳把衣服里的水凝固成了冰', '水被衣服自己吃掉了'],
+    a: 0,
+    ex: '水变成水蒸气（汽化）有两种方式：100℃ 剧烈的“沸腾”，以及平时在任何温度下都能悄悄发生的“蒸发”。'
+  }
+];
+let qi = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const box = $('#quizBox');
+  if (qi >= QUIZZES.length) {
+    $('[data-tab="quiz"]').classList.add('done');
+    box.innerHTML = `<div style="text-align:center;padding:16px 0">
+      <div style="font-size:56px">${qScore === QUIZZES.length ? '🏆' : '🌟'}</div>
+      <h2 style="margin:8px 0;font-size:28px">闯关完成！答对 ${qScore} / ${QUIZZES.length} 题</h2>
+      <p style="color:var(--mute);font-size:16px">${qScore === QUIZZES.length ? '太厉害了！你已经掌握了水的三态和初中必考避坑点！' : '已经很棒啦，看看知识卡再挑战一次拿满分！'}</p>
+      <div style="display:flex;justify-content:center;gap:12px;margin-top:20px">
+        <button type="button" class="btn" id="qRetry">再做一遍</button>
+        <button type="button" class="btn pri" id="qToSum">查看本课知识卡 →</button>
+      </div>
+    </div>`;
+    $('#qRetry').onclick = () => { qi = 0; qScore = 0; renderQuiz(); };
+    $('#qToSum').onclick = () => switchTab('sum');
+    return;
+  }
+  qAnswered = false;
+  const Q = QUIZZES[qi];
+  box.innerHTML = `
+    <div class="q-meta"><span class="chap-pill">生活物理小测 · 第 ${qi + 1} / ${QUIZZES.length} 题</span><span class="prog-num">已答对 ${qScore} 题</span></div>
+    <h2 class="q-title">${Q.q}</h2>
+    <div class="q-opts">${Q.opts.map((o, i) => `<button type="button" class="q-opt" data-i="${i}"><span class="k">${'ABC'[i]}</span><span>${o}</span></button>`).join('')}</div>
+    <div class="q-ex" id="qEx" hidden></div>
+    <div style="display:flex;justify-content:flex-end"><button type="button" class="btn pri" id="qNext" hidden>${qi === QUIZZES.length - 1 ? '查看成绩 →' : '下一题 →'}</button></div>`;
+  $$('.q-opt').forEach(b => b.onclick = () => {
+    if (qAnswered) return; qAnswered = true;
+    const idx = +b.dataset.i, ok = idx === Q.a;
+    if (ok) qScore++;
+    beep(ok);
+    $$('.q-opt').forEach((x, j) => { x.disabled = true; if (j === Q.a) x.classList.add('ok'); else if (j === idx) x.classList.add('bad'); });
+    $('#qEx').hidden = false;
+    $('#qEx').innerHTML = `<b>${ok ? '✅ 答对了！' : '💡 没关系，记住这个原理：'}</b>${Q.ex}`;
+    $('#qNext').hidden = false;
+    speak((ok ? '答对了！' : '没关系，') + Q.ex, null, 'q' + qi);
+  });
+  $('#qNext').onclick = () => { qi++; renderQuiz(); };
+}
+$('#sumToLab').onclick = () => switchTab('lab');
+$('#sumToQuiz').onclick = () => { qi = 0; qScore = 0; switchTab('quiz'); };
+
+// ===== 主动画循环 =====
+function loop(t) {
+  if (curTab === 'vid') drawVidFrame(t);
+  if (curTab === 'lab') drawLab(t);
+  requestAnimationFrame(loop);
+}
+setLabTemp(-10);
+renderSlide(false);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

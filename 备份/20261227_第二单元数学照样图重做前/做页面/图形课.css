@@ -1,0 +1,76 @@
+#hold{position:absolute;left:21%;right:2.5%;bottom:17.7%;display:flex;justify-content:center;z-index:5}
+#hold button,.quizrow button{padding:.7em 1.1em;min-height:0;font-size:clamp(14px,2cqw,26px);border-radius:1em}
+#hold button{padding:.39em 1em;border:2px solid #fff;box-shadow:0 2px 8px #1138752a}
+#vb>svg,#expr svg{font-family:"Kaiti SC",STKaiti,KaiTi,"PingFang SC",system-ui}
+#vb.compact>svg{position:absolute;top:0;height:86%}
+#vb.ask>svg{position:absolute;top:0;height:74%}
+.quizrow{position:absolute;bottom:2%;left:2%;right:2%;display:flex;align-items:center;justify-content:center;gap:1cqw}
+.quizrow button{padding:.45em .72em}
+.quizrow button.sel{border-color:#1766d6;background:#e2eeff;color:#1053b8}
+.quizrow button.right{background:#def8e8;color:#087d59}
+.quizrow button.wrong{background:#ffebe6;color:#ad3024}
+.quizrow button:disabled.pri{opacity:.5}
+.vp.quiz .vsub span,.vp.quiz.ctl .vsub span{visibility:visible}
+.vp.quiz.ctl .vsub mark{color:#ffe98a}
+.vp.quiz.ctl .vbot{transform:translateY(80%);visibility:hidden}
+.vp.quiz.ctl .vtopb{opacity:1;visibility:visible}
+.vp .vsub,.vp .vsub.long{line-height:1.21;font-size:min(2.6cqw,4.3vh);padding:0 1.5cqw}
+.vp .vsub span{max-width:100%;text-wrap:balance}
+#work #expr{margin:0 auto;width:min(100%,66vh,740px);line-height:1}
+#work #expr svg{width:100%;display:block}
+#work #explain{font-size:clamp(19px,2vw,27px);min-height:0;text-align:center;margin:4px auto 12px;line-height:1.3}
+#work #explain mark{background:#ffe98a}
+#work .tabs{display:flex;justify-content:center;gap:8px;margin:10px 0}
+#work .tabs button{padding:6px 11px}
+#work footer{margin-top:14px;padding-top:12px}
+#work{padding:16px 20px}
+body:has(#work:not([hidden])) main{padding:10px 0}
+body:has(#work:not([hidden])) header{margin:0 0 9px}
+@media(orientation:portrait) and (max-width:600px){
+ .vp .vstage{height:118cqw}.vp .vboard{height:53%;left:1%;right:1%}
+ .vp .vsub,.vp .vsub.long{font-size:4.4cqw;height:22%;padding:0 2cqw}
+ .vp .vty,.vp .girl{bottom:23%}#hold{bottom:29%;left:21%;right:19%}
+ #vb.compact>svg{height:100%}.quizrow{flex-wrap:wrap;gap:3px}.quizrow button{font-size:13px;padding:4px 6px;max-width:37%;line-height:1.2}
+ .vp .vturn{display:none}#work .tabs{gap:4px}#work .tabs button{min-width:32px;padding:6px 8px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #work{display:block;padding:8px}#work #expr{width:54%;float:left}#work footer{clear:both}
+ #work .tabs{margin:4px 0}#work #explain{font-size:19px;margin:10px auto}#work button{font-size:16px;padding:6px 10px}
+ .vp .vboard{left:19%;right:1%}.vp .vty{width:19%}
+}
+.vp.feedback .vstage.nocc .vsub{visibility:visible}.vp.feedback .vsub,.vp.feedback .vsub.long{font-size:min(2.3cqw,4vh)}@media(max-width:600px) and (orientation:portrait){.vp.feedback .vsub,.vp.feedback .vsub.long{font-size:3.9cqw}}
+/* 袖子延伸至白板底边，由白板裁切，暂停时也不在缩小的 SVG 内截断。 */
+#vb>svg:has(.sleeve){overflow:visible}
+#work #expr svg{height:auto}
+#work .tabs button{min-width:38px}
+.vp.quiz.ctl:has(.quizrow) .vbot{visibility:visible;transform:none}
+.vp.quiz.ctl:has(.quizrow) .vsub span{visibility:hidden}
+#tabs small{align-self:center;color:#47688e}
+.quizrow button{max-width:28%;line-height:1.18;white-space:normal}
+#work:has(#tabs small) #expr{width:min(100%,57vh,710px)}
+#sheet{clear:both;margin:12px auto;max-width:900px;font:500 19px/1.4 var(--ui);color:#284465}
+.answers,.response,.choices{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.answers{align-items:flex-start;gap:10px}
+.response,.written{padding:8px 12px;border-radius:14px;background:#f1f7ff;max-width:100%}
+.response.wide,.response.wide label{width:100%}
+#sheet input,#sheet textarea{border:2px solid #8bb7e7;border-radius:8px;background:white;text-align:center;color:#174f99;font:600 20px/1.2 var(--ui);padding:5px;width:74px;margin:0 5px}
+#sheet textarea{display:block;width:100%;margin:6px 0 0;text-align:left;font-size:17px}
+#sheet button{padding:6px 10px;font-size:18px;min-height:38px;min-width:39px;border-radius:10px}
+#sheet button[aria-pressed=true]{background:#1766d6;color:white}
+#sheet input.correct,#sheet .correct button[aria-pressed=true]{border-color:#087d59;background:#dcf9ec;color:#046044}
+#sheet input.incorrect,#sheet .incorrect button[aria-pressed=true]{border-color:#d84a2d;background:#fff1ea;color:#aa321e}
+.solution:not(:empty){display:block;flex-basis:100%;color:#08644c;font-size:16px}
+.solution:empty,.result:empty{display:none}
+.result{margin:10px auto;color:#17539b}
+.written>div{display:flex;justify-content:center;align-items:center}
+.written span{width:38px;height:38px;display:grid;place-items:center;font:600 22px var(--ui)}
+#sheet .written input{width:34px;height:34px;margin:0;padding:0}
+.written .dividend span:not(:first-child){border-top:2px solid #284465}
+.written .dividend span:nth-child(2){border-left:2px solid #284465;border-bottom-left-radius:8px}
+.written .product span:not(:first-child){border-bottom:2px solid #284465}
+#work #act{gap:8px}
+@media(max-width:600px){
+ #sheet{font-size:17px}.response,.written{padding:6px}.choices,.answers{gap:5px}
+ #sheet button{font-size:16px;padding:5px 7px}.response label{max-width:100%}
+ #work #act button{font-size:17px;padding:8px 12px}
+}

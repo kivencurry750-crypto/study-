@@ -1,0 +1,39 @@
+#zoom{position:absolute;left:1%;top:2%;z-index:3;border-radius:50%;width:40px;height:40px;padding:0;color:#913f2c;background:#ffffffbd}
+.vp:has(.vcover:not([hidden])) #zoom,.ctl #zoom,.zoom .vty{display:none}
+.zoom .vboard{left:1%;right:1%;top:1%;bottom:16%}
+.task{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2cqh 3cqw;gap:2.4cqh}
+.task .t{padding:.7cqh 2.5cqw}
+.task p{margin:0;height:auto;line-height:1.25;font-size:min(4.3cqw,7.3cqh)}
+.task .o{width:100%}
+.task .words{flex-direction:column;align-items:center;gap:2cqh}
+.task .o button{width:94%;height:auto;min-height:13cqh;padding:1.6cqh 5cqw;text-align:left;font:inherit;font-size:min(3.8cqw,6.7cqh);line-height:1.25;border-width:.35cqw}
+.task .pics button{width:47%;text-align:center;padding:0 1cqw 1.5cqh}
+.task .pics button svg{height:34cqh;stroke-linecap:round;stroke-linejoin:round}
+.task .fb{min-height:6cqh;font-size:min(3.7cqw,6cqh);color:#b53d28}
+.vty .ty,.vcty .ty{overflow:visible}
+.vp .vstage .vsub{pointer-events:none}
+.vp .vct{max-width:95cqw}
+.vp .vct span{font-size:2.35cqw}
+.vp.ctl .vstage{height:min(75cqw,calc(100cqh - 235px));margin-bottom:60px}
+.vp.ctl .vsub{color:white}.vp.ctl .vsub mark{color:#ffe98a}
+.vp .vmid button{width:48px;height:48px}.vp .vmid #vpp{width:56px;height:56px}
+.vp .vbot{padding-top:6px;background:#222838}.vp.ctl .vtopb{padding-block:6px;background:#222838}
+@media(orientation:landscape) and (max-height:580px){
+.vp.ctl .vstage{height:calc(100cqh - 126px);width:min(100cqw,calc((100cqh - 126px)*1.78));margin-bottom:23px}
+.vp .vbot,.vp.quiz .vbot{padding:0 10px 3px}.vp .vscr{height:29px}.vp .vrow{margin:0;gap:5px}
+.vp .vcb,.vp .vmid button,.vp .vmid #vpp,.vp.quiz .vmid button,.vp.quiz .vmid #vpp{min-height:34px;min-width:34px;height:34px;font-size:14px;padding:0 10px}
+.vp .vmid button,.vp .vmid #vpp{width:42px;padding:0}.vp .vmid .ico,.vp .vmid #vpp .ico{width:25px;height:25px}
+.vtopb>div b{display:none}.vp #vtm{font-size:13px}
+}
+@media(orientation:portrait) and (max-width:600px){
+.vp .vct span{font-size:3.8cqw}.vp .vmid,.vp.quiz .vmid{position:static;transform:none;gap:1px;margin:0}
+.vp #vtm,.vtopb>div b{display:none}.vp .vrow{justify-content:space-around;gap:2px}
+.vp .vmid button,.vp .vmid #vpp,.vp.quiz .vmid button,.vp.quiz .vmid #vpp{width:11cqw;height:11cqw}
+.vp .vmid #vpp .ico{width:7cqw;height:7cqw}
+.vp.ctl .vstage,.vp .vstage{height:min(108cqw,calc(100cqh - 213px));margin-bottom:40px}
+.vp .vturn{bottom:4%}.vp .vcb{padding-inline:2cqw;min-width:10cqw}
+.vp.zoom .vstage .vboard{height:79%}
+#zoom{top:auto;bottom:5%}
+}
+:is(#vb,.preview-board) .practice-next{position:absolute;left:50%;top:80%;transform:translateX(-50%);padding:1.5cqh 5cqw;white-space:nowrap;border-radius:5cqw;border:0;background:#196d57;color:white;font-size:min(4.6cqw,8cqh);font-weight:600;cursor:pointer}
+#vb .practice-next:focus-visible{outline:3px solid #ee9f2c;outline-offset:3px}

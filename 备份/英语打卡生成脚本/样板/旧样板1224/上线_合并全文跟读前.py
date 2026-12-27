@@ -1,0 +1,72 @@
+# 把 page.html 做成的打卡放进两个正式网页：python3 上线.py 备份名 [输出文件夹]
+# 第一次会接好接口；以后再跑只换打卡页本身。给了输出文件夹就只写到那里试，不动正式网页
+import sys,os,re,json,shutil,subprocess,tempfile
+H=os.path.dirname(os.path.abspath(__file__))+'/';P='/Users/yulan/测试/三下预习/';FS=['新界面预览/index.html','三下预习课_双击有声音.html']
+name=sys.argv[1];OUT=sys.argv[2] if len(sys.argv)>2 else ''
+t=tempfile.mktemp('.html');subprocess.run([sys.executable,H+'build.py',t],check=True);page=open(t,encoding='utf8').read();os.unlink(t)
+pay='<script id="yuxi-ck1">window.YUXI_CK1='+json.dumps(page,ensure_ascii=False).replace('</','<\\/').replace('<!--','<\\!--').replace('\u2028','\\u2028').replace('\u2029','\\u2029')+';</script>'
+S="part: 'post', lay: 1, day: 1, "
+R=[("title: 'New words：选单词', sec: 'b', brd: 'New words', how: '听音选词、看图选词、看词选图', cnt: 10, info: '三种题混着出，选对后听一遍原音'","title: 'New words：听音选词', sec: 'b', brd: 'New words', how: '听音选词', cnt: 10, info: '听一个单词，从三个彩蛋里选出来'"),
+("title: 'Let\\'s talk：跟读', sec: 'b', brd: 'Let\\'s talk', how: '跟读', cnt: 12, row: [['跟读：小兔子跳木桩', 6], ['跟读：坐摩天轮', 6]], info: '同样 6 句跟读两遍：小兔子跳木桩、坐摩天轮'","title: 'Let\\'s talk：全文跟读', sec: 'b', brd: 'Let\\'s talk', how: '全文跟读', cnt: 12, row: [['全文跟读，第 1 遍', 6], ['全文跟读，第 2 遍', 6]], info: '同样 6 句跟读两遍，画面不一样'"),
+("title: 'Do a survey：跟读', sec: 'b', brd: 'Do a survey', how: '跟读'","title: 'Do a survey：全文跟读', sec: 'b', brd: 'Do a survey', how: '全文跟读'"),
+("title: 'Let\\'s learn：跟读', sec: 'b', brd: 'Let\\'s learn', how: '跟读', cnt: 2, info: '听一句，读一句', part: 'post', lay: 1, day: 1, min: 0.5","title: 'Let\\'s learn：跟读', sec: 'b', brd: 'Let\\'s learn', how: '跟读', cnt: 8, row: [['单词跟读', 6], ['全文跟读', 2]], info: '6 个单词和 2 句话，听一个，读一个', part: 'post', lay: 1, day: 1, min: 2"),
+("title: 'Listen and chant：跟读', sec: 'b', brd: 'Listen and chant', how: '跟读'","title: 'Listen and chant：全文跟读', sec: 'b', brd: 'Listen and chant', how: '全文跟读'"),
+("if (m[2] === 'map') { setTop(u.subj, u.name, u.subj); return mapView(u); }","if (m[2] === 'map') { setTop(u.subj, u.name, u.subj); mapView(u); return ckOpen(u); }"),
+("  if (id === 'rv') return playReview(u, dueKeys(u).slice(0, REVIEW_MAX));\n","  if (n.st && CK1[n.st.id] && plainUI()) return playCK(u, n, inPlan);\n  if (id === 'rv') return playReview(u, dueKeys(u).slice(0, REVIEW_MAX));\n"),
+("function startNode(u, id, single) {\n","""// ---------- 英语打卡整屏画面 ----------
+// 打卡页整个放在一个 iframe 里（window.YUXI_CK1，由 备份/英语打卡生成脚本/样板 生成），这里只管记录和积分
+// 一关对应打卡页里的哪几段，每段几道。每道的进度存在 ck_en1-1，一关全做完才记到这一关的打卡记录里
+const CK1 = { a1w: ['wd'], a1i: ['ear'], a1t: ['jump', 'whl'], a1v: ['ask'], a1n: ['pw', 'sen'], a1c: ['chn'] }, CKN = { wd: 10, ear: 10, jump: 6, whl: 6, ask: 3, pw: 6, sen: 2, chn: 6 };
+// 进打卡就直接看到打卡首页；按 × 回到路线图
+function ckOpen(u) { if (u.id !== 'en1' || pastAt) return; const p = planOf(u), x = p.list.find(y => !nodeDone(u, y, p)); if (x && /^l1:/.test(x) && CK1[x.slice(3)]) startNode(u, x); }
+function playCK(u, n, inPlan) {
+  const l = n.l, eye = EYE(), st0 = n.st.id, redo = !!PV && !eye, KEY1 = 'ck_en1-1', q = {}, step = s => l.steps.find(x => x.id === s), pages = s => CK1[s].flatMap(g => Array.from({ length: CKN[g] }, (_, i) => g + i));
+  if (!PV) { Object.assign(q, D[KEY1]?.q); Object.keys(CK1).forEach(s => { if (isDone(u, l, step(s))) pages(s).forEach(k => { q[k] ||= { d: /^ear/.test(k) ? 1 : { n: null }, g: 3 }; }); }); }
+  stopRead(); stopSay();
+  const el = document.createElement('div'); el.className = 'walk ckf'; el.innerHTML = '<iframe title="英语打卡" allow="microphone; autoplay"></iframe>';
+  const end = s => {
+    const K = pages(s); if (!K.every(k => q[k])) return; const id = 's_' + sk(u, l, step(s)), r = D[id] || {}; if (r.done) return;
+    cur.st = step(s); cur.sk = sk(u, l, cur.st); const max = K.reduce((a, k) => a + (/^ear/.test(k) ? 2 : 3), 0);
+    markDone({ sr: sumStars(K.reduce((a, k) => a + q[k].g, 0) / max), days: [...new Set([...(r.days || []), today()])], on: r.on || today(), lg: K.map(k => /^ear/.test(k) ? [q[k].t, -1, q[k].g > 1] : [q[k].t, q[k].d.n ?? -1, null]) });
+    if (!PV) { stamp('g'); if (inPlan) planDone(u, `${l.id}:${s}`); seed(u); }
+  };
+  window.YUXI_CK = {
+    q, eye, redo: redo && CK1[st0], at: redo || !eye && isDone(u, l, n.st) ? CK1[st0][0] : '', pts: PTS.all, au: AUTO.pref, act() { lastAct = Date.now(); },
+    setAu(v) { AUTO.set(v); }, exit() { leave(u, false); },
+    gain(k) { if (!PV) try { localStorage.setItem('yuxi-pts', JSON.stringify({ t: PTS.all + k })); } catch (e) {} },
+    save(g, i, d, k, t) { lastAct = Date.now(); q[g + i] = { d, g: k, t }; put(KEY1, { q }); end(Object.keys(CK1).find(s => CK1[s].includes(g))); }
+  };
+  document.body.append(el); document.body.classList.add('walking'); const f = $('iframe', el); f.onload = () => f.contentWindow?.focus(); f.srcdoc = window.YUXI_CK1;
+  cur.cleanup = () => { el.remove(); delete window.YUXI_CK; if (!$('.walk')) document.body.classList.remove('walking'); };
+}
+function startNode(u, id, single) {
+"""),
+("Math.max(innerHeight > 640 ? 196 : 158, Math.min(250, (W - 220) / (k - 1)))","Math.max(innerHeight > 640 ? 196 : 158, Math.min(250, (W - 280) / (k - 1)))"),
+("P.push([110 + i * gap, top + (i % 2 ? amp : -amp * .1)])); way.style.cssText = `width:${Math.max(W, 220 + gap * (k - 1))}px","P.push([140 + i * gap, top + (i % 2 ? amp : -amp * .1)])); way.style.cssText = `width:${Math.max(W, 280 + gap * (k - 1))}px"),
+("get on() { return on && !fail && !EYE(); }, get hold() { return hold; }","get pref() { return on; }, get on() { return on && !fail && !EYE(); }, get hold() { return hold; }")]
+CSS='.walk.ckf{display:block;padding:0;z-index:70;background:#e9f8f6}.ckf iframe{display:block;width:100%;height:100%;border:0}\n'
+JSC='/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc'
+def check(b,f):
+    bad=0;N=0
+    for a,m in re.findall(r'<script([^>]*)>(.*?)</script>',b,re.S):
+        if 'src=' in a or 'json' in a: continue
+        N+=1;x=tempfile.mktemp('.js');open(x,'w').write('try{new Function(readFile("'+x+'.t"));}catch(e){print("ERR "+e)}');open(x+'.t','w').write(m)
+        o=subprocess.run([JSC,x],capture_output=True,text=True);bad+='ERR' in o.stdout+o.stderr or o.returncode!=0
+        if 'ERR' in o.stdout+o.stderr: print(f,o.stdout[:300],o.stderr[:300])
+        os.unlink(x);os.unlink(x+'.t')
+    print(f,N,'段脚本',bad,'处错误');return bad
+res=[]
+for f in FS:
+    ns=os.stat(P+f).st_mtime_ns;b=open(P+f,encoding='utf8').read()
+    if 'id="yuxi-ck1"' in b: i=b.index('<script id="yuxi-ck1">');b=b[:i]+pay+b[b.index('</script>',i)+9:]
+    else:
+        for o,w in R: assert b.count(o)==1,(f,b.count(o),o[:90]);b=b.replace(o,w)
+        i=b.index('</style>',b.index('<style id="yw-card-match">'));b=b[:i]+CSS+b[i:]
+        i=b.index('<script>',i);b=b[:i]+pay+'\n'+b[i:]  # 要在主程序前面：刷新时主程序一跑就要用到
+    assert check(b,f)==0;res.append((f,b,ns))
+for f,b,ns in res:
+    if OUT: open(os.path.join(OUT,'o_'+('a' if '新' in f else 'b')+'.html'),'w',encoding='utf8').write(b);continue
+    assert os.stat(P+f).st_mtime_ns==ns,'网页刚被别人改过'
+    B=P+'备份/'+name+'/'+f;os.makedirs(os.path.dirname(B),exist_ok=True);assert not os.path.exists(B);shutil.copy2(P+f,B)
+    open(P+f+'.tmp','w',encoding='utf8').write(b);os.replace(P+f+'.tmp',P+f)
+print('写好',OUT or '正式网页')

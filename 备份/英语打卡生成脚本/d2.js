@@ -1,0 +1,22 @@
+window.__log=[];window.__of=[];window.__err=[];addEventListener('error',e=>__err.push(e.message));addEventListener('unhandledrejection',e=>__err.push(String(e.reason&&e.reason.stack||e.reason)));clearInterval(window.__drv);
+(()=>{let last='',same=0;const vis=b=>b&&b.offsetParent&&!b.disabled&&getComputedStyle(b).visibility!=='hidden';
+const ANS={'你叫什么名字？':"What's your name?",'我也是！':'Me too!','你来自哪里？':'Where are you from?','我来自英国。':"I'm from the UK."};
+const ORD={'今天我们有两位新朋友。':'We have two new friends today.','我会做蛋糕。':'I can make a cake.','你叫什么名字？':"What's your name?",'我们来玩游戏吧。':"Let's play a game.",'你几岁了？':'How old are you?','她是一位老师。':'She is a teacher.','我喜欢我的名字。':'I like my name.','你来自哪里？':'Where are you from?','我叫埃米·格林。':"My name's Amy Green.",'我来自中国山东。':"I'm from Shandong, China.",'你呢？':'What about you?'};
+window.__drv=setInterval(()=>{if(window.__hold)return;const w=[...document.querySelectorAll('.walk.ckin')].pop();if(!w)return;
+const s=w.innerText.replace(/\s+/g,' ').slice(0,220);const h=w.querySelector('.ckw')?.style.getPropertyValue('--i')+'/'+w.querySelector('.ckw')?.style.getPropertyValue('--m');
+if(s!==last){last=s;same=0;__log.push('['+h+'] '+s);
+ const bd=w.querySelector('.wbrd').getBoundingClientRect(),big=[];w.querySelectorAll('.wpap,.tkl,.wcs,.pks').forEach(e=>{if(e.scrollHeight>e.clientHeight+1)big.push(e.className+':'+e.scrollHeight+'>'+e.clientHeight)});const a=w.querySelector('.wact');if(a&&a.getBoundingClientRect().bottom>bd.bottom+2)big.push('wact out '+Math.round(a.getBoundingClientRect().bottom-bd.bottom));const l=w.querySelector('.tkl');if(l&&l.firstElementChild){const c=l.firstElementChild.getBoundingClientRect(),t=l.getBoundingClientRect();if(c.height>t.height+3)big.push('content '+Math.round(c.height)+'>'+Math.round(t.height))}
+ if(big.length)__of.push(big.join(',')+' @ '+s.slice(0,70));return}
+if(window.__stop&&s.includes(window.__stop)){window.__hold=1;window.__stop='';return}if(++same<4)return;same=0;if(w.classList.contains('fin')||w.querySelector('.wend'))return;
+const q=x=>w.querySelector(x);
+if(q('.dbk button')&&vis(q('.dbk button')))return q('.dbk button[data-p="'+(window.__role||'Amy')+'"]').click();
+if(q('.pks div button')){const o=[...w.querySelectorAll('.pks>div:last-child button')].filter(vis);const g=o.filter(b=>!b.classList.contains('no'));return g[Math.floor(Math.random()*g.length)]?.click()}
+if(q('.sp .ky')&&vis(q('.sp .ky'))&&!q('.qf.yes,.qf.non')){const zh=q('.sph').innerText,W1={'名字':'name','蛋糕':'cake','做，':'make','游戏':'game','中国':'China','加拿大':'Canada','美国':'USA','今天':'today','老师':'teacher','学生':'student','哪里':'where','来自':'from','大约':'about','英国':'UK'};let t=Object.entries(W1).find(([k])=>zh.includes(k))?.[1]||((window.__pl||[]).at(-1)||'').replace(/^the /i,'').replace(/[^a-z]/gi,'');{const ks=[...w.querySelectorAll('.ky button')].map(b=>b.textContent.toLowerCase()),L=w.querySelectorAll('.sl i').length||w.querySelector('.sl').children.length,c=['where','from','about','uk'].filter(v=>v.length===L&&[...v].every(k=>ks.includes(k)));if(!t||t.length!==L)t=c[0]||t}if(/^uk$/i.test(t))t='UK';const n=[...w.querySelectorAll('.sl i')].filter(x=>x.textContent&&!x.querySelector('em')).length;if(n<t.length)return [...w.querySelectorAll('.ky button')].find(b=>vis(b)&&b.textContent.toLowerCase()===t[n].toLowerCase())?.click()}
+if(q('.bkq button')&&[...w.querySelectorAll('.bkq button')].some(vis)){const n=w.querySelectorAll('.bks .in').length,want=w.querySelectorAll('.bks span')[n]?.textContent;return [...w.querySelectorAll('.bkq button')].find(b=>vis(b)&&b.textContent===want)?.click()}
+if(q('.mch')){const a=[...w.querySelectorAll('[data-a]')].find(b=>!b.classList.contains('good'));if(a){a.click();w.querySelector(`[data-b="${a.dataset.a}"]`).click()}return}
+if(q('.cdf input')&&!(window.__auto&&q('.cdf input').value)){const n=q('.cdf input');if(!n.value)n.value='Test';return q('.cdf #tn').click()}
+const cf=[...w.querySelectorAll('button')].filter(vis).find(b=>/^(确认|继续|下一题|知道了)$/.test(b.innerText.trim()));if(cf&&!(window.__auto&&cf.innerText.trim()==='知道了'))return cf.click();
+const bs=[...w.querySelectorAll('.wact button,.wbtn button,#gn')].filter(vis);const nx=!window.__auto&&bs.find(b=>b.id==='tn'||b.id==='rn'||b.id==='gn');if(nx)return nx.click();
+const op=[...w.querySelectorAll('.qo button')].filter(vis);if(op.length)return op[Math.floor(Math.random()*op.length)].click();
+if(window.__auto)return;const m=bs.find(b=>/wmic/.test(b.className)&&!/rec|wait/.test(b.className));if(m)m.click();
+},200)})();

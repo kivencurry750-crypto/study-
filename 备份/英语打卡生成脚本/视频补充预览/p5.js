@@ -1,0 +1,16 @@
+'en1-p5': [
+  EN1N(G(5, [0, .06, 1, .4], [], 'Let\'s learn', '课本第 5 页'), ['打开课本第五页。黑板上贴着四个国家，我们一个一个来认识。'], { c: '四个国家', f: 'happy' }),
+  EN1N(G(5, p5a, [[.212, .157, .148, .188]], 'China', '中国'), ['五星红旗和长城，这是中国。', 'China.', 'China.']),
+  EN1N(G(5, p5a, [[.383, .157, .148, .188]], 'the UK', '英国'), ['这座高高的大钟，在英国。单词讲解里学过，一起说。', 'the UK.\u200c']),
+  EN1N(G(5, p5a, [[.554, .157, .148, .188]], 'Canada', '加拿大'), ['红红的枫叶旗，是加拿大。前面读得重。', 'Canada.', 'Canada.']),
+  EN1N(G(5, p5a, [[.724, .157, .148, .188]], 'the USA', '美国'), ['红色的大桥，在美国。三个字母，一个一个读。', 'the USA.', 'the USA.']),
+  EN1N(VS(['the UK, the USA', '前面有 the'], ['China, Canada', '不用 the'], ['要加 the', '不加']), ['小心，英国和美国前面要加 the，中国和加拿大不用加。', 'I\'m from the UK.\u200c', '饺子：I\'m from the USA.'], { c: '要不要加 the', f: 'think' }),
+  { q: EN1M('新同学来自美国，该说哪一句？'), o: ['I\'m from the USA.', 'I\'m from USA.'], a: 0, r: EN1M('答对了！你没有丢掉 the。'), w: EN1M('别忘了前面的 the。') },
+  EN1N(G(5, p5b, [[.195, .548, .155, .048]], 'teacher', '老师'), ['站在黑板前面的，是老师。', 'teacher.', 'teacher.'], { c: '老师和学生' }),
+  EN1N(G(5, p5b, [[.22, .352, .325, .082]], 'We have two new friends today.', '今天我们有两位新朋友。'), ['老师这样向大家介绍。', 'We have two new friends today.', '意思是，今天我们有两位新朋友。']),
+  EN1N({ t: 'wc', w: 'today', tip: 'We have two new friends today.' }, ['句子最后的这个词，意思是，今天。', 'today.', 'today.']),
+  EN1N({ ...G(5, p5b, [[.415, .453, .19, .03], [.385, .484, .245, .03]], 'Hi! I\'m Amy. I\'m from the UK.', '嗨！我是埃米。我来自英国。'), fl: [[], [[0, [0]], [1700, [1]]], [[0, [0]], [1900, [1]]]] }, ['新朋友 Amy 跟大家打招呼。', 'Amy：Hi! I\'m Amy. I\'m from the UK.', '先说自己是谁，再说从哪里来。'], { f: 'happy' }),
+  EN1N(G(5, p5b, [[.525, .548, .165, .048]], 'student', '学生'), ['他们两个，都是学生。', 'student.', 'student.']),
+  EN1N({ ...G(5, [.1, .64, .82, .24], [[.23, .728, .47, .029], [.23, .758, .55, .029], [.23, .788, .54, .029], [.23, .818, .47, .029]], 'Listen and chant', '拍着手跟着读'), fl: [[], [[0, [0]]], [[0, [1]]], [[0, [2]]], [[0, [3]]]] }, ['下面还有一首歌谣，拍着手，一句一句跟着读。', 'We are friends. We like to play.', '饺子：A boy from China, a girl from the UK.', 'Students from Canada and the USA.', 'We are friends. We like to play.'], { c: '歌谣', f: 'happy', s: '拍着手，一句一句跟着读。' }),
+  EN1N({ t: 'wl', ws: ['China', 'UK', 'Canada', 'USA', 'teacher', 'student', 'today'], fl: [[], ...[0, 1, 2, 3, 4, 5, 6].map(i => [[0, [i]]]), []] }, ['最后连起来，跟着读一遍。\u200c', 'China.', 'the UK.\u200c', 'Canada.', 'the USA.', 'teacher.', 'student.', 'today.', '今天要学的都讲完了，去打卡吧！'], { c: '连起来读', f: 'happy', s: '7 个单词连起来读一遍，今天要学的就讲完了！' })
+],

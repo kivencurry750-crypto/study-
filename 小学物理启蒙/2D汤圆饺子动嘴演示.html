@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D 矢量汤圆 & 饺子 · 实时动嘴眨眼演示</title>
+<style>
+:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --line: #dbe4f0;
+  --ink: #1e293b;
+  --mute: #64748b;
+  --pri: #2563eb;
+  --pink: #ec4899;
+  --ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--ui); }
+body { display: flex; flex-direction: column; align-items: center; padding: 18px 16px 24px; gap: 14px; }
+
+.hd {
+  width: 100%; max-width: 980px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.hd h1 { margin: 0; font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.badge {
+  background: linear-gradient(135deg, #0ea5e9, #ec4899); color: #fff;
+  font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 99px;
+}
+.tip { color: var(--mute); font-size: 13px; }
+
+.stage-wrap {
+  width: 100%; max-width: 980px; background: var(--card); border: 1.5px solid var(--line);
+  border-radius: 26px; padding: 14px; box-shadow: 0 10px 30px rgba(30,41,59,.07);
+  display: flex; flex-direction: column; gap: 12px;
+}
+.stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden;
+  background: #eaf4ff; border: 1.5px solid #d5e6fb;
+}
+.stage svg { width: 100%; height: 100%; display: block; }
+
+.sub-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; min-height: 54px; padding: 8px 20px;
+  background: rgba(20, 26, 38, .82); color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: clamp(14px, 1.9vw, 19px); font-weight: 600; text-align: center; backdrop-filter: blur(4px);
+}
+.spk-t { color: #7dd3fc; font-weight: 800; margin-right: 6px; }
+.spk-j { color: #fbcfe8; font-weight: 800; margin-right: 6px; }
+
+.ctrls {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.btn-g { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn {
+  border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+  border-radius: 99px; padding: 8px 16px; font: 700 14px var(--ui); cursor: pointer;
+  transition: all .14s;
+}
+.btn:hover { border-color: var(--pri); color: var(--pri); transform: translateY(-1px); }
+.btn.pri { background: var(--pri); border-color: var(--pri); color: #fff; }
+.btn.pri:hover { background: #1d4ed8; color: #fff; }
+.btn.pink { background: #fdf2f8; border-color: #f9a8d4; color: #be185d; }
+.btn.on { background: #e0f2fe; border-color: #38bdf8; color: #0369a1; }
+
+.mouth-strip {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 8px 12px;
+  font-size: 13px; color: var(--mute);
+}
+.m-btn {
+  border: 1px solid #cbd5e1; background: #fff; border-radius: 8px; padding: 4px 10px;
+  font: 600 12px var(--ui); color: var(--ink); cursor: pointer;
+}
+.m-btn.on { background: #2563eb; color: #fff; border-color: #2563eb; }
+
+/* SVG 动画层控制 */
+.mth { display: none; }
+.mth.on { display: block; }
+.lid { transform-box: fill-box; transform-origin: center top; transition: transform .07s ease; transform: scaleY(0); }
+.blink .lid { transform: scaleY(1); }
+.char-body { transform-box: fill-box; transform-origin: center bottom; }
+.arm-wave { transform-box: fill-box; }
+</style>
+</head>
+<body>
+
+<div class="hd">
+  <h1><span class="badge">2D SVG 矢量演示</span>汤圆 &amp; 饺子实时动嘴、眨眼、挥手</h1>
+  <span class="tip">移动鼠标试试看：两个小家伙的眼珠会跟着你的光标转！</span>
+</div>
+
+<div class="stage-wrap">
+  <div class="stage" id="stage">
+    <svg id="scene" viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e8f3ff"/>
+          <stop offset="100%" stop-color="#f7fbff"/>
+        </linearGradient>
+        <linearGradient id="deskG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#b9e27e"/>
+          <stop offset="100%" stop-color="#a2d363"/>
+        </linearGradient>
+        <radialGradient id="jzBody" cx="38%" cy="32%" r="68%">
+          <stop offset="0%" stop-color="#fffdf8"/>
+          <stop offset="72%" stop-color="#faf2e6"/>
+          <stop offset="100%" stop-color="#eee0cd"/>
+        </radialGradient>
+        <radialGradient id="tyBody" cx="38%" cy="30%" r="68%">
+          <stop offset="0%" stop-color="#ffffff"/>
+          <stop offset="75%" stop-color="#f8f6f0"/>
+          <stop offset="100%" stop-color="#eae4d8"/>
+        </radialGradient>
+        <linearGradient id="pinkShoe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f982b6"/>
+          <stop offset="100%" stop-color="#df5593"/>
+        </linearGradient>
+        <linearGradient id="redShoe" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#e45a3e"/>
+          <stop offset="100%" stop-color="#b83820"/>
+        </linearGradient>
+        <linearGradient id="bowG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f9a1c5"/>
+          <stop offset="100%" stop-color="#e56c9c"/>
+        </linearGradient>
+      </defs>
+
+      <!-- 背景：明亮浅蓝教室墙 + 柔和草绿台面（与官方截图配色一致） -->
+      <rect x="0" y="0" width="960" height="360" fill="url(#wallG)"/>
+      <rect x="0" y="360" width="960" height="180" fill="url(#deskG)"/>
+      <rect x="0" y="360" width="960" height="5" fill="#95c856"/>
+      <!-- 简洁实验室装饰（不抢角色焦点） -->
+      <rect x="64" y="88" width="110" height="14" rx="7" fill="#d9e8fa"/>
+      <rect x="86" y="42" width="22" height="46" rx="5" fill="#fff" stroke="#bcd5f2" stroke-width="2.5"/>
+      <rect x="88" y="64" width="18" height="22" rx="3" fill="#7dd3fc" opacity=".65"/>
+      <rect x="122" y="54" width="22" height="34" rx="5" fill="#fff" stroke="#bcd5f2" stroke-width="2.5"/>
+      <rect x="124" y="68" width="18" height="18" rx="3" fill="#fda4af" opacity=".65"/>
+
+      <!-- 右上角简单小太阳装饰 -->
+      <circle cx="885" cy="70" r="28" fill="#fde68a" opacity=".9"/>
+      <circle cx="885" cy="70" r="20" fill="#fbbf24" opacity=".85"/>
+
+      <!-- 中央台面小温度计（演示眼神跟随目标） -->
+      <g id="propThermo" transform="translate(480, 265)">
+        <ellipse cx="0" cy="122" rx="34" ry="8" fill="#74a63a" opacity=".28"/>
+        <rect x="-24" y="102" width="48" height="18" rx="6" fill="#d4b483" stroke="#a68352" stroke-width="2.5"/>
+        <rect x="-12" y="-58" width="24" height="162" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="3"/>
+        <rect id="thFill" x="-6" y="28" width="12" height="72" rx="6" fill="#ef4444"/>
+        <circle cx="0" cy="96" r="16" fill="#ef4444" stroke="#94a3b8" stroke-width="3"/>
+        <circle cx="-4" cy="90" r="4" fill="#fca5a5"/>
+        <!-- 刻度 -->
+        <g stroke="#64748b" stroke-width="2" stroke-linecap="round">
+          <line x1="12" y1="-34" x2="20" y2="-34"/>
+          <line x1="12" y1="-12" x2="18" y2="-12"/>
+          <line x1="12" y1="10" x2="20" y2="10"/>
+          <line x1="12" y1="32" x2="18" y2="32"/>
+          <line x1="12" y1="54" x2="20" y2="54"/>
+        </g>
+      </g>
+
+      <!-- ====== 角色1：饺子（左侧，1:1 对齐官方截图） ====== -->
+      <g id="jiaozi" transform="translate(265, 290)">
+        <!-- 地面软阴影 -->
+        <ellipse cx="0" cy="128" rx="108" ry="18" fill="#6b9d34" opacity=".32"/>
+        <!-- 双腿 + 粉鞋白底 -->
+        <g id="jzLegs">
+          <rect x="-54" y="80" width="22" height="30" rx="10" fill="#efe2d0" stroke="#cdb69c" stroke-width="2.5"/>
+          <rect x="32" y="80" width="22" height="30" rx="10" fill="#efe2d0" stroke="#cdb69c" stroke-width="2.5"/>
+          <!-- 左鞋 -->
+          <path d="M-86 118 Q-86 92 -42 92 Q-6 92 -6 118 Z" fill="url(#pinkShoe)" stroke="#c2427d" stroke-width="2.5"/>
+          <path d="M-74 102 Q-52 96 -28 100" fill="none" stroke="#ffd6e8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <rect x="-90" y="116" width="88" height="11" rx="5.5" fill="#fff" stroke="#d5c6ce" stroke-width="2"/>
+          <!-- 右鞋 -->
+          <path d="M6 118 Q6 92 42 92 Q86 92 86 118 Z" fill="url(#pinkShoe)" stroke="#c2427d" stroke-width="2.5"/>
+          <path d="M22 102 Q44 96 68 100" fill="none" stroke="#ffd6e8" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <rect x="2" y="116" width="88" height="11" rx="5.5" fill="#fff" stroke="#d5c6ce" stroke-width="2"/>
+        </g>
+
+        <!-- 身体摇摆层 -->
+        <g id="jzBody" class="char-body">
+          <!-- 左右小圆手 -->
+          <g id="jzArmL" class="arm-wave">
+            <circle cx="-118" cy="14" r="17" fill="url(#jzBody)" stroke="#cdb69c" stroke-width="3"/>
+          </g>
+          <g id="jzArmR" class="arm-wave">
+            <circle cx="118" cy="14" r="17" fill="url(#jzBody)" stroke="#cdb69c" stroke-width="3"/>
+          </g>
+
+          <!-- 顶部褶边花冠 -->
+          <g fill="#fdf7ec" stroke="#d5c1aa" stroke-width="3">
+            <circle cx="-86" cy="-58" r="17"/>
+            <circle cx="-64" cy="-78" r="19"/>
+            <circle cx="-35" cy="-91" r="20"/>
+            <circle cx="0" cy="-96" r="21"/>
+            <circle cx="35" cy="-91" r="20"/>
+            <circle cx="64" cy="-78" r="19"/>
+            <circle cx="86" cy="-58" r="17"/>
+          </g>
+          <!-- 主体圆胖饺子身 -->
+          <ellipse cx="0" cy="0" rx="116" ry="96" fill="url(#jzBody)" stroke="#cdb69c" stroke-width="3.5"/>
+          <!-- 褶子纹路 -->
+          <g fill="none" stroke="#d8c3ab" stroke-width="3.2" stroke-linecap="round" opacity=".8">
+            <path d="M-76 -66 Q-64 -52 -54 -40"/>
+            <path d="M-48 -84 Q-40 -66 -32 -52"/>
+            <path d="M-16 -92 Q-14 -72 -10 -56"/>
+            <path d="M16 -92 Q14 -72 10 -56"/>
+            <path d="M48 -84 Q40 -66 32 -52"/>
+            <path d="M76 -66 Q64 -52 54 -40"/>
+          </g>
+          <!-- 柔和白高光 -->
+          <path d="M-84 -32 Q-72 -58 -48 -68" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>
+
+          <!-- 粉色蝴蝶结 -->
+          <g id="jzBow" transform="translate(64, -74) rotate(24)">
+            <ellipse cx="-24" cy="0" rx="22" ry="16" transform="rotate(-14 -24 0)" fill="url(#bowG)" stroke="#c75482" stroke-width="2.8"/>
+            <ellipse cx="24" cy="0" rx="22" ry="16" transform="rotate(14 24 0)" fill="url(#bowG)" stroke="#c75482" stroke-width="2.8"/>
+            <path d="M-24 0 L-10 0 M10 0 L24 0" stroke="#c75482" stroke-width="2.2" stroke-linecap="round" opacity=".6"/>
+            <circle cx="0" cy="0" r="10.5" fill="#f582b1" stroke="#c75482" stroke-width="2.8"/>
+          </g>
+
+          <!-- 腮红 -->
+          <ellipse cx="-62" cy="18" rx="19" ry="10" fill="#f6a9bf" opacity=".72"/>
+          <ellipse cx="62" cy="18" rx="19" ry="10" fill="#f6a9bf" opacity=".72"/>
+
+          <!-- 大眼睛 + 翘睫毛 + 可动眼珠 + 眨眼眼皮 -->
+          <g id="jzEyes">
+            <!-- 左眼 -->
+            <g transform="translate(-38, -8)">
+              <circle cx="0" cy="0" r="16" fill="#231f20"/>
+              <!-- 翘睫毛 -->
+              <path d="M-12 -10 L-22 -18 M-4 -14 L-9 -25 M4 -15 L4 -25" stroke="#231f20" stroke-width="3.4" stroke-linecap="round"/>
+              <!-- 可转动高光瞳孔 -->
+              <g id="jzPupilL">
+                <circle cx="5" cy="-5" r="5.5" fill="#fff"/>
+                <circle cx="-4" cy="5" r="2.8" fill="#fff" opacity=".85"/>
+              </g>
+              <ellipse class="lid" cx="0" cy="0" rx="18" ry="18" fill="#f9f0e2"/>
+            </g>
+            <!-- 右眼 -->
+            <g transform="translate(38, -8)">
+              <circle cx="0" cy="0" r="16" fill="#231f20"/>
+              <path d="M12 -10 L22 -18 M4 -14 L9 -25 M-4 -15 L-4 -25" stroke="#231f20" stroke-width="3.4" stroke-linecap="round"/>
+              <g id="jzPupilR">
+                <circle cx="5" cy="-5" r="5.5" fill="#fff"/>
+                <circle cx="-4" cy="5" r="2.8" fill="#fff" opacity=".85"/>
+              </g>
+              <ellipse class="lid" cx="0" cy="0" rx="18" ry="18" fill="#f9f0e2"/>
+            </g>
+          </g>
+
+          <!-- 多口型分层嘴巴 -->
+          <g id="jzMouth" transform="translate(0, 32)">
+            <!-- 闭嘴微笑 -->
+            <path class="mth m-rest on" d="M-20 -4 Q0 16 20 -4" fill="none" stroke="#231f20" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- 抿嘴/停顿 -->
+            <path class="mth m-M" d="M-16 3 Q0 7 16 3" fill="none" stroke="#231f20" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- 小张嘴 / O 型惊呼 -->
+            <g class="mth m-O">
+              <ellipse cx="0" cy="5" rx="11" ry="13" fill="#4f2222" stroke="#231f20" stroke-width="3.5"/>
+              <ellipse cx="0" cy="11" rx="7" ry="4.5" fill="#ec6f8c"/>
+            </g>
+            <!-- 半张说话 -->
+            <g class="mth m-H">
+              <path d="M-22 -5 Q0 -1 22 -5 Q18 18 0 18 Q-18 18 -22 -5 Z" fill="#4f2222" stroke="#231f20" stroke-width="3.5" stroke-linejoin="round"/>
+              <ellipse cx="0" cy="11" rx="12" ry="5.5" fill="#ec6f8c"/>
+            </g>
+            <!-- 大张开心说 -->
+            <g class="mth m-A">
+              <path d="M-26 -7 Q0 -2 26 -7 Q23 24 0 24 Q-23 24 -26 -7 Z" fill="#4f2222" stroke="#231f20" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M-18 -5 L18 -5 Q15 1 0 1 Q-15 1 -18 -5 Z" fill="#fff"/>
+              <ellipse cx="0" cy="15" rx="14" ry="7" fill="#ec6f8c"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- 饺子漫画对话气泡 -->
+        <g id="jzBub" transform="translate(0, -160)" style="display:none">
+          <rect x="-150" y="-44" width="300" height="72" rx="22" fill="#fff" stroke="#ec4899" stroke-width="4"/>
+          <path d="M-20 26 L-8 46 L6 26 Z" fill="#fff" stroke="#ec4899" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="-18" y="20" width="22" height="10" fill="#fff"/>
+          <text id="jzBubTxt" x="0" y="-4" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="800" fill="#1e293b">哇！</text>
+        </g>
+      </g>
+
+      <!-- ====== 角色2：汤圆（右侧，1:1 对齐官方截图，无眼镜） ====== -->
+      <g id="tangyuan" transform="translate(695, 290)">
+        <ellipse cx="0" cy="128" rx="102" ry="18" fill="#6b9d34" opacity=".32"/>
+        <!-- 双腿 + 红鞋白底 -->
+        <g id="tyLegs">
+          <rect x="-52" y="80" width="22" height="30" rx="10" fill="#efe6d8" stroke="#cfc1ad" stroke-width="2.5"/>
+          <rect x="30" y="80" width="22" height="30" rx="10" fill="#efe6d8" stroke="#cfc1ad" stroke-width="2.5"/>
+          <path d="M-84 118 Q-84 92 -40 92 Q-4 92 -4 118 Z" fill="url(#redShoe)" stroke="#9e2a17" stroke-width="2.5"/>
+          <path d="M-72 102 Q-50 96 -26 100" fill="none" stroke="#ffcabd" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+          <rect x="-88" y="116" width="88" height="11" rx="5.5" fill="#fff" stroke="#d5c6ce" stroke-width="2"/>
+          <path d="M4 118 Q4 92 40 92 Q84 92 84 118 Z" fill="url(#redShoe)" stroke="#9e2a17" stroke-width="2.5"/>
+          <path d="M20 102 Q42 96 66 100" fill="none" stroke="#ffcabd" stroke-width="4" stroke-linecap="round" opacity=".65"/>
+          <rect x="0" y="116" width="88" height="11" rx="5.5" fill="#fff" stroke="#d5c6ce" stroke-width="2"/>
+        </g>
+
+        <g id="tyBody" class="char-body">
+          <!-- 左手（拿棕色小教鞭，指向左侧或温度计） -->
+          <g id="tyArmL" class="arm-wave">
+            <line x1="-112" y1="8" x2="-158" y2="-56" stroke="#8b5a2b" stroke-width="7.5" stroke-linecap="round"/>
+            <circle cx="-106" cy="14" r="17" fill="url(#tyBody)" stroke="#cfc1ad" stroke-width="3"/>
+          </g>
+          <!-- 右手 -->
+          <g id="tyArmR" class="arm-wave">
+            <circle cx="106" cy="14" r="17" fill="url(#tyBody)" stroke="#cfc1ad" stroke-width="3"/>
+          </g>
+
+          <!-- 圆滚滚白团子身 -->
+          <circle cx="0" cy="-2" r="102" fill="url(#tyBody)" stroke="#cfc1ad" stroke-width="3.5"/>
+          <path d="M-74 -40 Q-60 -68 -36 -78" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".82"/>
+
+          <!-- 深蓝学士帽 + 黄流苏 -->
+          <g id="tyHat" transform="translate(0, -82)">
+            <rect x="-42" y="-18" width="84" height="24" rx="5" fill="#323953" stroke="#22273a" stroke-width="2.5"/>
+            <polygon points="0,-54 78,-22 0,4 -78,-22" fill="#2a3047" stroke="#1e2233" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- 黄色帽穗流苏 -->
+            <path d="M12 -22 L58 -18 L58 32" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="58" cy="36" r="7" fill="#facc15"/>
+          </g>
+
+          <!-- 腮红 -->
+          <ellipse cx="-56" cy="20" rx="18" ry="10" fill="#f6a9bf" opacity=".72"/>
+          <ellipse cx="56" cy="20" rx="18" ry="10" fill="#f6a9bf" opacity=".72"/>
+
+          <!-- 大眼睛（无眼镜）+ 可动眼珠 + 眨眼眼皮 -->
+          <g id="tyEyes">
+            <g transform="translate(-34, -8)">
+              <circle cx="0" cy="0" r="15.5" fill="#231f20"/>
+              <g id="tyPupilL">
+                <circle cx="4.5" cy="-4.5" r="5.5" fill="#fff"/>
+                <circle cx="-4" cy="4.5" r="2.6" fill="#fff" opacity=".85"/>
+              </g>
+              <ellipse class="lid" cx="0" cy="0" rx="17.5" ry="17.5" fill="#f7f4ee"/>
+            </g>
+            <g transform="translate(34, -8)">
+              <circle cx="0" cy="0" r="15.5" fill="#231f20"/>
+              <g id="tyPupilR">
+                <circle cx="4.5" cy="-4.5" r="5.5" fill="#fff"/>
+                <circle cx="-4" cy="4.5" r="2.6" fill="#fff" opacity=".85"/>
+              </g>
+              <ellipse class="lid" cx="0" cy="0" rx="17.5" ry="17.5" fill="#f7f4ee"/>
+            </g>
+          </g>
+
+          <!-- 多口型分层嘴巴 -->
+          <g id="tyMouth" transform="translate(0, 32)">
+            <path class="mth m-rest on" d="M-19 -2 Q0 15 19 -2" fill="none" stroke="#231f20" stroke-width="4.5" stroke-linecap="round"/>
+            <path class="mth m-M" d="M-15 3 Q0 7 15 3" fill="none" stroke="#231f20" stroke-width="4.5" stroke-linecap="round"/>
+            <g class="mth m-O">
+              <ellipse cx="0" cy="5" rx="10.5" ry="12.5" fill="#4f2222" stroke="#231f20" stroke-width="3.5"/>
+              <ellipse cx="0" cy="11" rx="6.5" ry="4" fill="#ec6f8c"/>
+            </g>
+            <g class="mth m-H">
+              <path d="M-21 -5 Q0 -1 21 -5 Q17 17 0 17 Q-17 17 -21 -5 Z" fill="#4f2222" stroke="#231f20" stroke-width="3.5" stroke-linejoin="round"/>
+              <ellipse cx="0" cy="10" rx="11.5" ry="5" fill="#ec6f8c"/>
+            </g>
+            <g class="mth m-A">
+              <path d="M-25 -7 Q0 -2 25 -7 Q22 23 0 23 Q-22 23 -25 -7 Z" fill="#4f2222" stroke="#231f20" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M-17 -5 L17 -5 Q14 1 0 1 Q-14 1 -17 -5 Z" fill="#fff"/>
+              <ellipse cx="0" cy="14" rx="13.5" ry="6.5" fill="#ec6f8c"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- 汤圆漫画对话气泡 -->
+        <g id="tyBub" transform="translate(0, -172)" style="display:none">
+          <rect x="-150" y="-44" width="300" height="72" rx="22" fill="#fff" stroke="#2563eb" stroke-width="4"/>
+          <path d="M-6 26 L8 46 L20 26 Z" fill="#fff" stroke="#2563eb" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="-4" y="20" width="22" height="10" fill="#fff"/>
+          <text id="tyBubTxt" x="0" y="-4" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="800" fill="#1e293b">抓到啦！</text>
+        </g>
+      </g>
+    </svg>
+
+    <div class="sub-bar" id="subBar">点下面按钮，试试配音同步动嘴、挥手和眼神联动 👇</div>
+  </div>
+
+  <div class="ctrls">
+    <div class="btn-g">
+      <button type="button" class="btn pri" id="playS0">▶ 播放第1幕双人配音演示</button>
+      <button type="button" class="btn pink" id="demoJz">让饺子开口说话</button>
+      <button type="button" class="btn" id="demoTy">让汤圆开口说话</button>
+      <button type="button" class="btn" id="stopBtn">■ 停止</button>
+    </div>
+    <div class="btn-g">
+      <button type="button" class="btn on" id="followMouseBtn">👀 视线跟随鼠标：开</button>
+    </div>
+  </div>
+
+  <div class="mouth-strip">
+    <span><b>手动切换口型预览（两只同步）：</b></span>
+    <button type="button" class="m-btn on" data-m="rest">微笑闭嘴</button>
+    <button type="button" class="m-btn" data-m="M">抿嘴 M</button>
+    <button type="button" class="m-btn" data-m="O">惊呼 O</button>
+    <button type="button" class="m-btn" data-m="H">半张 H</button>
+    <button type="button" class="m-btn" data-m="A">大张 A</button>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const player = new Audio();
+let mode = 'idle'; // 'idle' | 's0' | 'jz' | 'ty'
+let followMouse = true;
+let mousePt = { x: 480, y: 260 };
+let demoEnd = 0;
+
+// 第 1 幕真实双人台词时间轴（对应 audio_l2/s0.m4a，19.39s）
+const S0_LINES = [
+  { spk: 'j', txt: '汤圆！大事件！我刚买的冰淇淋，被人偷吃了！', short: '冰淇淋被人偷吃了！' },
+  { spk: 't', txt: '一直攥在你手里没离手，谁能偷吃？变啥样了？', short: '一直攥手里谁能偷吃？' },
+  { spk: 'j', txt: '就、就剩一碗奶汤了！连凶手脚印都没留下！', short: '就剩一碗奶汤了！' },
+  { spk: 't', txt: '抓到凶手啦！凶手就在空气里，它叫“热”！', short: '凶手就在空气里，叫“热”！' }
+];
+function getS0Turn(p) {
+  const lens = S0_LINES.map(l => l.txt.length);
+  const sum = lens.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  for (let i = 0; i < lens.length; i++) {
+    acc += lens[i] / sum;
+    if (p <= acc) return S0_LINES[i];
+  }
+  return S0_LINES[S0_LINES.length - 1];
+}
+
+function setMouth(who, shape) {
+  const g = $(who === 'j' ? '#jzMouth' : '#tyMouth');
+  g.querySelectorAll('.mth').forEach(el => el.classList.toggle('on', el.classList.contains('m-' + shape)));
+}
+
+// 独立眨眼定时器
+function scheduleBlink(id) {
+  setTimeout(() => {
+    const el = $(id);
+    el.classList.add('blink');
+    setTimeout(() => el.classList.remove('blink'), 130);
+    scheduleBlink(id);
+  }, 2200 + Math.random() * 2600);
+}
+scheduleBlink('#jzEyes');
+scheduleBlink('#tyEyes');
+
+// 鼠标在舞台上移动时，计算眼珠朝向
+$('#stage').addEventListener('pointermove', e => {
+  const r = $('#scene').getBoundingClientRect();
+  mousePt.x = ((e.clientX - r.left) / r.width) * 960;
+  mousePt.y = ((e.clientY - r.top) / r.height) * 540;
+});
+
+function aimEyes(who, tx, ty) {
+  const cx = who === 'j' ? 265 : 695;
+  const cy = 282;
+  const dx = tx - cx, dy = ty - cy;
+  const ang = Math.atan2(dy, dx);
+  const dist = Math.min(5.5, Math.hypot(dx, dy) / 70);
+  const ox = Math.cos(ang) * dist;
+  const oy = Math.sin(ang) * dist;
+  const ids = who === 'j' ? ['#jzPupilL', '#jzPupilR'] : ['#tyPupilL', '#tyPupilR'];
+  ids.forEach(id => $(id).setAttribute('transform', `translate(${ox.toFixed(1)}, ${oy.toFixed(1)})`));
+}
+
+const TALK_SEQ = ['H', 'A', 'M', 'H', 'O', 'A', 'H', 'rest'];
+function resetPose() {
+  setMouth('j', 'rest'); setMouth('t', 'rest');
+  $('#jzBub').style.display = 'none';
+  $('#tyBub').style.display = 'none';
+  $('#jzBody').setAttribute('transform', '');
+  $('#tyBody').setAttribute('transform', '');
+  $('#jzArmL').setAttribute('transform', '');
+  $('#jzArmR').setAttribute('transform', '');
+  $('#tyArmL').setAttribute('transform', '');
+  $('#tyArmR').setAttribute('transform', '');
+}
+
+$('#playS0').onclick = () => {
+  mode = 's0';
+  player.src = 'audio_l2/s0.m4a';
+  player.currentTime = 0;
+  player.play().catch(() => {});
+};
+player.onended = () => {
+  if (mode === 's0') {
+    mode = 'idle'; resetPose();
+    $('#subBar').textContent = '演示播放完毕，可以再点播放或移动鼠标看眼神 👀';
+  }
+};
+$('#demoJz').onclick = () => {
+  player.pause(); mode = 'jz'; demoEnd = performance.now() + 3600;
+  $('#subBar').innerHTML = '<span class="spk-j">饺子：</span>哇！我的嘴巴真的跟着说话动起来啦！';
+};
+$('#demoTy').onclick = () => {
+  player.pause(); mode = 'ty'; demoEnd = performance.now() + 3600;
+  $('#subBar').innerHTML = '<span class="spk-t">汤圆：</span>对呀，还能眨眼、挥教鞭、眼神跟着你转！';
+};
+$('#stopBtn').onclick = () => {
+  player.pause(); mode = 'idle'; resetPose();
+  $('#subBar').textContent = '已暂停';
+};
+$('#followMouseBtn').onclick = () => {
+  followMouse = !followMouse;
+  $('#followMouseBtn').classList.toggle('on', followMouse);
+  $('#followMouseBtn').textContent = followMouse ? '👀 视线跟随鼠标：开' : '👀 视线跟随对方：开';
+};
+$$('.m-btn').forEach(b => b.onclick = () => {
+  player.pause(); mode = 'manual';
+  $$('.m-btn').forEach(x => x.classList.toggle('on', x === b));
+  setMouth('j', b.dataset.m); setMouth('t', b.dataset.m);
+  $('#subBar').textContent = `当前口型预览：${b.textContent}`;
+});
+
+function tick(t) {
+  let spk = null;
+  if (mode === 's0') {
+    const dur = (player.duration && isFinite(player.duration)) ? player.duration : 19.39;
+    const p = Math.min(1, Math.max(0, player.currentTime / dur));
+    const turn = getS0Turn(p);
+    spk = turn.spk;
+    $('#subBar').innerHTML = (spk === 't' ? '<span class="spk-t">汤圆：</span>' : '<span class="spk-j">饺子：</span>') + turn.txt;
+    $('#jzBub').style.display = spk === 'j' ? 'block' : 'none';
+    $('#tyBub').style.display = spk === 't' ? 'block' : 'none';
+    if (spk === 'j') $('#jzBubTxt').textContent = turn.short;
+    else $('#tyBubTxt').textContent = turn.short;
+  } else if (mode === 'jz' || mode === 'ty') {
+    if (t > demoEnd) { mode = 'idle'; resetPose(); }
+    else spk = mode === 'jz' ? 'j' : 't';
+  }
+
+  // 温度计液柱也轻轻呼吸上下动
+  const th = 22 + Math.sin(t / 700) * 32;
+  $('#thFill').setAttribute('y', th.toFixed(1));
+  $('#thFill').setAttribute('height', (100 - th).toFixed(1));
+
+  if (mode !== 'manual') {
+    if (spk === 'j') {
+      const m = TALK_SEQ[Math.floor(t / 125) % TALK_SEQ.length];
+      setMouth('j', m); setMouth('t', 'rest');
+      $('#jzBody').setAttribute('transform', `translate(0, ${(Math.sin(t / 95) * 4).toFixed(1)}) rotate(${(Math.sin(t / 220) * 2.2).toFixed(1)} 0 80)`);
+      $('#jzArmL').setAttribute('transform', `rotate(${(Math.sin(t / 140) * 14).toFixed(1)} -102 14)`);
+      $('#jzArmR').setAttribute('transform', `rotate(${(-Math.sin(t / 140) * 12).toFixed(1)} 102 14)`);
+      $('#tyBody').setAttribute('transform', `translate(0, ${(Math.sin(t / 600) * 1.5).toFixed(1)})`);
+      $('#tyArmL').setAttribute('transform', '');
+    } else if (spk === 't') {
+      const m = TALK_SEQ[Math.floor(t / 125) % TALK_SEQ.length];
+      setMouth('t', m); setMouth('j', 'rest');
+      $('#tyBody').setAttribute('transform', `translate(0, ${(Math.sin(t / 95) * 4).toFixed(1)}) rotate(${(Math.sin(t / 240) * 2).toFixed(1)} 0 80)`);
+      // 汤圆挥动小教鞭！
+      $('#tyArmL').setAttribute('transform', `rotate(${(Math.sin(t / 150) * 12 - 6).toFixed(1)} -98 14)`);
+      $('#jzBody').setAttribute('transform', `translate(0, ${(Math.sin(t / 600) * 1.5).toFixed(1)})`);
+      $('#jzArmL').setAttribute('transform', ''); $('#jzArmR').setAttribute('transform', '');
+    } else {
+      setMouth('j', 'rest'); setMouth('t', 'rest');
+      $('#jzBody').setAttribute('transform', `translate(0, ${(Math.sin(t / 700) * 1.8).toFixed(1)})`);
+      $('#tyBody').setAttribute('transform', `translate(0, ${(Math.sin(t / 750 + 1) * 1.8).toFixed(1)})`);
+    }
+  }
+
+  // 视线跟随：开启跟随鼠标时看鼠标；否则谁说话另一个就看谁！
+  if (followMouse) {
+    aimEyes('j', mousePt.x, mousePt.y);
+    aimEyes('t', mousePt.x, mousePt.y);
+  } else if (spk === 'j') {
+    aimEyes('j', 695, 280); aimEyes('t', 265, 280);
+  } else if (spk === 't') {
+    aimEyes('j', 695, 280); aimEyes('t', 265, 280);
+  } else {
+    aimEyes('j', 480, 265); aimEyes('t', 480, 265);
+  }
+
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>

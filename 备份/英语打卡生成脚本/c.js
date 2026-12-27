@@ -1,0 +1,1 @@
+try{new Function(read('x.js'))}catch(e){print('ERR '+e)}

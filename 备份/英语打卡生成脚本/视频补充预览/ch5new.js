@@ -1,0 +1,5 @@
+  EN1N(G(5, [.1, .64, .82, .24], [], 'Listen and chant', '课本第 5 页'), ['最后翻到课本第五页，还有一首歌谣。拍着手，一句一句跟着读。'], { c: 'Listen and chant · Page 5', f: 'happy' }),
+  EN1N({ ...G(5, [.1, .64, .82, .24], [[.23, .728, .47, .029], [.23, .728, .47, .029]], 'We are friends. We like to play.', '我们是朋友，我们喜欢一起玩。'), fl: [[[0, [0]]]] }, ['We are friends. We like to play.'], { f: 'happy' }),
+  EN1N({ ...G(5, [.1, .64, .82, .24], [[.23, .758, .55, .029], [.23, .758, .55, .029]], 'A boy from China, a girl from the UK.', '男孩来自中国，女孩来自英国。'), fl: [[[0, [0]]]] }, ['饺子：A boy from China, a girl from the UK.'], { f: 'happy' }),
+  EN1N({ ...G(5, [.1, .64, .82, .24], [[.23, .788, .54, .029], [.23, .788, .54, .029]], 'Students from Canada and the USA.', '还有来自加拿大和美国的学生。'), fl: [[[0, [0]]]] }, ['Students from Canada and the USA.'], { f: 'happy' }),
+  EN1N({ ...G(5, [.1, .64, .82, .24], [[.23, .818, .47, .029], [.23, .818, .47, .029]], 'We are friends. We like to play.', '我们是朋友，我们喜欢一起玩。'), fl: [[[0, [0]]]] }, ['We are friends. We like to play.'], { f: 'happy' }),

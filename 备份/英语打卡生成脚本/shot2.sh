@@ -1,0 +1,1 @@
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --user-data-dir=$PWD/_ch --hide-scrollbars --force-device-scale-factor=$4 --window-size=$2 --screenshot=$PWD/$3 --timeout=$5 "http://127.0.0.1:18999/$1" 2>&1 | tail -1
