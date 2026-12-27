@@ -1,0 +1,51 @@
+英语第一单元 Part B，照课本音标重录，42 句，再加 1 个单音。改成英式发音，和课本单词表一样。
+每句一个 mp3，文件名就是编号，放进新文件夹 /Users/yulan/协作/三下预习/施工方案/第一单元/英语/录音_英式/ 。原来“录音/”里的文件不动。
+声音、快慢、响度和原来“录音/”里同编号的一样：24000 Hz 单声道 mp3，说话部分 -18～-14 dBFS，太轻就重录。只念冒号后面的字，不改、不加、不漏。斜线里的音标不念出来，是告诉你前面那一块怎么读；〔〕里每一块之间停半秒。
+读音（英式，r 不卷舌）：after /ˈɑːftə/，class /klɑːs/，classmate /ˈklɑːsmeɪt/，a 都是长长的“啊”/ɑː/，不能读成 /æ/。neighbour /ˈneɪbə/，girl /ɡɜːl/，Mr /ˈmɪstə/，teacher /ˈtiːtʃə/，from /frɒm/，where /weə/。man 仍读 /mæn/。
+分块那几句：af 读 /ɑːf/，ter 读 /tə/，bour 读 /bə/，irl 读 /ɜːl/，class 读 /klɑːs/。
+s_er3 是单音 /ɜː/，汤圆念，英式，约 0.6 秒，不带 r，前后不加别的音。
+每录完一句听一遍，上面这些词有没有读成美式；读成美式就重录。
+
+b03（汤圆 Zephyr）：先看小女孩，她帮忙拉开了门，请别人先走。after，在……后面。
+b04（汤圆 Zephyr）：after.
+b05（汤圆 Zephyr）：〔af /ɑːf/〕，〔ter /tə(r)/〕，after.
+b08（包子 Leda）：After you!
+b09（汤圆 Zephyr）：住在你家旁边的人，是你的邻居。neighbour，邻居。
+b10（汤圆 Zephyr）：neighbour.
+b11（汤圆 Zephyr）：〔neigh /neɪ/〕，〔bour /bə(r)/〕，neighbour.
+b14（男声 Puck）：That's our new neighbour, Amy.
+b15（汤圆 Zephyr）：刚才拉门的 Amy，是个女孩。girl，女孩。
+b16（汤圆 Zephyr）：girl.
+b17（汤圆 Zephyr）：〔g /g/〕，〔irl /ɜːl/〕，girl.
+b20（汤圆 Zephyr）：The girl is my neighbour.
+b26（汤圆 Zephyr）：Who's that girl?
+b32（汤圆 Zephyr）：The boy is my neighbour.
+b43（汤圆 Zephyr）：The woman is my neighbour.
+b44（汤圆 Zephyr）：招手的叔叔姓林，就叫他 Mr Lin，林先生。Mr，先生。
+b45（汤圆 Zephyr）：Mr.
+b46（汤圆 Zephyr）：〔mis /mɪs/〕，〔ter /tə(r)/〕，Mr.
+b49（男声 Puck）：That's my new neighbour, Mr Lin.
+b50（汤圆 Zephyr）：请翻到课本第九页。和你同班的同学，叫 classmate。
+b51（汤圆 Zephyr）：classmate.
+b52（汤圆 Zephyr）：〔class /klɑːs/〕，〔mate /meɪt/〕，classmate.
+b53（汤圆 Zephyr）：class 是班级。mate 末尾有 e，和 cake 一样，a 读这个音。
+b55（包子 Leda）：Mike is my classmate.
+b60（包子 Leda）：He is from Canada.
+b66（包子 Leda）：Miss White is my English teacher.
+b72（汤圆 Zephyr）：She's an English teacher.
+t03（包子 Leda）：Let me help. After you!
+t06（汤圆 Zephyr）：Who's that girl?
+t07（男声 Puck）：That's our new neighbour, Amy.
+t09（汤圆 Zephyr）：看到别人需要帮忙，就说 Let me help，我来帮忙。请别人先走，说 After you，您先请。
+t15（男声 Puck）：After you.
+t23（汤圆 Zephyr）：The man is my neighbour.
+t31（男声 Puck）：I'm from Canada.
+t32（包子 Leda）：Zhang Peng is my classmate.
+t33（包子 Leda）：He is my neighbour too.
+t42（汤圆 Zephyr）：Who's that boy? That's Mike. He's from Canada.
+t43（汤圆 Zephyr）：Who's that woman? That's Miss White. She's an English teacher.
+t44（汤圆 Zephyr）：Where are you from?
+t46（汤圆 Zephyr）：I'm from Beijing, China.
+t47（汤圆 Zephyr）：今天学会了帮助别人说 Let me help，请人先走说 After you，还会问远处的人是谁，Who's that。去打卡吧！
+n17（汤圆 Zephyr）：本子上写着，她是 Amy 的英语老师。teacher 就是老师，所以选 teacher。
+s_er3（汤圆 Zephyr）：/ɜː/

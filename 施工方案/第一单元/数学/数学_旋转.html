@@ -1,0 +1,821 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>旋转</title><style>
+:root{color-scheme:light;--yw:#e0452b;--sx:#1d6fe0;--en:#7440c4;--sun:#ffc83d;--okc:#0e9f6e;--bad:#e0452b;
+--bg:#ffffff;--ink:#1d1b19;--mute:#6b645c;--line:#e7e1d8;--soft:#f6f2ec;--card:#ffffff;
+--c:var(--yw);--cs:#fde9e4}
+/* tangyuan */
+.ty .e-h,.ty .e-w,.ty .e-k,.ty .e-t{display:none}
+.ty.f-happy .e-n,.ty.f-wow .e-n,.ty.f-wink .e-n,.ty.f-think .e-n{display:none}
+.ty.f-happy .e-h,.ty.f-wow .e-w,.ty.f-wink .e-k,.ty.f-think .e-t{display:inline}
+.ty .mth{display:none}
+.ty:not([data-m]) .m-rest,.ty[data-m=rest] .m-rest,.ty[data-m=A] .m-A,.ty[data-m=E] .m-E,.ty[data-m=I] .m-I,.ty[data-m=O] .m-O,.ty[data-m=U] .m-U,.ty[data-m=M] .m-M,.ty[data-m=H] .m-H{display:inline}
+.ty .tyb{transform-origin:100px 183px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:scale(1.035,.965)}}
+.ty .e-n{transform-origin:100px 116px;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}
+/* video */
+.vstage{--ink:#1d1b19;--card:#fff;--soft:#f6f2ec;--line:#e7e1d8;--mute:#6b645c;color-scheme:light;color:#1d1b19;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;container-type:inline-size;background:linear-gradient(160deg,#fff6f0,#ffe3d8);user-select:none;-webkit-user-select:none}
+.vstage.sx{background:linear-gradient(160deg,#f3f8ff,#dce9ff)}
+.vstage:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
+.vboard{position:absolute;left:21%;right:2.5%;top:4%;bottom:17%;background:#fff;border-radius:2.2cqw;border:.45cqw solid var(--c);overflow:hidden}
+.vboard>div{position:absolute;inset:0}
+.vty{position:absolute;left:.5%;bottom:13%;width:21%}
+.vty svg{width:100%;display:block}
+.vsub{position:absolute;left:0;right:0;bottom:0;height:15%;display:grid;place-items:center;padding:0 4cqw;background:rgba(29,27,25,.82);color:#fff;font-size:2.6cqw;line-height:1.35;text-align:center}
+.nocc .vsub{visibility:hidden}
+.vin{position:absolute;inset:0;display:grid;place-items:center;padding:2.4cqw 3cqw;animation:vpop .45s ease-out}
+@keyframes vpop{from{opacity:0;transform:translateY(1.6cqw) scale(.97)}}
+.v-q{text-align:center;width:100%}.v-q .t{display:inline-block;background:#ffc83d;border-radius:1.4cqw;padding:.4cqw 1.6cqw;font-size:max(13px,2.6cqw);font-weight:700}
+.v-q p{font-size:max(15px,3.8cqw);margin:1.4cqw 0 2cqw}.v-q .o{display:flex;gap:1.6cqw;justify-content:center;flex-wrap:wrap}
+.v-q button{font-size:max(15px,3cqw);min-height:max(44px,7cqw);min-width:16cqw;padding:0 2cqw;border-radius:1.6cqw;border:.45cqw solid var(--c);background:#fff;color:#1d1b19}
+.v-q button.right{background:#e6f7ef;border-color:#0e9f6e}.v-q button.wrong{background:#fdebe6;border-color:#e0452b}
+.v-sum{width:100%;background:#fffbea;border-radius:2cqw;padding:2cqw 3cqw;border:.45cqw dashed #ffc83d}
+.v-sum h4{font-size:max(15px,3.8cqw);margin:0 0 1cqw;color:var(--c)}.v-sum ul{margin:0;padding-left:3cqw}.v-sum li{font-size:max(13px,2.8cqw);margin:.6cqw 0}
+.vcover{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:2.4cqw;background:rgba(255,255,255,.93);z-index:2}
+.vcover[hidden]{display:none}
+.vct{text-align:center;display:grid;gap:1cqw}.vcty{width:max(64px,13cqw);margin:0 auto}.vcty svg{width:100%;display:block}.vct b{font-size:6cqw;color:var(--c)}.vct span{font-size:max(13px,2.6cqw);color:#6b645c}
+.vbig{width:13cqw;height:13cqw;min-width:64px;min-height:64px;border-radius:50%;border:0;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 1cqw 3cqw rgba(0,0,0,.2)}
+.vbig .ico{width:45%;height:45%}
+@media (max-width:600px){.vstage{aspect-ratio:1/0.86}.vboard{left:2.5%;right:2.5%;top:2.5%;bottom:31%}.vty{width:27%;left:0;bottom:1%}.vsub{left:26%;height:30%;background:transparent;color:#1d1b19;font-size:14px;place-items:center start;text-align:left;padding:0 3% 0 2%}.vstage:fullscreen .vsub{font-size:18px}.v-list li,.v-sum li{padding-top:.6cqw;padding-bottom:.6cqw}}
+.hero2{position:relative;width:var(--hw);aspect-ratio:200/214}.hero2 .ty{position:absolute;inset:0 0 auto;width:100%;height:auto;animation:idle 2.6s ease-in-out infinite;transform-origin:50% 100%}.hero2 .feet{position:absolute;left:0;bottom:0;width:100%;height:auto}
+:root{--ui:"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--big:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.yw{--c:#d2452d;--cd:#a32f1b;--cs:light-dark(#fdeae4,#3a1d16)}.sx{--c:#1766d6;--cd:#0d4699;--cs:light-dark(#e3eefd,#13233d)}.en{--cd:#532a94}
+.vp{position:fixed;inset:0;z-index:80;overflow:hidden;container-type:size;display:grid;place-items:center;touch-action:manipulation;font-family:"LXGW WenKai Screen","Kaiti SC",STKaiti,KaiTi,system-ui,sans-serif;background:linear-gradient(160deg,#fff6f0,#ffe3d8);color:#1d1b19;color-scheme:light}
+.vp.sx{background:linear-gradient(160deg,#f3f8ff,#dce9ff)}.vp.en{background:linear-gradient(160deg,#faf6ff,#e8dcfb);--c:#7440c4}
+.vp:fullscreen{width:100%;height:100%}
+.vp .vstage{width:min(100cqw,177.78cqh);height:min(100cqh,75cqw);aspect-ratio:auto;border-radius:0;overflow:visible;background:none}
+.vp .vsub::before{content:"";position:absolute;inset:0 -60vw;background:inherit;z-index:-1}.vp .vsub{isolation:isolate}
+.vp .vcover{inset:0 -60vw;background:rgba(255,255,255,.94)}
+.vp button{font-family:var(--ui)}
+.vtopb,.vbot{position:absolute;z-index:10;color:#fff;font-family:var(--ui);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.vp.ctl .vtopb,.vp.ctl .vbot,.vp:has(.vcover:not([hidden])) .vtopb{opacity:1;visibility:visible}
+.vtopb{inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 46px max(18px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(10,16,30,.78),transparent)}
+.vtopb>div{flex:1;min-width:0;font-size:15px}.vtopb>div b{display:block;font:900 20px/1.3 var(--big);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp:not(.ctl):has(.vcover:not([hidden])) .vtopb{background:none;color:#1d1b19}.vp:not(.ctl):has(.vcover:not([hidden])) .vtopb>:not(#vx){visibility:hidden}
+.vcb{border:0;color:inherit;background:rgba(255,255,255,.18);border-radius:26px;min-width:52px;min-height:52px;padding:0 18px;font-weight:600;font-size:17px;display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap}
+.vcb .ico{width:26px;height:26px}.vcb.sq{padding:0}.vcb.off{opacity:.55}.vp:not(.ctl) #vx{background:rgba(20,30,50,.1)}
+.vmid{display:flex;align-items:center;gap:8px;margin-right:8px}
+.vmid button{border:0;border-radius:50%;width:56px;height:56px;background:none;color:#fff;display:grid;place-items:center}.vmid .ico{width:28px;height:28px}.vmid #vpp{width:64px;height:64px;background:#fff;color:#15243a}.vmid #vpp .ico{width:34px;height:34px}.vmid button:disabled{opacity:.4}
+.vmid button{border:0;border-radius:50%;width:68px;height:68px;background:rgba(10,16,30,.62);color:#fff;display:grid;place-items:center}.vmid .ico{width:32px;height:32px}.vmid #vpp{width:96px;height:96px}.vmid #vpp .ico{width:48px;height:48px}.vmid button:disabled{opacity:.4}
+.vbot{inset:auto 0 0;padding:64px max(24px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,rgba(10,16,30,.88) 45%)}
+.vscr{position:relative;height:36px;cursor:pointer;touch-action:none}
+.vscr::before,.vscr>i{content:"";position:absolute;left:0;top:14px;height:8px;border-radius:4px}.vscr::before{right:0;background:rgba(255,255,255,.32)}.vscr>i{width:var(--p,0%);background:var(--sun)}
+.vscr>s{position:absolute;top:14px;width:3px;height:8px;background:rgba(10,16,30,.75);margin-left:-1px}
+.vscr>b{position:absolute;left:var(--p,0%);top:7px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.vscr>span{position:absolute;bottom:40px;left:clamp(90px,var(--p,0%),calc(100% - 90px));transform:translateX(-50%);background:#fff;color:#15243a;border-radius:12px;padding:6px 14px;font-size:15px;font-weight:600;white-space:nowrap;display:none}.vscr.dr>span{display:block}
+.vrow{display:flex;align-items:center;gap:10px;margin-top:4px}.vp #vtm{margin:0 auto 0 0;font-size:17px;color:#fff}.vp.ctl .vsub{color:transparent}
+.vmenu{position:absolute;z-index:12;inset:0 0 0 auto;width:min(340px,82cqw);background:rgba(16,22,38,.96);color:#fff;font-family:var(--ui);padding:20px 14px;overflow:auto;display:flex;flex-direction:column;gap:4px}.vmenu[hidden]{display:none}
+.vmenu h4{margin:2px 12px 10px;font:900 20px/1.3 var(--big)}.vmenu button{border:0;background:none;color:inherit;min-height:54px;flex:none;border-radius:14px;text-align:left;padding:8px 14px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}.vmenu button.on{background:var(--sun);color:#1d1b19;font-weight:700}.vmenu button:disabled{opacity:.45}.vmenu small{font-variant-numeric:tabular-nums;opacity:.8}
+.vp #vback{position:absolute;z-index:9;left:50%;bottom:20%;transform:translateX(-50%)}.vp .hidsel,.vp [hidden]{display:none!important}
+.vturn{display:none}
+@media(orientation:portrait) and (max-width:600px){.vp .vturn{display:block;position:absolute;bottom:22%;left:0;right:0;text-align:center;color:#6b645c;font:15px var(--ui)}.vp.ctl .vturn{visibility:hidden}}
+
+@media(max-width:600px){.top{padding-inline:12px}.top .nav{padding:0 14px}.top .ttl{font-size:18px}.vbigc{aspect-ratio:4/3;border-radius:24px}.vbigc .cap{padding:80px 18px 20px}.vbigc .pl{width:64px;height:64px}.vbigc .cap span{font-size:15px}.job{padding:14px;gap:12px;grid-template-columns:52px minmax(0,1fr) auto}.job .ic{width:52px;height:52px}.caps{grid-template-columns:1fr 1fr}.caps button{padding:10px 12px;gap:8px;font-size:16px;flex-wrap:wrap}.caps button small{display:none}
+ .vbot{padding-inline:14px}.vcb{min-height:46px;min-width:46px;padding:0 12px;font-size:15px}.vtopb{padding-inline:12px;gap:8px}.vtopb>div b{font-size:16px}.vrow{gap:6px}.vp #vtm{font-size:14px}}
+@media(max-width:600px) and (orientation:portrait){.vmid{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);gap:18px;margin:0}.vmid button{background:rgba(10,16,30,.62)}.vmid #vpp{background:var(--c);color:#fff}.vp.ctl .vsub{color:inherit}}
+@media(max-height:560px) and (orientation:landscape){.world{min-height:100svh}.guide .say{padding:12px 16px;margin-bottom:12px}.guide .say p{margin-bottom:8px;font-size:15px}.guide .say p b{font-size:19px}.guide>.who1{width:120px}.go1{min-height:46px;font-size:17px}.doors{padding-top:78px;gap:12px}.doors h1{font-size:24px}.doors h1 small{font-size:14px}.door{min-height:104px;padding:14px 18px}.door.main{min-height:118px}.door span.d{display:none}.vmid button{width:46px;height:46px}.vmid #vpp{width:52px;height:52px}.vbot{padding-top:34px}.vtopb{padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.go1,.door,.vtopb,.vbot{transition:none}}
+*{box-sizing:border-box}body{margin:0;background:#fbf9f4;color:#1d1b19;font:22px/1.55 "Kaiti SC",STKaiti,KaiTi,system-ui,sans-serif}
+button{font:600 20px/1.3 var(--ui);cursor:pointer;border:1px solid #dedbd4;background:white;color:inherit;border-radius:30px;padding:12px 23px}
+button:hover:enabled{filter:brightness(.965)}button:disabled{cursor:default}button:focus-visible,[tabindex]:focus-visible{outline:4px solid #ffb321;outline-offset:3px}
+[hidden]{display:none!important}.vmid button,.vbig{padding:0}.vbig{margin:0 auto}
+.vboard{left:21%;right:2.5%}.vty{left:.5%;right:auto;pointer-events:none}
+#vb>svg{width:100%;height:100%;display:block}
+.vp .vsub{font-weight:500;padding:0 2cqw;font-size:2.6cqw;line-height:1.3}
+.vp .vsub.long{font-size:2.6cqw}.vsub mark{color:#ffe98a;background:none}
+.vct{line-height:1.22}.vcty{width:12cqw}.vcover{gap:1.7cqw}.vct b{font-family:var(--big)}
+.girl{position:absolute;right:0;bottom:15%;width:16%;--hw:100%;pointer-events:none;transform-origin:50% 100%;opacity:0}
+.girl .hero2 .ty{animation:none}.girl .jz-m,.girl.speak .rest{display:none}.girl.speak .jz-m{display:inline}
+.wave{transform-origin:176px 139px}.point{transform-origin:175px 144px}
+#vb{display:grid;place-items:center}.v-q{line-height:1.25}.v-q button{font-family:inherit}
+.v-q .o .sel{background:#e3eefd;box-shadow:0 0 0 .24cqw #1766d6}
+.v-q .o strong{font:800 2.7cqw system-ui;margin-right:.65cqw}.right strong{color:#088057}.wrong strong{color:#ce3720}
+.v-q .submit{margin-top:2cqw;background:#1766d6;color:white;font:600 2.1cqw var(--ui);min-height:4.9cqw;padding:.4cqw 2cqw;border:0;border-radius:5cqw}
+.submit:disabled{opacity:.45}.v-q .answer{margin-top:2cqw;height:5cqw;color:#1766d6;font-weight:600;font-size:2.4cqw}
+.vtip{position:absolute;top:22%;left:50%;transform:translateX(-50%);background:#fff4da;padding:15px 25px;z-index:11;border-radius:24px}
+.vp.quiz .vbot,.vp.quiz .vtopb{pointer-events:none}.vp.quiz :is(.vrow,.vscr,.vtopb button){pointer-events:auto}
+.vp.quiz .vbot{padding-top:12px}.vp.quiz .vmid button{height:48px;width:48px}.vp.quiz .vmid #vpp{height:58px;width:58px}
+main{width:min(100% - 32px,1040px);margin:auto;padding:clamp(16px,5vh,52px) 0}
+header,.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header{margin-bottom:22px}
+h1,h2,h3,p{margin:0}h1{font:700 32px var(--big)}h2{font:700 24px var(--big)}
+section{background:white;border:1px solid #e7e1d8;border-radius:26px;padding:28px;margin-bottom:18px}
+.row{justify-content:center}.spread{justify-content:space-between}.pri{background:#1766d6;border-color:#1766d6;color:white}
+small{font:500 18px var(--ui);color:#6b645c}#home{text-align:center}#home .ty{width:min(21vh,174px);display:block;margin:0 auto 12px}
+#home .row{margin:20px auto 4px}.grade{color:#1766d6;font:800 58px var(--big)}
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin:18px auto}
+.tabs button{padding:8px 0;min-width:48px;border-radius:14px}.tabs .seen{color:#087858;background:#e6f7ef}.tabs .on{background:#1766d6;color:white}
+#work{text-align:center}#work h2{color:#1766d6}#expr{font-size:clamp(40px,6vw,66px);margin:20px 0}#expr b{color:#1766d6}
+#explain{font-size:26px;max-width:780px;margin:0 auto 20px;min-height:3.1em;text-align:left}#explain mark{background:linear-gradient(transparent 52%,#ffe98a 52%)}
+#work footer{border-top:1px solid #e7e1d8;padding-top:17px;margin-top:24px}footer button:disabled{opacity:.4}
+@media(max-height:660px){main{padding:12px 0}section{padding:17px}header{margin-bottom:10px}#expr{margin:10px 0}.tabs{margin:10px 0}}
+@media(max-width:600px) and (orientation:portrait){
+ .vp .vstage{height:100cqw}.vboard{left:2%;right:2%;height:55%;top:0}.vty{width:23%;bottom:21%;left:1%;right:auto}
+ .girl{width:21%;bottom:21%}.vp .vsub,.vp .vsub.long{left:0;right:0;background:#353c49;color:white;height:20%;font-size:4cqw;text-align:center;place-items:center;padding:0 3%}
+ .vcover{gap:4cqw}.vcty{width:22cqw}.vct b{font-size:9cqw}.vct span{font-size:4cqw}
+ .vp .vturn{bottom:12%}.vp .v-q button{font-size:4.6cqw;min-width:20cqw;min-height:9cqw}.v-q .submit{font-size:4cqw}
+ .vp.quiz .vmid{position:static;transform:none;gap:4px}.vp.quiz #vtm{display:none}.vp.quiz .vrow{justify-content:center}.vp.quiz .vmid button{height:38px;width:38px}.vp.quiz .vmid #vpp{width:42px;height:42px}
+ .vtopb>div{font-size:12px}.vcb{padding:0 9px}.vtopb #vchn{display:none}
+ h1{font-size:26px}section{padding:18px}button{padding:10px 14px;font-size:18px}#explain{font-size:22px}
+}
+@media(max-height:490px) and (orientation:landscape){.vp.quiz .vbot{padding:0 12px 3px}.vp.quiz .vmid button,.vp.quiz .vmid #vpp{width:38px;height:38px}.vp.quiz .vcb{min-height:36px}.vp.quiz .vscr{height:25px}.v-q button{min-height:6cqw}}
+.vp.ctl .vsub mark{color:transparent}.vsub span{display:block}.vp .vsub{background:#373737;color:#fff}@media(max-width:600px) and (orientation:landscape){.vp .vsub{left:0;right:0;padding:0 28% 0 3%}}.vcty{pointer-events:none}
+.vp.ctl .vsub span{visibility:hidden}
+.vp .vsub::before{background:#373737}
+.vp:not(.ctl) .vtopb,.vp:not(.ctl) .vbot{pointer-events:none}
+.vp:has(.vcover:not([hidden])) #vx{pointer-events:auto}
+.vp:not(.ctl) .vtopb:has(+ .vbot){transition:none}
+.vstage:not(:has(.vcover[hidden])) .vboard,.vstage:not(:has(.vcover[hidden])) .vty,.vstage:not(:has(.vcover[hidden])) .vsub,.vstage:not(:has(.vcover[hidden])) .girl{visibility:hidden}
+.vp .vcover{background:#fff}
+.v-q .o button{font-family:"Kaiti SC",STKaiti,KaiTi,system-ui}
+#work #explain{text-wrap:pretty}
+@media(max-width:600px){
+ main{padding:14px 0}header{margin-bottom:12px;gap:8px}section{padding:15px}
+ .tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:14px 0}.tabs button{min-width:0;min-height:42px}
+ #work footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:12px}
+ #count{grid-row:1;grid-column:1/3}#expr{margin:10px 0}#explain{margin-bottom:14px}
+ .v-q .answer{font-size:3.8cqw}.v-q .o strong{font-size:4.4cqw}
+}
+@media (min-width:810px) and (max-height:500px) and (orientation:landscape){
+ main{padding:6px 0}header{margin:0 0 6px}header button{padding:8px 20px}
+ #work{display:grid;grid-template-columns:270px 1fr;grid-template-rows:auto 1fr auto auto;column-gap:16px;row-gap:5px;padding:10px 15px;margin:0}
+ #work>.row:first-child{grid-area:1/1/2/2;justify-content:center;gap:3px}
+ #work .tabs{grid-area:2/1/4/2;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-self:center;margin:0}
+ #work #expr{grid-area:1/2/2/3;font-size:42px;line-height:1.2;margin:0}
+ #work #explain{grid-area:2/2/3/3;margin:0;font-size:22px;line-height:1.38;min-height:0;align-self:center}
+ #work #act{grid-area:3/2/4/3}#work footer{grid-area:4/1/5/3;margin-top:4px;padding-top:6px}
+ #work .row button{padding:8px 20px}
+}
+#hold{position:absolute;left:21%;right:2.5%;bottom:17.7%;display:flex;justify-content:center;z-index:5}
+#hold button,.quizrow button{padding:.7em 1.1em;min-height:0;font-size:clamp(14px,2cqw,26px);border-radius:1em}
+#hold button{padding:.39em 1em;border:2px solid #fff;box-shadow:0 2px 8px #1138752a}
+#vb>svg,#expr svg{font-family:"Kaiti SC",STKaiti,KaiTi,"PingFang SC",system-ui}
+#vb.compact>svg{position:absolute;top:0;height:86%}
+#vb.ask>svg{position:absolute;top:0;height:74%}
+.quizrow{position:absolute;bottom:2%;left:2%;right:2%;display:flex;align-items:center;justify-content:center;gap:1cqw}
+.quizrow button{padding:.45em .72em}
+.quizrow button.sel{border-color:#1766d6;background:#e2eeff;color:#1053b8}
+.quizrow button.right{background:#def8e8;color:#087d59}
+.quizrow button.wrong{background:#ffebe6;color:#ad3024}
+.quizrow button:disabled.pri{opacity:.5}
+.vp.quiz .vsub span,.vp.quiz.ctl .vsub span{visibility:visible}
+.vp.quiz.ctl .vsub mark{color:#ffe98a}
+.vp.quiz.ctl .vbot{transform:translateY(80%);visibility:hidden}
+.vp.quiz.ctl .vtopb{opacity:1;visibility:visible}
+.vp .vsub,.vp .vsub.long{line-height:1.21;font-size:min(2.6cqw,4.3vh);padding:0 1.5cqw}
+.vp .vsub span{max-width:100%;text-wrap:balance}
+#work #expr{margin:0 auto;width:min(100%,66vh,740px);line-height:1}
+#work #expr svg{width:100%;display:block}
+#work #explain{font-size:clamp(19px,2vw,27px);min-height:0;text-align:center;margin:4px auto 12px;line-height:1.3}
+#work #explain mark{background:#ffe98a}
+#work .tabs{display:flex;justify-content:center;gap:8px;margin:10px 0}
+#work .tabs button{padding:6px 11px}
+#work footer{margin-top:14px;padding-top:12px}
+#work{padding:16px 20px}
+body:has(#work:not([hidden])) main{padding:10px 0}
+body:has(#work:not([hidden])) header{margin:0 0 9px}
+@media(orientation:portrait) and (max-width:600px){
+ .vp .vstage{height:118cqw}.vp .vboard{height:53%;left:1%;right:1%}
+ .vp .vsub,.vp .vsub.long{font-size:4.4cqw;height:22%;padding:0 2cqw}
+ .vp .vty,.vp .girl{bottom:23%}#hold{bottom:29%;left:21%;right:19%}
+ #vb.compact>svg{height:100%}.quizrow{flex-wrap:wrap;gap:3px}.quizrow button{font-size:13px;padding:4px 6px;max-width:37%;line-height:1.2}
+ .vp .vturn{display:none}#work .tabs{gap:4px}#work .tabs button{min-width:32px;padding:6px 8px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #work{display:block;padding:8px}#work #expr{width:54%;float:left}#work footer{clear:both}
+ #work .tabs{margin:4px 0}#work #explain{font-size:19px;margin:10px auto}#work button{font-size:16px;padding:6px 10px}
+ .vp .vboard{left:19%;right:1%}.vp .vty{width:19%}
+}
+.vp.feedback .vstage.nocc .vsub{visibility:visible}.vp.feedback .vsub,.vp.feedback .vsub.long{font-size:min(2.3cqw,4vh)}@media(max-width:600px) and (orientation:portrait){.vp.feedback .vsub,.vp.feedback .vsub.long{font-size:3.9cqw}}
+/* 袖子延伸至白板底边，由白板裁切，暂停时也不在缩小的 SVG 内截断。 */
+#vb>svg:has(.sleeve){overflow:visible}
+
+.girl .feet{display:none}
+@media (orientation:landscape),(min-width:601px){
+ #vb.hasGuest{right:21%}
+}
+</style></head>
+<body class="sx"><main id="main" hidden><header><button id="return">返回</button><h1>旋转</h1><small>第一单元 · 第 3 课</small></header>
+<section id="home"><div id="face"></div><h2 id="headline"></h2><div id="score"></div><div class="row" id="actions"></div></section>
+<section id="work" hidden><div class="row spread"><h2>课本上的题 · 做一做</h2><small id="page"></small></div>
+<div class="tabs" id="tabs"></div><div id="expr"></div><p id="explain"></p><div id="act" class="row"></div>
+<footer class="row spread"><button id="prev">上一题</button><small id="count"></small><button id="next">下一题</button></footer></section></main>
+<div class="vp sx" id="vp"><div class="vstage sx" id="vs"><div class="vboard"><div id="vb"></div></div><div class="vty"><svg viewBox="0 0 200 200" class="ty f-smile" aria-label="汤圆老师"><defs><radialGradient id="tyg-v" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f9f3eb"/><stop offset="1" stop-color="#e2d4c2"/></radialGradient></defs>
+<ellipse cx="100" cy="187" rx="64" ry="9" fill="#000" opacity=".13"/>
+<g class="tyb"><clipPath id="tyg-vk"><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z"/></clipPath><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="#fffaf0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#tyg-vk)"><path d="M4 146Q96 200 190 104V210H4Z" fill="#f3e2c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="wave" style="transform-origin:178px 146px"><path d="M184 136L201 100" fill="none" stroke="#5a3d28" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 136L201 100" fill="none" stroke="#d99b52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="201" cy="99" rx="4" ry="4" fill="#e4574c" stroke="#5a3d28" stroke-width="2"/><ellipse cx="183" cy="140" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/></g><ellipse cx="17" cy="144" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/><g transform="translate(100 43) scale(1.08)"><path d="M-23 4V19Q0 30 23 19V4L0 14Z" fill="#2f467a" stroke="#5a3d28" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 -3L0 -21L46 -3L0 15Z" fill="#3f5c9a" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3Q24 0 38 5V21" fill="none" stroke="#f0a92e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="24" rx="4.2" ry="5.2" fill="#ffc84a" stroke="#5a3d28" stroke-width="2.2"/></g><ellipse cx="53" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/></g><g class="e-h"><path d="M62 120Q71 109 80 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-w"><ellipse cx="71" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="71" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="129" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="129" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/></g><g class="e-k"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-t"><ellipse cx="74" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="76.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="132" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="134.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M62 100L80 97M120 97L138 100" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mouth"><g class="mth m-rest"><path d="M90 133Q100 143 110 133" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-M"><path d="M91 137Q100 139.5 109 137" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-H"><path d="M90 134Q100 132.500 110 134Q106 142 100 142Q94 142 90 134Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-A"><path d="M87 131Q100 128 113 131Q112 153 100 154Q88 153 87 131Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="148" rx="6.5" ry="3.6" fill="#f39a90" stroke="none" stroke-width="0"/></g><g class="mth m-E"><path d="M87 132Q100 130 113 132Q110 146 100 147Q90 146 87 132Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-I"><path d="M86 133Q100 131 114 133Q108 141 100 141Q92 141 86 133Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 133.8Q100 132.200 110 133.8L109 136Q100 135 91 136Z" fill="#fff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-O"><ellipse cx="100" cy="139" rx="7.5" ry="9.5" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g><g class="mth m-U"><ellipse cx="100" cy="138" rx="5.2" ry="6" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g></g></g></svg></div><div class="girl"><div class="hero2 jz"><svg class="feet" viewBox="0 0 200 40" aria-hidden="true"><style>.hero2 .ty{inset:auto 0 0!important}</style></svg><svg class="ty" viewBox="0 0 200 200" aria-label="包子"><defs><radialGradient id="jg1" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff7f0"/><stop offset="1" stop-color="#f1d9cb"/></radialGradient><radialGradient id="jr1" cx="42%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdfa"/><stop offset=".6" stop-color="#ffeee4"/><stop offset="1" stop-color="#f3d2c4"/></radialGradient></defs><ellipse class="gsh" cx="100" cy="187" rx="64" ry="9" fill="#000" opacity=".13"/><g class="tyb"><style>.girl .jz-m{display:inline!important}.jz .jo,.ty .jo{display:none}.wb.say .jo,.duo.jzt .vjz .jo,.girl.speak .jo,.ph2-lay .ty[data-m]:not([data-m=rest]) .jo{display:inline}.wb.say .jr,.duo.jzt .vjz .jr,.girl.speak .jr,.ph2-lay .ty[data-m]:not([data-m=rest]) .jr{display:none}.duo.jzt .vjz .jo,.girl.speak .jo{animation:bzt .24s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes bzt{from{transform:scaleY(.4)}}</style><g class="point"><path d="M178 145Q195 140 198 122Q196 112 187 117Q184 127 175 129Z" fill="#fff1d8" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="left-hand"><path d="M25 131Q7 132 4 147Q6 157 15 152Q18 146 25 147Z" fill="#fff1d8" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g><clipPath id="jg1k"><path d="M100 46C116 46 124 56 138 66C168 82 186 106 186 134C186 168 148 184 100 184C52 184 14 168 14 134C14 106 32 82 62 66C76 56 84 46 100 46Z"/></clipPath><path d="M100 46C116 46 124 56 138 66C168 82 186 106 186 134C186 168 148 184 100 184C52 184 14 168 14 134C14 106 32 82 62 66C76 56 84 46 100 46Z" fill="#fff1d8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#jg1k)"><path d="M4 146Q94 198 192 112V210H4Z" fill="#f3d6a8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 46C116 46 124 56 138 66C168 82 186 106 186 134C186 168 148 184 100 184C52 184 14 168 14 134C14 106 32 82 62 66C76 56 84 46 100 46Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 50Q72 62 44 92M100 50Q82 66 70 88M100 50Q103 68 100 86M100 50Q118 66 130 88M100 50Q128 62 156 92" fill="none" stroke="#5a3d28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 52C80 38 90 30 100 34C110 28 122 38 116 52C110 58 90 58 84 52Z" fill="#fff1d8" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 36Q94 44 99 52" fill="none" stroke="#5a3d28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(146 60) rotate(20) scale(.92)"><path d="M0 0C-8 -17 -27 -19 -28 -5C-29 11 -11 13 0 0Z" fill="#ee6f8e" stroke="#5a3d28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0C8 -17 27 -19 28 -5C29 11 11 13 0 0Z" fill="#ee6f8e" stroke="#5a3d28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="-1" rx="6.5" ry="7" fill="#ee6f8e" stroke="#5a3d28" stroke-width="4"/></g><ellipse cx="53" cy="137" rx="10" ry="6.5" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="137" rx="10" ry="6.5" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="124" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="120.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="124" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="120.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M65 117L59 112M63.500 121.500L57.500 119.500M135 117L141 112M136.500 121.500L142.500 119.500" fill="none" stroke="#3d2a1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g class="brows" style="display:none"><path d="M62 107L77 102M123 102L138 107" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jz-m"><g class="jr"><path d="M91 138Q100 147 109 138" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jo"><path d="M89 137Q100 134 111 137Q110 153 100 153Q90 153 89 137Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="149" rx="5" ry="2.8" fill="#f39a90" stroke="none" stroke-width="0"/></g></g></g></svg></div></div><div class="vsub" id="vsub"></div>
+      <div id="hold" hidden></div><div class="vtip" id="vtip" role="status" hidden></div><div class="vcover" id="vc"><div class="vct"><div class="vcty"><svg viewBox="0 0 200 200" class="ty f-happy" aria-label="汤圆老师"><defs><radialGradient id="tyg-c" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f9f3eb"/><stop offset="1" stop-color="#e2d4c2"/></radialGradient></defs>
+<ellipse cx="100" cy="187" rx="64" ry="9" fill="#000" opacity=".13"/>
+<g class="tyb"><clipPath id="tyg-ck"><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z"/></clipPath><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="#fffaf0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#tyg-ck)"><path d="M4 146Q96 200 190 104V210H4Z" fill="#f3e2c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="wave" style="transform-origin:178px 146px"><path d="M184 136L201 100" fill="none" stroke="#5a3d28" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 136L201 100" fill="none" stroke="#d99b52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="201" cy="99" rx="4" ry="4" fill="#e4574c" stroke="#5a3d28" stroke-width="2"/><ellipse cx="183" cy="140" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/></g><ellipse cx="17" cy="144" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/><g transform="translate(100 43) scale(1.08)"><path d="M-23 4V19Q0 30 23 19V4L0 14Z" fill="#2f467a" stroke="#5a3d28" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 -3L0 -21L46 -3L0 15Z" fill="#3f5c9a" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3Q24 0 38 5V21" fill="none" stroke="#f0a92e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="24" rx="4.2" ry="5.2" fill="#ffc84a" stroke="#5a3d28" stroke-width="2.2"/></g><ellipse cx="53" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/></g><g class="e-h"><path d="M62 120Q71 109 80 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-w"><ellipse cx="71" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="71" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="129" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="129" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/></g><g class="e-k"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-t"><ellipse cx="74" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="76.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="132" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="134.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M62 100L80 97M120 97L138 100" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mouth"><g class="mth m-rest"><path d="M90 133Q100 143 110 133" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-M"><path d="M91 137Q100 139.5 109 137" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-H"><path d="M90 134Q100 132.500 110 134Q106 142 100 142Q94 142 90 134Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-A"><path d="M87 131Q100 128 113 131Q112 153 100 154Q88 153 87 131Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="148" rx="6.5" ry="3.6" fill="#f39a90" stroke="none" stroke-width="0"/></g><g class="mth m-E"><path d="M87 132Q100 130 113 132Q110 146 100 147Q90 146 87 132Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-I"><path d="M86 133Q100 131 114 133Q108 141 100 141Q92 141 86 133Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 133.8Q100 132.200 110 133.8L109 136Q100 135 91 136Z" fill="#fff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-O"><ellipse cx="100" cy="139" rx="7.5" ry="9.5" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g><g class="mth m-U"><ellipse cx="100" cy="138" rx="5.2" ry="6" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g></g></g></svg></div><span>汤圆老师讲</span><b>旋转</b><span><i id="vmin" style="font-style:normal">约 5 分钟</i> · 认识旋转 · 辨别方向 · 生活中的数学</span></div><button type="button" class="vbig" id="v0" aria-label="播放"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button></div></div>
+      <div class="vtopb"><button type="button" class="vcb sq" id="vx" aria-label="退出播放"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>旋转</b><span id="vchn"></span></div><button type="button" class="vcb" id="vrs">重头看</button><button type="button" class="vcb" data-m="ch">目录</button><button type="button" class="vcb" data-m="vx">声音</button></div>
+      <div class="vbot"><div class="vscr" id="vpg" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100"><i></i><b></b><span></span></div><div class="vrow"><div class="vmid"><button type="button" id="vpv" aria-label="上一句"><svg class="ico" viewBox="0 0 24 24"><path d="M19 5v14L8 12zM5 5h2.500v14H5z" fill="currentColor"/></svg></button><button type="button" id="vpp" aria-label="播放或暂停"></button><button type="button" id="vnx" aria-label="下一句"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5v14l11-7zM16.500 5H19v14h-2.500z" fill="currentColor"/></svg></button></div><span class="vtm" id="vtm" aria-label="已播时间和总时间"></span><button type="button" class="vcb" data-m="sp" id="vsb" aria-label="播放速度"></button><button type="button" class="vcb" id="vcc">字幕</button><button type="button" class="vcb" id="vfs">全屏</button></div></div>
+      <div class="vmenu" id="vmenu" hidden></div><div class="vturn">把手机横过来，画面更大</div></div><script>
+'use strict';
+const I={  play: '<svg class="ico" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
+  pause: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>',  back: '<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',};const RATES = [.8, 1, 1.25, 1.5, 1.75, 2];const D=[null, {"id": "X01", "who": "汤圆", "j": false, "s": "同学们好，我是汤圆老师。今天接着学第一单元，请翻到第五页，看看虚线下面的两幅图。", "board": "第一单元 · 第 5 页", "scene": "从页码移到分隔线下，只留两幅实物图。", "page": "5", "file": "录音/X01.mp3", "d": 11.51, "lip": "444444444440000444444444444444440000000103444444434444444444444444444300010001444424444434444344410000003444444234444444444444444300444234434444", "times": [0.02, 0.24, 0.45, 0.67, 0.67, 1.23, 1.45, 1.72, 1.94, 2.16, 2.39, 2.39, 3.17, 3.55, 3.79, 4.08, 4.34, 4.58, 4.87, 5.12, 5.36, 5.36, 6.23, 6.46, 6.76, 6.99, 7.27, 7.57, 7.57, 8.37, 8.63, 8.9, 9.27, 9.54, 9.81, 10.08, 10.35, 10.89, 11.2, 11.2]}, {"id": "X02", "who": "汤圆", "j": false, "s": "风车的叶片、直升机上面的螺旋桨，它们是怎么运动的？伸出手指比画一下。", "board": "它们是怎么运动的？", "scene": "依次框叶片、机顶桨，先不动。停，等“我比画好了”。", "page": "5", "file": "录音/X02.mp3", "d": 9.27, "lip": "24444444444440344400000024444444444444444444444444344000000024444442343444444444444100000014444444443444004444444443", "times": [0.06, 0.32, 0.6, 0.85, 1.19, 1.19, 1.97, 2.23, 2.49, 2.75, 3.0, 3.26, 3.51, 3.77, 4.03, 4.03, 4.87, 5.08, 5.29, 5.55, 5.82, 6.04, 6.27, 6.48, 6.48, 7.27, 7.49, 7.71, 7.93, 8.19, 8.59, 8.81, 9.03, 9.03]}, {"id": "X03", "who": "包子", "j": true, "s": "叶片转得好快！我都找不到刚才那片蓝的了。", "board": "找一找蓝叶片", "scene": "风车转起来，蓝叶掠过，减速定住。", "page": "5", "file": "录音/X03.mp3", "d": 4.81, "lip": "2344444444444344444444440110000444444444444444434444444444000", "times": [0.02, 0.33, 0.68, 0.99, 1.29, 1.64, 1.64, 2.53, 2.73, 2.92, 3.08, 3.25, 3.44, 3.6, 3.77, 3.95, 4.12, 4.29, 4.45, 4.45]}, {"id": "X04", "who": "汤圆", "j": false, "s": "咱们让它慢一点。先找风车中间的小钉子，再给蓝叶片的尖尖点个红点。", "board": "小钉子　叶尖", "scene": "钉帽亮一下，红点落在蓝叶尖上，两个标记分开。", "page": "5", "file": "录音/X04.mp3", "d": 8.34, "lip": "444444444444444420000000144444443444444444444444444444410000000443444444444344444444444000044443444444410", "times": [0.01, 0.2, 0.39, 0.59, 0.78, 0.97, 1.18, 1.18, 1.99, 2.22, 2.46, 2.71, 2.95, 3.21, 3.44, 3.68, 3.95, 4.21, 4.21, 5.05, 5.31, 5.54, 5.76, 5.99, 6.24, 6.51, 6.73, 7.29, 7.53, 7.77, 8.01, 8.01]}, {"id": "X05", "who": "汤圆", "j": false, "s": "看，红点从上面转到右边，再转到下面。小钉子挪地方了吗？", "board": "哪儿没动？", "scene": "叶片一起慢转，红点随叶尖留下半圈细线。留两秒看钉帽。", "page": "5", "file": "录音/X05.mp3", "d": 8.73, "lip": "44440000001244444444444444444444440444444444444444000000344444444444444430000000002444444444400444444444444400", "times": [0.0, 0.0, 0.89, 1.23, 1.55, 1.88, 2.21, 2.53, 3.0, 3.34, 3.71, 3.71, 4.54, 4.81, 5.08, 5.34, 5.6, 5.6, 6.61, 6.83, 7.06, 7.28, 7.71, 7.94, 8.21, 8.42, 8.42]}, {"id": "X06", "who": "包子", "j": true, "s": "没挪！叶尖跑了这么远，小钉子还在原地呢。", "board": "中间的点没动", "scene": "回亮红点走过的路，再亮钉帽，杆不动。", "page": "5", "file": "录音/X06.mp3", "d": 5.52, "lip": "444444444001000014444443444144444444411000344444444444444444444444443", "times": [0.01, 0.37, 0.37, 1.35, 1.58, 1.79, 2.03, 2.33, 2.55, 2.77, 2.77, 3.41, 3.66, 3.95, 4.2, 4.45, 4.71, 4.95, 5.23, 5.23]}, {"id": "X07", "who": "汤圆", "j": false, "s": "所以课本里的小朋友说，风车的叶片是绕着中心点转动的。", "board": "风车的叶片是绕着中心点转动的。", "scene": "回到风车图，沿杆顶引线标出中心点，亮左边原话。", "page": "5", "file": "录音/X07.mp3", "d": 7.38, "lip": "444444441003444444444443444444444000001244444444444234440003444444440444444444204444444410000", "times": [0.01, 0.24, 0.48, 0.97, 1.25, 1.48, 1.71, 1.96, 2.2, 2.43, 2.43, 3.14, 3.4, 3.62, 3.88, 4.15, 4.39, 4.9, 5.14, 5.4, 5.72, 5.95, 6.21, 6.58, 6.81, 6.81]}, {"id": "X08", "who": "汤圆", "j": false, "s": "再看直升机。只看机顶这三片桨叶，找找看，它们绕着哪儿转？", "board": "绕着哪儿转？", "scene": "机身停住，桨叶慢转，不画答案。停，等“我指好了”。", "page": "5", "file": "录音/X08.mp3", "d": 8.92, "lip": "4444444444444444440000001101344444444444444443244444444444314442000000003444434441000044444444203444444443044430", "times": [0.01, 0.31, 0.6, 0.89, 1.19, 1.19, 2.29, 2.61, 2.89, 3.21, 3.52, 3.88, 4.17, 4.45, 4.79, 4.79, 5.77, 6.04, 6.28, 6.28, 6.88, 7.12, 7.36, 7.79, 8.02, 8.26, 8.59, 8.59]}, {"id": "X09", "who": "汤圆", "j": false, "s": "三片桨叶连在一起的地方，就是中心点。直升机的螺旋桨也是绕着中心点转动的。", "board": "直升机的螺旋桨也是绕着中心点转动的。", "scene": "亮交接点，跟一片桨走一段，再亮右边原话。", "page": "5", "file": "录音/X09.mp3", "d": 10.7, "lip": "34444444444444444313444444444443444434440000344444442014444444444444300000010004444444444444444444321444444444444434444444404444444440", "times": [0.01, 0.27, 0.56, 0.82, 1.09, 1.35, 1.8, 2.07, 2.35, 2.65, 2.95, 2.95, 3.56, 3.91, 4.46, 4.81, 5.18, 5.18, 6.35, 6.58, 6.79, 7.03, 7.25, 7.48, 7.7, 8.16, 8.39, 8.61, 8.84, 9.08, 9.35, 9.58, 9.81, 10.14, 10.38, 10.38]}, {"id": "X10", "who": "汤圆", "j": false, "s": "现在把杆和机身遮起来。看下面两幅小图，旁边的短弯线告诉我们，叶片和螺旋桨都在转。", "board": "都绕着一个点转", "scene": "实物对位变成两幅线图，指到哪幅就亮哪幅的动线。", "page": "5", "file": "录音/X10.mp3", "d": 11.88, "lip": "34444442110444444443434444444344444443000121344444444444434444334430000010034444444404444444444444044444444420011044443444413444444444430044444444440", "times": [0.02, 0.27, 0.53, 1.1, 1.42, 1.67, 1.96, 2.21, 2.55, 2.8, 2.8, 3.54, 3.79, 4.05, 4.3, 4.56, 4.81, 5.11, 5.11, 6.06, 6.3, 6.55, 6.92, 7.16, 7.39, 7.63, 7.98, 8.21, 8.45, 8.45, 9.16, 9.47, 9.72, 10.06, 10.31, 10.56, 10.82, 11.24, 11.52, 11.52]}, {"id": "X11", "who": "汤圆", "j": false, "s": "像叶片、螺旋桨这样，绕着某一点转动的运动是旋转。", "board": "像叶片、螺旋桨这样，绕着某一点转动的运动是旋转。", "scene": "两图保留，依次亮“绕着某一点”“转动”，最后写红字“旋转”。", "page": "5", "file": "录音/X11.mp3", "d": 7.53, "lip": "44444444443444420004444444444324444300011044444442444444444324444444444444200024444434444444440", "times": [0.02, 0.42, 0.86, 0.86, 1.58, 1.82, 2.07, 2.34, 2.66, 2.66, 3.38, 3.65, 3.93, 4.26, 4.58, 4.94, 5.21, 5.48, 5.78, 6.36, 6.63, 6.92, 7.19, 7.19]}, {"id": "X12", "who": "汤圆", "j": false, "s": "你在生活中还见过哪些旋转现象？说一个，再用手指一指，它绕着哪儿转？", "board": "什么在转？绕着哪儿？", "scene": "回指课本“说一说”，停，等“我说好了”。", "page": "5", "file": "录音/X12.mp3", "d": 9.71, "lip": "44444444444344444441112444444444443043324444444444444444410000000344444434441001444444443144444444444001004444444444244431", "times": [0.0, 0.3, 0.61, 0.91, 1.25, 1.79, 2.11, 2.41, 2.71, 3.13, 3.43, 3.72, 4.02, 4.32, 4.32, 5.24, 5.51, 5.79, 5.79, 6.39, 6.64, 6.9, 7.32, 7.59, 7.86, 7.86, 8.48, 8.66, 8.84, 9.02, 9.2, 9.45, 9.45]}, {"id": "X13", "who": "汤圆", "j": false, "s": "我在游乐场坐过转盘。看这匹小木马，跟着整个盘子，绕着盘子正中间的点转。", "board": "转盘绕着中间的点转", "scene": "俯看转盘，亮木马，再亮盘心，盘面和木马一起慢转。", "page": "5", "file": "录音/X13.mp3", "d": 9.25, "lip": "44444344444444444300444444444444000000000244444444444444420010444414444443444444300034444434444444444444444444334440", "times": [0.0, 0.25, 0.55, 0.8, 1.06, 1.31, 1.77, 2.09, 2.36, 2.36, 3.34, 3.55, 3.78, 3.99, 4.2, 4.41, 4.41, 4.99, 5.21, 5.51, 5.75, 6.01, 6.23, 6.23, 6.77, 6.99, 7.24, 7.46, 7.72, 7.96, 8.19, 8.42, 8.68, 8.95, 8.95]}, {"id": "X14", "who": "包子", "j": true, "s": "我坐电梯也能动。电梯往上走，也算旋转吗？", "board": "电梯呢？", "scene": "旁边出现电梯，上升一层，门上的向上标志始终朝上。", "page": "5", "file": "录音/X14.mp3", "d": 5.29, "lip": "4424444444444444444431110000244344444444444400001444444444444444430", "times": [0.0, 0.26, 0.51, 0.75, 0.98, 1.22, 1.46, 1.46, 2.31, 2.55, 2.8, 3.04, 3.29, 3.29, 3.91, 4.18, 4.45, 4.72, 4.99, 4.99]}, {"id": "X15", "who": "汤圆", "j": false, "s": "看电梯的两扇门，它们跟着电梯直直地往上走，没绕着哪个点转。", "board": "沿一个方向移动", "scene": "在两扇关闭的门上各标一点，同步留下两条等长竖线。", "page": "5", "file": "录音/X15.mp3", "d": 9.99, "lip": "44444444434444444444444444300000004444444444444443444110034444444444444044434444444444000000002444444444444344434444334440000", "times": [0.0, 0.29, 0.64, 0.96, 1.28, 1.57, 1.86, 1.86, 2.72, 3.01, 3.36, 3.71, 4.01, 4.63, 4.93, 5.25, 5.58, 5.97, 6.29, 6.61, 6.61, 7.59, 7.86, 8.14, 8.41, 8.7, 9.01, 9.33, 9.33]}, {"id": "X16", "who": "汤圆", "j": false, "s": "像这样，整个物体沿着一个方向移动一段距离，朝向不变，叫平移。", "board": "平移　沿一个方向移，朝向不变", "scene": "两扇门随电梯整体上移，原处留虚线框，最后亮术语。", "page": "5（回看第 4 页）", "file": "录音/X16.mp3", "d": 8.7, "lip": "4444444444400100444444444434444004444444444444444430044444444444444444420034444443444440000044440034444444430", "times": [0.02, 0.31, 0.6, 0.6, 1.3, 1.54, 1.79, 2.05, 2.31, 2.78, 3.03, 3.27, 3.53, 3.77, 4.01, 4.46, 4.73, 4.99, 5.23, 5.48, 5.48, 5.97, 6.27, 6.62, 7.09, 7.09, 7.85, 8.09, 8.34, 8.34]}, {"id": "X17", "who": "汤圆", "j": false, "s": "来看游乐场门口的栏杆。它的一头钉在柱子上，另一头慢慢抬起来。这根杆做的是什么运动？", "board": "栏杆怎样动？", "scene": "侧看杆从横放到斜起，停在半途。小题一，等确认，暂不画轨迹。", "page": "5", "file": "录音/X17.mp3", "d": 11.27, "lip": "144344441044444444444444444444441000011103444444444402444444444444000000034444444420444444444444444400000011024444444211344444434444444444443", "times": [0.1, 0.37, 0.6, 0.97, 1.2, 1.43, 1.66, 1.91, 2.14, 2.4, 2.4, 3.3, 3.5, 3.7, 3.91, 4.11, 4.45, 4.68, 4.88, 5.1, 5.1, 5.91, 6.16, 6.41, 6.8, 7.05, 7.31, 7.55, 7.8, 7.8, 8.79, 9.01, 9.21, 9.69, 9.89, 10.11, 10.36, 10.57, 10.78, 10.99, 10.99]}, {"id": "X18", "who": "汤圆", "j": false, "s": "翻到第六页。钟面上的时针是怎么运动的？先指指它绕着哪儿，再跟着红箭头画一画。", "board": "钟面上的时针是怎么运动的？", "scene": "正视课本钟面，时针指 3，保留原红箭头。停，等“我画好了”。", "page": "6", "file": "录音/X18.mp3", "d": 9.61, "lip": "4444444444444400000000000444444444444444441034444444444444440000000344444444444444444444420010344444444444444444244443440", "times": [0.02, 0.24, 0.5, 0.73, 0.95, 0.95, 2.03, 2.25, 2.46, 2.68, 2.9, 3.12, 3.33, 3.71, 3.97, 4.19, 4.4, 4.62, 4.62, 5.41, 5.62, 5.85, 6.07, 6.32, 6.53, 6.74, 6.95, 6.95, 7.58, 7.81, 8.03, 8.25, 8.47, 8.69, 8.91, 9.13, 9.35, 9.35]}, {"id": "X19", "who": "汤圆", "j": false, "s": "时针的一头一直留在钟面中央，另一头在转。所以时针是绕着中心点旋转的。", "board": "时针是绕着中心点旋转的。", "scene": "亮针根再亮针尖，针根不移，针尖从 3 转向 4。", "page": "6", "file": "录音/X19.mp3", "d": 11.55, "lip": "4444444444444444444400004444444444344324444444444444200000044444444444443444200000000044444444421124444444444034444444444444444444312444444443441", "times": [0.0, 0.28, 0.59, 0.87, 1.19, 1.48, 2.1, 2.38, 2.67, 2.96, 3.35, 3.63, 3.93, 3.93, 4.77, 5.04, 5.31, 5.59, 5.9, 5.9, 6.91, 7.21, 7.51, 8.08, 8.4, 8.71, 9.12, 9.45, 9.81, 10.11, 10.46, 10.88, 11.18, 11.18]}, {"id": "X20", "who": "包子", "j": true, "s": "我画的也是个圈，怎么跟书上的箭头碰头了？", "board": "往哪边转？", "scene": "旁边另画一条由 3 往 2 的细弧，两个箭头方向相反。", "page": "6", "file": "录音/X20.mp3", "d": 4.08, "lip": "444244444444444444221001444444444444444444444444444", "times": [0.0, 0.21, 0.42, 0.66, 0.87, 1.08, 1.29, 1.29, 1.91, 2.1, 2.29, 2.48, 2.67, 2.88, 3.06, 3.26, 3.47, 3.66, 3.85, 3.85]}, {"id": "X21", "who": "汤圆", "j": false, "s": "圈一样，转的方向可不一样。咱们从一开始，看看时针接着会指向几。", "board": "1 → ？", "scene": "保留钟面，另取时针指 1 的时刻。留两秒。", "page": "6", "file": "录音/X21.mp3", "d": 9.13, "lip": "4444444444430000024444244444444034424444442000000044444444444444444444400002444444444444003444444430244444444444410", "times": [0.01, 0.32, 0.64, 0.64, 1.43, 1.64, 1.96, 2.17, 2.39, 2.73, 3.0, 3.21, 3.21, 4.05, 4.32, 4.58, 4.85, 5.16, 5.43, 5.43, 6.08, 6.31, 6.55, 6.83, 7.32, 7.56, 7.82, 8.29, 8.54, 8.79, 8.79]}, {"id": "X22", "who": "汤圆", "j": false, "s": "一、二、三，接着经过四、五、六，一直转到十二。手指跟上了吗？", "board": "1 → 2 → 3 → …… → 12", "scene": "依次走过每个数字，不跳格，走到 12 才补齐课本数列。", "page": "6", "file": "录音/X22.mp3", "d": 9.95, "lip": "44444001003444430002344443000010024444444444444001444444300034444410004444200000444444444444444444430000000344444444444444440", "times": [0.0, 0.0, 0.86, 0.86, 1.57, 1.57, 2.69, 2.92, 3.12, 3.34, 3.56, 3.56, 4.0, 4.0, 4.86, 4.86, 5.6, 5.92, 6.68, 7.01, 7.33, 7.64, 7.64, 8.58, 8.8, 9.02, 9.26, 9.48, 9.7, 9.7]}, {"id": "X23", "who": "汤圆", "j": false, "s": "跟钟面上时针转的方向相同，就叫顺时针旋转。", "board": "方向相同　顺时针旋转", "scene": "原弧箭头留下，“相同”与“顺”同亮。", "page": "6", "file": "录音/X23.mp3", "d": 6.05, "lip": "4443444444444441444444444444434444444444444411014444443024444444444444444444", "times": [0.0, 0.29, 0.59, 0.87, 1.15, 1.5, 1.8, 2.1, 2.38, 2.67, 2.95, 3.24, 3.24, 3.84, 4.13, 4.57, 4.86, 5.14, 5.46, 5.75, 5.75]}, {"id": "X24", "who": "汤圆", "j": false, "s": "现在让手指从十二往回走，经过十一、十，到九。这个方向跟时针转的方向相反。", "board": "12 → 11 → 10 → 9", "scene": "另一个同样的表盘上只动手指标记，走左上方，不让真钟倒走。", "page": "6", "file": "录音/X24.mp3", "d": 11.98, "lip": "344444441004444444444344444444444442344444100000034444444444344440000244444442000044444444400000000004444444444441044444444444444444244444323443443344", "times": [0.02, 0.28, 0.55, 1.08, 1.34, 1.62, 1.9, 2.16, 2.45, 2.77, 3.15, 3.15, 3.97, 4.27, 4.57, 4.91, 4.91, 5.58, 5.58, 6.59, 6.97, 6.97, 8.1, 8.39, 8.68, 8.94, 9.44, 9.7, 9.95, 10.22, 10.51, 10.81, 11.06, 11.42, 11.69, 11.69]}, {"id": "X25", "who": "汤圆", "j": false, "s": "像这样反着转，就叫逆时针旋转。", "board": "方向相反　逆时针旋转", "scene": "点亮反向弧线，“相反”与“逆”同亮。", "page": "6", "file": "录音/X25.mp3", "d": 4.94, "lip": "34444444444322444134444400011044444411014444444444444444444430", "times": [0.01, 0.3, 0.56, 0.84, 1.27, 1.64, 1.64, 2.43, 2.74, 3.32, 3.62, 3.93, 4.24, 4.54, 4.54]}, {"id": "X26", "who": "汤圆", "j": false, "s": "连起来读一读。与时针旋转方向相同的是顺时针旋转，方向相反的是逆时针旋转。", "board": "与时针旋转方向相同的是顺时针旋转，方向相反的是逆时针旋转。", "scene": "两条弧线分别靠近对应半句，原话分两次亮。", "page": "6", "file": "录音/X26.mp3", "d": 10.69, "lip": "44444444444444300001010444444444444444444444444444434444421103444424444444444444444300011014444444443431444011144442044444444444444420", "times": [0.01, 0.2, 0.39, 0.58, 0.8, 1.01, 1.01, 1.88, 2.16, 2.42, 2.72, 3.0, 3.29, 3.58, 3.86, 4.15, 4.42, 4.99, 5.29, 5.62, 5.89, 6.17, 6.44, 6.44, 7.26, 7.51, 7.75, 8.09, 8.44, 9.0, 9.37, 9.63, 9.87, 10.12, 10.35, 10.35]}, {"id": "X27", "who": "包子", "j": true, "s": "我记住了，从十二往右走就是顺时针。那从六出发呢？", "board": "换到 6 出发", "scene": "左盘从 12 到 1，右盘只亮 6。", "page": "6", "file": "录音/X27.mp3", "d": 7.08, "lip": "44444444401110344444444044444433444444200144444444444000000002444442114444444444444444430", "times": [0.01, 0.22, 0.39, 0.56, 0.56, 1.17, 1.45, 1.74, 2.1, 2.39, 2.73, 3.02, 3.57, 3.86, 4.14, 5.1, 5.1, 5.59, 5.83, 6.07, 6.31, 6.54, 6.78, 6.78]}, {"id": "X28", "who": "汤圆", "j": false, "s": "你来试试。从六顺着时针走，下一站是几？先用手指走一步。", "board": "6 → ？", "scene": "两盘合成一盘，不亮相邻数。停，等“我走好了”。", "page": "6", "file": "录音/X28.mp3", "d": 7.45, "lip": "4444444444442000000234444444014444444444444444100014444444444444444000010444444444444344444440", "times": [0.01, 0.26, 0.52, 0.77, 0.77, 1.57, 1.85, 2.14, 2.56, 2.86, 3.14, 3.44, 3.44, 4.08, 4.33, 4.58, 4.83, 5.12, 5.12, 5.86, 6.07, 6.29, 6.5, 6.72, 6.97, 7.19, 7.19]}, {"id": "X29", "who": "汤圆", "j": false, "s": "六的下一站是七。这一小段往左走，照样是顺时针。要跟钟面上的数比，光看往左还是往右可不行。", "board": "6 → 7　顺时针", "scene": "亮 6、7 和下面向左的弧箭头，再回亮上面的 12 到 1。", "page": "6", "file": "录音/X29.mp3", "d": 12.46, "lip": "444444444444444444444444444000000002444444444444444444444430000024444444444444444443000000100044444444444444444444442000344444444444442344444444443344444440", "times": [0.0, 0.31, 0.61, 0.92, 1.25, 1.56, 1.89, 1.89, 2.87, 3.13, 3.39, 3.64, 3.92, 4.21, 4.47, 4.47, 5.18, 5.44, 5.69, 5.95, 6.21, 6.46, 6.46, 7.52, 7.75, 7.97, 8.19, 8.41, 8.63, 8.85, 9.11, 9.11, 9.66, 9.89, 10.13, 10.36, 10.6, 10.88, 11.11, 11.35, 11.58, 11.87, 12.15, 12.15]}, {"id": "X30", "who": "汤圆", "j": false, "s": "这次小虫从六爬到五，再爬到四。它沿着钟面往哪个方向转？", "board": "6 → 5 → 4", "scene": "清掉上一题弧线，小虫紧挨钟面边沿走 6、5、4。小题二，停等确认。", "page": "6", "file": "录音/X30.mp3", "d": 9.32, "lip": "044444444410024444444444400324444444440244444443444300000444444444444400000000004444444444444440003444444444444444430", "times": [0.09, 0.38, 0.65, 1.21, 1.49, 1.76, 2.24, 2.5, 2.77, 2.77, 3.18, 3.42, 3.66, 3.91, 3.91, 4.58, 4.92, 5.25, 5.63, 6.66, 6.97, 7.31, 7.89, 8.23, 8.6, 8.92, 8.92]}, {"id": "X31", "who": "汤圆", "j": false, "s": "再看第六页下面的三幅剪纸。找找看，哪里能挪一挪对上，哪里能对折着对上，哪里能转一转对上？", "board": "生活中的数学", "scene": "完整展示三图，不先加线。停，等“我找好了”。", "page": "6", "file": "录音/X31.mp3", "d": 13.61, "lip": "444444443444444444444444444444443443444444440001121134444444430111044444444414444444444444444444400011104444444421444044434444444444440000004444444411444444444444444444300", "times": [0.0, 0.3, 0.58, 0.91, 1.2, 1.48, 1.76, 2.04, 2.33, 2.62, 2.92, 3.23, 3.23, 4.22, 4.46, 4.71, 4.71, 5.4, 5.67, 5.95, 6.38, 6.65, 6.93, 7.2, 7.51, 7.51, 8.36, 8.62, 8.87, 9.3, 9.67, 9.95, 10.22, 10.5, 10.5, 11.25, 11.5, 11.74, 12.2, 12.49, 12.74, 12.99, 13.24, 13.24]}, {"id": "X32", "who": "汤圆", "j": false, "s": "先看舞龙的小朋友。描下中间一个小朋友的样子，往旁边直直地移，就能找到同样的姿势。这儿用到了平移。", "board": "舞龙的小朋友　平移", "scene": "只描中间重复的人形轮廓，平移到相邻同姿势处，不连龙头、文字一起移。", "page": "6", "file": "录音/X32.mp3", "d": 14.46, "lip": "4444444444444444444444444000000000000044444444443444444444444444344444444444000001101444444444210244424444444443000001444444444334444444444444400000000034443110444444442334444444400", "times": [0.01, 0.27, 0.53, 0.78, 1.04, 1.3, 1.56, 1.82, 1.82, 3.06, 3.3, 3.54, 3.79, 4.1, 4.35, 4.59, 4.84, 5.08, 5.37, 5.61, 5.86, 5.86, 6.79, 7.05, 7.31, 7.81, 8.14, 8.43, 8.68, 8.68, 9.43, 9.65, 9.89, 10.12, 10.4, 10.62, 10.84, 11.06, 11.28, 11.28, 12.21, 12.45, 13.01, 13.26, 13.57, 13.81, 14.05, 14.05]}, {"id": "X33", "who": "汤圆", "j": false, "s": "看中间的脸谱。沿正中间竖着对折，两边能完全重合，这样的图形叫轴对称图形。", "board": "对折后能完全重合　轴对称图形", "scene": "沿鼻梁折合，眉眼、头饰成对亮，再展开。", "page": "6", "file": "录音/X33.mp3", "d": 12.1, "lip": "34444444444444444343440000000000000444424444444444444444444444444000000044434444400444444444444444444200000003444444444444440003444034444444444434444440", "times": [0.01, 0.29, 0.62, 0.9, 1.19, 1.52, 1.52, 2.84, 3.12, 3.47, 3.76, 4.04, 4.31, 4.6, 4.94, 4.94, 5.8, 6.18, 6.69, 6.98, 7.27, 7.56, 7.85, 7.85, 8.77, 9.03, 9.28, 9.55, 9.8, 10.33, 10.72, 11.03, 11.31, 11.56, 11.81, 11.81]}, {"id": "X34", "who": "汤圆", "j": false, "s": "能让两边这样重合的折痕所在的直线，就叫对称轴。你能顺着它从上往下指一遍吗？", "board": "对称轴", "scene": "线从头饰中央经过鼻梁到下巴，留两秒跟指。", "page": "6", "file": "录音/X34.mp3", "d": 11.34, "lip": "4444444444344444344444444434444444444444444444444444400000044444410044443444444444300000000000004444444444444411033444444444444442044444444440", "times": [0.0, 0.25, 0.5, 0.75, 1.06, 1.41, 1.67, 1.94, 2.19, 2.46, 2.72, 2.97, 3.22, 3.48, 3.74, 3.99, 3.99, 4.73, 5.06, 5.63, 6.0, 6.34, 6.34, 7.74, 7.98, 8.21, 8.45, 8.68, 9.16, 9.4, 9.63, 9.91, 10.14, 10.54, 10.78, 11.03, 11.03]}, {"id": "X35", "who": "汤圆", "j": false, "s": "最后一幅，盯住外圈的一朵花纹。绕着圆心转一转，看，它和下一朵对上了！", "board": "外圈花纹　旋转", "scene": "取外圈一个完整重复单元，绕图心转到相邻单元。中间字不动。", "page": "6", "file": "录音/X35.mp3", "d": 10.43, "lip": "44444444443444000000044444444444444440444434444444000001100004444444444440004444444442000000000344300010034444444444441004434444440", "times": [0.0, 0.28, 0.56, 0.85, 0.85, 1.69, 1.93, 2.17, 2.41, 2.66, 2.91, 3.32, 3.56, 3.8, 3.8, 4.88, 5.13, 5.37, 5.62, 6.12, 6.37, 6.62, 6.62, 7.65, 7.65, 8.41, 8.63, 8.85, 9.06, 9.3, 9.74, 9.95, 10.17, 10.17]}, {"id": "X36", "who": "包子", "j": true, "s": "我还发现，中间的双喜字沿着正中间对折，左右两边也能重合！", "board": "中间的双喜字　轴对称", "scene": "单独框中间字，竖折一次再摊开，外圈不折。", "page": "6", "file": "录音/X36.mp3", "d": 6.23, "lip": "444444444444110444444444444344220444444444444444444420004444444444444444444442", "times": [0.0, 0.24, 0.48, 0.71, 0.71, 1.23, 1.44, 1.64, 1.85, 2.05, 2.28, 2.7, 2.91, 3.12, 3.33, 3.53, 3.77, 3.97, 3.97, 4.48, 4.71, 4.92, 5.13, 5.33, 5.54, 5.76, 5.97, 5.97]}, {"id": "X37", "who": "汤圆", "j": false, "s": "今天认旋转，先找它绕着哪个点转。再看方向，跟时针相同是顺时针，相反是逆时针。", "board": "绕着某一点转动｜相同：顺时针｜相反：逆时针", "scene": "风车中心亮，再换两只正对着我们的钟，分别亮两条弧。", "page": "5～6", "file": "录音/X37.mp3", "d": 12.53, "lip": "4444444444444444444443440000000444444444234444444432444434440000000000044444444444000110044444444444443444423444444444444440000000344434344300244444444444440", "times": [0.02, 0.4, 0.78, 1.16, 1.55, 1.55, 2.5, 2.74, 2.99, 3.26, 3.51, 3.73, 3.99, 4.3, 4.61, 4.61, 5.7, 5.91, 6.14, 6.35, 6.35, 7.13, 7.41, 7.71, 7.99, 8.29, 8.58, 8.97, 9.25, 9.54, 9.54, 10.44, 10.73, 11.04, 11.56, 11.85, 12.15, 12.15]}, {"id": "X38", "who": "汤圆", "j": false, "s": "现在请你自己做第六页的两道“做一做”。第二题，记得亲手转一转！", "board": "看完啦！", "scene": "指向课本题号，不标答案。末帧只留结束语。", "page": "6", "file": "录音/X38.mp3", "d": 7.92, "lip": "444444440003444434444344404444444444444424442034444443443000000000444434440000444404444444144444443", "times": [0.01, 0.24, 0.47, 1.0, 1.23, 1.47, 1.71, 1.95, 2.32, 2.55, 2.78, 3.01, 3.29, 3.29, 3.73, 4.0, 4.28, 4.28, 4.28, 5.28, 5.49, 5.72, 5.72, 6.24, 6.44, 6.74, 6.94, 7.14, 7.45, 7.66, 7.66]}, {"id": "X39", "who": "汤圆", "j": false, "s": "下面现象中，哪些是旋转现象？哪些是平移现象？从左到右，先指着会动的部分说一说。", "board": "哪一部分在动？", "scene": "四幅原图等大排开。停，等“我做好了，看讲解”。", "page": "6", "file": "录音/X39.mp3", "d": 11.7, "lip": "444444444444444420010044434444444444444444444441000110444444444443344444444444410000000000002344444344444400011244444444424444444444444104444444440", "times": [0.02, 0.28, 0.55, 0.81, 1.08, 1.08, 1.81, 2.08, 2.38, 2.69, 2.97, 3.25, 3.53, 3.53, 4.34, 4.63, 4.91, 5.25, 5.56, 5.85, 6.13, 6.13, 7.43, 7.68, 8.0, 8.26, 8.26, 8.95, 9.17, 9.39, 9.63, 9.89, 10.15, 10.4, 10.63, 11.0, 11.22, 11.44, 11.44]}, {"id": "X40", "who": "汤圆", "j": false, "s": "第一幅，拧水龙头时，上面的把手绕着中间的点转，所以把手在旋转。", "board": "把手　旋转", "scene": "水管不动，亮把手连接处，慢转把手。", "page": "6", "file": "录音/X40.mp3", "d": 9.68, "lip": "4444444244401000004444444444444444444000003444444444444444112444444444444440444413443000002444444412444444440444444444442", "times": [0.0, 0.3, 0.59, 0.59, 1.47, 1.77, 2.07, 2.37, 2.67, 2.67, 3.37, 3.61, 3.85, 4.13, 4.37, 4.6, 5.05, 5.35, 5.58, 5.84, 6.2, 6.56, 6.56, 7.26, 7.54, 8.02, 8.33, 8.75, 9.05, 9.34, 9.34]}, {"id": "X41", "who": "汤圆", "j": false, "s": "第二幅，看安检机上的包。包沿直直的传送带往前走，提手一直朝上，包在平移。", "board": "包　平移", "scene": "只跟包走，提手前后对照，避开带下的滚轮。", "page": "6", "file": "录音/X41.mp3", "d": 11.71, "lip": "444444344440110344404444444444444444200000000004444210444434444344444434444444440344444444444400000003444444404444444444444400000444400443234444443", "times": [0.0, 0.28, 0.57, 0.57, 1.24, 1.52, 1.87, 2.16, 2.43, 2.75, 3.83, 3.83, 4.37, 4.63, 4.93, 5.22, 5.52, 5.79, 6.05, 6.32, 6.72, 6.98, 7.26, 7.26, 8.11, 8.39, 8.7, 9.1, 9.39, 9.67, 9.67, 10.39, 10.79, 11.16, 11.43, 11.43]}, {"id": "X42", "who": "汤圆", "j": false, "s": "第三幅，水车的一片片板子绕着水车中间的点转，水车在旋转。", "board": "水车　旋转", "scene": "圈水车中心，亮一块板，随轮转动。", "page": "6", "file": "录音/X42.mp3", "d": 10.12, "lip": "4444444424444000000034444444444441444344444444434440000034444444444344344444440244432344300000102444444443000044444444444444420", "times": [0.0, 0.34, 0.68, 0.68, 1.64, 1.94, 2.28, 2.61, 3.04, 3.36, 3.71, 4.03, 4.79, 5.1, 5.41, 5.75, 6.05, 6.5, 6.94, 7.85, 8.16, 8.16, 8.81, 9.05, 9.29, 9.52, 9.77, 9.77]}, {"id": "X43", "who": "汤圆", "j": false, "s": "第四幅，推着把手磨东西，下面的磨盘不动，上面的磨盘绕着中间的点转，也是旋转。", "board": "上面的磨盘　旋转", "scene": "下盘固定，跟上盘边缘的把手转一段，回到四图，各自下方保留答案。", "page": "6", "file": "录音/X43.mp3", "d": 10.25, "lip": "444344434440000010344444444444444444444440000034444444444444434444400010234444444444444104444444444444422444200000444244444444430", "times": [0.0, 0.3, 0.59, 0.59, 1.31, 1.67, 1.98, 2.24, 2.49, 2.77, 3.03, 3.03, 3.73, 3.95, 4.17, 4.38, 4.6, 4.83, 5.12, 5.12, 5.81, 6.02, 6.22, 6.43, 6.64, 6.84, 7.25, 7.46, 7.69, 7.9, 8.12, 8.48, 8.48, 9.12, 9.38, 9.65, 9.91, 9.91]}, {"id": "X44", "who": "汤圆", "j": false, "s": "照图做个陀螺。准备一片圆硬纸片，照图点上颜色，请大人帮忙把短棒从正中间穿过去。", "board": "短棒穿过正中间", "scene": "先展示原题。圆片上中心橙点、左侧黄点、右下红点、右上蓝点逐一出现。装好短棒，停等“我做好了”。", "page": "6", "file": "录音/X44.mp3", "d": 13.83, "lip": "44443444443244434434444444400000011000044444443444440044444444444344410000000344434444000444444444444400000000000444444444444444000444444344441113444144444444410243444444443", "times": [0.0, 0.37, 0.71, 1.15, 1.55, 1.9, 1.9, 3.12, 3.4, 3.68, 3.96, 4.43, 4.7, 4.97, 5.31, 5.31, 6.22, 6.52, 6.81, 7.35, 7.63, 7.91, 7.91, 9.07, 9.34, 9.59, 9.86, 10.11, 10.6, 10.92, 11.25, 11.73, 12.06, 12.31, 12.55, 13.02, 13.27, 13.54, 13.54]}, {"id": "X45", "who": "汤圆", "j": false, "s": "在平桌上转一转。等它转稳了，从上面看，每个点转出的是什么形状？试一试，再画给自己看。", "board": "每个点转出了什么？", "scene": "展示转法，不叠路线。停，等“我做好了，看讲解”。", "page": "6", "file": "录音/X45.mp3", "d": 12.89, "lip": "144433444444444442444444444400000000000444444444443443000003444444444444300000000444424344442444444444104444444444444410000000000444444444300001444424444244434440", "times": [0.08, 0.42, 0.71, 1.03, 1.33, 1.67, 1.98, 1.98, 3.14, 3.37, 3.62, 3.85, 4.08, 4.08, 4.74, 5.01, 5.29, 5.56, 5.56, 6.49, 6.75, 7.07, 7.31, 7.63, 7.87, 8.11, 8.54, 8.78, 9.02, 9.26, 9.26, 10.33, 10.59, 10.84, 10.84, 11.52, 11.72, 11.92, 12.15, 12.4, 12.66, 12.66]}, {"id": "X46", "who": "汤圆", "j": false, "s": "先看棒穿过的那个点。咱们让棒稳稳地在原地转，中间这个点还在原处。", "board": "正中间　一个点", "scene": "俯视慢放，短棒中心用橙点标记，不画圆线。", "page": "6", "file": "录音/X46.mp3", "d": 9.49, "lip": "44444444444443444444444443444444000011104444444444430444444443440044444444444440000000004444444444444400044444444444440", "times": [0.02, 0.28, 0.55, 0.85, 1.16, 1.45, 1.72, 2.01, 2.3, 2.3, 3.26, 3.5, 3.74, 4.01, 4.4, 4.64, 4.88, 5.33, 5.57, 5.81, 6.08, 6.08, 7.07, 7.31, 7.53, 7.77, 8.03, 8.49, 8.72, 8.96, 9.19, 9.19]}, {"id": "X47", "who": "汤圆", "j": false, "s": "再看黄点。转一圈，它一直离中心这么远，又回到了出发的地方，画出一个小圆。", "board": "黄点　小圆", "scene": "从中心连到黄点，短线跟着转，黄点的路逐渐闭合。", "page": "6", "file": "录音/X47.mp3", "d": 10.21, "lip": "44444443444444400000000000244444444430111244344443444444434444444444444440000044442444444444444444444200001344444444444443144443", "times": [0.02, 0.35, 0.66, 0.95, 0.95, 2.14, 2.41, 2.68, 2.68, 3.34, 3.68, 3.96, 4.24, 4.5, 4.79, 5.05, 5.34, 5.6, 5.6, 6.28, 6.47, 6.67, 6.86, 7.07, 7.29, 7.48, 7.69, 7.92, 7.92, 8.57, 8.82, 9.05, 9.32, 9.57, 9.94, 9.94]}, {"id": "X48", "who": "汤圆", "j": false, "s": "红点比黄点离中心远，转出的圆就大一些。蓝点离中心最远，转出的圆最大。", "board": "红点　较大的圆｜蓝点　最大的圆", "scene": "留黄圈，依次追红点、蓝点各一圈。新路线跟着点画，不把点挪到同一条线上。", "page": "6", "file": "录音/X48.mp3", "d": 11.31, "lip": "2444444444420444344444444144444444444434430011014444444444442344444444444400000000000044444444443444444444444444444000034444444444440244444430", "times": [0.02, 0.35, 0.71, 1.18, 1.55, 1.88, 2.31, 2.66, 2.98, 2.98, 3.83, 4.08, 4.32, 4.57, 4.82, 5.23, 5.48, 5.73, 5.73, 6.92, 7.23, 7.54, 7.91, 8.24, 8.57, 8.88, 8.88, 9.58, 9.83, 10.07, 10.3, 10.71, 10.96, 10.96]}, {"id": "X49", "who": "汤圆", "j": false, "s": "对照你的图看看，三个圆，一个套一个，中间都是短棒穿过的那个点。", "board": "离中心越远，转出的圆越大", "scene": "初始四点与三圈同屏，回亮共同的中心。", "page": "6", "file": "录音/X49.mp3", "d": 8.33, "lip": "444444443344444444300000004444444444430004443444344444444420000001444444400444444444244444444444444444400", "times": [0.0, 0.21, 0.42, 0.67, 0.89, 1.11, 1.32, 1.32, 2.1, 2.4, 2.7, 2.7, 3.28, 3.56, 3.83, 4.16, 4.42, 4.42, 5.28, 5.49, 5.71, 6.1, 6.31, 6.58, 6.87, 7.1, 7.33, 7.54, 7.76, 8.01, 8.01]}];
+const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),mix=(a,b,f)=>a+(b-a)*f;
+const blue='#1766d6',green='#087d59',ink='#1d1b19',red='#d84a2d',gold='#ffe98a';
+ const box=(x,y,w,h,fill,stroke='none',r=17,sw=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ const text=(x,y,z,f=40,c=ink,w=600)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dy=".34em" font-size="'+f+'" fill="'+c+'" font-weight="'+w+'">'+z+'</text>';
+ const g=(body,opacity=1,tr='')=>opacity<=0?'':'<g opacity="'+opacity+'" transform="'+tr+'">'+body+'</g>';
+ const move=(x,y,k=1)=>'translate('+x+' '+y+') scale('+k+')';
+ const list=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('');
+ function label(x,y,z,size=40,c=ink,a=1,hi=0,w=0){
+   let width=w||size*([...String(z)].reduce((v,k)=>v+(/[0-9]/.test(k)?.65:k===' '?.33:1),0)+.55);
+   return g(g(box(-width/2,-size*.64,width,size*1.28,gold,'none',10),hi)+text(0,0,z,size,c),a,move(x,y+8*(1-a),1+.045*hi));
+ }
+const navy='#284465',sun='#efa525',sky='#eaf5ff',aqua='#11a599',paper='#fa766b',pi=Math.PI;
+const pathD=(d,f='none',c=navy,w=3,dash='')=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+(dash||'none')+'" fill-rule="evenodd"/>';
+const dot=(x,y,r,f,c='none',w=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const oval=(x,y,rx,ry,f,c=navy,w=3)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const seg=(x,y,u,v,c=navy,w=4,d='')=>pathD('M'+x+' '+y+'L'+u+' '+v,'none',c,w,d);
+const put=(x,y,a,k=1,o=1)=>g(a,o,move(x,y,k));
+const rotate=(a,v,x=0,y=0)=>g(a,1,'rotate('+v+' '+x+' '+y+')');
+const scale=(a,x,y=1)=>g(a,1,'scale('+x+' '+y+')');
+const rad=d=>d*pi/180,point=(r,d)=>[Math.sin(rad(d))*r,-Math.cos(rad(d))*r];
+function arc(r,a,b,c=red,w=6,arrow=true){
+ if(Math.abs(b-a)<.01)return '';
+ let delta=Math.sign(b-a)*Math.min(359.99,Math.abs(b-a)),[x,y]=point(r,a),[u,v]=point(r,a+delta);
+ return pathD('M'+x+' '+y+'A'+r+' '+r+' 0 '+(Math.abs(delta)>180?1:0)+' '+(delta>0?1:0)+' '+u+' '+v,'none',c,w)+(arrow?put(u,v,rotate(pathD('M5 0L-14 -9V9Z',c,c,1),b+(delta<0?180:0)),Math.min(1,Math.abs(delta)/12)):'')
+}
+function arrow(x,y,u,v,c=blue,w=5){
+ return seg(x,y,u,v,c,w)+put(u,v,rotate(pathD('M3 0L-14 -9V9Z',c,c),Math.atan2(v-y,u-x)*180/pi))
+}
+const ring=(x,y,r=19,c=sun)=>dot(x,y,r,'none',c,6);
+function digits(mark=[],size=30,r=145){
+ return list(12,i=>{let n=i||12,[x,y]=point(r,30*i);return (mark.includes(n)?dot(x,y,size*.78,gold):'')+text(x,y,n,size,mark.includes(n)?red:ink)})
+}
+function scene(n,t){
+ const row=D[n],d=row.d;
+ function at(v){if(typeof v==='number')return v;let i=row.s.indexOf(v);return i<0?0:row.times[i]}
+ const p=(a=0,b=at(a)+.25)=>smooth((t-at(a))/Math.max(.03,at(b)-at(a)));
+ const on=a=>t>=at(a)?1:0;
+ const during=(a,b=d)=>on(a)*(1-on(b));
+ return {at,p,on,during,d,B:row.board}
+}
+function title(s,y=46,size=41,c=blue){
+ let z=String(s).replaceAll('｜','　'),len=[...z].reduce((v,x)=>v+(/[a-zA-Z0-9 .]/.test(x)?.62:1),0);
+ return text(450,y,z,Math.min(size,830/Math.max(1,len)),c)
+}
+function terms(arr,y=48,size=39){
+ const len=s=>[...s].reduce((v,x)=>v+(/[a-zA-Z0-9 .]/.test(x)?.62:1),0);
+ let total=arr.reduce((a,[s])=>a+len(s),0),z=Math.min(size,810/total),x=450-z*total/2;
+ return arr.map(([s,v=1,c=blue,h=0])=>{let w=len(s)*z;x+=w;return label(x-w/2,y,s,z,c,v,h)}).join('')
+}
+function svg(s,n){
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-label="'+D[n].board+'">'+s+'</svg>'
+}
+const lesson={title:'旋转',key:'sx1-l3',end:38,pages:'第 5～6 页',topic:'做一做',ex:[[39,43,'第 1 题'],[44,49,'第 2 题']],ch:[[1,'风车和直升机'],[11,'什么是旋转'],[13,'转盘和电梯'],[17,'课中小题 1'],[18,'钟面上的时针'],[24,'换个方向'],[27,'从 6 出发'],[30,'课中小题 2'],[31,'生活中的数学'],[37,'小结']],
+ gaps:{2:1,8:1,12:1,18:1,28:1,31:1,5:2,21:2,34:2,43:1.4,49:1.5},wait:{39:'我做好了，看讲解',44:'我做好了',45:'我做好了，看讲解'},
+ q:{17:[['平移','旋转'],'旋转','旋转。对！杆子绕着钉住的那一点转。','看看杆子的两头，哪一头一直留在原地？','是旋转。柱子上这一头没动，整根杆绕着它转，只转了一小段也算。'],30:[['顺时针','逆时针'],'逆时针','逆时针。对！时针从六走向七，小虫却从六走向五。','把手指放在六上，想想时针下一步会指向几。','是逆时针。时针从六到七再到八，小虫从六到五再到四，方向正好相反。']}};
+function wind(a,wire=0,tip=0,hot=0){
+ let blades=list(4,i=>rotate(pathD('M0 0Q-78 -34 0 -122Q-3 -83 20 -59Q43 -27 0 0Z',wire?'white':['#459af1','#62c48e','#ffd353','#fc8672'][i],navy,2.6)+pathD('M0 0Q13 -48 -31 -64Q-46 -23 0 0Z',wire?'white':['#a2dafa','#b6edbd','#ffe898','#ffc6a5'][i],navy,2),i*90));
+ return g(box(-6,0,12,225,'#e4a962','#945e2c',6,2),1-wire)+rotate(blades+g(dot(0,-122,10,'#ee302c','white'),tip),a)+dot(0,0,11,wire?'white':'#ffdd6e',navy)+g(ring(0,0,21),hot)
+}
+function heli(a,wire=0,hot=0){
+ const body=pathD('M-73 136L-83 171M35 113L50 160M-125 155Q-127 179 -99 175L93 154M-107 146L79 124','none',navy,7)+
+ pathD('M-112 108Q-91 3 24 26L166 10L186 -40L204 -38L189 28L81 72Q49 154 -78 142Q-127 142 -112 108Z','#ff765a')+
+ pathD('M-111 108Q-92 44 -52 42Q-12 75 -50 143Q-129 145 -111 108ZM-15 53L19 49L23 94L-15 99Z','#a0dcf5')+seg(0,4,0,26,navy,10)+seg(166,-21,194,39,red,7)+seg(157,24,204,-6,red,7);
+ const blades=list(3,i=>rotate(pathD('M-4 0L-12 -186H11L5 0Z',wire?'white':['#54719a','#8cacc7','#4d749a'][i],navy,4),i*120-90));
+ return g(body,1-wire)+scale(rotate(blades,a),1,.48)+oval(0,0,14,9,'white')+g(ring(0,0),hot)
+}
+function dial(hour=null,marks=[],lines='',hot=0){
+ return dot(0,0,128,'#fbfdff')+pathD('M0 -128A128 128 0 1 1 -.1 -128Z','none',navy,2.6,'9 8')+digits(marks,29,149)+lines+
+ (hour===null?'':rotate(pathD('M-4 0V-84H-11L0 -109L11 -84H4V0Z',ink,ink)+g(ring(0,-102,15),hot===2?1:0),hour*30)+dot(0,0,10,'white',ink,5)+g(ring(0,0,20),hot===1?1:0))
+}
+function carousel(a,h){
+ const horse=pathD('M-37 11Q-48 -31 -12 -25L3 -49L18 -54L23 -44L43 -37L35 -20L20 -24L18 13L33 36L19 42L0 20L-15 18L-40 40L-47 30L-30 6Z','#fff1ca')+pathD('M-34 -12Q-68 -36 -64 12Q-53 -1 -38 5M-17 -23Q-13 12 9 -5L9 -23Z','#f28259')+dot(18,-38,3,ink);
+ return rotate(dot(0,0,155,'#cdece9',navy)+list(8,i=>rotate(pathD('M0 0L0 -151A151 151 0 0 1 107 -107Z',i%2?'#abddd9':'#fff0bc','none'),45*i))+
+ list(4,i=>rotate(put(0,-95,g(ring(0,0,60),i===0?h:0)+horse,.85),i*90)),a)+dot(0,0,19,'#ff9546',navy)
+}
+function lift(v,h,ghost){
+ return box(-93,-188,186,380,'#eef5fb','#aac7dd',8)+g(pathD('M-80 10H80V184H-80Z','none',blue,4,'9 8'),ghost)+
+ put(0,95-189*v,box(-79,-87,158,174,'#9acfef',navy,6)+box(-68,-44,136,130,'#e7f2ff',navy,1)+seg(0,-44,0,85)+pathD('M-14 -57L0 -76L14 -57Z',green,green))+
+ g(list(2,i=>{let x=i?36:-36;return seg(x,110,x,110-189*v,red,5)+dot(x,110-189*v,8,red)}),h)
+}
+const cinnabar='#df392b';
+function dragon(k){
+ const c=cinnabar;
+ function childCut(z){
+  const face=dot(0,-29,15,z)+pathD('M-12 -32Q-3 -30 3 -39L12 -33Q12 -15 0 -17Q-12 -17 -12 -32Z','white','none')+
+   dot(-5,-29,2,z)+dot(5,-29,2,z)+pathD('M-4 -23Q0 -20 5 -24','none',z,1.7);
+  return pathD('M-9 -16L-20 -25L-22 -45H-29L-28 -20L-15 1L-20 15L-31 28L-19 33L-4 18L9 27L15 39H30L22 30L17 14L10 0L25 10L29 4L10 -14Z',z,z,2)+
+   pathD('M-13 -12L8 3M-15 6Q-2 13 13 7M-26 26L-19 29M14 31H22','none','white',2)+face
+ }
+ let body=list(4,i=>put(-114+74*i,0,
+   pathD('M0 -79Q18 -111 37 -79T74 -79','none',c,21)+
+   pathD('M0 -79Q18 -111 37 -79T74 -79','none','white',2.5,'3 4')+
+   list(7,j=>{let y=-79-16*Math.sin(j*pi*2/7);return put(j*10.57,y,pathD('M-5 -9L7 -18L3 -8Z',c,c,1)+dot(0,6,1.7,'white'))})));
+ let head=pathD('M-109 -80L-100 -110L-125 -103L-119 -119L-151 -109L-179 -114L-168 -102L-191 -96L-187 -84L-163 -82L-186 -74L-181 -66L-156 -64L-148 -48L-142 -61L-123 -62Z',c,c)+
+  pathD('M-181 -91Q-158 -96 -154 -77Q-142 -68 -123 -84M-135 -94L-117 -102M-172 -72L-161 -74','none','white',3)+dot(-151,-97,8,'white')+dot(-153,-96,5,c)+
+  pathD('M-156 -66Q-178 -32 -189 -59M-168 -83Q-203 -74 -195 -103','none',c,3);
+ return body+head+pathD('M178 -88Q183 -103 203 -102L194 -90L205 -90Q199 -77 177 -69Z',c,c)+
+  list(5,i=>put(-124+74*i,0,seg(0,-77,0,-40,c,4)+put(25,0,childCut(c))))+
+  list(4,i=>text(-65+74*i,-31,'恭贺新春'[i],20,c,900))+seg(-142,42,214,42,c,8)+
+  (k<0?'':put(49+74*k,0,childCut('#e99413')))
+}
+function maskFace(f,l,h){
+ const c=cinnabar;
+ const rosette=dot(0,0,22,c)+list(8,j=>rotate(oval(0,-13,3.2,6,'none','white',1.7),j*45))+dot(0,0,5,'white');
+ let half=pathD('M0 -125Q85 -126 76 -12L99 127L80 117L74 144Q42 128 0 138Z',c,c)+
+  pathD('M0 -86Q54 -95 52 -44L40 8Q30 -8 0 -3L0 -22L11 -16L18 -19L0 -42Z','white','none')+
+  pathD('M0 -88Q7 -48 37 -79L15 -48L48 -65Q41 -49 0 -42M5 -36Q27 -55 43 -40Q36 -20 15 -28Z',c,c)+
+  oval(25,-36,10,4,h?gold:'white','none')+dot(21,-36,3,c)+
+  pathD('M0 -13L10 -10L24 -14M0 3Q16 -2 31 10M0 21Q25 8 35 26M7 55Q59 22 58 87Q40 56 13 78M5 89Q35 65 55 101M0 115L66 125M70 20L86 108','none','white',3)+
+  list(4,i=>put(63+i*3,14+24*i,rosette,.44))+
+  list(4,i=>rotate(put(0,-116,rosette,i===0?1.22:.94),i*26));
+ // 中央花只留半朵，随同右半边翻折。
+ return '<defs><clipPath id="maskSide"><rect width="155" height="330" y="-165"/></clipPath></defs>'+
+  scale('<g clip-path="url(#maskSide)">'+half+'</g>',-1)+scale('<g clip-path="url(#maskSide)">'+half+'</g>',Math.cos(pi*f))+
+  g(seg(0,-164,0,-164+328*l,blue,4,'9 7'),l)
+}
+function wedding(k,f=0,h=0){
+ const c=cinnabar;
+ const scroll=z=>pathD('M0 -88C-8 -114 -69 -123 -63 -151Q-21 -172 0 -149Q21 -172 63 -151C69 -123 8 -114 0 -88Z',z,z,3)+
+  pathD('M0 -103Q-9 -120 -39 -131C-69 -151 -19 -165 -15 -141Q-14 -129 -32 -139M0 -103Q9 -120 39 -131C69 -151 19 -165 15 -141Q14 -129 32 -139','none','white',5)+
+  dot(0,-132,6,'white')+dot(0,-170,5,z);
+ const xi=pathD('M36 -63V-40M5 -54H67M9 -40H63M9 -27H63V-11H9ZM20 -9L26 4M51 -9L46 4M0 6H75M8 21H62V46H8Z','none',h?'#ec8118':c,8);
+ return dot(0,0,175,'white',c,7)+list(6,i=>rotate(scroll(c)+put(0,0,rotate(pathD('M0 -168Q-30 -129 0 -104Q30 -129 0 -168Z',c,c)+dot(0,-139,8,'white'),30)),60*i))+
+ dot(0,0,89,'white',c,7)+scale(xi,-1)+scale(xi,Math.cos(f*pi))+(k<0?'':rotate(scroll('#ee9419'),60*k))
+}
+function real(i,k,hi){
+ if(i===0)return pathD('M99 -8H14Q-86 -17 -83 67','none',navy,39)+pathD('M99 -8H14Q-86 -17 -83 67','none','#c5d9e7',32)+oval(92,-8,12,36,'#d4e0ef')+box(-16,-60,32,65,'#b9cfdf',navy,9)+put(0,-58,scale(rotate(box(-58,-14,116,28,'#86c9f4',navy,14)+dot(-47,0,20,'#57b0dc',navy),120*k),1,.62)+dot(0,0,12,'white',navy)+g(ring(0,0),hi));
+ if(i===1)return box(-88,-87,104,156,'#c8c9ee',navy,7)+box(-62,-61,75,105,'#655265',navy,2)+list(5,j=>box(-61+14*j,-59,12,59,'#cc8b75',navy,3,1))+seg(-70,35,99,74,navy,25)+seg(-70,35,99,74,'#64657d',16)+seg(85,79,85,106)+put(-35+104*k,4+24*k,g(box(-37,-42,74,78,'#fff4ad',sun,12),hi)+box(-15,-29,30,33,'none',navy,12,6)+box(-29,-10,58,46,'#48b59a',navy,8)+seg(-23,9,23,9,'white',3));
+ if(i===2)return pathD('M-110 80Q-65 60 -24 83T98 83','none','#89d6eb',19)+rotate(dot(0,0,84,'none','#805033',9)+dot(0,0,76,'none','#ba7d49',5)+list(16,j=>rotate(seg(0,0,0,-80,'#825637',4)+box(-9,-94,18,26,j===0&&hi?gold:'#cb955c','#805033',1,2),22.5*j)),125*k)+pathD('M-46 95L0 0L46 95','none',navy,8)+dot(0,0,11,sun,navy)+g(ring(0,0),hi);
+ return box(-68,52,17,45,'#b38b64',navy,5)+box(51,52,17,45,'#b38b64',navy,5)+oval(0,53,96,26,'#cc9860')+box(-74,-18,148,74,'#dcb37c',navy,14)+oval(0,16,74,24,'#c29762')+box(-74,-27,148,41,'#eed09a',navy,10)+oval(0,-28,74,33,'#f4d49b')+put(0,-28,scale(rotate(seg(0,0,92,0,'#99642a',10)+dot(0,0,9,navy),-42+145*k),1,.42))+put(92*Math.cos(rad(-42+145*k)),-28+39*Math.sin(rad(-42+145*k)),box(-7,-55,14,59,'#f6b35c',navy,6)+g(ring(0,-32),hi))
+}
+function topDisk(n,t){
+ const {p,on,d}=scene(n,t),u=n===47?p(2,8.1):n>47?1:0,v=n===48?p(.64,5.8):n>48?1:0,w=n===48?p(6.94,10.95):n>48?1:0;
+ const dots=[[-40,0,'#ecbb11',u],[80,40,'#eb483d',v],[80,-120,'#207ce0',w]];
+ let a=360*(n===45||n===46?p(.3,d-.6):u+v+w),grid=list(9,j=>{let x=40*(j-4),b=Math.sqrt(180**2-x*x);return seg(x,-b,x,b,'#d1deeb',2)+seg(-b,x,b,x,'#d1deeb',2)});
+ let face=rotate(dot(0,0,180,'#fffef7',navy)+grid,a);
+ dots.forEach(([x,y,c,f],i)=>{let r=Math.hypot(x,y),b=Math.atan2(x,-y)*180/pi;
+ face+=arc(r,b,b+360*f,c,5,false)+rotate(g((n===47&&i===0||n===48&&(i===1&&t<6.92||i===2&&t>=6.92)?seg(0,0,x,y,c,3):'')+dot(x,y,10,c,navy,2),n===44?p(d*.4+.48*i):1),a)});
+ return face+g(dot(0,0,13,'#ff9044',navy),n===44?p(d*.36):1)+g(ring(0,0,23),n===46||n===49?on(n===46?'棒':'中间'):0)
+}
+function frame(n,t,fb){
+ let {p,on,during,d,B,at}=scene(n,t),a=fb==='answer',h=fb==='hint',s='',head=title(B);
+ if(n<=12){
+  let pair=n<=2||n>=10,x=pair?231:450,y=pair?230:220,wire=n===10?p('遮起来','下面'):n>10?1:0;
+  let v=n===3?720*p(0,d-.2):n===5?90*(p(1.55,3.6)+p(4.17,5.72)):n===6||n===7?180:0;
+  if(n===1){head=title(B);s+=g(seg(50,98,850,98,'#8daac5',3,'7 9'),p('第五页'))}
+  if(n<=7||pair)s+=put(x,y,wind(v,wire,n===4?p('红点'):n===5||n===6?1:0,n===4?during('小钉子','蓝叶片'):n===5?on('小钉子'):n===6||n===7?on(n===6?'小钉子':'中心点'):0)+
+   (n===5||n===6?arc(122,0,v,n===6&&during('叶尖','小钉子')?sun:red,5,false):'')+
+   g(box(-143,-143,286,286,'none',sun,40,6),n===2?during('风车','直升机'):0)+
+   g(list(4,i=>rotate(arc(139,18,37,sun,5,false)+arc(150,21,32,sun,4,false),90*i)),n===10?on('短弯线'):wire),pair?.98:1.14,1);
+  if(pair||n>=8){
+   const r=n===8?120*p('三片',d-.5):n===9?120+120*p('中心点',d-.6):0;
+   s+=put(pair?650:450,y+17,heli(r,wire,n===9?on('连在一起'):0)+
+    g(box(-200,-109,400,217,'none',sun,40,6),n===2?during('直升机','它们'):0)+
+    g(scale(list(3,i=>rotate(arc(193,5,25,sun,7,false)+arc(206,9,20,sun,6,false),120*i)),1,.52),n===10?on('螺旋桨'):wire),pair?1:1.35,1)
+  }
+  if(n===2)head=g(head,on('它们'));
+  if(n===4)head=terms([['小钉子　',on('小钉子'),blue,during('小钉子','蓝叶片')],['叶尖',on('尖尖'),red,on('红点')]]);
+  if(n===6)head=g(head,on('没挪'));
+  if(n===7||n===9){head=g(title(B,46,40,red),on(n===7?'风车':'直升机'));s+=g(arrow(225,370,428,n===7?233:253)+label(188,401,'中心点',36,blue,1,1),on('中心点'))}
+  if(n===3)head=g(head,on('蓝的'));if(n===10)head=g(head,on('都在转'));
+  if(n===11)head=terms([['像叶片、螺旋桨这样，',1,ink],['绕着某一点',on('绕着'),blue,during('绕着','转动')],['转动',on('转动'),blue,during('转动','旋转')],['的运动是',on('的运动'),ink],['旋转。',on('旋转'),red,on('旋转')]],65);
+  if(n===12)s+=title('说一说',470,38,green)
+ }else if(n<=16){
+  if(n<15)s+=put(240,271,carousel(n===13?150*p('跟着',d-.3):150,n===13?during('木马','盘子正'):0)+g(ring(0,0,28),n===13?on('盘子正'):0),1.1);
+  if(n>=14)s+=put(n===14?600:450,282,lift(n===14?p('电梯往','也算'):n===15?p('跟着','没绕'):p('整个','朝向'),n===15?on('两扇门'):0,n===16?1:0));
+  if(n===13)head=g(head,on('绕着'));
+  if(n===15)head=g(head,on('直直'));
+  if(n===16)head=terms([['平移　',on('平移'),red,on('平移')],['沿一个方向移，',on('沿着')],['朝向不变',on('朝向')]])
+ }else if(n===17){
+  const tip=556,v=-23*p('另一头','这根杆');
+  s=seg(75,440,818,440,'#bccedc',7)+box(138,305,105,133,'#508cbe',navy,14)+box(110,418,159,23,navy)+
+  put(190,350,rotate(box(-20,-15,580,30,'white',navy,4)+list(9,i=>put(23+i*61,0,pathD('M-9 14L8 -14H37L20 14Z',paper,'none')))+g(ring(tip,0,22),h?1:0),v)+dot(0,0,13,'#ffd167',navy)+g(ring(0,0,23),h||a?1:0)+(a?arc(tip,90,90+v,red):''))
+ }else if(n<=30){
+  let hr=null,mark=[],l='',hot=0;
+  if(n<=21){hr=n===19?3+p('另一头','所以'):n===20?4:n===21?1:3;l=arc(180,25,90);
+   if(n===19){hot=on('另一头')?2:1;head=g(head,on('所以'))}
+   if(n===20)l+=arc(193,90,90-30*p('圈',d-.8),blue);
+   if(n===21)head=g(head,on('从一'))
+  }
+  if(n===22){
+   hr=1+p(.22,.87)+p(.94,1.62)+p(2.73,3.62)+p(3.65,4.2)+p(4.25,4.95)+6*clamp((t-5.42)/2.34);
+   mark=[Math.round(hr)];l=arc(179,30,30*hr);head=title(hr>=11.99?B:hr>=3?'1 → 2 → 3':hr>=2?'1 → 2':'1')
+  }
+  if(n===23){hr=12;l=arc(180,30,359.9);head=terms([['方向相同　',on('相同'),blue,on('顺')],['顺时针旋转',on('顺'),red,on('顺')]])}
+  if(n===24||n===25){
+   let j=n===25?3:p(2.5,4.65)+p(4.91,5.7)+p(5.9,7.12);
+   mark=[12-Math.round(j)];l=arc(180,0,-30*j,blue)+dot(...point(180,-30*j),11,sun,navy);
+   head=n===24?title(['12','12 → 11','12 → 11 → 10',B][Math.floor(j)]):terms([['方向相反　',on('反着'),blue,on('逆')],['逆时针旋转',on('逆'),red,on('逆')]])
+  }
+  if(n===26||n===27){
+   let k=n===26?1:p('十二','顺时针');
+   s=put(234,268,dial(null,n===27?[12,1]:[],arc(179,0,n===26?100:30*k)),.94)+put(660,268,dial(null,n===27&&on('从六')?[6]:[],n===26?arc(179,0,-100,blue):''),.94);
+   if(n===26)head=g(label(450,41,'与时针旋转方向相同的是顺时针旋转，',36,red,1,during('相同','方向相反')),on('与时针'))+g(label(450,458,'方向相反的是逆时针旋转。',36,blue,1,on('相反')),on('方向相反'));
+   else head=g(head,on('从六'))
+  }
+  if(n===28)mark=[6];
+  if(n===29){mark=on('七')?[6,7]:[6];l=arc(180,180,180+30*p(1.89,4.2))+arc(180,0,30*p('要跟','光看'));head=terms([['6 → '],['7　',on('七'),red,on('七')],['顺时针',on('顺时针'),blue,on('顺时针')]])}
+  if(n===30){
+   let j=6-p(1.85,2.85)-p(3.1,4.06);mark=h?[6]:[Math.round(j)];head=title(t<2.77?'6':t<3.91?'6 → 5':B);
+   l=arc(181,180,30*j,blue)+(a?arc(181,180,240,red):'')+
+   put(...point(181,30*j),rotate(seg(-6,-16,-15,-23)+seg(6,-16,15,-23)+dot(0,-10,10,navy)+oval(0,5,13,16,'#ff9849')+seg(0,-9,0,20)+dot(6,4,3,ink)+dot(-6,4,3,ink),30*j-90))
+  }
+  if(!s)s=put(450,278,dial(hr,mark,l,hot),1.045)
+ }else if(n<=36){
+  const focus=n===31?-1:n===32?0:n<=34?1:2;
+  const zoom=i=>i===focus?1+.14*p(0,.6):1;
+  head=title('生活中的数学');
+  const mark=n===32&&on('描下')?p('往旁边','找到'):-1;
+  const foldFace=n===33?p('沿','完全')-p('这样','轴对称'):0;
+  const motifTurn=n===35&&on('一朵')?p('绕着','下一朵'):-1;
+  const foldJoy=n===36?p('沿着','两边')-p('重合',d+.3):0;
+  s=put(160,278,dragon(mark),.65*zoom(0))+
+    put(463,255,maskFace(foldFace,n===34?p('直线','从上'):0,n===33&&during('完全','这样')),.86*zoom(1))+
+    put(741,255,wedding(motifTurn,foldJoy,n===36&&on('双喜')),.70*zoom(2));
+  if(focus>=0)s+=g(text([170,463,741][focus],449,n===32?'平移':n===35?'旋转':'轴对称',39,blue),on(({32:'平移',33:'轴对称',34:0,35:'转一转',36:'重合'})[n]))
+ }else if(n===37){
+  let f=p('再看');head=terms([['绕着某一点转动　',on('先找')],['相同：顺时针　',on('顺时针'),red,during('顺时针','相反')],['相反：逆时针',on('逆时针'),blue,on('逆时针')]],48,34);
+  s=put(450,225,wind(0,0,0,1),1,1-f)+put(244,275,dial(null,[],arc(178,0,135*p('相同','相反'))),1,f)+put(653,275,dial(null,[],arc(178,0,-135*p('相反',d))),1,f)
+ }else if(n===38){
+  head='';s=t>=d?title(B,250,76):title('第 6 页　做一做',156,54)+label(333,304,'第 1 题',48,blue,1,0)+label(568,304,'第 2 题',48,blue,1,on('第二题'))
+ }else if(n<=43){
+  head=title('哪一部分在动？');
+  s=list(4,i=>{
+   let m=40+i,hot=m===n,show=n>m||hot&&t>=D[n].times[D[n].s.lastIndexOf(i===1?'平移':'旋转')];
+   return put(120+220*i,250,g(box(-104,-136,208,272,'#fff9da',sun,22),hot?1:0)+put(0,0,real(i,n>m?1:hot?p(d*.23,d*.78):0,hot),.91)+
+   (n>=m?text(0,176,D[m].board.split('　')[0],31,navy):'')+(show?label(0,218,i===1?'平移':'旋转',33,red,1,hot?1:0):''))
+  })
+ }else{
+  if(n===44){let v=p('短棒','穿过去');head=g(head,on('短棒'));
+   s=put(450,281,scale(topDisk(n,t),1,1-.52*v)+g(seg(0,13,0,90,green,10)+seg(0,-4,0,-175,green,12),v))}
+  else{s=put(450,282,topDisk(n,t),1.06);
+   if(n===46)head=terms([['正中间　'],['一个点',on('还在原处'),red,1]]);
+   if(n===47)head=terms([['黄点　'],['小圆',on('小圆'),red,1]]);
+   if(n===48)head=terms([['红点　',1,red],['较大的圆　',on('大一些'),red],['蓝点　',on('蓝点')],['最大的圆',on('最大'),blue,1]]);
+   if(n===49)head=g(head,on('三个圆'))
+  }
+ }
+ return svg(head+s,n)
+}
+const $=q=>document.querySelector(q),vp=$('#vp'),board=$('#vb'),stage=$('#vs'),cover=$('#vc'),sub=$('#vsub'),bar=$('#vpg'),menu=$('#vmenu'),girl=$('.girl'),teacher=$('.vty .ty');
+const aud=new Audio(),path=n=>D[n].file,keys='yuxi-pg-'+lesson.key;
+// 放在预习课里时：把看到哪里、看完了告诉外面；按“返回”由外面收起来
+const host=parent!==window&&parent,tell=(t,x)=>host&&host.postMessage({yx:1,t,...x},'*');let goName='返回目录';
+if(host)history.pushState=()=>{};
+addEventListener('message',e=>{if(host&&e.source===host&&e.data?.yx&&e.data.go){goName=e.data.go;const b=document.querySelector('.goout');if(b)b.textContent=goName}});
+['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>tell('act'),true));
+let memo={last:1,seen:[],marks:{},done:false};
+try{Object.assign(memo,JSON.parse(localStorage.getItem(keys)||'{}'))}catch{}
+function save(){try{localStorage.setItem(keys,JSON.stringify(memo))}catch{}}
+let exercise=false,seq=[],at={},chapters=[],total=0,lastPaint=-1,waiting=null,queue=[],hold=$('#hold'),feedback=null;
+const gap=n=>lesson.gaps?.[n]??.38,chapter=i=>chapters.filter(([k])=>at[k]<=at[i]).pop()||chapters[0];
+function range(i=-1){
+ exercise=i>=0;
+ const [start,end,title]=exercise?lesson.ex[i]:[1,lesson.end,''];
+ // 练习一在题卡听题，视频和所有导航只用讲解序列。
+ const first=exercise&&!lesson.end?start+1:start;
+ seq=lesson.sequences?.[i]??Array.from({length:end-first+1},(_,j)=>first+j);
+ chapters=exercise?[[seq[0],title]]:lesson.ch;
+ total=0;at={};
+ for(let k of seq){at[k]=total;total+=D[k].d+gap(k)}
+ bar.querySelectorAll('s').forEach(e=>e.remove());
+ for(let [n] of chapters.slice(1))bar.insertAdjacentHTML('afterbegin','<s style="left:'+100*at[n]/total+'%"></s>');
+ shot=seq[0];
+}
+function resetHold(){
+ queue=[];waiting=null;feedback=null;hold.hidden=true;board.classList.remove('compact','ask');vp.classList.remove('quiz','feedback');
+}
+function prepare(n,off){
+ if(mode!=='video')return;
+ queue=(lesson.mid?.[n]||[]).filter(([s])=>s>off);
+}
+function checkHold(){
+ if(!queue.length||elapsed<queue[0][0]||phase==='voice'&&queue[0][0]>=D[shot].d)return;
+ const [when,title]=queue.shift();
+ if(phase==='voice'){aud.pause();aud.currentTime=when;elapsed=when}
+ else{rest+=elapsed-when;elapsed=when}
+ run=false;pauseFor(title,()=>{run=true;tick=performance.now();if(phase==='voice')aud.play().catch(()=>{run=false;controls(true);ui()});ui()});
+}
+function pauseFor(label,next){
+ waiting=next;board.classList.add('compact');vp.classList.add('quiz');
+ hold.hidden=false;hold.replaceChildren(btn(label,resumeHold,'pri'));
+ animate(shot,elapsed,false);controls(false);ui();
+}
+function resumeHold(){
+ if(!waiting)return;
+ const go=waiting;waiting=null;hold.hidden=true;board.classList.remove('compact');vp.classList.remove('quiz');controls(false);go()
+}
+function caption(n,t){
+ let {s,times}=D[n],j=0;
+ while(j<s.length&&times[j]<=t+.015)j++;
+ let a=Math.max(0,j-1);if(/[，。！？、]/.test(s[a]))a--;
+ while(a>0&&!/[，。！？、]/.test(s[a-1])&&j-a<13)a--;
+ a=Math.max(0,a);
+ const limit=matchMedia('(max-width:600px) and (orientation:portrait)').matches?35:32;
+ let start=Math.max(0,j-limit);
+ if(start>0){let k=s.slice(start,a).search(/[，。！？、]/);if(k>=0)start+=k+1}
+ return s.slice(start,a)+'<mark>'+s.slice(a,j)+'</mark>'
+}
+function paint(n,t,live=false){
+ if(mode==='work'){
+  $('#explain').innerHTML=caption(n,t);
+  if(lesson.readFrames?.includes(n))$('#expr').innerHTML=frame(n,t);
+  return
+ }
+ if(mode!=='video')return;
+ const drawing=frame(n,t,feedback);
+ if(board._frame!==drawing||!board.firstChild){board.innerHTML=drawing;board._frame=drawing}
+ const html='<span>'+caption(n,t)+'</span>';if(sub.innerHTML!==html)sub.innerHTML=html;
+ animate(n,t,live);progress()
+}
+function play(n,offset=0){
+ if(!seq.includes(n))return;
+ enter('video');shot=n;if(!exercise)memo.last=n;save();tell('act');quiz=null;
+ board.innerHTML='';sub.textContent='';
+ speak(n,()=>{
+   if(lesson.q[n])ask(n);
+   else if(lesson.wait[n])pauseFor(lesson.wait[n],()=>{if(lesson.after?.[n])showAfter(n);else advance()});
+   else advance()
+ },gap(n),offset)
+}
+function showAfter(n){
+ board.innerHTML=frame(n,elapsed,'after');let id=token;setTimeout(()=>{if(id===token)advance()},1600)
+}
+function advance(){
+ if(retry){if(retry.length)play(retry.shift());else home(true);return}
+ const next=seq.indexOf(shot)+1;
+ if(next<seq.length)return play(seq[next]);
+ if(exercise){
+   if(!memo.seen.includes(practice))memo.seen.push(practice);
+   if(!lesson.end&&memo.seen.length===lesson.ex.length){memo.done=true;tell('done')}
+   save();work(practice,false,true)
+ }else{memo.done=true;save();home(true);tell('done')}
+}
+// 不把反馈当成课文片段，也不把它加入进度条。可选录音缺失时仅计字幕阅读时间。
+function playFeedback(n,kind,words,next){
+ const id=token;
+ phase='feedback';
+ sub.textContent='';
+ const line=document.createElement('span');line.textContent=words;sub.append(line);
+ function finish(){
+  if(id!==token||phase!=='feedback')return;
+  aud.onended=aud.onerror=aud.ontimeupdate=null;
+  teacher.setAttribute('data-m','rest');phase='idle';next()
+ }
+ function captionsOnly(){
+  if(id!==token||phase!=='feedback'||!aud.onerror)return;
+  aud.onended=aud.onerror=aud.ontimeupdate=null;
+  teacher.setAttribute('data-m','rest');
+  setTimeout(finish,Math.max(3200,words.length*215))
+ }
+ aud.onpause=aud.onloadedmetadata=null;
+ aud.onended=finish;aud.onerror=captionsOnly;
+ aud.ontimeupdate=()=>{
+  if(id!==token)return;
+  const t=aud.currentTime,live=!aud.paused&&t<aud.duration;
+  teacher.setAttribute('data-m',live?['E','A','H','O','I'][Math.floor(t*7)%5]:'rest')
+ };
+ aud.src='录音/'+D[n].id+kind+'.mp3';
+ aud.defaultPlaybackRate=aud.playbackRate=rate;
+ aud.play().catch(captionsOnly)
+}
+function ask(n){
+ const [opts,key,yes,hint,no]=lesson.q[n],wrong=new Set();
+ const q=quiz={done:false};
+ vp.classList.add('feedback','quiz');board.classList.add('ask');controls(false);ui();
+ const row=document.createElement('div');row.className='quizrow';
+ const options=shuffled(opts).map(x=>{
+   const b=btn(x,()=>answer(x));b.value=x;return b
+ });
+ const explain=btn('我还不会',()=>answer(null));
+ explain.hidden=true;row.append(...options,explain);board.append(row);
+ function answer(choice){
+   if(q!==quiz||q.done||phase!=='idle')return;
+   const ok=choice===key;
+   if(!wrong.size&&(!(n in memo.marks)||retry)){memo.marks[n]=ok;save()}
+   // 二选一错过一次后只剩正确项。也可点“我还不会”直接听讲解。
+   q.done=ok||wrong.size>0;
+   if(choice&&!ok)wrong.add(choice);
+   feedback=q.done?'answer':'hint';
+   for(const b of options){
+     b.disabled=true;b.classList.remove('sel');
+     if(wrong.has(b.value)){b.classList.add('wrong');b.textContent='× '+b.value}
+     if(q.done&&b.value===key){b.classList.add('right');b.textContent='✓ '+b.value}
+   }
+   explain.hidden=true;
+   board.firstElementChild.outerHTML=frame(n,elapsed,feedback);controls(false);
+   playFeedback(n,ok?'a':q.done?'c':'b',ok?yes:q.done?no:hint,()=>{
+     if(q.done)return advance();
+
+     for(const b of options)b.disabled=wrong.has(b.value);
+     explain.hidden=false;ui()
+   })
+ }
+}
+function start(n=1,reset=false){
+ retry=null;range();
+ if(reset){memo.marks={};memo.last=1;memo.done=false;save()}
+ enterVideo(seq.includes(n)?n:1)
+}
+function enterVideo(n){
+ if(location.hash!=='#video')history.pushState(null,'','#video');
+ play(n)
+}
+function leave(){if(exercise)work(practice);else home()}
+function home(finished=false,push=true){
+ stop();quiz=null;retry=null;if(full())fs(true);
+ enter('home');if(push&&location.hash!=='#lesson')history.pushState(null,'','#lesson');
+ const area=$('#actions');area.replaceChildren();
+ $('#headline').textContent=lesson.title;
+ $('#score').innerHTML=finished?'<div class="grade">看完啦！</div>':'<small>'+lesson.pages+'</small>';
+ if(lesson.end){
+   range();
+   if(!finished)area.append(btn('继续播放',()=>start(memo.last),'pri'));
+   area.append(btn('重新播放',()=>start(1,true)));
+   let pending=Object.keys(lesson.q).map(Number).filter(k=>!memo.marks[k]);
+   if((finished||memo.done)&&pending.length)area.append(btn('再做小题',()=>{retry=pending;enterVideo(retry.shift())}))
+ }
+ if(host)area.append(btn(finished?goName:'返回目录',()=>tell('exit',{p:memo.done?0:lesson.end?Math.round(100*(at[memo.last]||0)/total):Math.round(memo.seen.length/lesson.ex.length*100),fin:finished}), 'goout'));
+ area.append(btn(lesson.end?'课本上的题 · '+lesson.topic:'选题',()=>work(0,true),'pri'));
+}
+function work(i,push=false,done=false){
+ stop();quiz=null;retry=null;if(full())fs(true);enter('work');practice=i;
+ if(push&&location.hash!=='#work')history.pushState(null,'','#work');
+ const tabs=$('#tabs');tabs.replaceChildren();
+ lesson.ex.forEach(([a,b,s,t],j)=>{let v=btn(t||j+1,()=>work(j),(memo.seen.includes(j)?'seen ':'')+(j===i?'on':''));v.setAttribute('aria-label',s);tabs.append(v)});
+ let [a,b,s]=lesson.ex[i];
+ $('#work h2').textContent=lesson.topic;$('#page').textContent='第 '+D[a].page+' 页 · '+s;
+ const launch=()=>{stop();range(i);enterVideo(seq[0])};
+ if(lesson.task)lesson.task(i,launch);
+ else{
+   $('#expr').innerHTML=frame(done?b:a,D[done?b:a].d,done?'last':'preview');
+   $('#explain').textContent=done?'看完啦！':D[a].s;
+   $('#act').replaceChildren(btn(done?'再听一遍':lesson.topic==='试一试'?'看示范':'开始读题',launch,'pri'))
+ }
+ $('#count').textContent='已看讲解 '+memo.seen.length+' / '+lesson.ex.length;
+ $('#prev').disabled=i===0;$('#next').textContent=i===lesson.ex.length-1?'完成':'下一题';
+}
+function init(){
+ if(lesson.end)range();else range(0);
+ $('#next').onclick=()=>practice===lesson.ex.length-1?home(memo.done):work(practice+1);
+ $('#prev').onclick=()=>work(practice-1);$('#return').onclick=()=>home(memo.done);
+ $('#v0').onclick=()=>{if(!full())fs();start(memo.done?1:memo.last,memo.done)};
+ $('#vx').onclick=leave;$('#vrs').onclick=()=>exercise?play(seq[0]):start(1,true);
+ addEventListener('popstate',()=>{if(location.hash==='#work'||!lesson.end)work(practice);else if(location.hash==='#video'){stop();enter('cover')}else home(memo.done,false)});
+ addEventListener('pagehide',stop);
+ if(lesson.end){$('#vmin').textContent='约 '+Math.round(total/60)+' 分钟';ui();progress()}
+ else work(0)
+}
+function animate(n,t,speaking){
+ let j=D[n].j,amp=speaking?+D[n].lip[Math.floor(t/.08)]||0:0;
+ teacher.setAttribute('data-m',j||!amp?'rest':amp<3?'M':['E','A','H','O','I'][Math.floor(t*7)%5]);
+ let greet=n===1||n===lesson.end;
+ const face=greet?'happy':lesson.wait[n]?'think':j?'wow':'smile';
+ teacher.setAttribute('class','ty f-'+face);
+ teacher.querySelector('.wave').style.transform='rotate('+(greet?12*Math.sin(7*t):0)+'deg)';
+ girl.classList.toggle('speak',j&&amp>1);
+ const show=j?smooth(t/.32)*smooth((D[n].d+.26-t)/.4):0;
+ board.classList.toggle('hasGuest',!!j);
+ girl.style.opacity=show;
+ girl.style.transform='translateX('+(60*(1-show))+'%) scaleX(-1) rotate('+(show*Math.sin(6*t)*4)+'deg)';
+ girl.querySelector('.brows').style.display='none';
+ girl.querySelector('.left-hand').style.transform='';
+ girl.querySelector('.point').style.transform='translate('+(show*6)+'px,'+(-show*22)+'px)';
+}
+function stop(){
+ resetHold();++token;aud.ontimeupdate=aud.onpause=aud.onended=aud.onerror=aud.onloadedmetadata=null;aud.pause();phase='idle';run=false;rest=0;
+ teacher.setAttribute('data-m','rest');girl.classList.remove('speak');$('#vtip').hidden=true;
+}
+function speak(n,end,delay=0,offset=0){
+ stop();let id=token;clip=n;elapsed=offset;lastPaint=-1;phase='voice';run=true;
+ aud.src=path(n);aud.defaultPlaybackRate=mode==='work'?1:rate;aud.playbackRate=mode==='work'?1:rate;
+ const fail=()=>{
+   if(id!==token)return;
+   run=false;phase='failed';
+   if(mode==='video'){$('#vtip').hidden=false;$('#vtip').innerHTML='原音还没录好　<button id="again">重试声音</button>';$('#again').onclick=()=>speak(n,end,delay);controls(true);ui()}
+   else{$('#count').textContent='原音还没录好';$('#act').firstChild.textContent='重试声音'}
+ };
+ aud.onerror=fail;
+ aud.onpause=()=>{
+   if(id===token&&run&&phase==='voice'&&aud.paused&&!aud.ended&&aud.currentTime>0&&aud.duration-aud.currentTime>.05){
+     run=false;if(mode==='video'){animate(n,elapsed,false);controls(true);ui()}else if(mode==='work')$('#act').firstChild.textContent='继续听';
+   }
+ };
+ aud.onloadedmetadata=()=>{if(id===token&&offset)aud.currentTime=Math.min(offset,aud.duration-.03)};
+ aud.onended=()=>{
+   if(id!==token)return;
+   elapsed=D[n].d;paint(n,elapsed,false);
+   rest=delay;phase='gap';tick=performance.now();
+ };
+ prepare(n,offset);paint(n,elapsed);ui();
+ function loop(){
+   if(id!==token||phase==='failed')return;
+   const now=performance.now();
+   if(run&&phase==='voice'){
+     elapsed=offset&&aud.readyState<2?offset:aud.currentTime;checkHold();paint(n,elapsed,!aud.paused&&!aud.ended);
+   }else if(run&&phase==='gap'){
+     rest-=Math.max(0,now-tick)*rate/1000;elapsed=D[n].d+delay-Math.max(0,rest);
+     checkHold();paint(n,elapsed,false);
+     if(run&&rest<=0){phase='idle';run=false;end();return}
+   }
+   tick=now;
+   setTimeout(loop,38);
+ }
+ aud.play().catch(()=>{if(id===token&&run)fail()});loop();
+}
+function toggle(){
+ if(waiting)return resumeHold();
+ if(phase==='failed'){if(mode==='work')$('#act').firstChild.click();else $('#again').click();return}
+ if(phase==='idle'||phase==='feedback')return;
+ if(run){run=false;aud.pause();if(mode==='video')animate(clip,elapsed,false)}
+ else{run=true;tick=performance.now();if(phase==='voice')aud.play().catch(()=>{run=false;ui()})}
+ if(mode==='work')$('#act').firstChild.textContent=run?'暂停讲解':'继续听';
+ else {controls(!run);ui()}
+}
+function openMenu(m){
+ menu.innerHTML='<h4>'+({ch:'目录',sp:'播放速度',vx:'老师的声音'})[m]+'</h4>';
+ const add=(s,on,action)=>menu.append(btn(s,()=>{controls(false);action();ui()},on?'on':''));
+ if(m==='ch'&&!exercise)for(let [i,s] of chapters)add(s+'　'+clock(at[i]/rate),chapter(shot)[0]===i,()=>{retry=null;play(i)});
+ if(m==='ch')lesson.ex.forEach((e,i)=>add(e[2],exercise&&practice===i,()=>work(i,true)));
+ if(m==='sp')for(let v of RATES)add(v+' 倍',rate===v,()=>{aud.playbackRate=rate=v;progress()});
+ if(m==='vx'){add('1 号声音',!aud.muted,()=>aud.muted=false);add('静音',aud.muted,()=>aud.muted=true)}
+ menu.hidden=false;arm();
+}
+const clock=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const duration=()=>clock(total/rate);
+let mode='cover',shot=1,clip=0,rate=1,run=false,token=0,drag=false,ctlT,elapsed=0,rest=0,tick=0,phase='idle',quiz=null,practice=0,retry=null;
+$('#vmin').textContent='约 '+Math.round(total/60)+' 分钟';
+$('#face').innerHTML=$('.vcty').innerHTML.replaceAll('tyg-c','tyg-h');
+function btn(title,action,cls=''){
+ const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=title;b.onclick=action;return b;
+}
+function arm(){clearTimeout(ctlT);if(!drag&&menu.hidden&&mode==='video'&&(run||quiz&&phase==='idle'))ctlT=setTimeout(()=>controls(false),3000)}
+function controls(on){vp.classList.toggle('ctl',on&&mode==='video');if(!on)menu.hidden=true;arm()}
+function ui(){
+ $('#vpp').innerHTML=run?I.pause:I.play;$('#vpp').disabled=!!quiz&&phase==='idle';
+ $('#vsb').textContent=rate===1?'倍速':rate+' 倍';
+ $('#vchn').textContent=chapter(shot)[1];
+ $('#vnx').disabled=!!quiz&&!quiz.done;
+ $('#vpp').setAttribute('aria-label',run?'暂停':'播放');
+ $('#vfs').textContent=full()?'退出全屏':'全屏';
+ arm();
+}
+function progress(){
+ const now=Math.min(total,at[shot]+Math.min(D[shot].d+gap(shot),clip===shot?elapsed:D[shot].d));
+ let percent=100*now/total;
+ $('#vtm').textContent=clock(now/rate)+' / '+duration();
+ if(!drag)bar.style.setProperty('--p',percent+'%');
+ bar.setAttribute('aria-valuenow',Math.round(percent));
+}
+function enter(view){
+ mode=view;const video=view==='video'||view==='cover';
+ vp.hidden=!video;cover.hidden=view!=='cover';$('#main').hidden=video;
+ $('#home').hidden=view!=='home';$('#work').hidden=view!=='work';
+ $('#return').hidden=view==='home';controls(false);
+}
+function shuffled(a){
+ const b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b;
+}
+function full(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fs(leave=false){
+ const target=full()?document:vp,fn=full()?document.exitFullscreen||document.webkitExitFullscreen:vp.requestFullscreen||vp.webkitRequestFullscreen;
+ if(fn&&(!leave||full())){try{fn.call(target)?.catch(()=>{})}catch{}}
+}
+$('#vpp').onclick=toggle;
+function skip(d){if(waiting&&d>0)return resumeHold();retry=null;play(seq[Math.max(0,Math.min(seq.length-1,seq.indexOf(shot)+d))])}
+$('#vpv').onclick=()=>skip(-1);$('#vnx').onclick=()=>skip(1);
+$('#vcc').onclick=e=>e.currentTarget.classList.toggle('off',stage.classList.toggle('nocc'));
+$('#vfs').onclick=()=>{const want=!full();fs();if(want)setTimeout(()=>{if(full())return;const tip=$('#vtip'),m='这个小窗口不能全屏，用 Safari 或 Chrome 打开就可以';tip.textContent=m;tip.hidden=false;setTimeout(()=>{if(tip.textContent===m)tip.hidden=true},5000)},900)};
+for(let ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,ui);
+document.addEventListener('fullscreenerror',()=>{
+ if(mode!=='video'||phase==='failed')return;
+ const tip=$('#vtip');tip.textContent='浏览器未允许全屏，已铺满窗口';tip.hidden=false;
+ setTimeout(()=>{if(tip.textContent==='浏览器未允许全屏，已铺满窗口')tip.hidden=true},2200)
+});
+if(!vp.requestFullscreen&&!vp.webkitRequestFullscreen)$('#vfs').hidden=true;
+function spot(x){
+ const r=bar.getBoundingClientRect(),v=clamp((x-r.left)/r.width),time=total*v;
+ let n=seq.filter(i=>at[i]<=time).pop();
+ bar.style.setProperty('--p',v*100+'%');bar.querySelector('span').textContent=clock(time/rate)+'　'+chapter(n)[1];
+ return [n,Math.min(D[n].d-.1,time-at[n])];
+}
+bar.onpointerdown=e=>{e.preventDefault();drag=true;bar.classList.add('dr');try{bar.setPointerCapture(e.pointerId)}catch{}spot(e.clientX);arm()};
+bar.onpointermove=e=>{if(drag)spot(e.clientX)};
+bar.onpointerup=e=>{if(drag){drag=false;bar.classList.remove('dr');retry=null;play(...spot(e.clientX))}};
+bar.onpointercancel=()=>{drag=false;bar.classList.remove('dr');progress();arm()};
+for(let b of document.querySelectorAll('button[data-m]'))b.onclick=e=>{e.stopPropagation();openMenu(b.dataset.m)};
+vp.addEventListener('click',e=>{
+ if(mode!=='video'||e.composedPath().includes(menu))return;
+ if(!menu.hidden){controls(false);return}
+ if(e.composedPath().some(x=>x.matches?.('button,.v-q,.vscr,.vcover')))return;
+ controls(!vp.classList.contains('ctl'));
+});
+vp.onpointermove=e=>{
+ if(mode==='video'&&!waiting&&!quiz&&e.pointerType==='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>2&&(!quiz||e.clientY<95||e.clientY>innerHeight-95))controls(true)
+};
+addEventListener('keydown',e=>{
+ if(mode!=='video')return;
+ if(e.key==='Escape'){if(!menu.hidden)controls(false);else if(!full())leave();return}
+ if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('#vpp').click()}
+ if(e.key==='ArrowLeft')$('#vpv').click();
+ if(e.key==='ArrowRight')$('#vnx').click();
+});
+
+init();
+</script></body></html>

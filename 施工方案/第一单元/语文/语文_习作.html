@@ -1,0 +1,946 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file: blob:; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,"><title>习作 · 三年级下册语文</title>
+<style>
+:root{color-scheme:light;--yw:#e0452b;--sx:#1d6fe0;--en:#7440c4;--sun:#ffc83d;--okc:#0e9f6e;--bad:#e0452b;
+--bg:#ffffff;--ink:#1d1b19;--mute:#6b645c;--line:#e7e1d8;--soft:#f6f2ec;--card:#ffffff;
+--c:var(--yw);--cs:#fde9e4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.yw{--c:var(--yw);--cs:light-dark(#fde9e4,#3a1d16)}.sx{--c:var(--sx);--cs:light-dark(#e4eefd,#13233d)}
+*{box-sizing:border-box;min-width:0}
+/* tangyuan */
+.ty .e-h,.ty .e-w,.ty .e-k,.ty .e-t{display:none}
+.ty.f-happy .e-n,.ty.f-wow .e-n,.ty.f-wink .e-n,.ty.f-think .e-n{display:none}
+.ty.f-happy .e-h,.ty.f-wow .e-w,.ty.f-wink .e-k,.ty.f-think .e-t{display:inline}
+.ty .mth{display:none}
+.ty:not([data-m]) .m-rest,.ty[data-m=rest] .m-rest,.ty[data-m=A] .m-A,.ty[data-m=E] .m-E,.ty[data-m=I] .m-I,.ty[data-m=O] .m-O,.ty[data-m=U] .m-U,.ty[data-m=M] .m-M,.ty[data-m=H] .m-H{display:inline}
+.ty .tyb{transform-origin:100px 183px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:scale(1.035,.965)}}
+.ty .e-n{transform-origin:100px 116px;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}
+/* video */
+.vstage{--ink:#1d1b19;--card:#fff;--soft:#f6f2ec;--line:#e7e1d8;--mute:#6b645c;color-scheme:light;color:#1d1b19;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;container-type:inline-size;background:linear-gradient(160deg,#fff6f0,#ffe3d8);user-select:none;-webkit-user-select:none}
+.vstage.sx{background:linear-gradient(160deg,#f3f8ff,#dce9ff)}
+.vstage:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
+.vboard{position:absolute;left:21%;right:2.5%;top:4%;bottom:17%;background:#fff;border-radius:2.2cqw;border:.45cqw solid var(--c);overflow:hidden}
+.vboard>div{position:absolute;inset:0}
+.vty{position:absolute;left:.5%;bottom:13%;width:21%}
+.vty svg{width:100%;display:block}
+.vsub{position:absolute;left:0;right:0;bottom:0;height:15%;display:grid;place-items:center;padding:0 4cqw;background:rgba(29,27,25,.82);color:#fff;font-size:2.6cqw;line-height:1.35;text-align:center}
+.nocc .vsub{visibility:hidden}
+.v-q{text-align:center;width:100%}.v-q .t{display:inline-block;background:#ffc83d;border-radius:1.4cqw;padding:.4cqw 1.6cqw;font-size:max(13px,2.6cqw);font-weight:700}
+.v-q p{font-size:max(15px,3.8cqw);margin:1.4cqw 0 2cqw}.v-q .o{display:flex;gap:1.6cqw;justify-content:center;flex-wrap:wrap}
+.v-q button{font-size:max(15px,3cqw);min-height:max(44px,7cqw);min-width:16cqw;padding:0 2cqw;border-radius:1.6cqw;border:.45cqw solid var(--c);background:#fff;color:#1d1b19}
+.v-q button.right{background:#e6f7ef;border-color:#0e9f6e}.v-q button.wrong{background:#fdebe6;border-color:#e0452b}
+.vcover{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:2.4cqw;background:rgba(255,255,255,.93);z-index:2}
+.vcover[hidden]{display:none}
+.vct{text-align:center;display:grid;gap:1cqw}.vcty{width:max(64px,13cqw);margin:0 auto}.vcty svg{width:100%;display:block}.vct b{font-size:6cqw;color:var(--c)}.vct span{font-size:max(13px,2.6cqw);color:#6b645c}
+.vbig{width:13cqw;height:13cqw;min-width:64px;min-height:64px;border-radius:50%;border:0;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 1cqw 3cqw rgba(0,0,0,.2)}
+.vbig .ico{width:45%;height:45%}
+:root{--ui:"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--big:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.yw{--c:#d2452d;--cd:#a32f1b;--cs:light-dark(#fdeae4,#3a1d16)}.sx{--c:#1766d6;--cd:#0d4699;--cs:light-dark(#e3eefd,#13233d)}.en{--cd:#532a94}
+html,body{height:100%}
+.vp{position:fixed;inset:0;z-index:80;overflow:hidden;container-type:size;display:grid;place-items:center;touch-action:manipulation;font-family:"LXGW WenKai Screen","Kaiti SC",STKaiti,KaiTi,system-ui,sans-serif;background:linear-gradient(160deg,#fff6f0,#ffe3d8);color:#1d1b19;color-scheme:light}
+.vp.sx{background:linear-gradient(160deg,#f3f8ff,#dce9ff)}.vp.en{background:linear-gradient(160deg,#faf6ff,#e8dcfb);--c:#7440c4}
+.vp:fullscreen{width:100%;height:100%}
+.vp .vstage{width:min(100cqw,177.78cqh);height:min(100cqh,75cqw);aspect-ratio:auto;border-radius:0;overflow:visible;background:none}
+.vp .vsub::before{content:"";position:absolute;inset:0 -60vw;background:inherit;z-index:-1}.vp .vsub{isolation:isolate}
+.vp .vcover{inset:0 -60vw;background:rgba(255,255,255,.94)}
+.vp button{font-family:var(--ui)}
+.vtopb,.vbot{position:absolute;z-index:10;color:#fff;font-family:var(--ui);opacity:0;visibility:hidden;transition:none}
+.vp.ctl .vtopb,.vp.ctl .vbot,.vp:has(.vcover:not([hidden])) .vtopb{opacity:1;visibility:visible}
+.vtopb{inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 46px max(18px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(10,16,30,.78),transparent)}
+.vtopb>div{flex:1;min-width:0;font-size:15px}.vtopb>div b{display:block;font:900 20px/1.3 var(--big);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp:not(.ctl):has(.vcover:not([hidden])) .vtopb{background:none;color:#1d1b19}.vp:not(.ctl):has(.vcover:not([hidden])) .vtopb>:not(#vx){visibility:hidden}
+.vcb{border:0;color:inherit;background:rgba(255,255,255,.18);border-radius:26px;min-width:52px;min-height:52px;padding:0 18px;font-weight:600;font-size:17px;display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap}
+.vcb .ico{width:26px;height:26px}.vcb.sq{padding:0}.vcb.off{opacity:.55}.vp:not(.ctl) #vx{background:rgba(20,30,50,.1)}
+.vmid{display:flex;align-items:center;gap:8px;margin-right:8px}
+.vmid button{border:0;border-radius:50%;width:68px;height:68px;background:rgba(10,16,30,.62);color:#fff;display:grid;place-items:center}.vmid .ico{width:32px;height:32px}.vmid #vpp{width:96px;height:96px}.vmid #vpp .ico{width:48px;height:48px}.vmid button:disabled{opacity:.4}
+.vbot{inset:auto 0 0;padding:64px max(24px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,rgba(10,16,30,.88) 45%)}
+.vscr{position:relative;height:36px;cursor:pointer;touch-action:none}
+.vscr::before,.vscr>i{content:"";position:absolute;left:0;top:14px;height:8px;border-radius:4px}.vscr::before{right:0;background:rgba(255,255,255,.32)}.vscr>i{width:var(--p,0%);background:var(--sun)}
+.vscr>s{position:absolute;top:14px;width:3px;height:8px;background:rgba(10,16,30,.75);margin-left:-1px}
+.vscr>b{position:absolute;left:var(--p,0%);top:7px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.vscr>span{position:absolute;bottom:40px;left:clamp(90px,var(--p,0%),calc(100% - 90px));transform:translateX(-50%);background:#fff;color:#15243a;border-radius:12px;padding:6px 14px;font-size:15px;font-weight:600;white-space:nowrap;display:none}.vscr.dr>span{display:block}
+.vrow{display:flex;align-items:center;gap:10px;margin-top:4px}.vp #vtm{margin:0 auto 0 0;font-size:17px;color:#fff}
+.vmenu{position:absolute;z-index:12;inset:0 0 0 auto;width:min(340px,82cqw);background:rgba(16,22,38,.96);color:#fff;font-family:var(--ui);padding:20px 14px;overflow:auto;display:flex;flex-direction:column;gap:4px}.vmenu[hidden]{display:none}
+.vmenu h4{margin:2px 12px 10px;font:900 20px/1.3 var(--big)}.vmenu button{border:0;background:none;color:inherit;min-height:54px;flex:none;border-radius:14px;text-align:left;padding:8px 14px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}.vmenu button.on{background:var(--sun);color:#1d1b19;font-weight:700}.vmenu button:disabled{opacity:.45}.vmenu small{font-variant-numeric:tabular-nums;opacity:.8}
+.vp #vback{position:absolute;z-index:9;left:50%;bottom:20%;transform:translateX(-50%)}.vp .hidsel,.vp [hidden]{display:none!important}
+.vturn{display:none}
+@media(orientation:portrait) and (max-width:600px){.vp .vturn{display:block;position:absolute;bottom:22%;left:0;right:0;text-align:center;color:#6b645c;font:15px var(--ui)}.vp.ctl .vturn{visibility:hidden}}
+@media(max-width:600px){ .vbot{padding-inline:14px}.vcb{min-height:46px;min-width:46px;padding:0 12px;font-size:15px}.vtopb{padding-inline:12px;gap:8px}.vtopb>div b{font-size:16px}.vrow{gap:6px}.vp #vtm{font-size:14px}}
+@media(max-width:600px) and (orientation:portrait){.vmid{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);gap:18px;margin:0}.vmid button{background:rgba(10,16,30,.62)}.vmid #vpp{background:var(--c);color:#fff}.vp.ctl .vsub{color:#fff}}
+@media(max-height:560px) and (orientation:landscape){.world{min-height:100svh}.guide .say{padding:12px 16px;margin-bottom:12px}.guide .say p{margin-bottom:8px;font-size:15px}.guide .say p b{font-size:19px}.guide>.who1{width:120px}.go1{min-height:46px;font-size:17px}.doors{padding-top:78px;gap:12px}.doors h1{font-size:24px}.doors h1 small{font-size:14px}.door{min-height:104px;padding:14px 18px}.door.main{min-height:118px}.door span.d{display:none}.vmid button{width:46px;height:46px}.vmid #vpp{width:52px;height:52px}.vbot{padding-top:34px}.vtopb{padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.go1,.door,.vtopb,.vbot{transition:none}}
+body{margin:0;background:#fbf9f4;color:#1d1b19;font:22px/1.5 "Kaiti SC",STKaiti,KaiTi,system-ui,sans-serif}
+button{font:600 20px/1.3 var(--ui);cursor:pointer;border:1px solid #dedbd4;background:white;color:inherit;border-radius:30px;padding:12px 23px}
+button:hover:enabled{filter:brightness(.965)}button:disabled{cursor:default}button:focus-visible,[tabindex]:focus-visible{outline:4px solid #ffb321;outline-offset:2px}
+[hidden]{display:none!important}.vmid button,.vbig{padding:0}.vbig{margin:0 auto}
+.vboard{left:21%;right:2.5%;background:radial-gradient(ellipse,#fff 60%,#fffbf3);container-type:size}
+.vty{left:.5%;right:auto;width:21%;pointer-events:none}
+.wave{transform-origin:176px 139px}
+#vb{display:grid;place-items:center}#vb>svg{width:100%;height:100%;display:block;stroke-linecap:round;stroke-linejoin:round}
+.vp .vsub{font-weight:500;padding:0 2cqw;font-size:2.6cqw;line-height:1.3;background:#363433}
+.vsub mark{color:#ffe98a;background:none}@media(max-width:600px) and (orientation:portrait){.vp.ctl .vsub mark{color:#ffe98a}}
+.vct{line-height:1.22}.vp .vcover{background:#fffdfb}.vcty{width:12cqw}.vcover{gap:1.7cqw}.vct b{font-family:var(--big)}
+.vtip{position:absolute;top:23%;left:50%;transform:translateX(-50%);background:#fff4da;padding:15px;z-index:11;border-radius:24px}
+.vp.quiz .vbot,.vp.quiz .vtopb{pointer-events:none}.vp.quiz :is(.vrow,.vscr,.vtopb button){pointer-events:auto}
+.vp.quiz .vbot{padding-top:10px}.vp.quiz .vmid button{height:48px;width:48px}.vp.quiz .vmid #vpp{height:58px;width:58px}
+.v-q{font-size:min(4.25cqw,8cqh);line-height:1.18}.v-q .o{flex-wrap:nowrap;gap:2cqw}
+.v-q .t{font:600 min(3cqw,6cqh) var(--ui)}.v-q p{font-size:1.05em;margin:1.5cqh 0;height:16cqh;display:flex;justify-content:center;align-items:center;gap:2cqw}
+.v-q p svg{height:100%;width:17cqw}.v-q button{position:relative;font:inherit;min-height:10cqh;min-width:0;padding:1cqh 2cqw;border-width:.36cqw;border-color:#dccfbd}
+.v-q .o button{width:26cqw;height:34cqh}.o button svg{display:block;width:100%;height:100%}
+.v-q button.sel{background:#fff4d6;border-color:#ea9e12}
+.v-q strong{position:absolute;right:.5cqw;top:.5cqh;font:900 4.3cqw/1 system-ui;z-index:2}
+.right strong{color:#088057}.wrong strong{color:#ce3720}
+main{text-align:center;width:min(92%,760px);margin:8vh auto;background:white;border:1px solid #e7e1d8;border-radius:26px;padding:28px}
+main .ty{width:min(20vh,172px)}h1{font:700 32px var(--big);margin:8px}
+#score{margin:15px}#score .grade{display:block;color:var(--c);font:800 58px var(--big)}#actions button{margin:6px}.pri{background:var(--c);color:white}
+@media(max-width:600px) and (orientation:portrait){
+.vp .vstage{height:108cqw}.vboard{left:2%;right:2%;height:60%;top:0}.vty{width:19%;bottom:21%;left:1%;right:auto}
+.vp .vsub{height:19%;font-size:4.5cqw}.vcover{gap:4cqw}.vcty{width:22cqw}.vct b{font-size:9cqw}.vct span{font-size:4cqw}
+.vp .vturn{bottom:11%}.vp.quiz .vmid{position:static;transform:none;gap:4px}.vp.quiz #vtm{display:none}.vp.quiz .vrow{justify-content:center}.vp.quiz .vmid button{height:38px;width:38px}.vp.quiz .vmid #vpp{width:42px;height:42px}
+.vtopb>div{font-size:12px}.vcb{padding:0 9px}.vtopb #vchn{display:none}.v-q .submit{font-size:4cqw}.v-q .t{font-size:4cqw}
+}
+@media(max-height:490px) and (orientation:landscape){.vp.quiz .vbot{padding:0 12px 3px}.vp.quiz .vmid button,.vp.quiz .vmid #vpp{width:38px;height:38px}.vp.quiz .vcb{min-height:36px}.vp.quiz .vscr{height:25px}}
+#zoom{position:absolute;left:1%;top:2%;z-index:3;border-radius:50%;width:40px;height:40px;padding:0;color:#913f2c;background:#ffffffbd}
+.vp:has(.vcover:not([hidden])) #zoom,.ctl #zoom,.zoom .vty{display:none}
+.zoom .vboard{left:1%;right:1%;top:1%;bottom:16%}
+.task{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2cqh 3cqw;gap:2.4cqh}
+.task .t{padding:.7cqh 2.5cqw}
+.task p{margin:0;height:auto;line-height:1.25;font-size:min(4.3cqw,7.3cqh)}
+.task .o{width:100%}
+.task .words{flex-direction:column;align-items:center;gap:2cqh}
+.task .o button{width:94%;height:auto;min-height:13cqh;padding:1.6cqh 5cqw;text-align:left;font:inherit;font-size:min(3.8cqw,6.7cqh);line-height:1.25;border-width:.35cqw}
+.task .pics button{width:47%;text-align:center;padding:0 1cqw 1.5cqh}
+.task .pics button svg{height:34cqh;stroke-linecap:round;stroke-linejoin:round}
+.task .fb{min-height:6cqh;font-size:min(3.7cqw,6cqh);color:#b53d28}
+.vty .ty,.vcty .ty{overflow:visible}
+.vp .vstage .vsub{pointer-events:none}
+.vp .vct{max-width:95cqw}
+.vp .vct span{font-size:2.35cqw}
+.vp.ctl .vstage{height:min(75cqw,calc(100cqh - 235px));margin-bottom:60px}
+.vp.ctl .vsub{color:white}.vp.ctl .vsub mark{color:#ffe98a}
+.vp .vmid button{width:48px;height:48px}.vp .vmid #vpp{width:56px;height:56px}
+.vp .vbot{padding-top:6px;background:#222838}.vp.ctl .vtopb{padding-block:6px;background:#222838}
+@media(orientation:landscape) and (max-height:580px){
+.vp.ctl .vstage{height:calc(100cqh - 126px);width:min(100cqw,calc((100cqh - 126px)*1.78));margin-bottom:23px}
+.vp .vbot,.vp.quiz .vbot{padding:0 10px 3px}.vp .vscr{height:29px}.vp .vrow{margin:0;gap:5px}
+.vp .vcb,.vp .vmid button,.vp .vmid #vpp,.vp.quiz .vmid button,.vp.quiz .vmid #vpp{min-height:34px;min-width:34px;height:34px;font-size:14px;padding:0 10px}
+.vp .vmid button,.vp .vmid #vpp{width:42px;padding:0}.vp .vmid .ico,.vp .vmid #vpp .ico{width:25px;height:25px}
+.vtopb>div b{display:none}.vp #vtm{font-size:13px}
+}
+@media(orientation:portrait) and (max-width:600px){
+.vp .vct span{font-size:3.8cqw}.vp .vmid,.vp.quiz .vmid{position:static;transform:none;gap:1px;margin:0}
+.vp #vtm,.vtopb>div b{display:none}.vp .vrow{justify-content:space-around;gap:2px}
+.vp .vmid button,.vp .vmid #vpp,.vp.quiz .vmid button,.vp.quiz .vmid #vpp{width:11cqw;height:11cqw}
+.vp .vmid #vpp .ico{width:7cqw;height:7cqw}
+.vp.ctl .vstage,.vp .vstage{height:min(108cqw,calc(100cqh - 213px));margin-bottom:40px}
+.vp .vturn{bottom:4%}.vp .vcb{padding-inline:2cqw;min-width:10cqw}
+.vp.zoom .vstage .vboard{height:79%}
+#zoom{top:auto;bottom:5%}
+}
+:is(#vb,.preview-board) .practice-next{position:absolute;left:50%;top:80%;transform:translateX(-50%);padding:1.5cqh 5cqw;white-space:nowrap;border-radius:5cqw;border:0;background:#196d57;color:white;font-size:min(4.6cqw,8cqh);font-weight:600;cursor:pointer}
+#vb .practice-next:focus-visible{outline:3px solid #ee9f2c;outline-offset:3px}
+</style></head>
+<body class="yw"><main id="main" hidden><div id="home"><div id="face"></div><h1>习作</h1><div id="score"></div><div id="actions"></div></div></main>
+<div class="vp yw" id="vp"><div class="vstage yw" id="vs"><div class="vboard"><div id="vb"></div></div><div class="vty"><svg viewBox="0 0 200 200" class="ty f-smile" aria-label="汤圆老师"><g class="tyb"><clipPath id="tyg-v"><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z"/></clipPath><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="#fffaf0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#tyg-v)"><path d="M4 146Q96 200 190 104V210H4Z" fill="#f3e2c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="wave" style="transform-origin:178px 146px"><path d="M184 136L201 100" fill="none" stroke="#5a3d28" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 136L201 100" fill="none" stroke="#d99b52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="201" cy="99" rx="4" ry="4" fill="#e4574c" stroke="#5a3d28" stroke-width="2"/><ellipse cx="183" cy="140" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/></g><ellipse cx="17" cy="144" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/><g transform="translate(100 43) scale(1.08)"><path d="M-23 4V19Q0 30 23 19V4L0 14Z" fill="#2f467a" stroke="#5a3d28" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 -3L0 -21L46 -3L0 15Z" fill="#3f5c9a" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3Q24 0 38 5V21" fill="none" stroke="#f0a92e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="24" rx="4.2" ry="5.2" fill="#ffc84a" stroke="#5a3d28" stroke-width="2.2"/></g><ellipse cx="53" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/></g><g class="e-h"><path d="M62 120Q71 109 80 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-w"><ellipse cx="71" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="71" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="129" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="129" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/></g><g class="e-k"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-t"><ellipse cx="74" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="76.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="132" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="134.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M62 100L80 97M120 97L138 100" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mouth"><g class="mth m-rest"><path d="M90 133Q100 143 110 133" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-M"><path d="M91 137Q100 139.5 109 137" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-H"><path d="M90 134Q100 132.500 110 134Q106 142 100 142Q94 142 90 134Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-A"><path d="M87 131Q100 128 113 131Q112 153 100 154Q88 153 87 131Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="148" rx="6.5" ry="3.6" fill="#f39a90" stroke="none" stroke-width="0"/></g><g class="mth m-E"><path d="M87 132Q100 130 113 132Q110 146 100 147Q90 146 87 132Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-I"><path d="M86 133Q100 131 114 133Q108 141 100 141Q92 141 86 133Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 133.8Q100 132.200 110 133.8L109 136Q100 135 91 136Z" fill="#fff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-O"><ellipse cx="100" cy="139" rx="7.5" ry="9.5" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g><g class="mth m-U"><ellipse cx="100" cy="138" rx="5.2" ry="6" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g></g></g></svg></div><div class="vsub" id="vsub"></div>
+      <div class="vtip" id="vtip" role="status" hidden></div><div class="vcover" id="vc"><div class="vct"><div class="vcty"><svg viewBox="0 0 200 200" class="ty f-happy" aria-label="汤圆老师"><g class="tyb"><clipPath id="tyg-c"><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z"/></clipPath><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="#fffaf0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#tyg-c)"><path d="M4 146Q96 200 190 104V210H4Z" fill="#f3e2c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="wave" style="transform-origin:178px 146px"><path d="M184 136L201 100" fill="none" stroke="#5a3d28" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 136L201 100" fill="none" stroke="#d99b52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="201" cy="99" rx="4" ry="4" fill="#e4574c" stroke="#5a3d28" stroke-width="2"/><ellipse cx="183" cy="140" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/></g><ellipse cx="17" cy="144" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/><g transform="translate(100 43) scale(1.08)"><path d="M-23 4V19Q0 30 23 19V4L0 14Z" fill="#2f467a" stroke="#5a3d28" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 -3L0 -21L46 -3L0 15Z" fill="#3f5c9a" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3Q24 0 38 5V21" fill="none" stroke="#f0a92e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="24" rx="4.2" ry="5.2" fill="#ffc84a" stroke="#5a3d28" stroke-width="2.2"/></g><ellipse cx="53" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/></g><g class="e-h"><path d="M62 120Q71 109 80 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-w"><ellipse cx="71" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="71" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="129" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="129" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/></g><g class="e-k"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-t"><ellipse cx="74" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="76.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="132" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="134.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M62 100L80 97M120 97L138 100" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mouth"><g class="mth m-rest"><path d="M90 133Q100 143 110 133" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-M"><path d="M91 137Q100 139.5 109 137" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-H"><path d="M90 134Q100 132.500 110 134Q106 142 100 142Q94 142 90 134Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-A"><path d="M87 131Q100 128 113 131Q112 153 100 154Q88 153 87 131Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="148" rx="6.5" ry="3.6" fill="#f39a90" stroke="none" stroke-width="0"/></g><g class="mth m-E"><path d="M87 132Q100 130 113 132Q110 146 100 147Q90 146 87 132Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-I"><path d="M86 133Q100 131 114 133Q108 141 100 141Q92 141 86 133Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 133.8Q100 132.200 110 133.8L109 136Q100 135 91 136Z" fill="#fff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-O"><ellipse cx="100" cy="139" rx="7.5" ry="9.5" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g><g class="mth m-U"><ellipse cx="100" cy="138" rx="5.2" ry="6" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g></g></g></svg></div><span>汤圆老师讲</span><b>习作</b><span><i id="vmin" style="font-style:normal">约 12 分钟</i> · 我的植物朋友 · 记录卡 · 六个问题</span></div><button type="button" class="vbig" id="v0" aria-label="播放"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button></div></div>
+      <div class="vtopb"><button type="button" class="vcb sq" id="vx" aria-label="退出播放"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>习作</b><span id="vchn"></span></div><button type="button" class="vcb" id="vrs">重头看</button><button type="button" class="vcb" data-m="ch">目录</button><button type="button" class="vcb" data-m="vx">声音</button></div>
+      <div class="vbot"><div class="vscr" id="vpg" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100"><i></i><b></b><span></span></div><div class="vrow"><div class="vmid"><button type="button" id="vpv" aria-label="上一句"><svg class="ico" viewBox="0 0 24 24"><path d="M19 5v14L8 12zM5 5h2.500v14H5z" fill="currentColor"/></svg></button><button type="button" id="vpp" aria-label="播放或暂停"></button><button type="button" id="vnx" aria-label="下一句"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5v14l11-7zM16.500 5H19v14h-2.500z" fill="currentColor"/></svg></button></div><span class="vtm" id="vtm" aria-label="已播时间和总时间"></span><button type="button" class="vcb" data-m="sp" id="vsb" aria-label="播放速度"></button><button type="button" class="vcb" id="vcc">字幕</button><button type="button" class="vcb" id="vfs">全屏</button></div></div>
+      <button type="button" id="zoom" aria-label="放大白板">＋</button><div class="vmenu" id="vmenu" hidden></div><div class="vturn">把手机横过来，画面更大</div></div>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true"><defs id="collection"></defs></svg>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs></defs></svg><script>
+'use strict';
+const I={  play: '<svg class="ico" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
+  pause: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>',  back: '<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',};
+const RATES = [.8, 1, 1.25, 1.5, 1.75, 2];
+const clamp=x=>Math.max(0,Math.min(1,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x));
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const g=(a,tr='',o=1,more='')=>o<=0?'':`<g transform="${tr}" opacity="${o}" ${more}>${a}</g>`;
+const xy=(x,y,s=1,r=0,h=s)=>`translate(${x} ${y}) rotate(${r}) scale(${s} ${h})`;
+const u=(id,x=0,y=0,s=1,r=0,h=s,o=1)=>`<use href="#${id}" transform="${xy(x,y,s,r,h)}" opacity="${o}"/>`;
+const p=(d,f='none',c='none',w=1,o=1)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`;
+const e=(x,y,a,b,f,c='none',w=1,o=1)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" stroke="${c}" stroke-width="${w}" opacity="${o}"/>`;
+const box=(x,y,w,h,f='#fff',c='#efdfd3',r=21,b=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${c}" stroke-width="${b}"/>`;
+const ink='#29241f',red='#d2452d',green='#196d57',blue='#306986',gold='#ed9823',pigment=id=>'url(#'+id+')';
+const grad=(id,stops,rad=false)=>{let tag=rad?'radialGradient':'linearGradient';return `<${tag} id="${id}" ${rad?'cx="39%" cy="34%" r="75%"':'x2="30%" y2="100%"'}>${stops.split(' ').map((c,i,a)=>`<stop offset="${i/(a.length-1)}" stop-color="#${c}"/>`).join('')}</${tag}>`};
+const def=(id,body)=>`<g id="${id}">${body}</g>`;
+const bookName="习作";
+const D={"101":{"s":"同学们好，我是汤圆老师！请翻到第十二页。今天的习作题目是《我的植物朋友》。我们先看课本怎么说，再看桃花的记录卡，最后我用小葱做一遍给你看。","d":14.688,"c":[0,0.168,0.336,0.504,0.672,0.864,1.032,1.2,1.368,1.536,1.704,1.872,2.064,2.304,2.568,2.808,3.072,3.312,3.576,3.84,4.08,4.44,4.656,4.872,5.088,5.28,5.496,5.712,5.928,5.928,6.36,6.552,6.768,6.984,7.2,7.416,7.416,7.824,8.112,8.304,8.472,8.664,8.832,9.024,9.192,9.384,9.576,9.96,10.152,10.368,10.56,10.776,10.992,11.184,11.4,11.616,11.976,12.144,12.312,12.72,12.888,13.056,13.224,13.488,13.656,13.824,13.992,14.16,14.328],"lip":"4344444440044444443434440022144434344333443433442001010443444443434434444320024423443312443440000011244444343343444244440000044443444334444432444200003444402044344434320443444444440000","b":"","file":"录音/Z101.mp3","holds":[],"extra":0},"102":{"s":"先读第一段。","d":1.2,"c":[0,0.216,0.432,0.672,0.888,1.128],"lip":"4444232444444410","b":"","file":"录音/Z102.mp3","holds":[],"extra":0},"4":{"s":"大自然中有各种各样的植物。让我们选择一种植物，走近它，了解它，和它交朋友。","d":10.008,"c":[0,0.192,0.408,0.624,0.84,1.32,1.632,1.848,2.064,2.28,2.496,2.712,3.048,3.768,3.984,4.2,4.416,4.632,4.848,5.064,5.28,5.496,5.904,6.048,6.336,6.624,6.912,7.152,7.464,7.8,8.136,8.472,8.736,9.024,9.312,9.6,9.888],"lip":"433444434332000443132444323344434432121000000002423444444344334334441122011044334444443001304432444443000013344443443444334300","b":"① 原文","file":"录音/Z04.mp3","holds":[],"extra":0},"104":{"s":"这段话告诉我们写什么。选一种植物，走近去看，了解它，把它当成朋友。","d":8.16,"c":[0,0.168,0.36,0.552,0.768,0.96,1.152,1.368,1.56,1.752,1.968,2.256,2.616,2.88,3.144,3.408,3.696,4.176,4.368,4.584,4.8,5.016,5.52,5.76,6.0,6.264,6.552,6.912,7.152,7.392,7.632,7.872,8.136],"lip":"4344433344443344344444343000111144443243443322200000343444444440000002443444444000104444324343244423340","b":"","file":"录音/Z104.mp3","holds":[],"extra":0},"105":{"s":"怎么了解它呢？课本让我们先做一张记录卡。","d":4.2,"c":[0,0.168,0.36,0.528,0.72,0.888,1.08,1.608,1.8,1.992,2.208,2.4,2.688,2.904,3.096,3.288,3.504,3.696,3.888,4.104],"lip":"44343443444444000000444444443344044444444434443234430","b":"","file":"录音/Z105.mp3","holds":[],"extra":0},"11":{"s":"照样子，为自己的植物朋友做个记录卡吧。","d":4.536,"c":[0,0.24,0.48,0.744,1.272,1.464,1.68,1.872,2.088,2.28,2.496,2.712,2.904,3.408,3.6,3.816,4.008,4.224,4.44],"lip":"433442444300000044344442334432143323320004444444334342440","b":"照样子，为自己的植物朋友做个记录卡吧。","file":"录音/Z11.mp3","holds":[],"extra":0},"107":{"s":"样子就在下面，是一张桃花的记录卡。一共记了五项，名称，样子，颜色，气味，其他。我们一项一项看。","d":12.84,"c":[0,0.216,0.432,0.672,0.888,1.104,1.344,1.56,1.8,2.04,2.28,2.52,2.76,3.0,3.24,3.48,3.72,4.152,4.368,4.608,4.824,5.064,5.4,5.64,6.504,6.768,7.056,7.416,7.704,8.016,8.376,8.64,8.904,9.264,9.528,9.792,10.176,10.416,10.68,11.088,11.304,11.52,11.904,12.144,12.36,12.576,12.816],"lip":"44433444443444334100321443244314441234444424344000001110434344441114444000000000014244422000044422444000044344440000444424400003444444000003214444203444433444444","b":"","file":"录音/Z107.mp3","holds":[],"extra":0},"108":{"s":"第一项，名称，桃花。第二项，样子。","d":5.52,"c":[0,0.192,0.384,0.6,1.128,1.368,1.632,2.184,2.424,2.784,3.792,3.984,4.2,4.416,4.968,5.208,5.472],"lip":"4444344400000033344440000003444234320000000000044443444400000044332430","b":"","file":"录音/Z108.mp3","holds":[],"extra":0},"14":{"s":"花骨朵儿胀鼓鼓的。已经绽放的花朵，一个花瓣儿挨着一个花瓣儿，围成圆形。","d":9.624,"c":[0,0.264,0.552,0.84,1.272,1.56,1.848,2.136,2.424,2.856,3.072,3.312,3.552,3.792,4.032,4.272,4.512,4.512,4.752,5.208,5.448,5.688,5.928,6.168,6.648,6.888,7.128,7.368,7.608,7.848,8.232,8.52,8.808,9.096,9.408],"lip":"3334344344443330444321432221443000001224344244432334434443443210043443344344442000443234333324444420000343443224444422000","b":"花骨朵儿胀鼓鼓的。已经绽放的花朵，一个花瓣儿挨着一个花瓣儿，围成圆形。","file":"录音/Z14.mp3","holds":[],"extra":0},"110":{"s":"这一栏写了两种花。没开的花骨朵儿，胀鼓鼓的。开了的花，花瓣儿一个挨着一个，围成圆形。在照片上找找看，这儿是花骨朵儿，这儿是开了的花。","d":15.792,"c":[0,0.216,0.456,0.792,1.032,1.248,1.488,1.728,1.968,2.256,2.664,2.88,3.096,3.312,3.528,3.744,3.96,4.152,4.344,4.56,4.752,4.968,5.664,5.88,6.096,6.312,6.648,6.84,7.032,7.248,7.464,7.656,7.872,8.088,8.28,8.496,8.712,8.904,9.12,9.36,9.576,9.816,10.32,10.608,10.8,10.992,11.184,11.376,11.568,11.76,12.264,12.408,12.744,12.912,13.056,13.224,13.392,13.56,13.848,14.256,14.592,14.808,15.024,15.24,15.456,15.696],"lip":"443444432044444444344334300011100344234444414444420044431234444000000004444344344301003444442223344444423344110243433434443000000110444433344444444100000444430444433234420001003444201444444434444410","b":"","file":"录音/Z110.mp3","holds":[],"extra":0},"111":{"s":"第三项，颜色，粉红，是用眼睛看到的。第四项，气味，淡淡的清香，是用鼻子闻到的。","d":9.84,"c":[0,0.168,0.36,0.552,0.912,1.2,1.512,1.968,2.304,2.64,2.76,2.976,3.216,3.456,3.672,3.912,4.152,4.392,5.088,5.28,5.496,5.712,6.096,6.408,6.744,6.936,7.248,7.488,7.704,7.944,8.184,8.28,8.472,8.688,8.88,9.096,9.288,9.504,9.72],"lip":"4444444100044434443100000244333331023444433443444444444100000000444434440000244444434003214444344434443032444424344344444400","b":"","file":"录音/Z111.mp3","holds":[],"extra":0},"112":{"s":"第五项，其他。","d":1.848,"c":[0,0.192,0.48,0.696,1.104,1.416,1.752],"lip":"432204443000004443334420","b":"","file":"录音/Z112.mp3","holds":[],"extra":0},"17":{"s":"春天开放。结出的果实是桃子，也有只开花不结果的观赏桃花。颜色还有鲜红的、纯白的。","d":15.36,"c":[0,0.36,0.72,1.08,1.44,2.256,2.568,2.88,3.192,3.504,3.816,4.128,4.44,4.776,5.784,6.096,6.408,6.84,7.152,7.464,8.016,8.328,8.664,9.192,9.504,9.84,10.152,10.488,11.448,11.76,12.072,12.48,12.792,13.104,13.416,13.752,14.304,14.592,14.904,15.216],"lip":"4444314443344432442000000000444434244224444433314443344244440000000000001444443331044423443144430022344442244432002443344323441244430000000000044444444121144442444432321144100000044441443334200","b":"春天开放。结出的果实是桃子，也有只开花不结果的观赏桃花。颜色还有鲜红的、纯白的。","file":"录音/Z17.mp3","holds":[],"extra":0},"114":{"s":"什么时候开花，会不会结果，照片上看不出来。这些可以问大人，也可以查书，再记下来。","d":9.024,"c":[0,0.264,0.528,0.792,1.056,1.32,1.608,1.704,1.92,2.16,2.376,2.616,2.856,3.216,3.408,3.624,3.816,4.032,4.224,4.44,4.656,4.848,5.088,5.352,5.616,5.856,6.12,6.384,6.648,6.96,7.128,7.32,7.512,7.704,7.896,8.256,8.424,8.592,8.76,8.928],"lip":"34442344432444323430122424444441234300004443444434424444441003214444434133444344444200034444442444300003444444440","b":"","file":"录音/Z114.mp3","holds":[],"extra":0},"115":{"s":"桃花的卡看完了。有了记录卡，接下来怎么写？接着读课本。","d":5.664,"c":[0,0.216,0.456,0.672,0.912,1.128,1.368,1.608,1.848,2.208,2.424,2.616,2.832,3.048,3.24,3.432,3.624,3.816,4.008,4.2,4.392,4.8,4.944,5.088,5.232,5.376,5.544],"lip":"44434444444432444324400110042444443443200444434444444432000044434444440","b":"","file":"录音/Z115.mp3","holds":[],"extra":0},"23":{"s":"借助记录卡，写一写你的植物朋友，让更多的人了解它。","d":6.552,"c":[0,0.24,0.48,0.72,0.96,1.2,1.464,1.8,2.04,2.28,2.52,2.76,3.0,3.24,3.48,3.744,4.056,4.392,4.728,4.968,5.232,5.472,5.928,6.168,6.432],"lip":"4444424443244442001144443344432244444422144234310001143304431444443420034444444330","b":"③ 原文","file":"录音/Z23.mp3","holds":[],"extra":0},"117":{"s":"记录卡是帮手。卡上记了什么，就可以写什么。","d":4.512,"c":[0,0.24,0.504,0.744,1.008,1.248,1.512,1.944,2.136,2.352,2.568,2.76,2.976,3.192,3.288,3.456,3.648,3.84,4.008,4.2,4.392],"lip":"444444444444344433310000444442444444334124444334433433410","b":"","file":"录音/Z117.mp3","holds":[],"extra":0},"24":{"s":"写之前再去观察一下，看一看，摸一摸，闻一闻……也许你会有新的发现。","d":9.312,"c":[0,0.264,0.552,0.84,1.296,1.56,1.848,2.136,2.424,2.712,3.072,3.456,3.744,4.056,4.416,4.68,4.944,5.232,5.664,5.904,6.168,6.432,6.432,7.008,7.224,7.464,7.8,8.04,8.256,8.496,8.712,8.952,9.192],"lip":"444444444444432044444434444443244420002323443234444000013333321244000004443333444000000014444331024333244434444344420","b":"④ 原文","file":"录音/Z24.mp3","holds":[],"extra":0},"119":{"s":"动笔之前，再去看一次，摸一摸，闻一闻，说不定有新发现。","d":6.384,"c":[0,0.192,0.432,0.648,0.888,1.056,1.272,1.488,1.704,1.92,2.136,2.52,2.736,2.952,3.168,3.504,3.72,3.96,4.2,4.584,4.776,4.992,5.208,5.4,5.616,5.832,6.048],"lip":"42423444444204444424432444400000334422330000433331444000034433443343444444440000","b":"","file":"录音/Z119.mp3","holds":[],"extra":0},"28":{"s":"写的时候，试着把你观察和感受到的写清楚。","d":6.048,"c":[0,0.264,0.552,0.84,1.128,1.32,1.68,1.944,2.376,2.76,3.024,3.288,3.816,4.056,4.32,4.584,5.016,5.28,5.544,5.808],"lip":"4444324443333420020444444420044341034344433002404334432443440044441443343000","b":"写的时候，试着把你观察和感受到的写清楚。","file":"录音/Z28.mp3","holds":[],"extra":0},"121":{"s":"观察到的，是看到、摸到、闻到的。感受到的，是你心里想的。两样都要写清楚。","d":9.648,"c":[0,0.24,0.48,0.72,1.08,1.248,1.584,1.944,2.304,2.64,2.904,3.168,3.456,3.672,3.912,4.152,4.824,5.04,5.28,5.52,5.76,5.76,6.0,6.216,6.456,6.696,6.936,7.176,7.752,7.944,8.16,8.544,8.76,8.976,9.192,9.408],"lip":"3433444443440100444423444244310003244443000443214444200000004444444444443244433442344431440000000444334300434444344444000","b":"","file":"录音/Z121.mp3","holds":[],"extra":0},"122":{"s":"写完以后呢？","d":1.248,"c":[0,0.216,0.432,0.648,0.864,1.104],"lip":"4443432332224320","b":"","file":"录音/Z122.mp3","holds":[],"extra":0},"47":{"s":"写完后，把自己的习作读给同学听。写同一种植物的同学还可以一起交流。","d":8.52,"c":[0,0.24,0.504,0.768,1.2,1.392,1.608,1.8,2.016,2.232,2.424,2.808,3.024,3.216,3.432,3.648,4.032,4.272,4.536,4.8,5.04,5.304,5.568,5.808,6.072,6.336,6.576,6.84,7.104,7.344,7.608,7.872,8.496],"lip":"44444432320000033344444444323441044443434444440000112134433433242443243442433321344344333333343444344300004","b":"⑥ 原文","file":"录音/Z47.mp3","holds":[],"extra":0},"124":{"s":"课本的要求讲完了。现在我照着做一遍，我的植物朋友是小葱。","d":6.648,"c":[0,0.168,0.336,0.504,0.672,0.84,1.008,1.176,1.368,1.8,1.992,2.184,2.376,2.736,2.928,3.12,3.312,3.528,4.416,4.608,4.824,5.04,5.256,5.472,5.856,6.072,6.288,6.504],"lip":"444444444434433243000004444442104344444442344000000000014334443243444004444441443200","b":"","file":"录音/Z124.mp3","holds":[],"extra":0},"125":{"s":"第一步，走近观察。小葱养在水里，下面是白白的葱白，上面是绿叶。绿叶下边粗，越往上越细，顶上尖尖的。","d":13.608,"c":[0,0.168,0.36,0.552,0.864,1.128,1.392,1.656,1.944,2.616,2.88,3.168,3.456,3.744,4.008,4.296,4.296,4.584,4.872,5.16,5.544,5.832,6.12,6.408,6.696,6.888,7.176,7.464,7.752,8.04,8.352,8.688,8.952,9.216,9.504,9.768,10.056,10.44,10.68,10.944,11.184,11.448,11.712,11.88,12.264,12.528,12.984,13.248,13.512],"lip":"434432320004443443334444400000000444342224434444433442224444234334433344344444324443003324443343444434442000012034443443334321000003443414442244433002204334332034444334410","b":"","file":"录音/Z125.mp3","holds":[],"extra":0},"126":{"s":"妈妈说小葱可以摸，我轻轻碰一碰，叶子滑滑的。再凑近闻一闻，有一点儿葱味。不认识的植物，只看，不要摸，也不要凑近闻。","d":15.384,"c":[0,0.288,0.576,0.864,1.176,1.464,1.752,2.04,2.352,2.88,3.096,3.312,3.528,3.744,3.96,4.2,4.584,4.824,5.064,5.304,5.544,5.808,6.24,6.648,6.888,7.152,7.392,7.632,7.896,8.28,8.448,8.64,8.808,9.0,9.168,9.36,10.344,10.56,10.776,10.992,11.208,11.424,11.64,11.832,12.144,12.456,12.84,13.08,13.32,13.56,13.944,14.16,14.376,14.592,14.808,15.024,15.24],"lip":"4444443331234441143323443323440000003444444233433234300003444432443243444000002201444433443443334440000043344444432344000000000003134444444444112200444344440000023443223300004444444433432444200","b":"","file":"录音/Z126.mp3","anchor":true,"holds":[],"extra":0},"127":{"s":"第二步，像桃花那样填记录卡。名称，小葱。样子，葱白短，叶子下粗上细，顶上尖，摸着滑滑的。","d":14.232,"c":[0,0.168,0.336,0.528,0.912,1.152,1.416,1.68,1.944,2.208,2.472,2.736,3.0,3.264,3.648,4.248,4.464,4.92,5.232,5.568,6.432,6.648,7.2,7.56,7.92,8.28,8.64,9.072,9.384,9.72,10.056,10.368,10.704,11.04,11.472,11.688,11.904,12.12,12.768,13.008,13.392,13.632,13.896,14.16],"lip":"4444334000044443344233444331333244433342430000100004344410000044424443000000000014434440001000044324442344332000034444242244443244244434441000014344344400000000344443043343243441","b":"","file":"录音/Z127.mp3","holds":[],"extra":0},"128":{"s":"颜色，葱白是白的，叶子嫩绿。气味，一点儿葱味。其他，昨天我在杯子后面贴了张纸，对着叶尖画了条线。","d":13.56,"c":[0,0.336,0.816,1.176,1.416,1.656,1.896,2.136,2.4,2.784,3.0,3.24,3.456,3.696,4.632,4.92,5.208,5.4,5.736,5.952,6.168,6.384,6.6,7.512,7.776,8.04,8.376,8.712,8.928,9.144,9.6,9.816,10.032,10.248,10.488,10.704,10.92,11.136,11.52,11.688,11.88,12.096,12.288,12.504,12.912,13.104,13.32,13.536],"lip":"44434434301000044324444403444430000444442434444000000000002444434300110344434443444000000000004444444000011044444442004442444423443444444443430110344434444440034443444444","b":"","file":"录音/Z128.mp3","holds":[],"extra":0},"129":{"s":"第三步，动笔前再去看一次。叶尖高出那条线一截，小葱长高了！这就是新发现，赶快补到卡上。","d":10.968,"c":[0,0.216,0.432,0.648,1.224,1.44,1.656,1.872,2.208,2.424,2.64,2.856,3.096,3.528,3.84,4.08,4.32,4.56,4.8,5.04,5.28,5.52,5.76,6.048,6.312,6.6,6.888,7.176,7.464,8.136,8.328,8.52,8.712,8.904,9.096,9.312,9.768,9.936,10.128,10.32,10.512,10.704,10.896],"lip":"434443243000000442434444104444344432344000001104444443333433444444334434200034444224234334444400000000444244444334444000004444313444444320","b":"","file":"录音/Z129.mp3","holds":[],"extra":0},"201":{"s":"第四步，动笔写。记录卡填好了，怎么变成一篇习作呢？别着急，先学写一句话。小葱的叶子是绿的。这句话没有错，可是别人听了，还是想不出它的样子。","d":17.904,"c":[0,0.192,0.408,0.648,1.08,1.392,1.704,2.016,2.4,2.808,3.048,3.312,3.552,3.792,4.056,4.344,4.584,4.824,5.064,5.304,5.568,5.808,6.048,6.288,6.552,7.464,7.656,7.848,8.04,8.328,8.544,8.784,9.024,9.24,9.48,9.72,10.176,10.728,10.968,11.208,11.448,11.688,11.928,12.168,12.432,12.768,12.984,13.44,13.68,13.92,14.16,14.4,14.904,15.096,15.288,15.48,15.672,15.864,16.08,16.2,16.368,16.536,16.728,16.896,17.064,17.256,17.424,17.592,17.784],"lip":"42444304400000422334443443000032220444424444433433400011444433344321344344433413442000000000044444444000344434444434344244000001200014443342333444444433234300002221004443244343444410000044444444343344210444444442444444442440","b":"","file":"录音/Z201.mp3","holds":[],"extra":0},"202":{"s":"我们来问它三个问题。第一问，什么样的绿？嫩绿嫩绿的。改成，小葱的叶子嫩绿嫩绿的。","d":11.64,"c":[0,0.192,0.384,0.576,0.768,0.984,1.176,1.368,1.56,1.776,2.424,2.616,2.832,3.048,3.432,3.648,3.864,4.104,4.32,4.56,5.352,5.616,5.88,6.168,6.432,6.72,7.056,7.536,7.824,8.448,8.712,8.976,9.264,9.528,9.816,10.44,10.704,10.992,11.256,11.544],"lip":"34444433444343444443433000000014444344300001444423443444410000000002444333432333444410001002434343200000004444243333344444442000234432333232443440","b":"","file":"录音/Z202.mp3","holds":[],"extra":0},"203":{"s":"第二问，长得像什么？下边粗，顶上尖，像一支小毛笔。","d":7.776,"c":[0,0.216,0.432,0.672,1.032,1.248,1.488,1.704,1.944,2.184,3.072,3.504,3.96,4.416,4.536,4.776,5.016,5.28,5.496,5.808,6.12,6.456,6.768,7.08,7.416],"lip":"43444344300004443444443444420000000000444443334443221322032343444410010444334444443324444444400000","b":"","file":"录音/Z203.mp3","holds":[],"extra":0},"204":{"s":"第三问，摸上去怎么样？我伸出手指轻轻一碰，叶子滑滑的。","d":7.2,"c":[0,0.216,0.456,0.696,0.696,0.936,1.272,1.512,1.752,1.992,2.232,2.712,3.168,3.456,3.744,4.008,4.296,4.584,4.848,5.136,5.424,5.544,5.832,6.144,6.456,6.768,7.08],"lip":"4444432442122022444444343344300000232100444443334443444444334443344321121344443243333344200","b":"","file":"录音/Z204.mp3","anchor":true,"holds":[],"extra":0},"205":{"s":"你看，问了三个问题，刚才那一句话，就变成了一小段话，也写清楚了。","d":7.08,"c":[0,0.288,0.576,0.672,0.84,1.032,1.224,1.416,1.608,1.8,2.28,2.496,2.736,2.952,3.192,3.432,3.648,3.648,3.888,4.128,4.344,4.584,4.824,5.04,5.28,5.616,5.856,6.024,6.216,6.408,6.6,6.792],"lip":"34444112143444443443444000000444434433344344221443443424244444214434401001444444343442000","b":"","file":"录音/Z205.mp3","holds":[],"extra":0},"206":{"s":"整篇习作，也是这样问出来的。一共六个问题。我先拿小葱来回答，你也想一想你的植物朋友。","d":10.248,"c":[0,0.264,0.552,0.816,1.104,1.392,1.56,1.752,1.92,2.112,2.304,2.472,2.664,2.856,3.12,3.384,3.672,3.96,4.248,4.536,4.824,5.04,5.52,5.736,5.952,6.168,6.384,6.768,6.984,7.224,7.464,7.68,7.896,8.112,8.328,8.544,9.024,9.24,9.456,9.672,9.888,10.128],"lip":"443444444344442001444444433434344344000221333422133333442443100111004444444413443104444344300122234444433444100343234443113324400","b":"","file":"录音/Z206.mp3","holds":[],"extra":0},"207":{"s":"第一个问题，它是谁？住在哪儿？我家窗台上住着一位新朋友，它是一棵小葱。","d":9.984,"c":[0,0.168,0.36,0.528,0.72,0.912,1.416,1.656,1.896,2.16,2.592,2.76,2.952,3.144,3.336,4.632,4.872,5.136,5.376,5.64,5.88,6.144,6.408,6.648,6.912,7.152,7.416,7.68,8.304,8.544,8.784,9.048,9.288,9.528,9.792],"lip":"43444444433400000044444433410000444443444400000000000000002444444444444423143443322444443144423430000000444444404444444444300","b":"","file":"录音/Z207.mp3","holds":[],"extra":0},"208":{"s":"第二个问题，从下往上看，它长什么样？它白白的身子泡在水里，头顶上钻出了两片绿叶。","d":10.608,"c":[0,0.192,0.384,0.6,0.792,1.008,1.464,1.728,1.992,2.256,2.52,2.808,3.096,3.288,3.48,3.672,3.864,4.08,4.68,5.136,5.4,5.64,5.904,6.168,6.504,6.768,7.008,7.272,7.536,7.704,7.944,8.208,8.472,8.808,9.072,9.336,9.576,9.936,10.2,10.464],"lip":"3444423433443000003433344442344444420003344444344441000000012340444444444424442343444443332111204444433444411444434444441344343334320","b":"","file":"录音/Z208.mp3","holds":[],"extra":0},"209":{"s":"第三个问题，挑一处看仔细。什么颜色？像什么？叶子嫩绿嫩绿的，下边粗，顶上尖，像一支小毛笔。刚才写的话，用上了！","d":16.224,"c":[0,0.24,0.48,0.72,0.96,1.224,1.632,1.896,2.16,2.424,2.688,2.952,3.24,3.72,3.936,4.152,4.368,4.584,4.992,5.232,5.472,5.736,6.24,6.96,7.296,7.608,7.944,8.256,8.592,8.928,9.312,9.6,9.912,10.224,10.56,10.8,11.04,11.304,11.592,11.904,12.216,12.552,12.864,13.176,13.512,14.232,14.424,14.616,14.808,15.0,15.192,15.408,15.624,15.84,16.08],"lip":"43444434444444430000344442344213443444444000000444434444430000244424424300000011110000444444332444323333442333430000044443444434200034444444440002244443443444432134333443000000004444444443431004422444440","b":"","file":"录音/Z209.mp3","holds":[],"extra":0},"210":{"s":"第四个问题，轻轻摸一摸，闻一闻，怎么样？我伸出手指轻轻一碰，叶子滑滑的。凑近一闻，有一点儿葱味。","d":14.16,"c":[0,0.192,0.408,0.6,0.816,1.032,1.488,1.728,1.968,2.208,2.448,2.688,2.952,3.192,3.432,3.672,4.008,4.176,4.344,4.512,5.976,6.24,6.504,6.768,7.032,7.296,7.56,7.824,8.088,8.376,8.952,9.24,9.528,9.816,10.104,10.392,10.92,11.448,11.76,12.168,12.504,12.864,13.056,13.248,13.464,13.656,13.848,14.064],"lip":"4444443443344100000443442224443232000443232444100044444440000000000000000004444343344334443244434443434440000000444444432443244444400000011004444434402444311000043444443433244410","b":"","file":"录音/Z210.mp3","anchor":true,"holds":[],"extra":0},"211":{"s":"第五个问题，过一天再去看，有什么新发现？昨天我在杯子后面的纸上，对着叶尖画了一条线。今天早上一看，叶尖高出了一截！","d":14.016,"c":[0,0.168,0.36,0.576,0.768,0.984,1.32,1.752,2.04,2.328,2.616,2.904,3.216,3.576,3.744,3.936,4.104,4.296,4.464,4.656,5.16,5.616,5.856,6.096,6.48,6.72,6.936,7.176,7.416,7.656,7.896,8.136,8.256,8.448,8.64,8.856,9.048,9.264,9.456,9.672,9.864,10.08,10.392,10.752,10.968,11.184,11.4,11.616,11.832,11.928,12.192,12.456,12.72,13.128,13.392,13.656,13.944],"lip":"43321444444430000110233443444443344444442000043443444344443000000100444443431200444244443322434444431201344433444422343444444410002100444444443444431122134444430444444324444420","b":"","file":"录音/Z211.mp3","holds":[],"extra":0},"212":{"s":"第六个问题，你想对它说什么？小葱，小葱，明天你还能再长高吗？","d":7.536,"c":[0,0.24,0.48,0.72,0.96,1.224,1.416,1.752,1.944,2.136,2.328,2.52,2.712,2.928,3.48,3.912,4.272,4.536,4.776,5.136,5.472,5.664,5.88,6.216,6.408,6.624,6.84,7.032,7.248,7.464],"lip":"44444434444444410010444433444442443430000000111344442300044444301000344444404444424444443433430","b":"","file":"录音/Z212.mp3","holds":[],"extra":0},"213":{"s":"六个问题都答完了，把它们连成四段。第一段，介绍它是谁。第二段，把看到的、摸到的、闻到的写在一起。第三段，写新发现。第四段，写心里话。","d":18.36,"c":[0,0.216,0.432,0.648,0.864,1.08,1.296,1.512,1.728,2.16,2.4,2.664,2.904,3.168,3.408,3.672,3.936,4.752,4.968,5.208,5.448,5.664,5.88,6.096,6.336,6.552,6.792,7.488,7.728,7.968,8.424,8.568,8.88,9.216,9.528,9.864,10.008,10.224,10.464,10.704,10.992,11.232,11.472,11.856,12.096,12.336,12.576,12.84,13.56,13.848,14.136,14.424,14.52,14.784,15.072,15.36,15.648,15.96,16.416,16.68,16.968,17.208,17.448,17.712,17.976,18.336],"lip":"34444442444443443434440000044443433344433344433444000000000144443442100444442344444332000000004443444430120444344441434444110424444444100244244444304444433444434000000000344433444110444344422444440000110334443444400444444323224404","b":"","file":"录音/Z213.mp3","holds":[],"extra":0},"214":{"s":"再加上题目，一篇习作就写好了。这些话，都是自己看到的，摸到的，闻到的，还有心里想的。","d":10.104,"c":[0,0.24,0.48,0.72,0.96,1.2,1.416,1.632,1.848,2.088,2.304,2.52,2.76,2.976,3.216,3.504,3.984,4.272,4.584,4.8,4.968,5.16,5.352,5.544,5.736,5.928,6.12,6.576,6.768,6.984,7.2,7.608,7.824,8.04,8.256,8.592,8.808,9.024,9.264,9.48,9.696,9.936],"lip":"4444444344422431004444443344414444444434300012210444424442004344444344434444400000124444442000034424444100024444442444443144400","b":"","file":"录音/Z214.mp3","holds":[],"extra":0},"215":{"s":"要是写不出来，怎么办？第一个办法，回去再看一眼。第二个办法，先说出来，再写下来。","d":9.624,"c":[0,0.216,0.456,0.696,0.936,1.176,1.416,1.656,1.824,1.992,2.16,2.976,3.12,3.288,3.456,3.624,3.792,4.224,4.392,4.56,4.728,4.896,5.064,5.232,6.024,6.24,6.456,6.696,7.104,7.32,7.32,7.56,7.776,7.992,8.232,8.592,8.832,9.072,9.312,9.576],"lip":"4444444433443444440004444441000000000444444444440000034444444432440000000004444444444300332443444244444300044444444334440","b":"","file":"录音/Z215.mp3","holds":[],"extra":0},"216":{"s":"第三个办法，不会写的字，先写拼音。第四个办法，别怕写不好，先写完，再读一读，不顺的地方改一改。","d":11.952,"c":[0,0.192,0.432,0.672,0.912,1.152,1.464,1.872,2.088,2.304,2.52,2.736,3.024,3.288,3.552,3.816,4.08,4.968,5.184,5.4,5.616,5.832,6.216,6.408,6.624,6.864,7.104,7.344,7.584,7.896,8.16,8.424,8.688,8.856,9.096,9.336,9.576,9.84,10.152,10.344,10.536,10.728,10.92,11.304,11.496,11.688,11.88],"lip":"434443344443443000100422443444444420004444444433332100000000004444434443432021003344444433444442000444444244400224441344343200032444244434200444444440","b":"","file":"录音/Z216.mp3","holds":[],"extra":0},"217":{"s":"轮到你了。选一种植物，去看一看。看完视频，打开写作页，回答六个问题，写成你的《我的植物朋友》。","d":11.4,"c":[0,0.192,0.384,0.576,0.768,1.008,1.368,1.632,1.872,2.136,2.4,2.664,2.856,3.072,3.264,3.48,3.816,4.248,4.488,4.728,4.968,5.256,5.448,5.664,5.88,6.096,6.312,6.504,6.744,6.984,7.248,7.488,7.728,7.992,8.424,8.664,8.928,9.192,9.792,9.792,10.056,10.32,10.56,10.824,11.088,11.352,11.352],"lip":"34343333440002310444423324431220044444422444000011003444434444200044444444343441011134444434343434341000014434443344430003443444344442233433441","b":"","file":"录音/Z217.mp3","holds":[],"extra":0}};
+const seq=[101,102,4,104,105,11,107,108,14,110,111,112,17,114,115,23,117,24,119,28,121,122,47,124,125,126,127,128,129,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217];
+const chapters=[[101,"我的植物朋友"],[102,"选一种植物"],[107,"桃花记录卡"],[115,"怎么写"],[122,"写完以后"],[124,"走近观察小葱"],[127,"小葱记录卡"],[129,"再去看一次"],[201,"学写一句话"],[206,"六个问题"],[213,"连成一篇"],[215,"写不出来怎么办"],[217,"轮到你了"]];
+const questions={};
+const gaps={"101":0.32,"102":0.32,"4":0.32,"104":0.32,"105":0.32,"11":0.32,"107":0.32,"108":0.32,"14":0.32,"110":0.32,"111":0.32,"112":0.32,"17":0.32,"114":0.32,"115":0.32,"23":0.32,"117":0.32,"24":0.32,"119":0.32,"28":0.32,"121":0.32,"122":0.32,"47":0.32,"124":0.32,"125":0.32,"126":0.32,"127":0.32,"128":0.32,"129":0.32,"201":0.32,"202":0.32,"203":0.32,"204":0.32,"205":0.32,"206":0.32,"207":0.32,"208":0.32,"209":0.32,"210":0.32,"211":0.32,"212":0.32,"213":0.32,"214":3.32,"215":0.32,"216":0.32,"217":0.32};
+const pages="第 12 页";
+const practice=null;
+const keys="preview.codex.yw1.Z.v2";
+// 1000 × 560。版面先排原段，再用余下的矩形放图和板书。
+const tx=(s,x,y,z=40,c=ink,a='middle',weight=500)=>`<text x="${x}" y="${y+z*.34}" font-size="${z}" fill="${c}" text-anchor="${a}" font-weight="${weight}">${s}</text>`;
+const put=(a,x,y,s=1,r=0)=>g(a,xy(x,y,s,r)),ring=(x,y,w,h=w)=>e(x,y,w,h,'none',red,3);
+const units=s=>[...s].reduce((v,c)=>v+(/[\x00-\xffāēīōūǐǎǒǔǚě]/.test(c)?.63:1),0);
+const fit=(a,x,y,w,h,W=400,H=260)=>put(a,x,y,Math.min(w/W,h/H));
+const point=(x,y)=>put(p('M0 0L19 -12V-5H48V5H19V12Z',red),x,y);
+const wash=(x,y,w,h)=>e(x,y,w,h,'#e9f4e9','none',0,.68)+e(x-8,y+6,w*.85,h*.98,'#e0f1e6','none',0,.53);
+// 课文标法照《燕子》《荷花》：读到哪一小句，或讲到哪一句，整句铺黄底、下面画红线，重点词标红；左上角写第几自然段。
+const CL=/[，。；！？：…—\n]/,SE=/[。！？\n]/,QT=/[”’）》]/;
+function around(text,a,b,END){
+ while(a>0&&!END.test(text[a-1])&&!(QT.test(text[a-1])&&a>1&&END.test(text[a-2])))a--;
+ while(/[　 ①-⑳]/.test(text[a]||''))a++;
+ while(b<text.length&&!END.test(text[b-1]))b++;
+ while(b<text.length&&(END.test(text[b])||QT.test(text[b]))&&text[b]!=='\n')b++;
+ while(b>a&&text[b-1]==='\n')b--;
+ return [a,b]
+}
+function lit(text,a,b){let r=around(text,a,b,SE);return r[1]-r[0]>46?around(text,a,b,CL):r}
+function paraLabel(n,text){
+ if(/口语|习作|园地|读书吧/.test(bookName))return '';
+ const ms=[...text.matchAll(/(?:^|\n)([①-⑳])/g)].map(m=>m[1].charCodeAt(0)-9311);
+ const all=typeof paragraphs!=='undefined'?paragraphs:typeof para!=='undefined'&&Array.isArray(para)?para:[],at=text?all.indexOf(text):-1;
+ if(at>0)ms.push(at);
+ if(!ms.length){const c=chapters.filter(c=>seq.indexOf(c[0])<=seq.indexOf(n)).at(-1),m=c&&/第\s*(\d+)\s*段/.exec(c[1]);if(!m||text.length<16)return '';ms.push(+m[1])}
+ const sec=chapters.filter(c=>/^[一二三四五]　/.test(c[1])&&seq.indexOf(c[0])<=seq.indexOf(n)).at(-1);
+ return '《'+bookName+(sec?'·'+sec[1].slice(2):'')+'》第 '+(ms.length>1?ms[0]+'～'+ms.at(-1):ms[0])+' 自然段'
+}
+const join=(...ids)=>ids.map(i=>D[i].s).join('');
+const readingBar=(x,y,w,z)=>box(x-2,y-z*.6,w+4,z*1.2,'#fff0b8','none',6)+p('M'+x+' '+(y+z*.6)+'H'+(x+w),'none',red,z*.08);
+function cues(n,t){
+ const d=D[n],s=d.s,b=d.b.split('\n'),idx=d.c.findLastIndex(x=>x<=t);
+ function time(k){
+  if(typeof k==='number')return k;
+  let [word,count]=k.split('#'),i=-1;for(let j=0;j<+(count||1);j++){i=s.indexOf(word,i+1);if(i<0)break}
+  if(i<0)throw Error(d.file+' 未找到 '+k);
+  return d.c[i]
+ }
+ const on=k=>t>=time(k),f=(k,span=.45)=>smooth((t-time(k))/span),show=(k,a)=>on(k)?a:'';
+ const focus=links=>links.filter(([k])=>on(k)).at(-1)?.[1]||'';
+ function paper(text,links=[],read=true,z=0){
+  if(!text)return ['',12];
+  let match=read?text.indexOf(s):-1,current=match<0||idx<0?-1:idx+match;
+  if(read&&match<0&&text.length>5){const w=s.indexOf(text);if(w>=0&&idx>=w&&idx<w+text.length)current=idx-w}
+  let key=focus(links);
+  const ranges=[key].flat().filter(Boolean).map(k=>{
+   const [v,num]=k.split('#');
+   let pos=-1;
+   for(let q=0;q<+(num||1);q++){pos=text.indexOf(v,pos+1);if(pos<0)break}
+   return [pos,pos+v.length]
+  });
+  const label=paraLabel(n,text),pad=label?22:0;
+  if(/^[①-⑳] /.test(text)&&label&&!/\n[①-⑳]/.test(text))text='　　'+text.slice(2);
+  let bars=[];
+  if(current>=0&&t<d.d-.05){let j=current;while(j>Math.max(0,match)&&(CL.test(text[j])||QT.test(text[j])))j--;bars=[around(text,j,j+1,CL)]}
+  else if(match<0)bars=ranges.filter(([a])=>a>=0).map(([a,b])=>ranges.length>1?around(text,a,b,CL):lit(text,a,b));
+  if(!z)z=text.length>105?31:text.length>72?34:text.length>52?36:39;
+  let max=Math.floor(912/z),lines=[];
+  for(let i=0;i<text.length;){
+   let j=Math.min(i+max,text.length),nl=text.indexOf('\n',i);
+   if(nl>=0&&nl<j)j=nl;
+   else if(/[，！？。；、：”’…]/.test(text[j]||''))j--;
+   if(/[“‘《]/.test(text[j-1]))j--;
+   lines.push([i,text.slice(i,j)]);i=j+(j===nl?1:0)
+  }
+  const h=lines.length*z*1.36+36+pad;
+  let a=box(18,10,964,h-10,'#fff9ed','#f1dfbc',17)+(label?tx(label,40,29,19,'#94602c','start'):'');
+  for(let j=0;j<lines.length;j++){
+   let [off,line]=lines[j],y=23+pad+(j+.5)*z*1.36;
+   for(const [p0,p1] of bars){const u=Math.max(p0,off),v=Math.min(p1,off+line.length);if(v>u)a+=readingBar(45+(u-off)*z,y,(v-u)*z,z)}
+   a+=[...line].map((ch,i)=>{
+    let l=off+i,x=45+(i+.5)*z,hot=ranges.some(([a,b])=>a>=0&&l>=a&&l<b)&&(match<0&&current<0||bars.some(([a,b])=>l>=a&&l<b));
+    return tx(ch,x,y,z,hot?red:/[①②③④⑤]/.test(ch)?green:ink,'middle',hot?700:500)
+   }).join('')
+  }return [a,h+5]
+ }
+ // 每行按触发词分片，隐藏的文字仍保留位置。
+ function rows(spec,x=45,y=12,w=910,h=536,size=49,align='left'){
+  const lines=spec.map((r,i)=>typeof r==='string'||typeof r==='number'?[[r,b[i]]]:r);
+  let step=Math.min(118,h/lines.length),z=Math.min(size,step*.64,...lines.map(r=>w/Math.max(1,units(r.map(a=>a[1]).join('')))));
+  const widest=Math.max(...lines.map(r=>units(r.map(a=>a[1]).join(''))));
+  return lines.map((r,i)=>{
+   const cy=y+h/2+(i-(lines.length-1)/2)*step;
+   let cx=x+(align==='left'?0:(w-z*(align==='center'?units(r.map(a=>a[1]).join('')):widest))/2);
+   return r.map(([k,v,c])=>{
+    const out=show(k,tx(v,cx,cy,z,c||(v.includes('？')?green:ink),'start'));
+    cx+=units(v)*z;return out
+   }).join('')
+  }).join('')
+ }
+ function layout([head,y],pic,spec=[],width=392,z=47,W=400,H=260){
+  let h=548-y;
+  if(!spec.length)width=982;
+  const l=pic?width+22:42;
+  return head+(pic?fit(pic,10+width/2,y+h/2,width-8,h-6,W,H):'')+(spec.length?rows(spec,l,y,970-l,h,z,'block'):'')
+ }
+ return {s,b,idx,time,on,f,show,focus,paper,rows,layout}
+}
+
+// 水彩图以 600 × 400 为坐标系。原图数据在每课的公共 SVG 定义中只放一份。
+const art=(name,x=0,y=0,s=1)=>u('art-'+name,x,y,s);
+function wordCard(word,py,meaning,x,y,w,h,hot=false){
+ const z=Math.min(h*.31,w/(word.length+1),54);
+ const pySize=Math.min(h*.19,33),limit=w-36;
+ const pyText=word.length===4?`<tspan textLength="${Math.min(limit,py.length*pySize*.52)}" lengthAdjust="spacingAndGlyphs">${py}</tspan>`:py;
+ return box(x-w/2,y-h/2,w,h,hot?'#fff5d8':'#fffaf0',hot?'#e9ad55':'#e4d9bc',18)
+  +tx(pyText,x,y-h*(meaning?.32:.21),pySize,green)
+  +tx(word,x,meaning?y:y+h*.15,z,hot?red:ink,'middle',650)
+  +(meaning?tx(meaning,x,y+h*.315,Math.min(h*.19,(w-24)/meaning.length,33),ink):'')
+}
+const drawZ=grad('shoot','bce876 7ecb40 428f34')+grad('whitebud','b6dc78 f9fae6 f9faf2')+grad('glass','f3fafc caf1f5 96d2dc');
+const pen=(d,c=green,w=3)=>p(d,'none',c,w);
+const photo='<image x="-81.5" y="-126" width="163" height="252" href="data:image/jpeg;base64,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"/>';
+// 叶尖和纸上的刻度共用坐标。管状叶两侧较暗，沿叶身留一道高光。
+function shoots(today=false){
+ const tip=today?-122:-88;
+ function tube(x,y,w,bend){
+  const mid=x*.44+bend;
+  return p(`M${-w} 18Q${mid-w*.8} ${y*.47} ${x} ${y}Q${mid+w*.8} ${y*.47} ${w} 18Z`,'#67af43','#448638',1.3)
+   +pen(`M-2 14Q${mid-2} ${y*.47} ${x} ${y+6}`,'#a7db68',2.6)
+ }
+ return tube(-28,-76,6,-3)+tube(18,tip,7,0)
+}
+function onion(today=false,paperOn=false,line2=false,measure=false,original=true){
+ return (paperOn?box(-100,-140,200,268,'#fff','#d3caba',5):'')+e(0,120,103,12,'#dbc8af','none',0,.42)
+ +p('M-71 9L-59 106Q0 129 59 106L71 9Z',pigment('glass'),'#75adbd',2,.73)+e(0,10,71,14,'#ecfaff','#8cbac2',2)
+ +shoots(today)
+ +p('M-7 1Q-4 9 0 6L7 1Q5 30 9 65Q8 73 0 73Q-10 73 -9 65Q-6 28 -7 1Z',pigment('whitebud'),'#97b076',1.4)
+ +pen('M-3 9Q2 15 5 7M-4 32L-5 63','#fff',2)
+ +rep(11,i=>{const x=i-5;return pen(`M${x*1.35} 72q${2*x+3} 5 ${2*x} 12t${x*.8-2} ${10+i%4*3}`,'#ab8243',1.35)})
+ +p('M-66 57Q0 79 66 57L59 105Q0 129 -59 105Z','#7dcdd9','none',0,.35)+e(0,57,65,9,'#c4f1f2','#7bbac6',1,.6)+pen('M-71 9Q0 38 71 9','#74a9b7',2)+pen('M-52 28L-46 89','#fff',5)
+ +(paperOn&&original?pen('M-14 -88H67','#b95838',3):'')+(line2?pen('M-14 -122H67',red,3):'')+(measure?pen('M50 -122H62M56 -122V-88M50 -88H62',red,2.8):'')
+}
+// 指尖原点，食指伸直，另外三指弯曲。手腕和袖口延伸到白板下边。
+function touch(x,y,z,up){
+ const skin='#ffdbb9',edge='#995e48';
+ let a=p('M45 290L48 139Q21 119 22 92L8 82Q-4 76 1 65Q5 59 14 62L32 74L1 13Q-4 2 6 0Q14 -2 19 10L45 54Q47 37 62 43Q71 45 73 56Q90 50 98 71Q115 67 118 86L118 113Q117 135 102 144L114 290Z',skin,edge,2)
+ +pen('M45 54L58 77Q66 89 77 80L73 56M77 80Q84 96 98 89L98 71M98 89Q108 101 117 93M32 74Q58 83 57 104M42 125Q56 133 68 132',edge,2)
+ +p('M32 160Q76 170 114 156L129 344H19Z','#87bccc','#477f91',2)+pen('M33 173Q76 182 113 169','#e6f2f0',4);
+ return put(a,x,y+(1-up)*(580-y),z)
+}
+const labels=['名称','样子','颜色','气味','其他'];
+function record(n,t){
+ const {s,idx,on,show}=cues(n,t);
+ const peach=[107,108,14,110,111,112,17,114].includes(n);
+ const fields=peach?['桃花',D[14].s,'粉红','淡淡的清香',D[17].s]:
+ ['小葱','葱白短，叶子下粗上细，顶上尖，摸着滑滑的。','葱白是白的，叶子嫩绿。','一点儿葱味。','昨天我在杯子后面贴了张纸，对着叶尖画了条线。'];
+ const today=n===129&&on('叶尖');
+ const added=n===129&&on('新发现');
+ let active=-1;
+ if(n===107)active=labels.findLastIndex(k=>on(k==='样子'?'样子#2':k));
+ else if(n===127||n===128)active=labels.findLastIndex(k=>s.includes(k)&&on(k));
+ else if(n===108)active=on('第二项')?1:0;
+ else if(n===14||n===110)active=1;
+ else if(n===111)active=on('第四项')?3:2;
+ else active=4;
+ if(n===127||n===128){
+  const words=n===127?[['小葱'],['葱白短','叶子','顶上','摸着']]:[['葱白','叶子'],['一点儿'],['昨天','对着']];
+  fields.forEach((v,i)=>{
+   if(n===128&&i<2)return;
+   const cuesHere=words[n===127?i:i-2];
+   fields[i]=cuesHere?(v.match(/[^，。]+[，。]?/g)||[]).filter((part,j)=>on(cuesHere[j])).join(''):''
+  })
+ }
+ if(added)fields[4]+='今天，叶尖高出那条线一截。';
+ let picture=peach?photo:onion(today,n!==127&&(n!==128||on('贴了')),false,today,n!==128||on('画了'));
+ if(n===110||n===14){
+  const bud=n===110?on('这儿是花骨朵儿'):true,flower=on(n===110?'这儿是开了的花':'已经绽放');
+  const mark=(x,y,r)=>e(x,y,r,r,'none','#fff',4)+e(x,y,r,r,'none',red,2.3);
+  if(bud)picture+=mark(-14,-108,14);
+  if(flower)picture+=mark(-2,14,22)
+ }
+ const leftTitle=n===129?'再观察一次':'植物记录卡';
+ let a=box(11,10,978,540,'#fffefa','#9cc6b4',26,3)+tx(leftTitle,157,61,40,green)
+  +put(picture,157,298,peach?1.46:1.25);
+ if(n===114)a+=show('问大人',tx('问大人',94,516,30,green))+show('查书',tx('查书',217,516,30,green));
+ if(added)a+=tx('新发现',157,508,36,red);
+ let y=22;
+ fields.forEach((v,i)=>{
+  const height=[71,139,71,71,164][i],hot=i===active,read=(n===14&&i===1||n===17&&i===4);
+  a+=box(300,y,675,height-5,hot?'#fff2d3':'#f4f8f2',hot?'#edb456':'none',12);
+  let lines=[],start=0;
+  while(start<v.length){
+   let end=Math.min(v.length,start+19);
+   if(/[，。、]/.test(v[end]||''))end--;
+   lines.push([start,v.slice(start,end)]);start=end
+  }
+  const cy=y+(height-5)/2-(Math.max(1,lines.length)-1)*22;
+  a+=tx(labels[i],347,cy,32,hot?red:green,'middle',650);
+  if(!v)a+=pen('M403 '+(cy+17)+'h537','#bfd3c7',2);
+  let litRange=[0,0];
+  if(read&&idx>=0){
+   let j=idx;while(j>0&&CL.test(v[j]))j--;
+   litRange=around(v,j,j+1,CL)
+  }
+  lines.forEach(([first,line],j)=>{
+   const start=Math.max(first,litRange[0]),end=Math.min(first+line.length,litRange[1]),Y=cy+44*j;
+   if(start<end){
+    const x=403+29*(start-first),width=(end-start)*29;
+    a+=box(x,Y-18,width,36,'#ffe694','none',5)+pen('M'+x+' '+(Y+18)+'h'+width,red,2.4)
+   }
+   a+=rep(line.length,k=>tx(line[k],417.5+k*29,Y,29,added&&i===4&&first+k>=v.indexOf('今天')?red:ink))
+  });
+  y+=height
+ });
+ return a
+}
+function miniCard(full){
+ return box(-177,-116,354,232,'#fffefa','#9db9af',12)+box(-163,-90,117,181,'#fff','#d4daca',7)+(full?put(onion(),-105,0,.51):'')+labels.map((v,j)=>tx(v+'：____',-29,-80+j*40,24,green,'start')).join('')
+}
+function frame(n,t){return '<defs>'+drawZ+'</defs>'+plants(n,t)}
+function plants(n,t){
+ const {on,show,f,paper,layout,rows}=cues(n,t);
+ const title=(v,y=65,z=46)=>tx(v,500,y,z,green);
+ const page=(i,mark,links=[])=>paper(mark+' '+D[i].s,links);
+
+ if(n===101)return title('习作',118)+tx('我的植物朋友',500,252,80)
+    +show('课本',tx('读课本',207,411,42,green))+show('记录卡',tx('看记录卡',500,411,42,green))+show('做一遍',tx('照着做',793,411,42,green));
+ if(n===102||n===4||n===104){
+  const hd=page(4,'①',n===102?[]:[['一种植物','一种植物'],['走近','走近它'],['了解','了解它'],['朋友','交朋友']]);
+  return hd[0]+(n===104?rows([[['选一种','选一种植物']],[['走近','走近去看，'],['了解','了解它']],[['朋友','把它当成朋友',green]]],50,168,900,362,47,'center'):title('我的植物朋友',350,57))
+ }
+ if(n===105||n===11)return page(11,'②',n===11?[['记录卡','记录卡']]:[])[0]+put(miniCard(false),500,325,1.63);
+ if([107,108,14,110,111,112,17,114,127,128,129].includes(n))return record(n,t);
+ if([115,23,117,24,119,28,121,122,47].includes(n)){
+  const i=[115,23,117].includes(n)?23:[24,119].includes(n)?24:[28,121].includes(n)?28:47;
+  const links={23:['借助记录卡','让更多的人了解它'],117:['记录卡'],24:['看一看','摸一摸','闻一闻','新的发现'],28:['观察','感受'],121:['观察','感受'],47:['读给同学听','一起交流']};
+  const hd=page(i,({23:'③',24:'④',28:'⑤',47:'⑥'})[i],(links[n]||[]).map(k=>[k,k]));
+  const spec={
+    115:[[[0,'有了记录卡，接下来怎么写？',green]]],
+    23:[[[0,'我的植物朋友',green]]],
+    117:[[['记录卡','卡上记了什么，'],['写什么','就可以写什么。',green]]],
+    24:[[['看一看','看一看　'],['摸一摸','摸一摸　'],['闻一闻','闻一闻']],[['新的发现','有新的发现吗？',green]]],
+    119:[[['再去看','再看一次　'],['摸一摸','摸一摸　'],['闻一闻','闻一闻']],[['新发现','留心新发现',green]]],
+    28:[[['观察','观察到的　',green],['感受','感受到的',red]]],
+    121:[[['观察','观察到的　',green],['看到','看到、'],['摸到','摸到、'],['闻到','闻到的']],[['感受','感受到的　',red],['心里','心里想的']]],
+    122:[[[0,'写完以后呢？',green]]],
+    47:[[['读给','读给同学听']],[['同一种','写同一种植物'],['交流','，一起交流',green]]]
+  };
+  return layout(hd,'',spec[n],0,47)
+ }
+ if(n===124)return title('照着做一遍',121)+tx('我的植物朋友',500,243,60)+show('小葱',put(onion(),405,415,.94)+tx('小葱',622,408,55,green));
+ if(n===125||n===126){
+  let pic=onion();
+  if(n===125)pic+=on('尖尖')?ring(18,-88,10):on('绿叶')?ring(-4,-47,37,51):show('葱白',ring(0,38,22,39));
+  if(n===126&&on('闻一闻')&&!on('不认识'))pic+=ring(0,10,75,17);
+  const lines=n===125?[[[0,'第一步　走近观察',green]],[['葱白','下面是白白的葱白']],[['绿叶','上面是绿叶']],[['下边粗','下粗，'],['上越细','上细，'],['顶上','顶上尖',red]]]:
+   on('不认识')?[[[0,'不认识的植物',red]],[['只看','只看，'],['不要摸','不要摸']],[['不要凑近','不要凑近闻']]]:
+    [[[0,'妈妈说小葱可以摸',green]],[['碰一碰','摸　'],['滑滑','叶子滑滑的']],[['闻一闻','闻　'],['一点儿','一点儿葱味']]];
+  return put(pic,218,272,1.77)+rows(lines,477,23,496,500,44,'block')
+    +(n===126&&!on('再凑近')?touch(237,202,1.43,f('轻轻',.45)):'')
+ }
+ if(n<=205)return sentence(n,t);
+ if(n===206)return sixCards(t);
+ if(n<=212)return draft(n,t);
+ if(n<=214)return essay(n,t);
+ return nextSteps(n,t)
+}
+
+const lemon='#ffeb95',leafLine='#b4d2bf',ochre='#e4ae41';
+const panel=(x,y,w,h,hot=false)=>box(x,y,w,h,hot?lemon:'#fffefa',hot?ochre:leafLine,17,hot?3:2);
+const badge=(i,x,y,r=20,hot=false)=>e(x,y,r,r,hot?'#a74a26':green)+tx(i,x,y,r*1.32,'#fff','middle',650);
+const originalLine='小葱的叶子是绿的。',colorWords='嫩绿嫩绿的',shapeWords='下边粗，顶上尖，像一支小毛笔。';
+const feeling='我伸出手指轻轻一碰，叶子滑滑的。';
+const answers=[
+ ['我家窗台上住着一位新朋友，它是一棵小葱。'],
+ ['它白白的身子泡在水里，头顶上钻出了两片绿叶。'],
+ ['叶子'+colorWords+'，'+shapeWords],
+ [feeling,'凑近一闻，有一点儿葱味。'],
+ ['昨天我在杯子后面的纸上，对着叶尖画了一条线。','今天早上一看，叶尖高出了一截！'],
+ ['小葱，小葱，明天你还能再长高吗？']
+];
+// 先按完整句子排版。新句出现时，已经写好的字不挪位置。
+function wrapText(s,cols){
+ const lines=[];
+ for(let i=0;i<s.length;){
+  let end=Math.min(i+cols,s.length);
+  if(/[，。！？、]/.test(s[end]||''))end--;
+  lines.push(s.slice(i,end));i=end
+ }
+ return lines
+}
+function written(s,x,y,z,hot=false){
+ return (hot?box(x-2,y-z*.62,z*s.length+4,z*1.28,lemon,'none',6):'')+tx(s,x,y,z,ink,'start')
+}
+function brush(){
+ return p('M-10 0Q-13 -22 1 -91Q14 -22 10 0Z','#4e403b','#45382f',2)
+  +pen('M-5 -8Q-5 -30 0 -68','#ab9282',2)
+  +box(-9,0,18,122,'#ebb167','#956132',4)+box(-10,0,20,15,green,'none',2)+pen('M-8 10H8','#ffe599',2)
+}
+function sentence(n,t){
+ const {on,show,time,f}=cues(n,t);
+ const active=n===205?['问了','刚才','变成'].findLastIndex(on):n===202&&!on('第一问')?-1:n-202;
+ let a=n===201?tx('第四步　动笔写',500,68,47,green):
+  ['什么样？','像什么？','摸上去怎么样？'].map((v,i)=>{
+   const x=[45,336,627][i],w=[272,272,330][i];
+   return panel(x,30,w,79,active===i)+tx(v,x+w/2,69,38,active===i?ink:green)
+  }).join('');
+ if(n===205){
+  return a+tx('原句',104,184,37,green)+panel(191,136,768,93)+tx(originalLine,227,182,41,ink,'start')
+   +tx('改后',104,304,37,green)+panel(191,252,768,283)
+   +written('小葱的叶子',226,307,42)+written(colorWords+'，',436,307,42,active===0)
+   +written(shapeWords,226,391,42,active===1)+written(feeling,226,475,42,active===2)
+ }
+ a+=put(onion(),161,324,1.55);
+ if(n===201)a+=show('想不出',put(p('M-29 35Q-57 -14 21 -59Q58 13 -15 42Z','#eef0ee','#c9ceca',2)+tx('？',6,-1,56,'#a3ada8'),270,172));
+ if(n>=203&&(n===204?!on('手指'):on('像什么')))a+=put(brush(),265,321,1.47);
+ if(n===204)a+=touch(177,259,1.08,f('手指',.58));
+ const changed=n>=203||n===202&&on('改成');
+ const shape=n>=204||n===203&&on('下边');
+ const hand=n===204&&on('我伸');
+ const z=37,x=360;
+ a+=panel(323,153,656,347);
+ if(!changed){
+  const dt=n===202?t-time('什么样的绿'):-1;
+  const flash=dt>=0&&dt<1.2&&dt%.6<.34;
+  return a+tx('小葱的叶子是',x,239,z,ink,'start')+tx('绿',x+6.5*z,239,flash?47:z,flash?red:ink,'middle',flash?700:500)+tx('的。',x+7*z,239,z,ink,'start')
+ }
+ a+=written('小葱的叶子',x,239,z)+written(colorWords+(shape?'，':'。'),x+5*z,239,z,n===202);
+ if(shape)a+=written(shapeWords,x,326,z,n===203);
+ if(hand)a+=written(feeling,x,413,z,true);
+ return a
+}
+
+const prompts=[['它是谁？','住在哪儿？'],['从下往上','什么样？'],['挑一处','看仔细'],['摸一摸，','闻一闻'],['有什么','新发现？'],['想对它','说什么？']];
+function sheet(x,y,w,h,lines,step){
+ return panel(x,y,w,h)+rep(lines,i=>pen('M'+(x+19)+' '+(y+step*(i+1))+'h'+(w-38),'#dfebe1',1.6))
+}
+function sixCards(t){
+ const {on}=cues(206,t),hot=on('六个问题')&&!on('小葱');
+ let a=tx('六个问题',339,66,49,green)+sheet(694,31,283,367,7,46)
+  +put(onion(),834,469,.6);
+ return a+prompts.map((pair,i)=>{
+  const x=18+219*(i%3),y=i<3?124:339;
+  return panel(x,y,202,192,hot)+badge(i+1,x+101,y+38)+tx(pair[0],x+101,y+95,32)+tx(pair[1],x+101,y+145,32)
+ }).join('')
+}
+function observation(n,t){
+ const {on,show,f}=cues(n,t);
+ if(n===211){
+  const now=on('今天'),line=on('画了一条线');
+  return [0,1].map(i=>put(onion(!!i,true,false,i&&on('高出'),line)
+   +((i===1)===now?ring(18,now?-105:-88,33,now?38:23):''),i?240:86,340,.7)
+   +tx(i?'今天':'昨天',i?240:86,477,32,(i===1)===now?red:green)).join('')
+ }
+ let pic=onion(),extra='';
+ if(n===207)pic+=ring(0,19,93,127);
+ if(n===208)pic+=on('头顶')?ring(-4,-43,36,56):ring(0,43,24,40);
+ if(n===209)pic+=on('顶上')?ring(18,-88,14):on('下边')?ring(2,-5,20):ring(-4,-45,37,54);
+ if(n===210){
+  const smell=on('凑近')||on('闻一闻')&&!on('我伸');
+  pic+=smell?ring(0,10,75,18):ring(9,-39,17);
+  if(!smell)extra=touch(172,302,.98,on('我伸')?f('我伸',.5):f('轻轻摸',.5))
+ }
+ if(n===212)pic+=ring(18,-87,16)+show('明天',pen('M40 -82V-127m-10 11l10 -11 10 11',red,3)+tx('？',67,-108,35,red));
+ return put(pic,160,n===209?295:352,n===209?.88:1.27)+extra
+}
+// 长句在逗号处换行，让一小句完整地留在同一行。
+function draftLines(s){
+ if(s.length<=20)return [s];
+ const split=s.indexOf('，')+1;
+ return [s.slice(0,split),s.slice(split)]
+}
+// 念到回答才出现原来的句子条，飞到作文纸上第三句的位置。
+function flyingLine(progress,target){
+ // 先沿纸的下沿向右，再上移，避开左侧的小葱。
+ const x=26+363*smooth(progress*1.8),y=462-(462-target)*smooth((progress-.36)/.64);
+ return draftLines(answers[2][0]).map((line,j)=>written(line,x,y+46*j,28,true)).join('')
+}
+function draft(n,t){
+ const {on,f}=cues(n,t),which=n-207,pair=prompts[which];
+ let a=panel(15,22,292,146,true)+badge(which+1,53,95,23,true)
+  +tx(pair[0],188,64,35)+tx(pair[1],188,121,35)+observation(n,t)
+  +sheet(324,14,660,532,11,46);
+ let y=39,fly='';
+ for(let i=0;i<=which;i++){
+  const parts=answers[i],current=i===which;
+  const count=current?parts.filter(s=>on(s)).length:parts.length;
+  if(i===2&&current){
+   const progress=f(parts[0],.86);
+   if(progress<1){
+    if(count)fly=flyingLine(progress,y);
+    continue
+   }
+  }
+  if(!count)continue;
+  a+=badge(i+1,358,y,17,current);
+  for(let j=0;j<count;j++){
+   for(const line of draftLines(parts[j])){
+    a+=written(line,389,y,28,current&&j===count-1);
+    y+=46
+   }
+  }
+ }
+ return a+fly
+}
+
+function essay(n,t){
+ const {on,show}=cues(n,t),full=n===214;
+ const k=full?-1:['第一段','第二段','第三段','第四段'].findLastIndex(on);
+ const names=['它是谁','样子','新发现','心里话'];
+ const parts=[answers[0],answers.slice(1,4).flat(),answers[4],answers[5]];
+ const x=full?38:172,z=full?36:33;
+ const paragraphs=parts.map(part=>wrapText('　　'+part.join(''),Math.floor((972-x)/z)));
+ const step=(full?443:512)/paragraphs.flat().length;
+ let y=(full?81:18)+step/2;
+ let a=panel(full?13:151,9,full?974:836,542);
+ if(full)a+=show('题目',tx('我的植物朋友',500,48,45,green,'middle',650));
+ paragraphs.forEach((lines,i)=>{
+  if(!full)a+=tx(names[i],76,y,32,i===k?red:green,'middle',650);
+  for(const line of lines){
+   a+=written(line,x,y,z,i===k);y+=step
+  }
+  y+=5
+ });
+ return a
+}
+
+function eyeOnPlant(){
+ return p('M-106 0Q-65 -49 -24 0Q-65 49 -106 0Z','#fff',green,3)
+  +e(-65,0,18,18,green)+e(-60,0,10,11,ink)+e(-56,-5,4,4,'#fff')
+  +pen('M-13 0H-7M-4 0H2','#88ad92',3)+put(onion(),56,0,.48)
+}
+function speech(){
+ return e(-16,0,52,53,'#ffdfbc','#af7751',3)+e(-35,-13,5,7,ink)+e(1,-13,5,7,ink)
+  +e(-16,20,17,14,'#833e32')+e(-16,26,11,6,'#ff9985')
+  +pen('M48 -2L70 -14M52 17H82M48 35L70 47',green,5)
+}
+function pencil(){
+ return box(-79,-51,123,106,'#fff',leafLine,9)
+  +tx('从',-44,-4,39,'#80786d')+pen('M-65 17L-23 -23',red,3)+tx('葱',3,-9,40,green)
+  +put(p('M-10 -73H10V-9L0 12L-10 -9Z','#ffcd65','#936434',2)
+   +p('M-10 -9H10L0 12Z','#ffe2bb')+p('M-4 4H4L0 12Z',ink)+box(-10,-85,20,15,'#ed836d','#936434',3),31,31,41/35,42)
+}
+function choosePlant(){
+ return put(onion(),-47,0,.48)+box(14,6,64,49,'#db8960','#aa613e',6)
+  +pen('M46 5V-39',green,4)+put(e(0,0,24,11,'#82bc64'),24,-13,1,25)+put(e(0,0,23,11,'#60a95f'),67,-23,1,-31)
+  +rep(5,i=>put(e(0,-16,11,13,'#ed9288'),46,-46,1,i*72))+e(46,-46,11,11,'#ffdc76')
+}
+function nextSteps(n,t){
+ const {on}=cues(n,t);
+ if(n===217){
+  const k=['选一种','看一看','打开写作页'].findLastIndex(on);
+  let a=tx('轮到你了',500,86,54,green);
+  const icons=[choosePlant(),eyeOnPlant(),sheet(-51,-63,102,126,5,21)+put(pencil(),31,22,.56)];
+  ['选植物','看一看','写作页'].forEach((v,i)=>{
+   const x=168+i*332;
+   a+=panel(x-133,170,266,289,i===k)+put(icons[i],x,271,1.1)+tx(v,x,395,43,i===k?ink:green);
+   if(i<2)a+=pen('M'+(x+146)+' 310h40m-14 -14l14 14 -14 14',green,5)
+  });
+  return a
+ }
+ const k=n===215?['第一个办法','第二个办法'].findLastIndex(on):on('第四个办法')?3:2;
+ const icons=[eyeOnPlant(),speech(),tx('cōng',0,0,58,green,'middle',650),pencil()];
+ const tips=[['回去','再看一眼'],['先说出来','再写下来'],['不会写的字','先写拼音'],['先写完，再读','不顺就改一改']];
+ return tx('写不出来怎么办？',500,55,48,green)+tips.map((pair,i)=>{
+  const x=23+i%2*487,y=112+Math.floor(i/2)*222;
+  return panel(x,y,465,201,k===i)+badge(i+1,x+34,y+34,20,k===i)
+   +put(icons[i],x+109,y+111,.86)+tx(pair[0],x+323,y+70,36)+tx(pair[1],x+323,y+133,36,k===i?ink:green)
+ }).join('')
+}
+
+// 只给习作的封面和课后首页加入口。公共播放器会在每次回首页时重建 #actions。
+if(typeof document!=='undefined')document.addEventListener('DOMContentLoaded',()=>{
+ const openWriting=()=>location.assign('语文_习作写作页.html');
+ const row=document.createElement('div');
+ row.style.cssText='display:flex;align-items:center;gap:3cqw';
+ cover.append(row);
+ row.append($('#v0'),btn('写作页',openWriting));
+ const writing=btn('写作页',openWriting,'pri');
+ writing.style.marginTop='8px';
+ $('#home').append(writing)
+});
+const $=q=>document.querySelector(q),vp=$('#vp'),board=$('#vb'),stage=$('#vs'),cover=$('#vc'),sub=$('#vsub'),bar=$('#vpg'),menu=$('#vmenu'),teacher=$('.vty .ty');
+const aud=new Audio(),path=n=>D[n].file,gap=n=>gaps[n]??.55,qa=n=>Object.hasOwn(questions,n);
+let memo={last:seq[0],seen:[],marks:{},done:false};
+try{Object.assign(memo,JSON.parse(localStorage.getItem(keys)||'{}'))}catch{}
+function save(){try{localStorage.setItem(keys,JSON.stringify(memo))}catch{}}
+
+if(!seq.includes(memo.last))memo.last=seq[0];
+const at={};let total=0;
+for(let i of seq){at[i]=total;total+=D[i].d+D[i].extra+gap(i)}
+const chapter=i=>chapters.filter(([n])=>at[n]<=at[i]).pop();
+const clock=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const duration=()=>clock(total/rate);
+let mode='cover',shot=seq[0],clip=0,rate=1,run=false,token=0,drag=false,ctlT,elapsed=0,rest=0,tick=0,phase='idle',quiz=null;
+$('#vmin').textContent='约 '+Math.round(total/60)+' 分钟';
+for(let [n] of chapters.slice(1))bar.insertAdjacentHTML('afterbegin','<s style="left:'+100*at[n]/total+'%"></s>');
+$('#face').innerHTML=$('.vcty').innerHTML.replaceAll('tyg-c','tyg-h');
+function btn(title,action,cls=''){
+ const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=title;b.onclick=action;return b;
+}
+function arm(){clearTimeout(ctlT);if(!drag&&menu.hidden&&mode==='video'&&(run||quiz&&quiz.ready))ctlT=setTimeout(()=>controls(false),3000)}
+function controls(on){
+ vp.classList.toggle('ctl',on&&mode==='video');
+ if(!on)menu.hidden=true;
+ arm()
+}
+function ui(){
+ $('#vpp').innerHTML=run?I.pause:I.play;$('#vpp').disabled=phase==='loading'||phase==='practice'||!!quiz&&phase==='idle';
+ $('#vsb').textContent=rate===1?'倍速':rate+' 倍';
+ $('#vchn').textContent=chapter(shot)[1];
+ $('#vnx').disabled=phase==='practice'||!!quiz&&!quiz.done;
+ $('#vpp').setAttribute('aria-label',run?'暂停':'播放');
+ $('#vfs').textContent=full()?'退出全屏':'全屏';
+ arm();
+}
+let waited=0;
+function progress(){
+ const now=Math.min(total,at[shot]+Math.min(D[shot].d+D[shot].extra+gap(shot),clip===shot?elapsed+waited:D[shot].d));
+ let percent=100*now/total;
+ $('#vtm').textContent=clock(now/rate)+' / '+duration();
+ if(!drag)bar.style.setProperty('--p',percent+'%');
+ bar.setAttribute('aria-valuenow',Math.round(percent));
+}
+
+function ask(n){
+ const [hint,answer]=questions[n],q=quiz={done:false,tries:[],ready:true};
+ const {title,options,pics,defs=''}=problem(n,false);
+ board.innerHTML='<div class="v-q task"><span class="t">课中小题 '+(Object.keys(questions).indexOf(String(n))+1)+'</span><p>'+title+'</p><div class="o '+(pics?'pics':'words')+'"></div><div class="fb" aria-live="polite"></div></div>';
+ const o=$('.task .o'),fb=$('.task .fb');
+ function mark(b,ok){b.querySelector('strong')?.remove();b.classList.remove('wrong');b.classList.add(ok?'right':'wrong');b.insertAdjacentHTML('beforeend',ok?'<strong>✓</strong>':'<strong>×</strong>')}
+ function draw(h){const fig=problem(n,h).pics;if(fig)fig.forEach((v,i)=>o.children[i].querySelector('svg').innerHTML=(i?'':'<defs>'+defs+'</defs>')+v)}
+ function wait(){ui();controls(false)}
+ options.forEach((label,i)=>{
+  const b=btn('',()=>{
+   if(q.done||quiz!==q)return;
+   const ok=i===answer; q.tries.push(i); mark(b,ok);
+   if(q.tries.length===1){
+    if(!(n in memo.marks))memo.marks[n]=ok;save();
+    if(!ok){fb.textContent=D[hint].b;draw(true);speak(hint,wait,.1);return}
+   }
+   q.done=true;stop();draw(false);sub.textContent='';
+   for(const x of o.children)x.disabled=true;
+   if(!ok)mark(o.children[answer],true);
+   fb.textContent=ok?'答对啦！':'看打勾的这个';ui();
+   setTimeout(()=>{if(quiz===q&&mode==='video')advance()},1200);
+  });
+  b.innerHTML=(pics?'<svg viewBox="0 0 400 220"></svg>':'')+'<span>'+label+'</span>';o.append(b)
+ });draw(false);speak(n,wait,.1)
+}
+function paint(n,t,live=false){
+ if(mode!=='video')return;
+ if(!quiz){
+   let svg=board.firstElementChild;
+   if(D[n].anchor)svg.setAttribute('preserveAspectRatio','xMidYMax meet');
+   let a=frame(n,Math.min(D[n].d,t));
+   if(a!==board._frame){svg.innerHTML=a;board._frame=a}
+ }
+ let a=D[n],i=a.c.findLastIndex(x=>x<=t);
+ let b=0;
+ while(b+19<=i&&a.s.length-b>21){
+   let k=b+19;
+   while(k>b+8&&!/[，。！？、]/.test(a.s[k-1]))k--;
+   b=k<=b+8?b+19:k;
+ }
+ if(!live&&t>=a.d)i=a.s.length-1;
+ let html=i<0?'':'<span>'+a.s.slice(b,i)+'<mark>'+a.s[i]+'</mark></span>';
+ if(sub.innerHTML!==html)sub.innerHTML=html;
+ animate(n,t,live);progress();
+}
+function animate(n,t,live){
+ const amp=live?+D[n].lip[Math.floor(t/.08)]||0:0;
+ teacher.setAttribute('data-m',!amp?'rest':amp<3?'M':['E','A','H','O','I'][Math.floor(t*7)%5]);
+ let greet=n===seq[0]||n===seq.at(-1);
+ teacher.setAttribute('class','ty f-'+(greet?'happy':D[n].s.includes('？')?'think':'smile'));
+ teacher.querySelector('.wave').style.transform='rotate('+(greet?12*Math.sin(7*t):0)+'deg)';
+}
+function stop(){
+ ++token;aud.onpause=aud.onended=aud.onerror=aud.onloadedmetadata=null;aud.pause();phase='idle';run=false;rest=0;
+ teacher.setAttribute('data-m','rest');$('#vtip').hidden=true;
+}
+const seekSources=new Map();
+let stuck=0;
+function speak(n,end,delay=0,offset=0){
+ stop();let id=token;clip=n;
+ const holds=D[n].holds.filter(h=>h[0]>=offset);
+ waited=D[n].extra-holds.reduce((sum,h)=>sum+h[2],0);
+ elapsed=offset;phase='voice';run=true;
+ // 本机静态服务没有分段读取功能。拖进一句中间时，先把这一小段读到内存里。
+ if(offset>0&&location.protocol!=='file:'&&!seekSources.has(n)){
+   phase='loading';paint(n,offset);ui();
+   fetch(path(n)).then(r=>{if(!r.ok)throw Error(r.status);return r.blob()}).then(b=>{
+    if(!seekSources.has(n))seekSources.set(n,URL.createObjectURL(b));
+    if(token===id)speak(n,end,delay,offset);
+   }).catch(()=>{if(id===token)speak(n,end,delay,0)});
+   return;
+ }
+ aud.src=seekSources.get(n)||path(n);aud.defaultPlaybackRate=rate;aud.playbackRate=rate;
+ const fail=()=>{
+   if(id!==token)return;
+   run=false;phase='failed';
+   if(mode==='video'){$('#vtip').hidden=false;$('#vtip').innerHTML='原音还没录好　<button id="again">重试声音</button>';$('#again').onclick=()=>speak(n,end,delay);controls(true);ui()}
+   
+ };
+ aud.onerror=fail;
+ // 系统暂停音频时，画面、口形和播放键也切到暂停。
+ aud.onpause=()=>{
+  if(id===token&&run&&phase==='voice'&&aud.paused&&!aud.ended&&aud.currentTime>0&&aud.duration-aud.currentTime>.05){
+   run=false;animate(n,elapsed,false);controls(true);ui();
+  }
+ };
+ aud.onloadedmetadata=()=>{if(id===token&&offset)aud.currentTime=Math.min(offset,aud.duration-.03)};
+ aud.onended=()=>{
+   if(id!==token)return;
+   waited=D[n].extra;elapsed=D[n].d;paint(n,elapsed,false);
+   rest=delay;phase='gap';tick=performance.now();
+ };
+ paint(n,elapsed);ui();
+ let seenAt=performance.now(),seen=-1;
+ function loop(){
+   if(id!==token||phase==='failed')return;
+   const now=performance.now();
+   if(!run||phase!=='voice'||document.hidden)seenAt=now;
+   else if(aud.currentTime!==seen){if(seen>=0&&aud.currentTime>offset+.5)stuck=0;seen=aud.currentTime;seenAt=now}
+   else if(now-seenAt>2500&&!aud.ended){if(++stuck>3){stuck=0;aud.pause();fail();return}speak(n,end,delay,Math.max(elapsed,.01));return}
+   if(run&&phase==='voice'){
+     if(!offset||aud.readyState>=2){
+      elapsed=aud.currentTime;
+      // 只在原音标点处的静音区暂停。后台定时器错过该区间就略过。
+      while(holds.length&&elapsed>=holds[0][0]){
+       const [,limit,seconds]=holds.shift();
+       if(elapsed>limit){waited+=seconds;continue}
+       phase='hold';rest=seconds;aud.pause();break
+      }
+      paint(n,elapsed,!aud.paused&&!aud.ended)
+     }
+   }else if(run&&phase==='hold'){
+     const delta=Math.min(rest,Math.max(0,now-tick)*rate/1000);
+     waited+=delta;rest-=delta;progress();
+     if(rest<=0){phase='voice';aud.play().catch(()=>{if(id===token&&run)fail()})}
+   }else if(run&&phase==='gap'){
+     rest-=Math.max(0,now-tick)*rate/1000;elapsed=D[n].d+delay-Math.max(0,rest);
+     paint(n,elapsed,false);
+     if(rest<=0){phase='idle';run=false;end();return}
+   }
+   tick=now;
+   setTimeout(loop,38);
+ }
+ aud.play().catch(()=>{if(id===token&&run)fail()});loop();
+}
+function toggle(){
+ if(phase==='failed'){$('#again').click();return}
+ if(phase==='idle'||phase==='loading'||phase==='practice')return;
+ if(run){run=false;aud.pause();if(mode==='video')animate(clip,elapsed,false)}
+ else{run=true;tick=performance.now();if(phase==='voice')aud.play().catch(()=>{run=false;ui()})}
+ 
+ controls(!run);ui()
+}
+function enter(view){
+ mode=view;const video=view==='video'||view==='cover';
+ vp.hidden=!video;cover.hidden=view!=='cover';$('#main').hidden=video;
+ $('#home').hidden=view!=='home';
+ controls(false);
+}
+function play(n,offset=0){
+ if(!seq.includes(n)||phase==='practice'&&seq.indexOf(n)>seq.indexOf(shot)){progress();return}
+ stop();
+ const Q=seq[seq.indexOf(n)-1];if(qa(Q)&&!(Q in memo.marks)){n=Q;offset=0}
+ enter('video');shot=n;memo.last=n;save();quiz=null;
+ vp.classList.toggle('quiz',qa(n));board._frame=null;board.innerHTML='<svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid meet"></svg>';sub.textContent='';
+ if(qa(n))return ask(n);
+ speak(n,n===practice?waitForPractice:advance,gap(n),offset);
+}
+function waitForPractice(){
+ phase='practice';run=false;sub.textContent='';
+ const next=btn('我说好了，继续',()=>{
+   if(phase!=='practice')return;
+   phase='idle';advance()
+ },'practice-next');
+ board.append(next);controls(false);ui();next.focus({preventScroll:true});
+}
+function advance(){
+ if(!memo.seen.includes(shot)){memo.seen.push(shot);save()}
+ let i=seq.indexOf(shot)+1;
+ if(i<seq.length)play(seq[i]);else{memo.done=true;save();home(true)}
+}
+function full(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fs(leave=false){
+ const target=full()?document:vp,fn=full()?document.exitFullscreen||document.webkitExitFullscreen:vp.requestFullscreen||vp.webkitRequestFullscreen;
+ if(fn&&(!leave||full())){try{fn.call(target)?.catch(()=>{})}catch{}}
+}
+function start(n=seq[0],reset=false){
+ 
+ if(reset){memo.seen=[];memo.marks={};memo.done=false;memo.last=seq[0];save()}
+ if(location.hash!=='#video')history.pushState(null,'','#video');
+ play(n);
+}
+function home(finished=false,push=true){
+ stop();quiz=null;if(full())fs(true);
+ zoom(false);enter('home');if(push&&location.hash!=='#lesson')history.pushState(null,'','#lesson');
+
+
+ $('#score').innerHTML=finished?'<div class="grade">看完啦！</div>':'<small>' + pages + ' · 学习视频 '+clock(total)+'</small>';
+ const area=$('#actions');area.replaceChildren();
+ if(!finished)area.append(btn('继续播放',()=>start(memo.last),'pri'));
+ area.append(btn('重新播放',()=>start(seq[0],true)));
+
+}
+$('#v0').onclick=()=>{if(!full())fs();start(memo.done?seq[0]:memo.last,memo.done)};
+$('#vx').onclick=()=>home();
+$('#vrs').onclick=()=>start(seq[0],true);
+$('#vpp').onclick=toggle;
+function skip(d){play(seq[Math.max(0,Math.min(seq.length-1,seq.indexOf(shot)+d))])}
+$('#vpv').onclick=()=>skip(-1);$('#vnx').onclick=()=>skip(1);
+$('#vcc').onclick=e=>e.currentTarget.classList.toggle('off',stage.classList.toggle('nocc'));
+$('#vfs').onclick=()=>{const want=!full();fs();if(want)setTimeout(()=>{if(full())return;const tip=$('#vtip'),m='这个小窗口不能全屏，用 Safari 或 Chrome 打开就可以';tip.textContent=m;tip.hidden=false;setTimeout(()=>{if(tip.textContent===m)tip.hidden=true},5000)},900)};
+for(let ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,ui);
+document.addEventListener('fullscreenerror',()=>{
+ if(mode!=='video'||phase==='failed')return;
+ const tip=$('#vtip');tip.textContent='浏览器未允许全屏，已铺满窗口';tip.hidden=false;
+ setTimeout(()=>{if(tip.textContent==='浏览器未允许全屏，已铺满窗口')tip.hidden=true},2200)
+});
+if(!vp.requestFullscreen&&!vp.webkitRequestFullscreen)$('#vfs').hidden=true;
+function zoom(on){
+ vp.classList.toggle('zoom',on);
+ $('#zoom').textContent=on?'−':'＋';$('#zoom').setAttribute('aria-label',on?'缩小白板':'放大白板')
+}
+$('#zoom').onclick=()=>zoom(!vp.classList.contains('zoom'));
+function spot(x){
+ const r=bar.getBoundingClientRect(),v=clamp((x-r.left)/r.width),time=total*v;
+ let n=seq.filter(i=>at[i]<=time).pop();
+ bar.style.setProperty('--p',v*100+'%');bar.querySelector('span').textContent=clock(time/rate)+'　'+chapter(n)[1];
+ let offset=time-at[n];
+ for(const [start,,duration] of D[n].holds){
+  if(offset<=start)break;
+  offset=Math.max(start,offset-duration)
+ }
+ return [n,Math.min(D[n].d-.1,offset)];
+}
+bar.onpointerdown=e=>{if(phase==='practice')return;e.preventDefault();drag=true;bar.classList.add('dr');try{bar.setPointerCapture(e.pointerId)}catch{}spot(e.clientX);arm()};
+bar.onpointermove=e=>{if(drag)spot(e.clientX)};
+bar.onpointerup=e=>{if(drag){drag=false;bar.classList.remove('dr');play(...spot(e.clientX))}};
+bar.onpointercancel=()=>{drag=false;bar.classList.remove('dr');progress();arm()};
+function openMenu(m){
+ menu.innerHTML='<h4>'+({ch:'目录',sp:'播放速度',vx:'老师的声音'})[m]+'</h4>';
+ const add=(s,on,action)=>menu.append(btn(s,()=>{controls(false);action();ui()},on?'on':''));
+ if(m==='ch')for(let [i,s] of chapters)add(s+'　'+clock(at[i]/rate),chapter(shot)[0]===i,()=>{play(i)});
+ if(m==='sp')for(let v of RATES)add(v+' 倍',rate===v,()=>{aud.playbackRate=rate=v;progress()});
+ if(m==='vx'){add('1 号声音',!aud.muted,()=>aud.muted=false);add('静音',aud.muted,()=>aud.muted=true)}
+ menu.hidden=false;arm();
+}
+for(let b of document.querySelectorAll('[data-m]'))b.onclick=e=>{e.stopPropagation();openMenu(b.dataset.m)};
+vp.addEventListener('click',e=>{
+ if(mode!=='video'||e.composedPath().includes(menu))return;
+ if(!menu.hidden){controls(false);return}
+ if(e.composedPath().some(x=>x.matches?.('button,.v-q,.vscr,.vcover')))return;
+ controls(!vp.classList.contains('ctl'));
+});
+vp.onpointermove=e=>{
+ if(mode==='video'&&e.pointerType==='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>2&&(!quiz||e.clientY<95||e.clientY>innerHeight-95))controls(true)
+};
+addEventListener('keydown',e=>{
+ if(mode!=='video')return;
+ if(e.key==='Escape'){if(!menu.hidden)controls(false);else if(!full())home();return}
+ if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('#vpp').click()}
+ if(e.key==='ArrowLeft')$('#vpv').click();
+ if(e.key==='ArrowRight')$('#vnx').click();
+});
+
+addEventListener('popstate',()=>{
+ if(location.hash==='#video'){stop();quiz=null;enter('cover')}
+ else home(memo.done,false);
+});
+addEventListener('pagehide',stop);
+ui();progress();
+
+
+</script></body></html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>剪纸 立体样图</title>
+<style>body{margin:0;background:#eef3fd;font-family:"Kaiti SC","STKaiti","KaiTi",serif;color:#1f2f4f;text-align:center}
+main{max-width:980px;margin:auto;padding:14px}svg{width:100%;display:block;background:#fff;border:4px solid #2f62d0;border-radius:18px;box-sizing:border-box}
+#cap{font-size:clamp(20px,3vw,30px);min-height:2.9em;line-height:1.45;margin:12px 0;color:#1f2f4f}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}button{font:18px "PingFang SC",sans-serif;padding:10px 14px;border:1px solid #b9c8ea;border-radius:12px;background:#fff;color:#1f2f4f;cursor:pointer}button[aria-pressed=true]{background:#2f62d0;color:#fff}
+p{font:15px "PingFang SC",sans-serif;color:#5a6783;margin:0 0 10px}</style>
+<main><nav id="nav"></nav><svg id="v" viewBox="0 0 900 470" role="img" aria-label="会动的讲解画面"></svg><div id="cap" aria-live="off"></div>
+<nav><button id="again">再放一遍</button><button id="next">下一幅</button></nav><p>这是样图，没有声音，下面的字就是汤圆要说的话。</p></main>
+<script>
+const B='#2f62d0',N='#22355c',R='#d1482f',G='#3f9f8f',O='#f3b663',S='#97bcec',Y='#ffe27a';
+const cl=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+const T=(x,y,s,z=32,c=N,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}" dominant-baseline="central">${s}</text>`;
+const Bx=(x,y,w,h,f,st='none',sw=0,r=6)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="${r}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
+const L=(a,b,c,d,s=N,w=3,k='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${k}"/>`;
+const P=(d,s,w,f='none')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const op=(o,s)=>`<g opacity="${cl(o)}">${s}</g>`;
+const flash=(t,a)=>t<a||t>a+1.1?0:Math.abs(Math.sin(Math.PI*(t-a)/.55));
+
+const PI=Math.PI,CO={1:'#ffe08a',2:'#f7c64a',3:'#a9d6fb',4:'#6fb3ee'},DK='#2a4a63';
+const SS=[0,5,10,12,18,24,30,37,42,46,49,51,63,79,100,125,150];
+const hh=s=>Math.sqrt(Math.max(0,51*51-s*s));
+// 半个纸人：离身体中线 s0～s1 这一窄条上，哪几段是纸（上0,上1,下0,下1，从上往下量）
+function iv(a,b){const m=(a+b)/2,H=[57-hh(a),57-hh(b),57+hh(a),57+hh(b)],q=(x,y)=>[x,x,y,y];
+ if(m<10)return [[H[0],H[1],219,219]];if(m<12)return [H,q(122,219)];if(m<37)return [H,q(122,300)];if(m<51)return [H,q(122,219),q(266,300)];
+ if(m<63)return [q(122,219),q(266,300)];if(m<79)return [q(122,151),q(272,300)];return [q(122,151)]}
+const rest=v=>{const r=[];let a=0,b=0;v.forEach(i=>{if(i[0]>a||i[1]>b)r.push([a,b,i[0],i[1]]);a=i[2];b=i[3]});if(a<300)r.push([a,b,300,300]);return r};
+// 纸从上面看的走向。a 第一次折，b 第二次折，0 摊平、1 折好；g 层与层的缝
+function curve(o){const {a=1,b=1,g=.05,ps=[1,2,3,4],r1=1.5*g}=o,SQ=o.free?SS.map(v=>150-v).reverse():SS,out=[],fold={};
+ const go=(st,th,plan,dir)=>{let [x,z]=st;for(const [kind,p,v] of plan){if(kind==='p'){const list=v?[...SQ].reverse():SQ;
+   for(let i=0;i<list.length-1;i++){const l=Math.abs(list[i+1]-list[i])/150,x1=x+Math.cos(th)*l,z1=z+Math.sin(th)*l;out.push({p,s0:list[i],s1:list[i+1],A:[x,z],B:[x1,z1],id:out.length,dir});x=x1;z=z1}fold['e'+p]=[x,z]}
+  else{const [u,R,turn]=p,n=16;for(let i=0;i<n;i++){const d=turn/n,l=Math.abs(d)*R;th+=d/2;const x1=x+Math.cos(th)*l,z1=z+Math.sin(th)*l;out.push({p:v,s0:u===2?150:0,s1:u===2?150:0,A:[x,z],B:[x1,z1],fold:u,dir});if(i===7)fold[u]=[x1,z1];x=x1;z=z1;th+=d/2}}}};
+ // 第 2 片不动：从 u=1 走到 u=2，再接 3、4；第 1 片从 u=1 往另一头走
+ go([0,0],0,ps.includes(3)?[['p',2,0],['f',[2,g/2,PI*a],3],['p',3,1],['f',[3,g/2,-PI*b],3],['p',4,0]]:[['p',2,0]],1);
+ go([0,0],PI,[['f',[1,r1,-PI*b],1],['p',1,0]],-1);
+ return {out,fold}}
+const cam=o=>{const [w,f]=o.cam||[-.45,.5],m=o.m||1,cw=Math.cos(w),sw=Math.sin(w),cf=Math.cos(f),sf=Math.sin(f);return (x,y,z)=>{x*=m;const X=x*cw+z*sw,Z=-x*sw+z*cw;return [X,-y*cf+Z*sf,Z]}};
+function place(o,c){const pr=cam(o),xs=c.out.flatMap(q=>[pr(q.A[0],0,q.A[1])[0],pr(q.B[0],0,q.B[1])[0]]),mid=(Math.min(...xs)+Math.max(...xs))/2,S=o.S||110;
+ return (p,y)=>{const v=pr(p[0],2-y/150-1,p[1]);return [o.x+(v[0]-mid)*S,o.y+v[1]*S,v[2]]}}
+const f1=v=>v.toFixed(1),pt=v=>f1(v[0])+' '+f1(v[1]);
+// 立体的纸。free=true 表示身体画在开口那边；k 剪纸 0 没剪～1 剪好
+function paper(o){const c=curve(o),at=place(o,c),k=o.k??1,cols=o.col||CO;const it=[];
+ for(const q of c.out){let a=q.s0,b=q.s1;if(o.free){a=150-a;b=150-b}const zz=(at(q.A,150)[2]+at(q.B,150)[2])/2;let s='';
+  const v=iv(a,b),quad=(r,dy,fill,op1)=>`<path d="M${pt(at(q.A,r[0]+dy))}L${pt(at(q.B,r[1]+dy))}L${pt(at(q.B,r[3]+dy))}L${pt(at(q.A,r[2]+dy))}Z" fill="${fill}" stroke="${fill}" stroke-width=".9" opacity="${op1}"/>`;
+  const ln=(P0,y0,P1,y1)=>`<path d="M${pt(at(P0,y0))}L${pt(at(P1,y1))}" stroke="${DK}" stroke-width="2" stroke-linecap="round"/>`;
+  if(k<1){rest(v).forEach(r=>s+=quad(r,k*170*k,cols[q.p],1-k));if(k<=0)s+=ln(q.A,0,q.B,0)+ln(q.A,300,q.B,300)}
+  v.forEach(r=>{s+=quad(r,0,cols[q.p],1);if(k>0){if(!(r[0]===r[2]))s+=op(k,ln(q.A,r[0],q.B,r[1])+ln(q.A,r[2],q.B,r[3]))}});
+  if(k>0){ // 竖着的边
+   const m=[10,12,37,51,63,79];for(const [e,P0] of [[a,q.A],[b,q.B]]){const V={10:[[107,122]],12:[[219,300]],37:[[219,266]],63:[[151,219]],79:[[272,300]]}[e];if(V&&(a+b)/2<e===(e!==12)&&q.s0!==q.s1)V.forEach(y=>s+=op(k,ln(P0,y[0],P0,y[1])))}}
+  const end=q.s1===150&&(q.p===1||q.p===4);if(end){if(k<=0)s+=ln(q.B,0,q.B,300);else if(o.free)s+=op(k,ln(q.B,6,q.B,219));else s+=op(k,ln(q.B,122,q.B,151))}
+  it.push([zz,s])}
+ it.sort((x,y)=>x[0]-y[0]);let s=it.map(i=>i[1]).join('');
+ const F=u=>u===0?c.fold.e1:u===4?c.fold.e4:c.fold[u];
+ (o.mark||[]).forEach(([u,col,q])=>{const p=F(u);if(p&&q>0){s+=op(q,L(...at(p,0).slice(0,2),...at(p,300).slice(0,2),col,6))}});
+ if(o.trace>0){const pts=[],h=o.free,front=c.out.filter(q=>q.p===1&&!q.fold);const P1=s0=>{const r=(h?150-s0:s0)/150,A=front[0].A,B=front.at(-1).B;return [mix(A[0],B[0],r),mix(A[1],B[1],r)]};
+  const all=[];for(let i=0;i<=24;i++){const w=i*2.95/24;all.push([51*Math.sin(w),57-51*Math.cos(w)])}all.push([10,122],[150,122],null,[150,151],[63,151],[63,219],[37,219],[37,266],[79,272],[79,300],null,[12,300],[12,219],[0,219]);
+  const n=Math.max(1,Math.round(all.length*o.trace));let d='',up=1;all.slice(0,n).forEach(q=>{if(!q){up=1;return}d+=(up?'M':'L')+pt(at(P1(q[0]),q[1]));up=0});
+  s+=op(1-k,`<path d="${d}" fill="none" stroke="${R}" stroke-width="4" stroke-dasharray="8 6" stroke-linejoin="round"/>`)}
+ return s}
+// 从正上方往下看：同一张纸，只看见上边
+function above(o){const q={...o,cam:[0,PI/2]},c=curve(q),at=place(q,c),W=o.w||9,cols=o.col||CO;const g=c.out.map(i=>[at(i.A,0),at(i.B,0),cols[i.p]]);
+ let s=g.map(([a,b])=>L(a[0],a[1],b[0],b[1],DK,W+4)).join('')+g.map(([a,b,k])=>L(a[0],a[1],b[0],b[1],k,W)).join('');
+ (o.mark||[]).forEach(([u,col,k])=>{const p=u===0?c.fold.e1:u===4?c.fold.e4:c.fold[u];const v=at(p,0);if(k>0)s+=op(k,`<circle cx="${v[0]}" cy="${v[1]}" r="${o.r||17}" fill="none" stroke="${col}" stroke-width="5"/>`)});return s}
+const eye=(x,y)=>`<g transform="translate(${x} ${y})">`+P('M-26 0Q0 -24 26 0Q0 24 -26 0Z',N,3.5,'#fff')+`<circle r="9" fill="${B}"/><circle r="4" fill="${N}"/></g>`;
+const down=(x,y,h)=>L(x,y,x,y+h,B,4)+P(`M${x-9} ${y+h-11}L${x} ${y+h}L${x+9} ${y+h-11}`,B,4);
+const frame=(x,y,w,h,s)=>Bx(x,y,w,h,'#f6f9ff',S,3,16)+T(x+w/2,y+26,s,25,B);
+const F=(t,a,d=.5)=>sm((t-a)/d);
+const one={1:CO[1],2:CO[2]};
+const C=[
+['1 一个纸人打开',[['剪好了，把纸立起来，再从上往下看。',3.8],['两层纸，右边连着，左边是开口。',4],['捏住开口这边，慢慢打开。',4],['半个加半个，变成一个完整的纸人！',3.4]],(t,a)=>{
+ const b=1-.0-F(t,a[2]+.5,3.1),o={ps:[1,2],b:Math.min(b,.955),g:.05,r1:.05,m:-1};
+ return paper({...o,x:235,y:255,S:115,cam:[.3,.55]})+eye(235,48)+down(235,76,34)+frame(500,60,360,300,'从上往下看')+above({...o,x:680,y:175,S:145,w:11,mark:[[1,B,F(t,a[1]+1)*(1-F(t,a[2]))]]})+op(F(t,a[1]+1)*(1-F(t,a[2])),T(795,265,'连着',28,B))+op(F(t,a[1]+2.2)*(1-F(t,a[2])),T(570,265,'开口',28,R))+op(F(t,a[3]),T(450,430,'半个 ＋ 半个 ＝ 一个',36,R))}],
+['2 从上面看四层',[['长纸先折一次，右边折到左边。',3.8],['再折一次，左边折到右边，成了四层。',4.2],['把纸立起来，从上往下，只看它的上边。',4.4],['左边，一层连着一层，都是连着的，这是折痕。',4.6],['右边，后面两层连着，前面两层是散开的，这里有开口。',5.4]],(t,a)=>{
+ const A=F(t,.5,2.6),b=F(t,a[1]+.4,2.8),m=F(t,a[2]+.3,.9),q=F(t,a[2]+1.6,2.2),base={a:A,b,g:mix(.05,.13,F(t,a[2],.8)),k:0};
+ const Lf=F(t,a[3]+.4)*(1-F(t,a[4])),Rf=F(t,a[4]+.4),mk=[[1,B,Lf],[3,B,Lf],[2,B,Rf*(t>a[4]+.4?1:0)],[0,R,F(t,a[4]+2.4)],[4,R,F(t,a[4]+2.4)]];
+ let s=paper({...base,x:mix(450,210,m),y:mix(225,265,m),S:mix(98,105,m),cam:[-.35,.6],mark:mk});
+ if(t>a[2]){s+=op(m,eye(210,38)+down(210,66,34));s+=op(F(t,a[2]+1),frame(420,28,450,360,'从上往下看'));
+  const o={...base,x:mix(210,645,q),y:mix(270,215,q),S:mix(105,215,q)};
+  if(q<1&&t>a[2]+1.6)s+=op(1-F(q,.75,.25),paper({...o,cam:[-.35*(1-q),mix(.6,PI/2,q)]}));
+  s+=op(F(q,.7,.3),above({...o,x:645,y:215,S:215,w:13,r:22,mark:mk}))+op(Lf,T(500,345,'两处都连着',27,B))+op(Rf,T(700,110,'',20))+op(F(t,a[4]+.6),T(800,160,'连着',27,B))+op(F(t,a[4]+2.6),T(785,90,'',20)+T(778,345,'开口',27,R))}
+ return s+op(F(t,a[3]),T(210,432,'左：折痕　右：有开口',27,N))}],
+['3 为什么从折痕画',[['同样两层纸。这一张从折痕画，那一张从开口画。',4.8],['沿着线剪下来，看上去都是半个纸人。',4],['打开折痕这张。两半连在一起，是一个完整的头！',5],['打开开口这张。两半没有连着，头分成了两半！',5],['所以，头和身体要从折痕画起。',3.6]],(t,a)=>{
+ const k=F(t,a[1]+.4,1.6),c={ps:[1,2],g:.05,r1:.05,S:118,y:222,cam:[-.3,.5],col:one},b1=1-F(t,a[2]+.5,2.8),b2=1-F(t,a[3]+.5,2.8);
+ return T(225,34,'从折痕画',32,B)+T(675,34,'从开口画',32,R)+L(450,20,450,390,'#c7d3ea',3,'8 8')
+ +paper({...c,x:225,b:Math.min(b1,.95),k,trace:F(t,.5,2),mark:[[1,B,1-F(t,a[1])]]})+paper({...c,x:675,b:Math.min(b2,.95),k,free:true,trace:F(t,2.4,2),mark:[[0,R,1-F(t,a[1])],[2,R,0]]})
+ +op(F(t,a[2]+3.3),T(225,418,'✓ 连着，头是完整的',30,G))+op(F(t,a[3]+3.3),T(675,418,'✗ 没连着，头分家了',30,R))}],
+['4 四层画错边',[['四层纸也一样。要是从右边的开口画起，',4],['剪好，先打开第二次折的，再打开第一次折的。',7],['中间是一个完整的，两头各剩半个，不完整！',4.6]],(t,a)=>{
+ const b=1-F(t,a[1]+1.4,2.2),A=1-F(t,a[1]+3.9,2.4),k=F(t,a[1]+.1,1.1),o={a:A,b,g:.06,free:true},e=F(t,a[2]+.6);
+ return paper({...o,x:305,y:235,S:118,cam:[-.12,.42],k,trace:F(t,.7,2.6),mark:[[0,R,1-F(t,a[1])]]})+frame(612,60,268,250,'从上往下看')+above({...o,x:746,y:150,S:57,w:7})
+ +op(e,T(305,428,'一个',30,G))+op(F(t,a[2]+1.9),T(80,428,'半个',30,R)+T(530,428,'半个',30,R))}],
+['5 四层画对边',[['从左边的折痕画起，头和身体都挨着折痕。',4.4],['胳膊画到右边，手这一小段不剪。剪好了。',4.4],['先打开第二次折的，',3.2],['再打开第一次折的。',3.4],['两个完整的纸人，手拉着手！',3.6]],(t,a)=>{
+ const b=1-F(t,a[2]+.3,2.4),A=1-F(t,a[3]+.3,2.6),k=F(t,a[1]+2.6,1.3),o={a:A,b,g:.06},e=F(t,a[4]+.5);
+ return paper({...o,x:305,y:235,S:118,cam:[-.12,.42],k,trace:F(t,.5,3.2),mark:[[1,B,1-F(t,a[1])]]})+frame(612,60,268,250,'从上往下看')+above({...o,x:746,y:150,S:57,w:7})
+ +op(e,T(175,428,'一个',30,G)+T(435,428,'一个',30,G))+op(F(t,a[4]+1.6),`<circle cx="305" cy="228" r="26" fill="none" stroke="${R}" stroke-width="5"/>`+T(305,390,'手连着',28,R))}]
+];
+let k=0,t0=0;const v=document.getElementById('v'),cap=document.getElementById('cap'),nav=document.getElementById('nav');
+C.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>go(i);nav.appendChild(b)});
+function draw(i,t){const c=C[i];let a=[],q=0;for(const [,d] of c[1]){a.push(q);q+=d}const j=Math.max(0,a.findLastIndex(x=>x<=t));v.innerHTML=c[2](Math.min(t,q),a);if(cap.textContent!==c[1][j][0])cap.textContent=c[1][j][0];return q}
+function go(i){k=i;t0=performance.now();[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+document.getElementById('again').onclick=()=>go(k);document.getElementById('next').onclick=()=>go((k+1)%C.length);
+let hold=false;function loop(n){if(!hold)draw(k,(n-t0)/1000);requestAnimationFrame(loop)}go(0);requestAnimationFrame(loop);
+</script></html>
