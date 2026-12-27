@@ -1,0 +1,2743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>小学物理启蒙 · 第2课 温度计与熔化凝固</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --soft: #eef3fa;
+  --line: #dde5f0;
+  --ink: #1b2436;
+  --mute: #5c6b82;
+  --pri: #2563eb;
+  --pri-d: #1d4ed8;
+  --pri-s: #e8f0fe;
+  --ice: #0ea5e9;
+  --ice-s: #e0f2fe;
+  --warm: #f97316;
+  --warm-s: #ffedd5;
+  --ok: #10b981;
+  --ok-s: #d1fae5;
+  --bad: #ef4444;
+  --bad-s: #fee2e2;
+  --sun: #f59e0b;
+  --ui: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--ui); }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+
+.top {
+  position: sticky; top: 0; z-index: 30;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 20px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line); min-height: 60px;
+}
+.brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+.brand-badge {
+  background: linear-gradient(135deg, #0ea5e9, #f97316); color: #fff;
+  font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 99px;
+}
+.brand h1 { margin: 0; font-size: 19px; font-weight: 800; }
+.tabs { display: flex; gap: 6px; background: var(--soft); padding: 4px; border-radius: 99px; }
+.tab {
+  border: 0; background: none; padding: 7px 16px; border-radius: 99px;
+  font-weight: 700; font-size: 14px; color: var(--mute); transition: all .15s;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.tab.on { background: var(--card); color: var(--pri); box-shadow: 0 2px 8px rgba(37,99,235,.12); }
+.tab .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.tab.done .dot { background: var(--ok); }
+.nav-btn {
+  border: 1.5px solid var(--line); background: var(--card); border-radius: 99px;
+  padding: 6px 14px; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;
+}
+.nav-btn:hover { border-color: var(--pri); color: var(--pri); }
+.nav-btn.on { background: var(--pri-s); border-color: var(--pri); color: var(--pri); }
+
+main {
+  max-width: 1120px; margin: 0 auto; padding: 14px 20px 22px;
+  min-height: calc(100dvh - 60px); display: flex; flex-direction: column;
+}
+.panel { display: none; flex: 1; flex-direction: column; gap: 14px; }
+.panel.on { display: flex; }
+
+.btn {
+  border: 2px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 16px; padding: 10px 20px; font-weight: 700; font-size: 15px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  transition: transform .1s, border-color .15s, background .15s;
+}
+.btn:hover { border-color: var(--pri); color: var(--pri); }
+.btn:active { transform: translateY(1px); }
+.btn.pri { background: var(--pri); border-color: var(--pri); color: #fff; box-shadow: 0 4px 0 var(--pri-d); }
+.btn.pri:hover { background: var(--pri-d); color: #fff; }
+.btn.pri:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--pri-d); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+/* ===== 1. 双人搞笑小剧场 + 极简白板 16:9 舞台 ===== */
+.video-wrap {
+  background: linear-gradient(160deg, #fffaf3 0%, #eef5ff 100%);
+  border: 1.5px solid #d4e4fb; border-radius: 26px;
+  padding: 14px 18px 16px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 10px 30px rgba(37,99,235,.08); flex: 1;
+}
+.prog-row { display: flex; align-items: center; gap: 10px; }
+.chap-pill {
+  background: #ffffff; color: #1d6fe0; border: 1.5px solid #cfe0fb;
+  font-weight: 800; font-size: 13px; padding: 4px 14px; border-radius: 99px; white-space: nowrap;
+}
+.prog-bar { flex: 1; height: 8px; background: rgba(255,255,255,.85); border-radius: 99px; overflow: hidden; border: 1px solid #d4e4fb; }
+.prog-bar i { display: block; height: 100%; background: linear-gradient(90deg, #0ea5e9, #f97316); border-radius: 99px; transition: width .35s cubic-bezier(.22,1,.36,1); }
+.prog-num { font-size: 13px; font-weight: 700; color: var(--mute); white-space: nowrap; }
+
+.cinema-box {
+  position: relative; border-radius: 22px; overflow: hidden; container-type: size;
+  width: 100%; aspect-ratio: 16 / 9; max-height: 540px; margin: 0 auto;
+  background: #fffdf9;
+  box-shadow: 0 8px 28px rgba(29,111,224,.12), inset 0 0 0 2px rgba(255,255,255,.9);
+}
+.cinema-box:fullscreen, .cinema-box:-webkit-full-screen {
+  width: 100vw; height: 100vh; max-height: none; border-radius: 0;
+  display: grid; place-items: center; background: #fffdf9;
+}
+.cinema-box canvas { width: 100%; height: 100%; display: block; object-fit: contain; }
+
+.vsub {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 14.5%; z-index: 5;
+  display: grid; place-items: center; padding: 0 4cqw;
+  background: rgba(29, 27, 25, .86); color: #ffffff;
+  font: 600 clamp(14px, 2.2cqw, 24px)/1.35 "LXGW WenKai Screen","Kaiti SC","STKaiti","KaiTi",var(--ui);
+  text-align: center; pointer-events: none;
+}
+.vsub .spk-t { color: #7dd3fc; font-weight: 800; margin-right: 6px; }
+.vsub .spk-j { color: #fbcfe8; font-weight: 800; margin-right: 6px; }
+.cinema-box.nocc .vsub { visibility: hidden; }
+.vseek {
+  position: absolute; left: 0; right: 0; bottom: 14.5%; z-index: 6;
+  display: flex; align-items: center; gap: 10px; padding: 5px 16px;
+  background: rgba(15, 23, 42, .56); backdrop-filter: blur(4px);
+}
+.cinema-box.nocc .vseek { bottom: 0; }
+.vseek .vtime {
+  color: #f1f5f9; font: 700 12px/1 var(--ui); font-variant-numeric: tabular-nums;
+  min-width: 38px; text-align: center; user-select: none;
+}
+#vidSeek {
+  flex: 1; height: 6px; -webkit-appearance: none; appearance: none;
+  border-radius: 99px; cursor: pointer; background: rgba(255,255,255,.28); outline: none;
+}
+#vidSeek::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: #fff; border: 3px solid #f97316; box-shadow: 0 2px 6px rgba(0,0,0,.35);
+  transition: transform .12s;
+}
+#vidSeek:hover::-webkit-slider-thumb { transform: scale(1.18); }
+
+.vfs-bar {
+  display: none; position: absolute; top: 14px; left: 16px; right: 16px; z-index: 8;
+  align-items: center; justify-content: space-between; gap: 8px;
+}
+.cinema-box:fullscreen .vfs-bar, .cinema-box:-webkit-full-screen .vfs-bar { display: flex; }
+.vfs-bar button {
+  border: 0; border-radius: 99px; padding: 8px 16px; font-weight: 700; font-size: 14px;
+  background: rgba(15,23,42,.72); color: #fff; backdrop-filter: blur(6px);
+}
+.vfs-bar button:hover { background: rgba(29,111,224,.92); }
+
+.pop-q {
+  position: absolute; inset: 0; background: rgba(21,36,58,.46); backdrop-filter: blur(5px);
+  display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 10;
+}
+[hidden] { display: none !important; }
+.pop-q[hidden] { display: none; }
+.pop-card {
+  background: #ffffff; color: #1d1b19; border-radius: 26px; padding: 24px 28px; max-width: 560px; width: 100%;
+  box-shadow: 0 20px 48px rgba(20,40,80,.22); border: 2px solid #e4efff;
+  animation: popIn .22s cubic-bezier(.22,1,.36,1);
+}
+@keyframes popIn { from { transform: scale(.93) translateY(8px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+.pop-badge { display: inline-block; background: #fff3c9; color: #b45309; font-weight: 800; font-size: 13px; padding: 4px 12px; border-radius: 99px; margin-bottom: 10px; }
+.pop-card h3 { margin: 0 0 14px; font-size: 20px; line-height: 1.45; }
+.pop-opts { display: grid; gap: 10px; }
+.pop-opt {
+  text-align: left; border: 2px solid var(--line); background: var(--card); border-radius: 16px;
+  padding: 12px 16px; font-size: 16px; font-weight: 600; transition: all .15s;
+}
+.pop-opt:hover:not(:disabled) { border-color: var(--pri); background: var(--pri-s); }
+.pop-opt.ok { border-color: var(--ok); background: var(--ok-s); color: #065f46; }
+.pop-opt.bad { border-color: var(--bad); background: var(--bad-s); color: #991b1b; }
+.pop-fb { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--soft); font-size: 15px; line-height: 1.55; }
+
+.ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ctrl-g { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ===== 2. 互动实验室 ===== */
+.lab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; }
+.lab-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+  padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+  box-shadow: 0 6px 24px rgba(27,36,54,.05);
+}
+.lab-hd { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.lab-hd h2 { margin: 0; font-size: 19px; font-weight: 800; }
+.state-tag { padding: 5px 14px; border-radius: 99px; font-weight: 800; font-size: 14px; }
+.state-tag.solid { background: var(--ice-s); color: #0369a1; }
+.state-tag.mix { background: #fef3c7; color: #b45309; }
+.state-tag.liquid { background: var(--warm-s); color: #c2410c; }
+.canvas-box {
+  flex: 1; min-height: 290px; border-radius: 18px; border: 1.5px solid var(--line);
+  background: #fffdf9; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+}
+.canvas-box canvas { width: 100%; height: 100%; display: block; }
+.lab-ctrl {
+  background: var(--card); border: 1px solid var(--line); border-radius: 22px;
+  padding: 16px 22px; display: flex; flex-direction: column; gap: 12px;
+}
+.slider-row { display: flex; align-items: center; gap: 14px; }
+.temp-val {
+  min-width: 104px; text-align: center; font-size: 26px; font-weight: 900;
+  font-variant-numeric: tabular-nums; padding: 6px 12px; border-radius: 14px;
+  background: var(--soft); color: var(--pri);
+}
+input[type=range] {
+  flex: 1; height: 12px; -webkit-appearance: none; appearance: none; border-radius: 99px; cursor: pointer;
+  background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 35%, #f59e0b 55%, #f97316 100%);
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; border: 4px solid var(--pri); box-shadow: 0 3px 10px rgba(0,0,0,.2);
+}
+.preset-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; }
+.preset {
+  border: 1.5px solid var(--line); background: var(--soft); border-radius: 99px;
+  padding: 6px 14px; font-size: 14px; font-weight: 700; color: var(--ink);
+}
+.preset.on, .preset:hover { border-color: var(--pri); color: var(--pri); background: var(--pri-s); }
+.lab-note { background: var(--soft); border-radius: 14px; padding: 10px 14px; font-size: 15px; font-weight: 600; }
+
+/* ===== 3. 生活小测 ===== */
+.quiz-box {
+  background: var(--card); border: 1px solid var(--line); border-radius: 24px;
+  padding: 24px 28px; max-width: 780px; width: 100%; margin: 0 auto;
+  box-shadow: 0 6px 24px rgba(27,36,54,.05); display: flex; flex-direction: column; gap: 16px;
+}
+.q-meta { display: flex; justify-content: space-between; align-items: center; }
+.q-title { margin: 0; font-size: 22px; font-weight: 800; line-height: 1.45; }
+.q-opts { display: grid; gap: 12px; }
+.q-opt {
+  text-align: left; border: 2px solid var(--line); background: var(--card); border-radius: 16px;
+  padding: 14px 18px; font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 12px;
+}
+.q-opt:hover:not(:disabled) { border-color: var(--pri); background: var(--pri-s); }
+.q-opt .k {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--soft); color: var(--pri);
+  display: grid; place-items: center; font-weight: 800; flex: none;
+}
+.q-opt.ok { border-color: var(--ok); background: var(--ok-s); color: #065f46; }
+.q-opt.ok .k { background: var(--ok); color: #fff; }
+.q-opt.bad { border-color: var(--bad); background: var(--bad-s); color: #991b1b; }
+.q-opt.bad .k { background: var(--bad); color: #fff; }
+.q-ex { padding: 14px 16px; border-radius: 14px; background: #f8fafc; border-left: 4px solid var(--pri); font-size: 15px; }
+
+/* ===== 4. 知识卡 ===== */
+.sum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.sum-card {
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 22px;
+  padding: 20px; display: flex; flex-direction: column; gap: 10px;
+}
+.sum-card h3 { margin: 0; font-size: 20px; font-weight: 900; }
+.sum-card p { margin: 0; font-size: 15px; color: var(--mute); line-height: 1.6; }
+.sum-card .hl { background: var(--soft); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 700; }
+.trap-box {
+  background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1.5px solid #fdba74;
+  border-radius: 20px; padding: 18px 22px; display: flex; flex-direction: column; gap: 6px;
+}
+.trap-box h3 { margin: 0; color: #c2410c; font-size: 18px; }
+.trap-box p { margin: 0; font-size: 15px; color: #7c2d12; line-height: 1.6; }
+
+@media (max-width: 820px) {
+  .lab-grid, .sum-grid { grid-template-columns: 1fr; }
+  .brand h1 { font-size: 16px; }
+}
+
+/* ===== 2.5D 混合舞台：3D景深背景 + 2D分层矢量动嘴角色 ===== */
+.stage-bg3d {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  filter: blur(1.1px) brightness(1.01) saturate(1.02);
+  transform: scale(1.03);
+  transition: opacity .35s ease, filter .45s ease;
+  pointer-events: none; z-index: 1;
+}
+.stage-bg3d.cool { filter: blur(1.2px) brightness(0.97) saturate(0.95) hue-rotate(8deg); }
+.stage-bg3d.cold { filter: blur(1.4px) brightness(0.94) saturate(0.92) hue-rotate(16deg); }
+.stage-bg3d.comic-crisp { filter: none !important; object-position: center center; }
+.stage-bg3d.paper-hide { opacity: 0 !important; }
+.cinema-box.paper-mode { background: radial-gradient(ellipse at 50% 42%, #fffdf6 0%, #fbf1dc 68%, #f2e2c4 100%) !important; }
+.stage-tint.paper-clean { background: radial-gradient(circle at 18% 20%, rgba(255,255,255,.45), transparent 40%), radial-gradient(circle at 82% 78%, rgba(255,244,214,.38), transparent 42%); }
+#cinemaBox::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 6; border-radius: inherit; box-shadow: inset 0 0 0 4px #5a3d28, inset 0 0 0 9px #fdf6e3; opacity: .92; }
+.stage-tint {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 42%, rgba(255,248,236,.08) 100%);
+  transition: background .4s ease;
+}
+.stage-tint.cold {
+  background: linear-gradient(180deg, rgba(224,242,254,.30) 0%, rgba(186,230,253,.10) 55%, rgba(14,165,233,.08) 100%);
+}
+.cinema-box svg#stageSvg {
+  position: relative; width: 100%; height: 100%; display: block; z-index: 3;
+}
+.mth { display: none; }
+.mth.on { display: block; }
+.lid { transform-box: fill-box; transform-origin: center top; transition: transform .07s ease; transform: scaleY(0); }
+.blink .lid { transform: scaleY(1); }
+.char-body { transform-box: fill-box; transform-origin: center bottom; }
+.arm-wave { transform-box: fill-box; }
+.pop-in { transform-box: fill-box; transform-origin: center center; }
+
+
+/* ===== 与语文视频完全一致的播放器界面 ===== */
+.video-wrap.vp-wrap {
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  padding: 0; gap: 0;
+}
+.cinema-box.vp-box {
+  border-radius: 22px; overflow: hidden; container-type: size;
+  background: linear-gradient(160deg, #fff6f0, #ffe3d8);
+  box-shadow: 0 12px 36px rgba(15, 23, 42, .14);
+  cursor: pointer;
+}
+.cinema-box.vp-box:fullscreen, .cinema-box.vp-box:-webkit-full-screen {
+  border-radius: 0; width: 100vw; height: 100vh; max-height: none;
+}
+.cinema-box.vp-box .vsub {
+  height: 15%; background: rgba(29, 27, 25, .82);
+  font: 600 clamp(15px, 2.35cqw, 25px)/1.35 "LXGW WenKai Screen","Kaiti SC","STKaiti","KaiTi",system-ui,sans-serif;
+  transition: opacity .2s ease;
+}
+.cinema-box.vp-box.ctl .vsub,
+.cinema-box.vp-box:hover .vsub {
+  opacity: 1; bottom: 118px; left: 28px; right: 28px;
+  height: auto; min-height: 42px; padding: 7px 22px;
+  border-radius: 16px; background: rgba(29, 27, 25, .90);
+  box-shadow: 0 4px 14px rgba(0,0,0,.28);
+  font-size: clamp(14px, 1.85cqw, 19px); pointer-events: none;
+}
+.vp-topb, .vp-bot {
+  position: absolute; left: 0; right: 0; z-index: 10; color: #fff; font-family: var(--ui);
+  opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease;
+}
+.cinema-box.vp-box.ctl .vp-topb,
+.cinema-box.vp-box.ctl .vp-bot,
+.cinema-box.vp-box:hover .vp-topb,
+.cinema-box.vp-box:hover .vp-bot {
+  opacity: 1; visibility: visible;
+}
+.vp-topb {
+  top: 0; display: flex; align-items: center; gap: 10px;
+  padding: 14px 18px 42px;
+  background: linear-gradient(rgba(10, 16, 30, .78), transparent);
+}
+.vp-topb .vp-ttl { flex: 1; min-width: 0; font-size: 13px; color: rgba(255,255,255,.88); }
+.vp-topb .vp-ttl b { display: block; font-size: 18px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vcb {
+  border: 0; color: #fff; background: rgba(255, 255, 255, .18); backdrop-filter: blur(6px);
+  border-radius: 26px; min-height: 40px; padding: 0 14px; font-weight: 600; font-size: 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  white-space: nowrap; transition: background .15s, opacity .15s;
+}
+.vcb:hover { background: rgba(255, 255, 255, .30); }
+.vcb.off { opacity: .55; }
+.vcb.round { width: 42px; height: 42px; padding: 0; border-radius: 50%; background: rgba(10, 16, 30, .52); }
+.vcb.play-main {
+  width: 50px; height: 50px; padding: 0; border-radius: 50%;
+  background: #fff; color: #15243a; font-size: 18px; box-shadow: 0 4px 14px rgba(0,0,0,.32);
+}
+.vcb.play-main:hover { background: #fef3c7; }
+.vcb:disabled { opacity: .4; cursor: not-allowed; }
+.vp-bot {
+  bottom: 0; padding: 52px 20px 14px;
+  background: linear-gradient(transparent, rgba(10, 16, 30, .88) 46%);
+}
+.vscr { position: relative; height: 30px; cursor: pointer; touch-action: none; }
+.vscr::before, .vscr > i { content: ""; position: absolute; left: 0; top: 11px; height: 8px; border-radius: 4px; }
+.vscr::before { right: 0; background: rgba(255, 255, 255, .32); }
+.vscr > i { width: var(--p, 0%); background: var(--sun); }
+.vscr > s { position: absolute; top: 11px; width: 3px; height: 8px; background: rgba(10, 16, 30, .75); margin-left: -1px; pointer-events: none; }
+.vscr > b {
+  position: absolute; left: var(--p, 0%); top: 4px; width: 22px; height: 22px; margin-left: -11px;
+  border-radius: 50%; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .42); pointer-events: none;
+}
+.vscr > span {
+  position: absolute; bottom: 34px; left: clamp(78px, var(--p, 0%), calc(100% - 78px));
+  transform: translateX(-50%); background: #fff; color: #15243a;
+  border-radius: 12px; padding: 5px 12px; font-size: 13px; font-weight: 700;
+  white-space: nowrap; display: none; box-shadow: 0 4px 12px rgba(0,0,0,.22);
+}
+.vscr.dr > span, .vscr:hover > span { display: block; }
+.vrow { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.vtm { margin-right: auto; font-size: 14px; font-weight: 700; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.vmid { display: flex; align-items: center; gap: 8px; }
+.vmenu {
+  position: absolute; z-index: 14; inset: 0 0 0 auto; width: min(320px, 82cqw);
+  background: rgba(16, 22, 38, .96); backdrop-filter: blur(8px); color: #fff;
+  font-family: var(--ui); padding: 18px 14px; overflow: auto;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.vmenu[hidden] { display: none !important; }
+.vmenu-hd { display: flex; align-items: center; justify-content: space-between; margin: 2px 8px 8px; }
+.vmenu-hd h4 { margin: 0; font-size: 18px; font-weight: 800; }
+.vmenu button.vitem {
+  border: 0; background: none; color: inherit; min-height: 46px; flex: none;
+  border-radius: 14px; text-align: left; padding: 8px 12px; font-size: 15px; font-weight: 600;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.vmenu button.vitem:hover { background: rgba(255,255,255,.12); }
+.vmenu button.vitem.on { background: var(--sun); color: #1d1b19; font-weight: 800; }
+.vmenu button.vitem small { font-variant-numeric: tabular-nums; opacity: .82; }
+.vp-hint-strip {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 4px 0; font-size: 14px; color: var(--mute);
+}
+.vp-hint-strip b { color: var(--ink); }
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="brand-badge">小学物理 · 第 2 课</span>
+    <h1>温度计与熔化凝固</h1>
+  </div>
+  <nav class="tabs" aria-label="学习步骤">
+    <button type="button" class="tab on" data-tab="vid"><span class="dot"></span>1. 动画讲课</button>
+    <button type="button" class="tab" data-tab="lab"><span class="dot"></span>2. 互动实验室</button>
+    <button type="button" class="tab" data-tab="quiz"><span class="dot"></span>3. 生活小测</button>
+    <button type="button" class="tab" data-tab="sum"><span class="dot"></span>4. 知识卡</button>
+  </nav>
+  <button type="button" class="nav-btn on" id="voiceBtn">🔊 语音开</button>
+  <button type="button" class="nav-btn" id="fsBtn">⛶ 全屏</button>
+</header>
+
+<main>
+  <!-- 1. 动画讲课 -->
+  <section class="panel on" id="p-vid">
+    <div class="video-wrap vp-wrap">
+      <div class="cinema-box vp-box ctl" id="cinemaBox">
+        <img id="bg3d" class="stage-bg3d comic-crisp" src="img_l2/comic_heat_sprite_open.jpg" alt="">
+        <div id="stageTint" class="stage-tint"></div>
+        <svg id="stageSvg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" aria-label="2.5D动画讲课舞台">
+          <defs>
+            <radialGradient id="jzBody" cx="38%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#fffdf8"/>
+              <stop offset="72%" stop-color="#faf1e4"/>
+              <stop offset="100%" stop-color="#ebdbc5"/>
+            </radialGradient>
+            <radialGradient id="tyBody" cx="38%" cy="28%" r="68%">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="75%" stop-color="#f7f4ed"/>
+              <stop offset="100%" stop-color="#e7e0d2"/>
+            </radialGradient>
+            <linearGradient id="pinkShoe" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f982b6"/>
+              <stop offset="100%" stop-color="#df5593"/>
+            </linearGradient>
+            <linearGradient id="redShoe" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#e45a3e"/>
+              <stop offset="100%" stop-color="#b83820"/>
+            </linearGradient>
+            <linearGradient id="bowG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#f9a1c5"/>
+              <stop offset="100%" stop-color="#e56c9c"/>
+            </linearGradient>
+            <linearGradient id="glassCol" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#e2e8f0"/>
+              <stop offset="35%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#cbd5e1"/>
+            </linearGradient>
+            <linearGradient id="redMercury" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#dc2626"/>
+              <stop offset="35%" stop-color="#f87171"/>
+              <stop offset="100%" stop-color="#b91c1c"/>
+            </linearGradient>
+            <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#3a2b18" flood-opacity="0.18"/>
+            </filter>
+            <filter id="cardShadow" x="-15%" y="-15%" width="130%" height="130%">
+              <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0f172a" flood-opacity="0.14"/>
+            </filter>
+            <clipPath id="clipCardS"><rect x="-155" y="-116" width="310" height="232" rx="22"/></clipPath>
+            <clipPath id="clipCardWide"><rect x="-250" y="-140" width="500" height="280" rx="22"/></clipPath>
+            <clipPath id="clipThumb"><rect x="-66" y="-50" width="132" height="100" rx="14"/></clipPath>
+            <linearGradient id="inMouth" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#4a1d1f"/>
+              <stop offset="100%" stop-color="#7c2d35"/>
+            </linearGradient>
+            <filter id="propSh" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#4a351e" flood-opacity="0.28"/>
+            </filter>
+          </defs>
+
+          <!-- 顶部标题胶囊（下移避开悬停顶部控制条） -->
+          <g id="topPill" transform="translate(640, 108)"></g>
+
+          <!-- 中央动态道具与漫画动画层（随每句台词切换） -->
+          <g id="propLayer"></g>
+
+          <!-- ====== 角色1：饺子（左侧，v1原版短圆手放下 + 零白底残留 + 2D动嘴眨眼） ====== -->
+          <g id="jiaozi" transform="translate(114, 520) scale(0.24)">
+            <ellipse cx="0" cy="356" rx="220" ry="34" fill="#5e4324" opacity=".24"/>
+            <g id="jzPuppet" class="char-body">
+              <image href="img_l2/jz_comic_cut.png?v=c1" x="-512" y="-512" width="1024" height="1024"/>
+              <g id="jzEyes">
+                <ellipse class="lid" cx="-114" cy="8" rx="46" ry="44" fill="#fbf6e6"/>
+                <ellipse class="lid" cx="113" cy="8" rx="46" ry="44" fill="#fbf6e6"/>
+              </g>
+              <g id="jzMouth" transform="translate(0, 72) scale(1.36)">
+                <path class="mth m-rest on" d="M-30 -6 Q0 22 30 -6" fill="none" stroke="#3a231c" stroke-width="8" stroke-linecap="round"/>
+                <path class="mth m-M" d="M-24 2 Q0 9 24 2" fill="none" stroke="#3a231c" stroke-width="8" stroke-linecap="round"/>
+                <g class="mth m-O">
+                  <ellipse cx="0" cy="6" rx="18" ry="22" fill="url(#inMouth)" stroke="#3a231c" stroke-width="6"/>
+                  <ellipse cx="0" cy="17" rx="11" ry="7" fill="#f0718e"/>
+                </g>
+                <g class="mth m-H">
+                  <path d="M-34 -8 Q0 -2 34 -8 Q28 28 0 28 Q-28 28 -34 -8 Z" fill="url(#inMouth)" stroke="#3a231c" stroke-width="6" stroke-linejoin="round"/>
+                  <ellipse cx="0" cy="17" rx="19" ry="9" fill="#f0718e"/>
+                </g>
+                <g class="mth m-A">
+                  <path d="M-40 -10 Q0 -3 40 -10 Q35 38 0 38 Q-35 38 -40 -10 Z" fill="url(#inMouth)" stroke="#3a231c" stroke-width="6" stroke-linejoin="round"/>
+                  <path d="M-28 -7 L28 -7 Q22 3 0 3 Q-22 3 -28 -7 Z" fill="#fff"/>
+                  <ellipse cx="0" cy="24" rx="22" ry="11" fill="#f0718e"/>
+                </g>
+              </g>
+            </g>
+            <!-- 饺子漫画情绪特效层 -->
+            <g id="jzFx" transform="scale(3.125)"></g>
+          </g>
+
+          <!-- ====== 角色2：汤圆（右侧，v1原版 + 2D动嘴眨眼） ====== -->
+          <g id="tangyuan" transform="translate(1166, 514) scale(0.24)">
+            <ellipse cx="-14" cy="390" rx="215" ry="34" fill="#5e4324" opacity=".24"/>
+            <g id="tyPuppet" class="char-body">
+              <image href="img_l2/ty_comic_cut.png?v=c1" x="-512" y="-512" width="1024" height="1024"/>
+              <g id="tyEyes">
+                <ellipse class="lid" cx="-90" cy="-26" rx="46" ry="44" fill="#fcfaee"/>
+                <ellipse class="lid" cx="104" cy="-26" rx="46" ry="44" fill="#fcfaee"/>
+              </g>
+              <g id="tyMouth" transform="translate(7, 38) scale(1.34)">
+                <path class="mth m-rest on" d="M-28 -4 Q0 22 28 -4" fill="none" stroke="#3a231c" stroke-width="8" stroke-linecap="round"/>
+                <path class="mth m-M" d="M-22 2 Q0 9 22 2" fill="none" stroke="#3a231c" stroke-width="8" stroke-linecap="round"/>
+                <g class="mth m-O">
+                  <ellipse cx="0" cy="6" rx="17" ry="21" fill="url(#inMouth)" stroke="#3a231c" stroke-width="6"/>
+                  <ellipse cx="0" cy="16" rx="10" ry="6.5" fill="#f0718e"/>
+                </g>
+                <g class="mth m-H">
+                  <path d="M-32 -8 Q0 -2 32 -8 Q26 27 0 27 Q-26 27 -32 -8 Z" fill="url(#inMouth)" stroke="#3a231c" stroke-width="6" stroke-linejoin="round"/>
+                  <ellipse cx="0" cy="16" rx="18" ry="8.5" fill="#f0718e"/>
+                </g>
+                <g class="mth m-A">
+                  <path d="M-38 -10 Q0 -3 38 -10 Q33 36 0 36 Q-33 36 -38 -10 Z" fill="url(#inMouth)" stroke="#3a231c" stroke-width="6" stroke-linejoin="round"/>
+                  <path d="M-26 -7 L26 -7 Q20 3 0 3 Q-20 3 -26 -7 Z" fill="#fff"/>
+                  <ellipse cx="0" cy="23" rx="20" ry="10.5" fill="#f0718e"/>
+                </g>
+              </g>
+            </g>
+            <!-- 汤圆漫画情绪特效层 -->
+            <g id="tyFx" transform="scale(3.125)"></g>
+          </g>
+
+          <!-- 漫画对话气泡层（最顶层，绝不遮挡脸部） -->
+          <g id="bubbleLayer"></g>
+        </svg>
+        <div class="vsub" id="vSub"></div>
+
+        <!-- 顶部悬浮条（语文视频同款） -->
+        <div class="vp-topb" id="vpTop">
+          <button type="button" class="vcb" id="vReplayTop">↺ 重播</button>
+          <div class="vp-ttl">
+            <span id="vNum">小学物理 · 第 2 课 · 1 / 8</span>
+            <b id="vChap">温度计与熔化凝固 · 小剧场开场</b>
+          </div>
+          <button type="button" class="vcb" id="vMenuBtn">☰ 目录</button>
+          <button type="button" class="vcb" id="vCcTop">字幕</button>
+          <button type="button" class="vcb" id="vFsTop">⛶ 全屏</button>
+        </div>
+
+        <!-- 底部悬浮控制条（语文视频同款金色分段进度条 + 圆形播放键） -->
+        <div class="vp-bot" id="vpBot">
+          <div class="vscr" id="vScr" aria-label="课程总播放进度">
+            <i id="vScrFill"></i>
+            <div id="vScrTicks"></div>
+            <b id="vScrThumb"></b>
+            <span id="vScrTip">小剧场开场</span>
+          </div>
+          <div class="vrow">
+            <div class="vtm" id="vTm">00:00 / 02:32</div>
+            <div class="vmid">
+              <button type="button" class="vcb round" id="vPrev" title="上一幕" aria-label="上一幕">⏮</button>
+              <button type="button" class="vcb play-main" id="vAuto" title="播放/暂停" aria-label="播放/暂停">▶</button>
+              <button type="button" class="vcb round" id="vNext" title="下一幕" aria-label="下一幕">⏭</button>
+            </div>
+            <div style="flex:1"></div>
+            <button type="button" class="vcb" id="vReplay">重播</button>
+            <button type="button" class="vcb" id="vSpd">1.0×</button>
+            <button type="button" class="vcb" id="vCc">字幕</button>
+            <button type="button" class="vcb" id="vMenuBtn2">目录</button>
+            <button type="button" class="vcb" id="vFs">全屏</button>
+          </div>
+        </div>
+
+        <!-- 右侧深色章节目录抽屉（语文视频同款） -->
+        <aside class="vmenu" id="vMenu" hidden>
+          <div class="vmenu-hd">
+            <h4>课程目录</h4>
+            <button type="button" class="vcb" id="vMenuClose" style="min-height:32px;padding:0 10px">✕</button>
+          </div>
+          <div id="vMenuList" style="display:flex;flex-direction:column;gap:4px"></div>
+        </aside>
+
+        <div class="pop-q" id="popQ" hidden>
+          <div class="pop-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px"><span class="pop-badge" style="margin-bottom:0">💡 课中思考 · 停下来猜一猜</span><button type="button" class="btn" id="pqReplay" style="padding:4px 12px;font-size:13px;border-radius:99px">🔊 重听题目</button></div>
+            <h3 id="pqTitle"></h3>
+            <div class="pop-opts" id="pqOpts"></div>
+            <div class="pop-fb" id="pqFb" hidden></div>
+            <div style="margin-top:16px;text-align:right">
+              <button type="button" class="btn pri" id="pqGo" hidden>继续看剧 ›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vp-hint-strip">
+        <span>🎬 鼠标移入画面呼出控制条 · 点击中间圆钮开始连播 · 可从右侧「目录」跳转任意一幕</span>
+        <button type="button" class="btn pri" id="goLabQuick" style="padding:7px 14px;font-size:14px">看完去互动实验室 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 互动实验室 -->
+  <section class="panel" id="p-lab">
+    <div class="lab-grid">
+      <div class="lab-card">
+        <div class="lab-hd">
+          <h2>🌡️ 宏观现象 & 温度计</h2>
+          <span class="state-tag solid" id="labState">固态 · 冰块</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="labCup" width="480" height="300"></canvas>
+        </div>
+      </div>
+      <div class="lab-card">
+        <div class="lab-hd">
+          <h2>📈 温度变化曲线</h2>
+          <span class="state-tag solid" id="labCurveTag">冰：有固定熔点 0℃</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="labGraph" width="480" height="300"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-ctrl">
+      <div class="preset-row">
+        <div class="presets">
+          <button type="button" class="preset on" data-mat="ice">🧊 对比材料：冰块（0℃ 平台）</button>
+          <button type="button" class="preset" data-mat="choco">🍫 对比材料：巧克力（无固定温度）</button>
+        </div>
+        <div class="presets">
+          <button type="button" class="preset" data-eye="high">↘ 俯视（偏大）</button>
+          <button type="button" class="preset on" data-eye="mid">→ 平视（准确）</button>
+          <button type="button" class="preset" data-eye="low">↗ 仰视（偏小）</button>
+        </div>
+      </div>
+      <div class="slider-row">
+        <div class="temp-val" id="labVal">0%</div>
+        <input type="range" id="heatRange" min="0" max="100" value="15" step="1" aria-label="拖动加热进度">
+        <button type="button" class="btn pri" id="labToQuiz">去闯关小测 →</button>
+      </div>
+      <div class="lab-note" id="labNote"></div>
+    </div>
+  </section>
+
+  <!-- 3. 生活小测 -->
+  <section class="panel" id="p-quiz">
+    <div class="quiz-box" id="quizBox"></div>
+  </section>
+
+  <!-- 4. 知识卡 -->
+  <section class="panel" id="p-sum">
+    <div class="sum-grid">
+      <div class="sum-card">
+        <h3>🌡️ 温度计侦探</h3>
+        <p>液体<b>热胀冷缩</b>：受热膨胀就爬高，遇冷收缩就变矮。</p>
+        <div class="hl">读数铁律：眼睛平齐红线顶端，先找准 0℃！</div>
+      </div>
+      <div class="sum-card">
+        <h3>🔥 熔化（吸热）</h3>
+        <p>固态 → 液态（火字旁的“熔”）。冰块在熔化时温度死死卡在 <b>0℃</b> 不动。</p>
+        <div class="hl">对比：巧克力、蜡烛越烤越软，没有固定温度</div>
+      </div>
+      <div class="sum-card">
+        <h3>❄️ 凝固（放热）</h3>
+        <p>液态 → 固态，水分子放出热量，重新抱团排整齐结成冰。</p>
+        <div class="hl">冰水混合物温度：稳稳 0℃！</div>
+      </div>
+    </div>
+
+    <div class="trap-box">
+      <h3>⚠️ 初中物理必考易错点（提前避坑！）</h3>
+      <p><b>1. 读数看歪会读错：</b>从上往下俯视，读数<b>偏大</b>；从下往上仰视，读数<b>偏小</b>；只有<b>视线平齐液柱顶端</b>才准确。</p>
+      <p><b>2. 下雪不冷化雪冷：</b>下雪（水汽直接变冰晶，叫<b>凝华</b>）往外<b>放热</b>，化雪（熔化）要疯狂<b>吸走</b>空气里的热量，所以化雪那天感觉更冷！</p>
+      <p><b>3. 写字别写错：</b>物理里的冰变水写作火字旁的<b>“熔化”</b>，不是三点水的“融化”哦。</p>
+    </div>
+
+    <div style="display:flex;justify-content:center;gap:12px;margin-top:6px">
+      <button type="button" class="btn" id="sumToLab">回实验室再玩玩</button>
+      <button type="button" class="btn pri" id="sumToQuiz">再测一遍拿满分</button>
+    </div>
+  </section>
+</main>
+
+<script>
+// ===== 语音与提示音 =====
+let voiceOn = true, isAudioPlaying = false, playTok = 0;
+const player = new Audio();
+function stopVoice() {
+  playTok++; isAudioPlaying = false;
+  player.pause(); player.onended = player.onerror = null;
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function speak(text, onEnd, clipId) {
+  stopVoice();
+  if (!voiceOn) { onEnd?.(); return; }
+  const tok = playTok;
+  if (clipId) {
+    player.src = `audio_l2/${clipId}.m4a?v=humor1`;
+    player.load();
+    player.currentTime = 0;
+    isAudioPlaying = true;
+    player.onended = () => { if (tok === playTok) { isAudioPlaying = false; onEnd?.(); } };
+    player.onerror = () => {
+      if (tok !== playTok) return;
+      isAudioPlaying = false;
+      if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; u.onend = () => { if (tok === playTok) onEnd?.(); }; speechSynthesis.speak(u);
+      } else onEnd?.();
+    };
+    player.play().catch(() => { if (tok === playTok) isAudioPlaying = false; });
+    return;
+  }
+  if (!('speechSynthesis' in window)) { onEnd?.(); return; }
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'zh-CN'; u.rate = 1.02; u.pitch = 1.04;
+  u.onend = () => { if (tok === playTok) onEnd?.(); };
+  speechSynthesis.speak(u);
+}
+function beep(ok) {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.connect(g); g.connect(ctx.destination);
+    o.frequency.value = ok ? 660 : 240;
+    g.gain.setValueAtTime(0.11, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.18);
+    o.start(); o.stop(ctx.currentTime + 0.18);
+  } catch (e) {}
+}
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+let curTab = 'vid';
+function switchTab(id) {
+  curTab = id; stopVoice(); autoPlay = false; updateAutoBtn();
+  $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === id));
+  $$('.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + id));
+  if (id === 'vid') renderSlide(false);
+  if (id === 'quiz') renderQuiz();
+}
+$$('.tab').forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+$('#voiceBtn').onclick = () => {
+  voiceOn = !voiceOn;
+  $('#voiceBtn').classList.toggle('on', voiceOn);
+  $('#voiceBtn').textContent = voiceOn ? '🔊 语音开' : '🔇 语音关';
+  if (!voiceOn) stopVoice();
+};
+$('#fsBtn').onclick = () => {
+  const f = document.fullscreenElement || document.webkitFullscreenElement;
+  if (f) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+  else (document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)?.call(document.documentElement);
+};
+document.addEventListener('fullscreenchange', () => {
+  $('#fsBtn').textContent = document.fullscreenElement ? '⛶ 退出全屏' : '⛶ 全屏';
+});
+
+// ===== 8 幕剧本（双人逐句气泡 + 精确时长联动） =====
+const SLIDES = [
+  {
+    chap: '冰淇淋惨案', mode: 'skit_open', dur: 25.25,
+    lines: [
+      { spk: 'j', txt: '汤圆！出大事啦！我的冰淇淋长腿跑了，只剩个光秃秃的脆筒！', mood: 'shock' },
+      { spk: 't', txt: '别报案了，你一直攥手里没撒开——除非是脆筒自己偷吃了？', mood: 'smirk' },
+      { spk: 'j', txt: '呜呜，那它怎么连个渣都不剩？', mood: 'cry' },
+      { spk: 't', txt: '抓到通缉犯啦！就是空气里的热气小精灵，一口口把它“炫”没了！', mood: 'happy' }
+    ]
+  },
+  {
+    chap: '侦探神器', mode: 'thermometer', dur: 22.17,
+    lines: [
+      { spk: 't', txt: '嫌犯到底热不热，靠你那双“冰棍手”摸可不准，有请侦探神器——温度计！', mood: 'smile' },
+      { spk: 'j', txt: '哇！它肚子里那条红线还会做广播体操？一会伸长、一会缩成一团！', mood: 'wow' },
+      { spk: 't', txt: '哈哈，那是热胀冷缩——碰见热就膨胀爬高，碰见冷就缩成小虾米！', mood: 'happy' }
+    ]
+  },
+  {
+    chap: '读数避坑', mode: 'read_eye', dur: 13.82,
+    lines: [
+      { spk: 'j', txt: '报告队长！我站高点看，红线好像爬到二十八度啦！', mood: 'smirk' },
+      { spk: 't', txt: '快下来！高看偏大、低看偏小！记住：先找 0℃，眼睛平齐红线顶才不踩坑！', mood: 'serious' }
+    ],
+    ask: {
+      q: '读温度计刻度时，哪种看法的读数才是准确的？',
+      opts: ['A. 从高处往下俯视看', 'B. 眼睛和液柱顶端平齐看', 'C. 蹲低了往上看'],
+      a: 1, clip: 'p2', qClip: 'pq2',
+      fb: '答对啦！眼睛平齐红线顶端，读数才不会偏高或偏低。',
+      wrongFb: '没关系，记住口诀：平看才准，高看偏大、低看偏小！'
+    }
+  },
+  {
+    chap: '熔化吸热', mode: 'melt_ice', dur: 35.62,
+    lines: [
+      { spk: 't', txt: '开案前先背温度计两招：热胀冷缩、平齐红线！固态变液态叫“熔化”，火字旁的熔！', mood: 'happy' },
+      { spk: 't', txt: '热气小精灵正在底下烧烤呢，小火一烧，冰块开始疯狂吸热！', mood: 'smile' },
+      { spk: 'j', txt: '小火一直烧，冰块一直吸热，它怎么还不发烧升温啊？', mood: 'happy' },
+      { spk: 't', txt: '因为冰块太倔强了！熔化时就算一直加热，温度也会死死卡在 0℃ 当钉子户！', mood: 'wow' }
+    ]
+  },
+  {
+    chap: '对比小彩蛋', mode: 'ice_vs_choco', dur: 17.02,
+    lines: [
+      { spk: 'j', txt: '救命！冰块是钉子户，怎么我口袋里的巧克力变成泥石流、糊了我一手？', mood: 'wow' },
+      { spk: 't', txt: '因为巧克力没原则呀！冰固定 0℃；巧克力、蜡烛没固定温度，越热越软、一路飙升！', mood: 'smile' }
+    ]
+  },
+  {
+    chap: '凝固放热', mode: 'freeze', dur: 20.25,
+    lines: [
+      { spk: 'j', txt: '哼，我塞进冰柜冻回去，不就能把脆筒冰淇淋“原样复活”？', mood: 'happy' },
+      { spk: 't', txt: '你想得美！最多冻成固态粉红冰砖，变不回脆筒！凝固时轮到小精灵往外跑放热啦！', mood: 'smile' },
+      { spk: 'j', txt: '阿嚏，好冰！水结冰也是死守 0℃ 当钉子户吗？', mood: 'shock' }
+    ],
+    ask: {
+      q: '水结成冰的“凝固”过程，是在吸热还是放热？',
+      opts: ['A. 不断放热', 'B. 不断吸热', 'C. 不吸也不放'],
+      a: 0, clip: 'p5', qClip: 'pq5',
+      fb: '答对啦！液态变回固态，水分子要放出热量，乖乖抱团排整齐。',
+      wrongFb: '没关系，反过来想：熔化吸热变自由，凝固就要放热变抱团！'
+    }
+  },
+  {
+    chap: '生活破案', mode: 'snow', dur: 17.45,
+    lines: [
+      { spk: 'j', txt: '奇怪！下雪那天我还敢伸手接雪，怎么雪化了反而冻成冰棍？', mood: 'cry' },
+      { spk: 't', txt: '下雪是水汽直接变冰晶，叫“凝华”放热，暖了空气；化雪是熔化吸热，抢走空气里的热——所以下雪不冷化雪冷！', mood: 'happy' }
+    ]
+  },
+  {
+    chap: '破案总复习', mode: 'summary', dur: 19.62,
+    lines: [
+      { spk: 't', txt: '结案报告！温度计靠热胀冷缩、平齐红线；熔化吸热、凝固放热，冰熔化水结冰都卡在 0℃！', mood: 'happy' },
+      { spk: 'j', txt: '记牢啦！下次我买十支冰淇淋，全锁进零下十八度保险箱，气死热气小精灵！', mood: 'happy' }
+    ]
+  }
+];
+
+function getTurnIdx(S, p) {
+  const lens = S.lines.map(l => Math.max(6, l.txt.length));
+  const total = lens.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  for (let i = 0; i < lens.length; i++) {
+    acc += lens[i] / total;
+    if (p <= acc) return i;
+  }
+  return S.lines.length - 1;
+}
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const easeOutBack = x => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+let vi = 0, autoPlay = false, askedSet = new Set(), sceneT0 = performance.now();
+// ===== 2.5D 漫画动画引擎（3D景深背景 + 2D分层矢量动嘴角色 + 逐句动态道具） =====
+function getTurnInfo(S, p) {
+  const lens = S.lines.map(l => Math.max(6, l.txt.length));
+  const total = lens.reduce((a, b) => a + b, 0);
+  let acc = 0;
+  for (let i = 0; i < lens.length; i++) {
+    const span = lens[i] / total;
+    if (p <= acc + span || i === lens.length - 1) {
+      return { idx: i, lp: clamp((p - acc) / span, 0, 1) };
+    }
+    acc += span;
+  }
+  return { idx: S.lines.length - 1, lp: 1 };
+}
+
+function getProg(t) {
+  const S = SLIDES[vi];
+  if (isAudioPlaying && player.duration && isFinite(player.duration) && player.duration > 0.5) {
+    return clamp(player.currentTime / player.duration, 0, 1);
+  }
+  return clamp((t - sceneT0) / 1000 / S.dur, 0, 1);
+}
+
+// 独立眨眼定时器
+function scheduleBlink(id) {
+  setTimeout(() => {
+    const el = $(id);
+    if (el) { el.classList.add('blink'); setTimeout(() => el.classList.remove('blink'), 130); }
+    scheduleBlink(id);
+  }, 2200 + Math.random() * 2600);
+}
+scheduleBlink('#jzEyes');
+scheduleBlink('#tyEyes');
+
+function setMouth(who, shape) {
+  const g = $(who === 'j' ? '#jzMouth' : '#tyMouth');
+  if (!g) return;
+  g.querySelectorAll('.mth').forEach(el => el.classList.toggle('on', el.classList.contains('m-' + shape)));
+}
+function aimEyes(who, tx, ty) { /* v1 3D 黏土原生高光眼，保留自然眨眼 */ }
+
+function escXml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function wrapLines(text, maxChars = 16) {
+  const noLead = '，。！？、；：”’）】」』';
+  const out = [];
+  let cur = '';
+  for (const ch of text) {
+    if (noLead.includes(ch) && cur.length === 0 && out.length > 0) {
+      out[out.length - 1] += ch;
+      continue;
+    }
+    cur += ch;
+    if (cur.length >= maxChars && !noLead.includes(ch)) {
+      out.push(cur); cur = '';
+    } else if (cur.length >= maxChars + 2) {
+      out.push(cur); cur = '';
+    }
+  }
+  if (cur) out.push(cur);
+  // 若某行以标点开头，把标点移回上一行末尾
+  for (let i = 1; i < out.length; i++) {
+    while (out[i].length > 0 && noLead.includes(out[i][0])) {
+      out[i - 1] += out[i][0];
+      out[i] = out[i].slice(1);
+    }
+  }
+  const clean = out.filter(s => s.length > 0);
+  if (clean.length > 1 && clean[clean.length - 1].length <= 2) {
+    clean[clean.length - 2] += clean.pop();
+  }
+  return clean;
+}
+
+function svgPill(text, bg = '#fff9eb', fg = '#4a3222', bd = '#5a3d28', fs = 20) {
+  const w = Math.max(180, text.length * fs * 1.06 + 44);
+  return `<rect x="${(-w/2 + 3).toFixed(1)}" y="${(-fs-7).toFixed(1)}" width="${w.toFixed(1)}" height="${(fs*2+2).toFixed(1)}" rx="${(fs+1).toFixed(1)}" fill="rgba(90,61,40,.18)"/>` +
+         `<rect x="${(-w/2).toFixed(1)}" y="${(-fs-10).toFixed(1)}" width="${w.toFixed(1)}" height="${(fs*2+2).toFixed(1)}" rx="${(fs+1).toFixed(1)}" fill="#fffaf0" stroke="#5a3d28" stroke-width="3.5"/>` +
+         `<text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="${fs}" font-weight="900" fill="${fg}">${escXml(text)}</text>`;
+}
+
+
+// ===== 漫画“图画对话框”：不放台词文字，用小漫画图形直观解释当前台词原理，台词统一放底部字幕栏 =====
+function getBubbleArt(mode, ti, t) {
+  const INK = '#5a3d28';
+  const pulse = (1 + 0.05 * Math.sin(t / 190)).toFixed(3);
+  const bob = (Math.sin(t / 240) * 3.5).toFixed(1);
+  const mv = ((t / 24) % 14).toFixed(1);
+  // 迷你热气小精灵图标
+  const sprite = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">
+    <path d="M0 -18 C8 -12 13 -4 11 6 C10 13 5 16 0 16 C-5 16 -10 13 -11 6 C-13 -4 -8 -12 0 -18 Z" fill="#fb923c" stroke="${INK}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M0 -10 C4 -6 6 -1 5 5 C4 9 2 11 0 11 C-2 11 -4 9 -5 5 C-6 -1 -4 -6 0 -10 Z" fill="#fde047"/>
+    <circle cx="-4" cy="2" r="2" fill="${INK}"/><circle cx="4" cy="2" r="2" fill="${INK}"/>
+    <path d="M-3 7 Q0 10 3 7" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>
+  </g>`;
+  // 迷你温度计图标
+  const miniThermo = (x, y, col = '#ef4444', h = 34, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">
+    <rect x="-6" y="-26" width="12" height="42" rx="6" fill="#fff" stroke="${INK}" stroke-width="2.4"/>
+    <rect x="-3.2" y="${(13 - h).toFixed(1)}" width="6.4" height="${h.toFixed(1)}" rx="3.2" fill="${col}"/>
+    <circle cx="0" cy="18" r="7.5" fill="${col}" stroke="${INK}" stroke-width="2.4"/>
+  </g>`;
+  // 迷你脆筒图标
+  const miniCone = (x, y, hasScoop = true, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">
+    <polygon points="-14,-4 14,-4 0,24" fill="#d97706" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+    <line x1="-8" y1="5" x2="6" y2="11" stroke="#92400e" stroke-width="1.4" opacity=".65"/>
+    <line x1="8" y1="5" x2="-6" y2="11" stroke="#92400e" stroke-width="1.4" opacity=".65"/>
+    ${hasScoop ? `<circle cx="0" cy="-12" r="13.5" fill="#f9a8d4" stroke="${INK}" stroke-width="2.5"/><circle cx="-4" cy="-16" r="3.5" fill="#fff" opacity=".65"/>` : ''}
+  </g>`;
+  // 迷你冰块图标
+  const miniIce = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})">
+    <rect x="-15" y="-13" width="30" height="26" rx="6" fill="#bae6fd" stroke="${INK}" stroke-width="2.5"/>
+    <path d="M-9 -7 L2 -7 L-5 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+  </g>`;
+  // 迷你奶汤水洼图标
+  const miniPuddle = (x, y, col = '#f9a8d4', s = 1) => `<g transform="translate(${x},${y}) scale(${s})">
+    <ellipse cx="0" cy="4" rx="22" ry="10" fill="${col}" stroke="${INK}" stroke-width="2.4"/>
+    <ellipse cx="-6" cy="1" rx="7" ry="2.6" fill="#fff" opacity=".65"/>
+  </g>`;
+  // 迷你雪花图标
+  const miniSnow = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})" stroke="#0284c7" stroke-width="3" stroke-linecap="round">
+    <line x1="0" y1="-15" x2="0" y2="15"/><line x1="-13" y1="-7.5" x2="13" y2="7.5"/><line x1="13" y1="-7.5" x2="-13" y2="7.5"/>
+    <circle cx="0" cy="0" r="4" fill="#bae6fd" stroke="${INK}" stroke-width="1.8"/>
+  </g>`;
+
+  if (mode === 'skit_open') {
+    if (ti === 0) {
+      // 洋葱风超大号：冰淇淋球不见了 + 长腿逃跑的空脆筒 + 速度线 + 大红问号
+      return `<g transform="translate(-18,${bob})">
+        <!-- 跑动速度线 -->
+        <path d="M-56,-4 L-36,-4 M-60,8 L-38,8 M-52,20 L-34,20" stroke="#f97316" stroke-width="3.5" stroke-linecap="round"/>
+        <!-- 虚线轮廓：原本粉红冰淇淋球不见了！ -->
+        <circle cx="0" cy="-14" r="17" fill="#fce7f3" fill-opacity=".45" stroke="#db2777" stroke-width="2.5" stroke-dasharray="5 4"/>
+        <text x="0" y="-13" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="900" fill="#db2777">?</text>
+        <!-- 空脆筒 -->
+        ${miniCone(0, 6, false, 1.18)}
+        <!-- 奔跑的小短腿 -->
+        <path d="M-7,30 L-16,42 M6,30 L17,40" stroke="${INK}" stroke-width="3.6" stroke-linecap="round"/>
+      </g>
+      <text x="38" y="-2" text-anchor="middle" dominant-baseline="middle" font-size="42" font-weight="900" fill="#ef4444" stroke="#fff" stroke-width="3" paint-order="stroke">!</text>
+      <text x="26" y="34" text-anchor="middle" font-size="13" font-weight="900" fill="#be123c">跑啦?</text>`;
+    }
+    if (ti === 1) {
+      // 洋葱风超大号：大甜筒融化滴奶滴 + 热浪线 + 放大镜
+      return `<g transform="translate(-26,4)">
+        <!-- 冒热浪扭曲线 -->
+        <path d="M-24,-34 Q-19,-42 -24,-50 M2,-36 Q7,-44 2,-52" fill="none" stroke="#f97316" stroke-width="2.8" stroke-linecap="round"/>
+        ${miniCone(0, 4, true, 1.32)}
+        <path d="M-12,-2 Q-6,12 -11,20" fill="none" stroke="#f472b6" stroke-width="4.5" stroke-linecap="round"/>
+        <circle cx="10" cy="18" r="4.5" fill="#f472b6" stroke="${INK}" stroke-width="1.5"/>
+      </g>
+      <g transform="translate(32,-2) rotate(-18)">
+        <circle cx="0" cy="0" r="22" fill="rgba(186,230,253,.52)" stroke="${INK}" stroke-width="3.6"/>
+        <path d="M-10,-8 Q-3,-14 5,-10" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="16" y1="16" x2="32" y2="32" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+      </g>`;
+    }
+    if (ti === 2) {
+      // 洋葱风超大号：空脆筒倒扣 + 一大摊粉红奶汤 + 滴落水滴
+      return `<g transform="translate(-22,-4) rotate(138)">${miniCone(0, 0, false, 1.25)}</g>
+      <circle cx="-4" cy="14" r="5" fill="#f472b6" stroke="${INK}" stroke-width="1.8"/>
+      <circle cx="6" cy="24" r="3.5" fill="#f472b6"/>
+      ${miniPuddle(24, 24, '#f9a8d4', 1.32)}
+      <text x="34" y="-16" text-anchor="middle" font-size="22" font-weight="900" fill="#0369a1">全化了</text>`;
+    }
+    // 洋葱风超大号：热气小精灵冒热浪 + 大箭头扑向冰淇淋
+    return `<g transform="translate(-38,${bob})">
+      <path d="M-18,-26 Q-12,-34 -18,-42 M0,-30 Q6,-38 0,-46 M18,-26 Q24,-34 18,-42" fill="none" stroke="#f97316" stroke-width="2.6" stroke-linecap="round"/>
+      ${sprite(0, 2, 1.55)}
+    </g>
+    <path d="M-8,4 L18,4" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="14,-5 27,4 14,13" fill="#ea580c"/>
+    ${miniCone(48, 8, true, 1.15)}`;
+  }
+
+  if (mode === 'thermometer') {
+    if (ti === 0) {
+      // 小手摸 ✗ → 温度计 ✓
+      return `<g transform="translate(-44,2)">
+        <rect x="-15" y="-10" width="30" height="24" rx="10" fill="#fde68a" stroke="${INK}" stroke-width="2.4"/>
+        <line x1="-11" y1="-10" x2="-11" y2="-22" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>
+        <line x1="-4" y1="-10" x2="-4" y2="-24" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>
+        <line x1="4" y1="-10" x2="4" y2="-23" stroke="#fde68a" stroke-width="6" stroke-linecap="round"/>
+        <line x1="11" y1="-10" x2="11" y2="-19" stroke="#fde68a" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M-18 -18 L18 18 M18 -18 L-18 18" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+      </g>
+      <text x="-4" y="4" text-anchor="middle" font-size="22" font-weight="900" fill="${INK}">→</text>
+      <g transform="translate(36,2) scale(${pulse})">${miniThermo(0, 4, '#ef4444', 32, 1.2)}</g>
+      <text x="64" y="-16" text-anchor="middle" font-size="18" font-weight="900" fill="#16a34a">✓</text>`;
+    }
+    if (ti === 1) {
+      // 红线上下做广播体操
+      const dynH = 18 + 16 * (0.5 + 0.5 * Math.sin(t / 220));
+      return `${miniThermo(-12, 4, '#ef4444', dynH, 1.28)}
+      <path d="M24 -16 L24 -32 M18 -24 L24 -32 L30 -24" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 14 L24 30 M18 22 L24 30 L30 22" fill="none" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="48" y="4" text-anchor="middle" font-size="14" font-weight="900" fill="${INK}">伸缩</text>`;
+    }
+    // 热胀冷缩对比
+    return `<g transform="translate(-38,4)">
+      ${miniThermo(-14, 2, '#ef4444', 34, 1.12)}
+      <text x="16" y="-14" text-anchor="middle" font-size="15" font-weight="900" fill="#dc2626">↑热</text>
+      <text x="16" y="10" text-anchor="middle" font-size="12" font-weight="900" fill="#c2410c">胀</text>
+    </g>
+    <line x1="0" y1="-28" x2="0" y2="30" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3"/>
+    <g transform="translate(38,4)">
+      ${miniThermo(-14, 2, '#38bdf8', 11, 1.12)}
+      <text x="16" y="-14" text-anchor="middle" font-size="15" font-weight="900" fill="#0284c7">↓冷</text>
+      <text x="16" y="10" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">缩</text>
+    </g>`;
+  }
+
+  if (mode === 'read_eye') {
+    if (ti === 0) {
+      // 俯视看歪（偏大 ✗）
+      return `${miniThermo(-28, 4, '#ef4444', 24, 1.15)}
+      <line x1="-22" y1="-10" x2="30" y2="-28" stroke="#dc2626" stroke-width="3" stroke-dasharray="5 3"/>
+      <g transform="translate(36,-28)">
+        <ellipse cx="0" cy="0" rx="14" ry="9" fill="#fff" stroke="#dc2626" stroke-width="2.5"/>
+        <circle cx="-3" cy="2" r="4" fill="${INK}"/>
+      </g>
+      <text x="34" y="12" text-anchor="middle" font-size="17" font-weight="900" fill="#dc2626">28℃ ✗</text>`;
+    }
+    // 平视准确（✓）
+    return `${miniThermo(-28, 4, '#ef4444', 24, 1.15)}
+    <line x1="-22" y1="-10" x2="28" y2="-10" stroke="#16a34a" stroke-width="4"/>
+    <g transform="translate(38,-10)">
+      <ellipse cx="0" cy="0" rx="15" ry="9.5" fill="#fff" stroke="#16a34a" stroke-width="2.6"/>
+      <circle cx="-2" cy="0" r="4.5" fill="${INK}"/>
+    </g>
+    <text x="-48" y="-10" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">0℃</text>
+    <text x="26" y="24" text-anchor="middle" font-size="16" font-weight="900" fill="#15803d">平看 ✓</text>`;
+  }
+
+  if (mode === 'melt_ice') {
+    if (ti === 0) {
+      // 纯温度计小结气泡图：热胀冷缩 + 平视 ✓
+      return `${miniThermo(-42, 4, '#ef4444', 30, 0.96)}
+      ${miniThermo(-14, 4, '#38bdf8', 13, 0.96)}
+      <line x1="12" y1="-26" x2="12" y2="28" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3"/>
+      <g transform="translate(46,0)">
+        <ellipse cx="0" cy="-2" rx="16" ry="10" fill="#fff" stroke="#16a34a" stroke-width="2.6"/>
+        <circle cx="0" cy="-2" r="4.5" fill="${INK}"/>
+        <text x="0" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="#15803d">平看 ✓</text>
+      </g>`;
+    }
+    if (ti === 1) {
+      // 热气小精灵烧烤冰块 · 吸热箭头流入
+      return `<g transform="translate(-38,6)">${sprite(0, 0, 1.1)}</g>
+      <path d="M-20 4 L4 4" stroke="#ea580c" stroke-width="3.5" stroke-linecap="round"/>
+      <polygon points="2,-2 13,4 2,10" fill="#ea580c"/>
+      <g transform="translate(36,2) scale(${pulse})">${miniIce(0, 0, 1.05)}</g>
+      <text x="2" y="-22" text-anchor="middle" font-size="13" font-weight="900" fill="#c2410c">吸热</text>
+      <text x="36" y="30" text-anchor="middle" font-size="11" font-weight="800" fill="#0369a1">→ 化水</text>`;
+    }
+    if (ti === 2) {
+      // 小火一直烧 + 温度卡在 0℃ + 大问号
+      return `<g transform="translate(-36,8)">${sprite(0, 0, 1.0)}</g>
+      <g transform="translate(6,4)">${miniThermo(0, 2, '#38bdf8', 18, 1.12)}</g>
+      <text x="44" y="-6" text-anchor="middle" font-size="28" font-weight="900" fill="#d97706">?</text>
+      <text x="38" y="22" text-anchor="middle" font-size="14" font-weight="900" fill="#b45309">0℃</text>`;
+    }
+    // 铁锁锁住 0℃（冰+水）
+    return `${miniIce(-36, 4, 0.92)}
+    ${miniPuddle(-20, 22, '#bae6fd', 0.65)}
+    <g transform="translate(26,4) scale(${pulse})">
+      <rect x="-32" y="-20" width="64" height="40" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+      <text x="-14" y="2" text-anchor="middle" dominant-baseline="middle" font-size="18">🔒</text>
+      <text x="12" y="2" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="#92400e">0℃</text>
+    </g>`;
+  }
+
+  if (mode === 'ice_vs_choco') {
+    if (ti === 0) {
+      // 融化成泥石流的巧克力
+      return `<g transform="translate(0,-6)">
+        <rect x="-36" y="-14" width="44" height="24" rx="5" fill="#78350f" stroke="${INK}" stroke-width="2.4"/>
+        <path d="M-24 10 Q-20 26 -14 26 Q-8 26 -6 10" fill="#92400e" stroke="${INK}" stroke-width="2"/>
+        <path d="M4 10 Q14 28 30 22 Q42 18 32 8 Z" fill="#92400e" stroke="${INK}" stroke-width="2"/>
+        <text x="32" y="-10" text-anchor="middle" font-size="18" font-weight="900" fill="#ea580c">↑</text>
+        <text x="48" y="4" text-anchor="middle" font-size="12" font-weight="900" fill="#9a3412">变软</text>
+      </g>`;
+    }
+    // 小折线图对比：冰=平线0℃ vs 巧克力=一直升温
+    return `<g transform="translate(0,4)">
+      <line x1="-58" y1="24" x2="58" y2="24" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="-58" y1="24" x2="-58" y2="-28" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+      <polyline points="-54,18 -26,4 16,4 44,-14" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="-6" y="-6" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">冰=0℃</text>
+      <polyline points="-54,20 48,-24" fill="none" stroke="#ea580c" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+      <text x="30" y="-22" text-anchor="middle" font-size="12" font-weight="900" fill="#c2410c">巧↑</text>
+    </g>`;
+  }
+
+  if (mode === 'freeze') {
+    if (ti === 0) {
+      // 奶汤碗 → 冰柜(-18℃) → 变脆筒？
+      return `${miniPuddle(-42, 8, '#f9a8d4', 0.8)}
+      <text x="-12" y="10" text-anchor="middle" font-size="18" font-weight="900" fill="${INK}">→</text>
+      <rect x="0" y="-22" width="44" height="48" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.8"/>
+      <text x="22" y="-3" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">-18℃</text>
+      <text x="22" y="15" text-anchor="middle" font-size="16">❄️</text>
+      <text x="58" y="2" text-anchor="middle" font-size="22" font-weight="900" fill="#db2777">?</text>`;
+    }
+    if (ti === 1) {
+      // 粉红固态冰砖 + 热气小精灵往外跳（放热）
+      return `<rect x="-54" y="-8" width="42" height="28" rx="6" fill="#f472b6" stroke="${INK}" stroke-width="2.5"/>
+      <path d="M-47 -1 L-32 -1" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".75"/>
+      <text x="-33" y="34" text-anchor="middle" font-size="11" font-weight="900" fill="#9d174d">冰砖≠脆筒</text>
+      <path d="M-8 4 L18 -6" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round"/>
+      <polygon points="14,-11 25,-8 18,-1" fill="#ea580c"/>
+      <g transform="translate(42,-8) scale(${pulse})">${sprite(0, 0, 0.92)}</g>
+      <text x="42" y="26" text-anchor="middle" font-size="12" font-weight="900" fill="#c2410c">放热</text>`;
+    }
+    // 冰块 + 锁 0℃
+    return `${miniIce(-30, 4, 1.0)}
+    <g transform="translate(26,4) scale(${pulse})">
+      <rect x="-32" y="-20" width="64" height="40" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+      <text x="-14" y="2" text-anchor="middle" dominant-baseline="middle" font-size="18">🔒</text>
+      <text x="12" y="2" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="#0369a1">0℃</text>
+    </g>`;
+  }
+
+  if (mode === 'snow') {
+    if (ti === 0) {
+      // 下雪（暖）vs 化雪（冷）
+      return `<g transform="translate(-38,0)">
+        ${miniSnow(0, -6, 0.95)}
+        <text x="0" y="26" text-anchor="middle" font-size="12" font-weight="900" fill="#c2410c">下雪</text>
+      </g>
+      <text x="0" y="4" text-anchor="middle" font-size="14" font-weight="900" fill="${INK}">VS</text>
+      <g transform="translate(38,0)">
+        <rect x="-12" y="-22" width="24" height="30" rx="6" fill="#bae6fd" stroke="${INK}" stroke-width="2.4"/>
+        <line x1="0" y1="8" x2="0" y2="18" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+        <text x="0" y="30" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">化雪冷</text>
+      </g>`;
+    }
+    // 左：下雪向外放热 | 右：化雪向内吸热
+    return `<g transform="translate(-38,2)">
+      ${miniSnow(0, -4, 0.78)}
+      <path d="M-16 -18 L-24 -26 M16 -18 L24 -26" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+      <text x="0" y="26" text-anchor="middle" font-size="12" font-weight="900" fill="#c2410c">放热↑</text>
+    </g>
+    <line x1="0" y1="-28" x2="0" y2="30" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4 3"/>
+    <g transform="translate(38,2)">
+      ${miniPuddle(0, 6, '#bae6fd', 0.85)}
+      <path d="M-12 -22 L-6 -6 M12 -22 L6 -6" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+      <polygon points="-11,-9 -5,0 -2,-11" fill="#0284c7"/>
+      <polygon points="11,-9 5,0 2,-11" fill="#0284c7"/>
+      <text x="0" y="26" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">吸热↓</text>
+    </g>`;
+  }
+
+  // summary
+  if (ti === 0) {
+    return `${miniThermo(-38, 2, '#ef4444', 28, 0.9)}
+    <g transform="translate(10,0) scale(${pulse})">
+      <rect x="-26" y="-22" width="52" height="44" rx="14" fill="#fef3c7" stroke="#d97706" stroke-width="3"/>
+      <text x="0" y="-4" text-anchor="middle" font-size="16">🔒</text>
+      <text x="0" y="14" text-anchor="middle" font-size="13" font-weight="900" fill="#92400e">0℃</text>
+    </g>
+    ${miniSnow(48, 2, 0.65)}`;
+  }
+  // -18℃ 保险箱
+  return `<rect x="-46" y="-22" width="54" height="46" rx="9" fill="#e0f2fe" stroke="${INK}" stroke-width="3"/>
+  <circle cx="-12" cy="1" r="6" fill="#94a3b8" stroke="${INK}" stroke-width="2"/>
+  <text x="-22" y="-7" text-anchor="middle" font-size="11" font-weight="900" fill="#0369a1">-18℃</text>
+  <g transform="translate(32,2)">${miniCone(0, 0, true, 0.85)}</g>`;
+}
+
+function svgBubble(mode, ti, spk, popSc, t, compact = false) {
+  const isJ = spk === 'j';
+  const isOpen = (mode === 'skit_open');
+  const w = compact ? 174 : (isOpen ? 276 : 216);
+  const h = compact ? 104 : (isOpen ? 168 : 124);
+  // 紧贴说话主角头顶上方（水饺在 x=114, 头顶≈405；汤圆在 x=1166, 帽顶≈400）
+  const cx = isJ ? (compact ? 162 : (isOpen ? 204 : 176)) : (compact ? 1118 : (isOpen ? 1076 : 1104));
+  const cy = compact ? 330 : (isOpen ? 292 : 318);
+  const bd = '#5a3d28';
+  const accent = isJ ? '#f472b6' : '#3b82f6';
+  const bg = '#fff9eb';
+  const rx = compact ? 34 : 38;
+  // 漫画经典弯曲长尾巴，直接指向说话主角的脑袋/嘴边
+  const tail = isJ
+    ? `<path d="M-46 ${h/2-4} Q-56 ${h/2+18} -48 ${h/2+38} Q-30 ${h/2+20} -18 ${h/2-4} Z" fill="${bg}" stroke="${bd}" stroke-width="4.5" stroke-linejoin="round"/><rect x="-44" y="${h/2-10}" width="25" height="12" fill="${bg}"/>`
+    : `<path d="M18 ${h/2-4} Q30 ${h/2+20} 48 ${h/2+38} Q56 ${h/2+18} 46 ${h/2-4} Z" fill="${bg}" stroke="${bd}" stroke-width="4.5" stroke-linejoin="round"/><rect x="19" y="${h/2-10}" width="25" height="12" fill="${bg}"/>`;
+  const art = getBubbleArt(mode, ti, t);
+  const artScale = compact ? 0.80 : (isOpen ? 1.32 : 0.98);
+  return `<g transform="translate(${cx},${cy}) scale(${popSc.toFixed(3)})">` +
+         `<rect x="${-w/2+4}" y="${-h/2+5}" width="${w}" height="${h}" rx="${rx}" fill="rgba(90,61,40,.18)"/>` +
+         `<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="${rx}" fill="${bg}" stroke="${bd}" stroke-width="4.5"/>` +
+         `<rect x="${-w/2+7}" y="${-h/2+7}" width="${w-14}" height="${h-14}" rx="${rx-6}" fill="none" stroke="${accent}" stroke-width="2" stroke-dasharray="6 4" opacity=".55"/>` +
+         `${tail}<g transform="translate(0,0) scale(${artScale})">${art}</g></g>`;
+}
+
+
+// ===== 3D 渲染道具卡片组件（清晰区分固态/液态） + 小学生看得懂的直观温度卡 =====
+function svgPropCard(href, cx, cy, w, h, borderCol = '#e2e8f0', badgeTop = '', badgeBot = '') {
+  const clipId = w >= 420 ? 'clipCardWide' : 'clipCardS';
+  const sx = (w / (w >= 420 ? 500 : 310)).toFixed(3);
+  const sy = (h / (w >= 420 ? 280 : 232)).toFixed(3);
+  const rx = -w / 2, ry = -h / 2;
+  return `<g transform="translate(${cx},${cy})" filter="url(#cardShadow)">
+    <g transform="scale(${sx},${sy})">
+      <image href="${href}" x="${w>=420?-250:-155}" y="${w>=420?-140:-116}" width="${w>=420?500:310}" height="${w>=420?280:232}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${clipId})"/>
+    </g>
+    <rect x="${rx}" y="${ry}" width="${w}" height="${h}" rx="22" fill="none" stroke="${borderCol}" stroke-width="4.5"/>
+    ${badgeTop ? `<g transform="translate(0,${ry - 24})">${badgeTop}</g>` : ''}
+    ${badgeBot ? `<g transform="translate(0,${ry + h + 26})">${badgeBot}</g>` : ''}
+  </g>`;
+}
+
+// 3D 三阶段冰淇淋熔化过程（带会移动的高亮聚光框，清清楚楚看懂 固态→变软→液态）
+function svgMelt3Stage(cx, cy, t, mode = 'full') {
+  const w = 520, h = 278;
+  // 按时间 0->1->2 高亮三阶段
+  const step = mode === 'open' ? (Math.floor(t / 1300) % 2) : (Math.floor(t / 1500) % 3);
+  const boxX = step === 0 ? -246 : step === 1 ? -86 : 74;
+  const boxW = 166;
+  const col = step === 0 ? '#0ea5e9' : step === 1 ? '#f97316' : '#ec4899';
+  return `<g transform="translate(${cx},${cy})" filter="url(#cardShadow)">
+    <g transform="scale(1.04,0.993)">
+      <image href="img_l2/prop_ice_melt_3stage.jpg" x="-250" y="-140" width="500" height="280" preserveAspectRatio="xMidYMid slice" clip-path="url(#clipCardWide)"/>
+    </g>
+    <rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="22" fill="none" stroke="#f9a8d4" stroke-width="4.5"/>
+    <!-- 移动高亮框 -->
+    <rect x="${boxX}" y="-128" width="${boxW}" height="248" rx="18" fill="none" stroke="${col}" stroke-width="5" stroke-dasharray="10 6" opacity=".92"/>
+    <!-- 底部三阶段直白标签 -->
+    <g transform="translate(-164,126)">${svgPill('① 固态·硬冰', step===0?'#0ea5e9':'#e0f2fe', step===0?'#fff':'#0369a1', '#0ea5e9', 14)}</g>
+    <text x="-82" y="128" text-anchor="middle" font-size="24" font-weight="900" fill="#f97316">→</text>
+    <g transform="translate(0,126)">${svgPill('② 变软·滴落', step===1?'#f97316':'#ffedd5', step===1?'#fff':'#c2410c', '#f97316', 14)}</g>
+    <text x="82" y="128" text-anchor="middle" font-size="24" font-weight="900" fill="#f97316">→</text>
+    <g transform="translate(164,126)">${svgPill('③ 液态·奶汤', step===2?'#ec4899':'#fce7f3', step===2?'#fff':'#be123c', '#ec4899', 14)}</g>
+  </g>`;
+}
+
+// 温度计（保留动态伸缩红柱，方便看热胀冷缩与平视对比）
+function svgThermoCenter(cx, cy, tempFrac, labelText, labelBg, labelFg, labelBd, t, showEyes) {
+  const colTop = 104 - tempFrac * 198;
+  const colH = 148 - colTop;
+  let eyeSvg = '';
+  if (showEyes === 'compare') {
+    const loupe = (lx, ly, val, sub, col, bg, okIcon) => `
+      <g transform="translate(${lx},${ly})" filter="url(#cardShadow)">
+        <circle cx="0" cy="0" r="37" fill="${bg}" stroke="${col}" stroke-width="5"/>
+        <path d="M-20 -18 Q-8 -28 6 -24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".82"/>
+        <text x="0" y="-4" text-anchor="middle" dominant-baseline="middle" font-size="22" font-weight="900" fill="${col}">${val}</text>
+        <text x="0" y="16" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="800" fill="${col}">${sub}</text>
+        <line x1="27" y1="27" x2="46" y2="46" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+        <text x="58" y="4" text-anchor="middle" dominant-baseline="middle" font-size="24">${okIcon}</text>
+      </g>`;
+    eyeSvg = `
+      <!-- 俯视：从上往下斜着看，穿过红线顶撞到更下面的刻度 → 误读 28℃（偏大） -->
+      <line x1="16" y1="${colTop.toFixed(1)}" x2="188" y2="${(colTop-78).toFixed(1)}" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 6"/>
+      <text x="140" y="${(colTop-76).toFixed(1)}" font-size="24">👁️</text><text x="168" y="${(colTop-70).toFixed(1)}" font-size="20">↘</text>
+      ${loupe(238, colTop - 80, '28℃', '俯视偏大', '#dc2626', '#fef2f2', '❌')}
+      <!-- 平视：视线和红线顶一样平 → 准确 20℃ -->
+      <line x1="16" y1="${colTop.toFixed(1)}" x2="196" y2="${colTop.toFixed(1)}" stroke="#10b981" stroke-width="6"/>
+      <text x="140" y="${(colTop+6).toFixed(1)}" font-size="24">👁️</text><text x="168" y="${(colTop+2).toFixed(1)}" font-size="20">→</text>
+      ${loupe(238, colTop, '20℃', '平视准确', '#059669', '#ecfdf5', '✅')}
+      <!-- 仰视：从下往上斜着看，穿过红线顶撞到更上面的刻度 → 误读 12℃（偏小） -->
+      <line x1="16" y1="${colTop.toFixed(1)}" x2="188" y2="${(colTop+78).toFixed(1)}" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 6"/>
+      <text x="140" y="${(colTop+82).toFixed(1)}" font-size="24">👁️</text><text x="168" y="${(colTop+74).toFixed(1)}" font-size="20">↗</text>
+      ${loupe(238, colTop + 80, '12℃', '仰视偏小', '#dc2626', '#fef2f2', '❌')}`;
+  } else if (showEyes === 'high') {
+    eyeSvg = `
+      <line x1="16" y1="${colTop.toFixed(1)}" x2="188" y2="${(colTop-78).toFixed(1)}" stroke="#ef4444" stroke-width="4" stroke-dasharray="8 6"/>
+      <g transform="translate(238,${(colTop-80).toFixed(1)})" filter="url(#cardShadow)">
+        <circle cx="0" cy="0" r="39" fill="#fef2f2" stroke="#dc2626" stroke-width="5"/>
+        <path d="M-21 -19 Q-8 -29 6 -25" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".82"/>
+        <text x="0" y="-4" text-anchor="middle" dominant-baseline="middle" font-size="23" font-weight="900" fill="#dc2626">28℃?</text>
+        <text x="0" y="17" text-anchor="middle" dominant-baseline="middle" font-size="13" font-weight="800" fill="#b91c1c">俯视看歪</text>
+        <line x1="28" y1="28" x2="47" y2="47" stroke="#64748b" stroke-width="7" stroke-linecap="round"/>
+      </g>`;
+  }
+  const sideBadge = labelText
+    ? `<line x1="-22" y1="${colTop.toFixed(1)}" x2="-58" y2="${colTop.toFixed(1)}" stroke="${labelBd}" stroke-width="3" stroke-dasharray="5 4"/>
+       <g transform="translate(-148,${colTop.toFixed(1)})">${svgPill(labelText, labelBg, labelFg, labelBd, 16)}</g>`
+    : '';
+  return `<g transform="translate(${cx},${cy})" filter="url(#softShadow)">
+    <ellipse cx="0" cy="178" rx="68" ry="12" fill="#47331b" opacity=".24"/>
+    <rect x="-46" y="152" width="92" height="24" rx="8" fill="#d4a373" stroke="#8d5b34" stroke-width="2.5"/>
+    <rect x="-24" y="-122" width="48" height="278" rx="24" fill="url(#glassCol)" stroke="#64748b" stroke-width="3"/>
+    <rect x="-12" y="${colTop.toFixed(1)}" width="24" height="${colH.toFixed(1)}" rx="10" fill="url(#redMercury)"/>
+    <ellipse cx="0" cy="${(colTop+3).toFixed(1)}" rx="11" ry="4" fill="#fca5a5"/>
+    <circle cx="0" cy="138" r="32" fill="url(#redMercury)" stroke="#64748b" stroke-width="3"/>
+    <circle cx="-10" cy="126" r="7" fill="#fecaca" opacity=".8"/>
+    <rect x="-16" y="-108" width="6" height="222" rx="3" fill="#fff" opacity=".5"/>
+    <g stroke="#475569" stroke-width="2.5" stroke-linecap="round">
+      <line x1="24" y1="-84" x2="40" y2="-84"/><line x1="24" y1="-44" x2="36" y2="-44"/>
+      <line x1="24" y1="-4" x2="40" y2="-4"/><line x1="24" y1="36" x2="36" y2="36"/>
+      <line x1="24" y1="76" x2="40" y2="76"/>
+    </g>
+    <text x="48" y="-80" font-size="14" font-weight="800" fill="#334155">40℃</text>
+    <text x="48" y="0" font-size="14" font-weight="800" fill="#334155">20℃</text>
+    <text x="48" y="80" font-size="14" font-weight="800" fill="#0369a1">0℃</text>
+    ${sideBadge}${eyeSvg}
+  </g>`;
+}
+
+// ===== 给三年级孩子看懂的“三步温度锁”故事卡（替代抽象坐标折线图！） =====
+function svgIceTempStory(cx, cy, t) {
+  const step = Math.floor(t / 1500) % 3;
+  const b0 = step === 0 ? '#0ea5e9' : '#e2e8f0';
+  const b1 = step === 1 ? '#f97316' : '#fed7aa';
+  const b2 = step === 2 ? '#ef4444' : '#e2e8f0';
+  return `<g transform="translate(${cx},${cy})" filter="url(#cardShadow)">
+    <rect x="-265" y="-138" width="530" height="276" rx="26" fill="rgba(255,255,255,.97)" stroke="#38bdf8" stroke-width="4"/>
+    <text x="0" y="-102" text-anchor="middle" font-size="20" font-weight="900" fill="#0369a1">🔥 一直给冰块加热，温度怎么变？</text>
+    <!-- 3 张大图标步骤卡 -->
+    <g transform="translate(-168,-4)">
+      <rect x="-76" y="-68" width="152" height="136" rx="18" fill="${step===0?'#e0f2fe':'#f8fafc'}" stroke="${b0}" stroke-width="${step===0?4.5:2.5}"/>
+      <text x="0" y="-38" text-anchor="middle" font-size="15" font-weight="800" fill="#0369a1">① 都是硬冰</text>
+      <text x="0" y="6" text-anchor="middle" font-size="38">🧊</text>
+      <text x="0" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#0284c7">-5℃ → 0℃</text>
+      <text x="0" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">越来越暖</text>
+    </g>
+    <text x="-84" y="0" text-anchor="middle" font-size="26" font-weight="900" fill="#f97316">→</text>
+    <g transform="translate(0,-4)">
+      <rect x="-76" y="-74" width="152" height="148" rx="18" fill="${step===1?'#ffedd5':'#fff7ed'}" stroke="${b1}" stroke-width="${step===1?5:3}"/>
+      <text x="0" y="-44" text-anchor="middle" font-size="15" font-weight="900" fill="#c2410c">② 冰+水熔化</text>
+      <text x="0" y="2" text-anchor="middle" font-size="36">🔒</text>
+      <text x="0" y="38" text-anchor="middle" font-size="18" font-weight="900" fill="#ea580c">卡死 0℃!</text>
+      <text x="0" y="60" text-anchor="middle" font-size="12" font-weight="800" fill="#c2410c">不升也不降</text>
+    </g>
+    <text x="84" y="0" text-anchor="middle" font-size="26" font-weight="900" fill="#f97316">→</text>
+    <g transform="translate(168,-4)">
+      <rect x="-76" y="-68" width="152" height="136" rx="18" fill="${step===2?'#fee2e2':'#f8fafc'}" stroke="${b2}" stroke-width="${step===2?4.5:2.5}"/>
+      <text x="0" y="-38" text-anchor="middle" font-size="15" font-weight="800" fill="#b91c1c">③ 全变成水</text>
+      <text x="0" y="6" text-anchor="middle" font-size="38">💧</text>
+      <text x="0" y="42" text-anchor="middle" font-size="15" font-weight="800" fill="#dc2626">0℃ → 20℃</text>
+      <text x="0" y="60" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">继续升温</text>
+    </g>
+    <g transform="translate(0,104)">${svgPill('💡 冰化完之前，温度一直稳稳 0℃！', '#fef3c7', '#b45309', '#f59e0b', 16)}</g>
+  </g>`;
+}
+
+// 冰块 vs 巧克力直观对比条（一眼看懂谁“卡住”，谁“一路变软”）
+function svgCompareRows(cx, cy, t) {
+  const pulse = (0.78 + 0.22 * Math.sin(t / 240)).toFixed(2);
+  return `<g transform="translate(${cx},${cy})" filter="url(#cardShadow)">
+    <rect x="-270" y="-140" width="540" height="280" rx="26" fill="rgba(255,255,255,.97)" stroke="#93c5fd" stroke-width="4"/>
+    <text x="0" y="-104" text-anchor="middle" font-size="19" font-weight="900" fill="#1e3a8a">加热时，冰块和巧克力有啥不同？</text>
+    <!-- 第一行：冰块 -->
+    <g transform="translate(0,-34)">
+      <rect x="-248" y="-44" width="496" height="88" rx="18" fill="#f0f9ff" stroke="#7dd3fc" stroke-width="2.5"/>
+      <text x="-200" y="-8" text-anchor="middle" font-size="28">🧊</text>
+      <text x="-200" y="22" text-anchor="middle" font-size="15" font-weight="800" fill="#0369a1">冰块</text>
+      <g transform="translate(-100,0)">${svgPill('硬冰', '#e0f2fe', '#0369a1', '#38bdf8', 14)}</g>
+      <text x="-48" y="6" text-anchor="middle" font-size="20" font-weight="900" fill="#0284c7">→</text>
+      <g transform="translate(42,0)" opacity="${pulse}">${svgPill('🔒 死死停在 0℃', '#ffedd5', '#c2410c', '#f97316', 15)}</g>
+      <text x="134" y="6" text-anchor="middle" font-size="20" font-weight="900" fill="#0284c7">→</text>
+      <g transform="translate(192,0)">${svgPill('全变水', '#e0f2fe', '#0369a1', '#38bdf8', 14)}</g>
+    </g>
+    <!-- 第二行：巧克力 -->
+    <g transform="translate(0,72)">
+      <rect x="-248" y="-44" width="496" height="88" rx="18" fill="#fffbeb" stroke="#fcd34d" stroke-width="2.5"/>
+      <text x="-200" y="-8" text-anchor="middle" font-size="28">🍫</text>
+      <text x="-200" y="22" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">巧克力</text>
+      <g transform="translate(-106,0)">${svgPill('15℃ 硬', '#fef3c7', '#92400e', '#f59e0b', 13)}</g>
+      <text x="-52" y="6" text-anchor="middle" font-size="18" font-weight="900" fill="#d97706">→</text>
+      <g transform="translate(12,0)">${svgPill('25℃ 变软', '#fde68a', '#92400e', '#d97706', 13)}</g>
+      <text x="76" y="6" text-anchor="middle" font-size="18" font-weight="900" fill="#d97706">→</text>
+      <g transform="translate(158,0)">${svgPill('35℃ 糊一手', '#f59e0b', '#fff', '#b45309', 13)}</g>
+    </g>
+    <text x="0" y="128" text-anchor="middle" font-size="14" font-weight="800" fill="#475569">✅ 冰块有固定温度 0℃　|　❌ 巧克力一路变软升温</text>
+  </g>`;
+}
+
+// ===== 无字漫画风 v2：零白边 3D 道具 + 一眼看懂物理原理的动态机关 =====
+const P_VER = '?v=clean2';
+function comicProp(href, cx, cy, w, h, shRx, t, bob = 0, shY = null) {
+  const dy = bob ? Math.sin(t / 380) * bob : 0;
+  const sy = shY !== null ? shY : (h * 0.46);
+  return `<g transform="translate(${cx},${(cy + dy).toFixed(1)})">
+    <ellipse cx="0" cy="${sy.toFixed(1)}" rx="${shRx}" ry="13" fill="#473018" opacity=".28"/>
+    <image href="${href}${P_VER}" x="${(-w/2).toFixed(1)}" y="${(-h/2).toFixed(1)}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet" filter="url(#propSh)"/>
+  </g>`;
+}
+
+function heatArrowsIn(cx, cy, t, label = '吸收热量') {
+  const pts = [
+    [-162, -34, 1, 0], [162, -34, -1, 0],
+    [-142, 58, 1, -0.4], [142, 58, -1, -0.4]
+  ];
+  const waves = pts.map(([ox, oy, dx, dy], i) => {
+    const mv = ((t / 28) + i * 11) % 30;
+    const x = cx + ox + dx * mv;
+    const y = cy + oy + dy * mv;
+    const al = (0.52 + 0.48 * (1 - mv / 30)).toFixed(2);
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)})" opacity="${al}">
+      <path d="M-34 0 Q-26 -8 -18 0 T-2 0" fill="none" stroke="#f97316" stroke-width="4.5" stroke-linecap="round"/>
+      <polygon points="-4,-9 12,0 -4,9" fill="#f97316" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>`;
+  }).join('');
+  const badgeW = Math.max(112, label.length * 16 + 38);
+  const badge = label
+    ? `<g transform="translate(${cx},${(cy - 146).toFixed(1)})" filter="url(#cardShadow)">
+        <rect x="${(-badgeW/2).toFixed(1)}" y="-18" width="${badgeW.toFixed(1)}" height="36" rx="18" fill="#fff7ed" stroke="#f97316" stroke-width="3"/>
+        <text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="#c2410c">🔥 ${escXml(label)}</text>
+      </g>`
+    : '';
+  return waves + badge;
+}
+
+function heatArrowsOut(cx, cy, t, label = '放出热量') {
+  const pts = [
+    [-112, -26, -1, -0.15], [112, -26, 1, -0.15],
+    [-108, 40, -1, 0.25], [108, 40, 1, 0.25]
+  ];
+  const waves = pts.map(([ox, oy, dx, dy], i) => {
+    const mv = ((t / 28) + i * 11) % 36;
+    const x = cx + ox + dx * mv;
+    const y = cy + oy + dy * mv;
+    const al = (1 - mv / 36).toFixed(2);
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${ang.toFixed(1)})" opacity="${al}">
+      <path d="M-30 0 Q-22 -8 -14 0 T2 0" fill="none" stroke="#fb923c" stroke-width="4.5" stroke-linecap="round"/>
+      <polygon points="0,-9 15,0 0,9" fill="#fb923c" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>`;
+  }).join('');
+  const badgeW = Math.max(112, label.length * 16 + 38);
+  const badge = label
+    ? `<g transform="translate(${cx},${(cy - 134).toFixed(1)})" filter="url(#cardShadow)">
+        <rect x="${(-badgeW/2).toFixed(1)}" y="-18" width="${badgeW.toFixed(1)}" height="36" rx="18" fill="#f0f9ff" stroke="#0ea5e9" stroke-width="3"/>
+        <text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="#0369a1">💨 ${escXml(label)}</text>
+      </g>`
+    : '';
+  return waves + badge;
+}
+
+function lock0Badge(cx, cy, t) {
+  const sc = (1 + 0.04 * Math.sin(t / 220)).toFixed(3);
+  return `<g transform="translate(${cx},${cy}) scale(${sc})" filter="url(#cardShadow)">
+    <rect x="-68" y="-32" width="136" height="64" rx="20" fill="#fef3c7" stroke="#f59e0b" stroke-width="4.5"/>
+    <text x="-30" y="2" text-anchor="middle" dominant-baseline="middle" font-size="26">🔒</text>
+    <text x="19" y="2" text-anchor="middle" dominant-baseline="middle" font-size="27" font-weight="900" fill="#b45309">0℃</text>
+  </g>`;
+}
+
+function zoom0Lens(cx, cy) {
+  return `<g transform="translate(${cx},${cy})" filter="url(#cardShadow)">
+    <circle cx="0" cy="0" r="64" fill="#f8fafc" stroke="#f59e0b" stroke-width="5.5"/>
+    <rect x="-12" y="-44" width="24" height="88" rx="12" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+    <rect x="-7" y="0" width="14" height="40" rx="7" fill="url(#redMercury)"/>
+    <line x1="-22" y1="-22" x2="-12" y2="-22" stroke="#475569" stroke-width="2.5"/>
+    <line x1="-26" y1="0" x2="26" y2="0" stroke="#dc2626" stroke-width="3.5" stroke-dasharray="5 3"/>
+    <line x1="-22" y1="22" x2="-12" y2="22" stroke="#475569" stroke-width="2.5"/>
+    <text x="-38" y="-17" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">5℃</text>
+    <text x="34" y="5" text-anchor="middle" font-size="18" font-weight="900" fill="#dc2626">0℃</text>
+    <text x="-38" y="27" text-anchor="middle" font-size="13" font-weight="800" fill="#475569">-5℃</text>
+    <line x1="46" y1="46" x2="72" y2="72" stroke="#b45309" stroke-width="10" stroke-linecap="round"/>
+  </g>`;
+}
+
+function summaryBanner(text) {
+  if (!text) return '';
+  const w = Math.min(820, Math.max(460, text.length * 22 + 64));
+  return `<g transform="translate(640, 528)" filter="url(#cardShadow)">
+    <rect x="${(-w/2).toFixed(1)}" y="-27" width="${w.toFixed(1)}" height="54" rx="27" fill="#fffbeb" stroke="#f59e0b" stroke-width="4"/>
+    <text x="0" y="2" text-anchor="middle" dominant-baseline="middle" font-size="20" font-weight="900" fill="#92400e">📌 ${escXml(text)}</text>
+  </g>`;
+}
+
+function chocoThermo(cx, cy, t) {
+  // 紧贴在巧克力上：温度慢慢往上爬升（15℃→35℃），到达后稳住不再掉下来！
+  const elapsed = Math.max(0, (t - sceneT0) / 1000);
+  const prog = Math.min(1, elapsed / 11);
+  const val = Math.round(15 + prog * 20);
+  const colH = 38 + prog * 114;
+  const tag = val < 22 ? '硬' : (val < 30 ? '软' : '化汤');
+  return `<g transform="translate(${cx},${cy})" filter="url(#cardShadow)">
+    <rect x="-22" y="-104" width="44" height="196" rx="22" fill="#fff" stroke="#64748b" stroke-width="3.5"/>
+    <rect x="-10" y="${(66 - colH).toFixed(1)}" width="20" height="${colH.toFixed(1)}" rx="10" fill="url(#redMercury)"/>
+    <circle cx="0" cy="74" r="22" fill="url(#redMercury)" stroke="#64748b" stroke-width="3"/>
+    <g stroke="#475569" stroke-width="2" stroke-linecap="round">
+      <line x1="22" y1="-80" x2="32" y2="-80"/><line x1="22" y1="-26" x2="32" y2="-26"/><line x1="22" y1="28" x2="32" y2="28"/>
+    </g>
+    <text x="38" y="-75" font-size="14" font-weight="900" fill="#dc2626">35℃</text>
+    <text x="38" y="-21" font-size="14" font-weight="800" fill="#ea580c">25℃</text>
+    <text x="38" y="33" font-size="14" font-weight="800" fill="#92400e">15℃</text>
+    <g transform="translate(0,-128)">
+      <rect x="-66" y="-20" width="132" height="40" rx="16" fill="#ffedd5" stroke="#f97316" stroke-width="3"/>
+      <text x="0" y="2" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="900" fill="#c2410c">${val}℃ · ${tag}↑</text>
+    </g>
+  </g>`;
+}
+
+function ice0TimeStrip(cx, cy, t) {
+  const step = Math.floor(t / 950) % 3;
+  const cols = [0, 1, 2].map(i => {
+    const active = i <= step;
+    const x = -114 + i * 114;
+    return `<g transform="translate(${x},0)">
+      <rect x="-50" y="-24" width="100" height="48" rx="14" fill="${active ? '#fef3c7' : '#f1f5f9'}" stroke="${active ? '#f59e0b' : '#cbd5e1'}" stroke-width="3"/>
+      <text x="0" y="-5" text-anchor="middle" font-size="13" font-weight="800" fill="#64748b">第${i+1}分钟</text>
+      <text x="0" y="14" text-anchor="middle" font-size="16" font-weight="900" fill="${active ? '#b45309' : '#94a3b8'}">0℃</text>
+    </g>`;
+  }).join('');
+  return `<g transform="translate(${cx},${cy})" filter="url(#cardShadow)">${cols}</g>`;
+}
+
+function buildSceneFX(S, ti, t, p, lp = 0) {
+  const INK = '#5a3d28';
+  const CREAM = '#fffaf0';
+  let top = '', props = '', lookT = { x: 640, y: 360 };
+  let bg = 'img_l2/comic_heat_sprite_open.jpg', bgCls = 'paper-hide', tintCls = 'paper-clean';
+  let paperMode = true;
+  let jzFx = '', tyFx = '';
+  const turn = S.lines[ti];
+  const mood = turn.mood;
+
+  // 轻柔漫画情绪角标（克制不抢戏）
+  if (mood === 'shock' || mood === 'cry') {
+    const sc = (1 + Math.sin(t / 140) * 0.08).toFixed(2);
+    if (turn.spk === 'j') {
+      jzFx += `<g transform="translate(-104,-68) scale(${sc})"><text font-size="34" font-weight="900" fill="#ef4444" stroke="#fff" stroke-width="5" paint-order="stroke">!</text></g>`;
+    }
+  }
+
+  // ===== 公共手绘科普动画组件（暖棕墨线 + 柔和水彩填色 + 丝滑运动） =====
+  const handThermo = (x, y, frac, col = '#ef4444', hTotal = 188, labelTop = '', labelBot = '', show0 = false) => {
+    const f = clamp(frac, 0.06, 0.96);
+    const tubeTop = -hTotal + 24;
+    const bulbY = 24;
+    const colMax = hTotal - 38;
+    const colH = Math.max(10, colMax * f);
+    const colY = bulbY - 12 - colH;
+    const y0 = bulbY - 12 - colMax * 0.42;
+    return `<g transform="translate(${x},${y})">
+      <rect x="-19" y="${tubeTop}" width="38" height="${hTotal - 16}" rx="19" fill="#fffdf8" stroke="${INK}" stroke-width="4"/>
+      <rect x="-10" y="${colY.toFixed(1)}" width="20" height="${(bulbY - colY).toFixed(1)}" rx="10" fill="${col}"/>
+      <ellipse cx="0" cy="${(colY + 3).toFixed(1)}" rx="8" ry="3" fill="#fff" opacity=".55"/>
+      <circle cx="0" cy="${bulbY}" r="26" fill="${col}" stroke="${INK}" stroke-width="4"/>
+      <circle cx="-8" cy="${bulbY - 8}" r="6" fill="#fff" opacity=".55"/>
+      <g stroke="${INK}" stroke-width="2.5" stroke-linecap="round" opacity=".55">
+        <line x1="20" y1="${(bulbY - 12 - colMax * 0.84).toFixed(1)}" x2="32" y2="${(bulbY - 12 - colMax * 0.84).toFixed(1)}"/>
+        <line x1="20" y1="${(bulbY - 12 - colMax * 0.63).toFixed(1)}" x2="29" y2="${(bulbY - 12 - colMax * 0.63).toFixed(1)}"/>
+        <line x1="20" y1="${y0.toFixed(1)}" x2="34" y2="${y0.toFixed(1)}"/>
+        <line x1="20" y1="${(bulbY - 12 - colMax * 0.21).toFixed(1)}" x2="29" y2="${(bulbY - 12 - colMax * 0.21).toFixed(1)}"/>
+      </g>
+      ${show0 ? `<line x1="-26" y1="${y0.toFixed(1)}" x2="40" y2="${y0.toFixed(1)}" stroke="#d97706" stroke-width="3.5" stroke-dasharray="6 4"/><text x="48" y="${(y0 + 5).toFixed(1)}" font-size="18" font-weight="900" fill="#b45309">0℃</text>` : ''}
+      ${labelTop ? `<text x="0" y="${tubeTop - 16}" text-anchor="middle" font-size="19" font-weight="900" fill="${col}">${escXml(labelTop)}</text>` : ''}
+      ${labelBot ? `<text x="0" y="${bulbY + 54}" text-anchor="middle" font-size="17" font-weight="900" fill="${INK}">${escXml(labelBot)}</text>` : ''}
+    </g>`;
+  };
+
+  const flowArrow = (x1, y1, x2, y2, col = '#ea580c', phase = 0, sw = 5.5) => {
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.hypot(dx, dy) || 1;
+    const ux = dx / len, uy = dy / len;
+    const px = -uy, py = ux;
+    const mv = ((phase % 1) * 18);
+    const sx = x1 + ux * mv * 0.45, sy = y1 + uy * mv * 0.45;
+    const mx = (sx + x2) / 2, my = (sy + y2) / 2;
+    const ang = Math.atan2(dy, dx) * 180 / Math.PI;
+    return `<g opacity="0.95">
+      <path d="M${sx.toFixed(1)},${sy.toFixed(1)} Q${(mx + px * 9).toFixed(1)},${(my + py * 9).toFixed(1)} ${(x2 - ux * 10).toFixed(1)},${(y2 - uy * 10).toFixed(1)}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round"/>
+      <g transform="translate(${x2.toFixed(1)},${y2.toFixed(1)}) rotate(${ang.toFixed(1)})">
+        <polygon points="-12,-9 4,0 -12,9" fill="${col}" stroke="#fffdf8" stroke-width="1.8" stroke-linejoin="round"/>
+      </g>
+    </g>`;
+  };
+
+  const flameIcon = (x, y, s = 1, tNow = 0) => {
+    const wob = (Math.sin(tNow / 110) * 0.08 + 1).toFixed(3);
+    return `<g transform="translate(${x},${y}) scale(${s}) scale(${(1 / Number(wob)).toFixed(3)},${wob})">
+      <path d="M0 -34 C14 -20 22 -6 19 12 C16 24 9 30 0 30 C-9 30 -16 24 -19 12 C-22 -6 -14 -20 0 -34 Z" fill="#f97316" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M0 -18 C8 -9 12 0 10 11 C8 18 4 22 0 22 C-4 22 -8 18 -10 11 C-12 0 -8 -9 0 -18 Z" fill="#fde047"/>
+    </g>`;
+  };
+
+  // 立体 3D 晶莹切面冰块（顶面/正面/侧面 + 斜向玻璃反光 + 星芒）
+  const iceBlock = (x, y, w, h, rx = 6, rot = 0) => {
+    const hw = w / 2, hh = h / 2;
+    const dx = Math.max(8, w * 0.24), dy = Math.max(6, h * 0.24);
+    return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${rot})">
+      <!-- 顶面 -->
+      <polygon points="${-hw},${-hh} ${-hw+dx},${-hh-dy} ${hw+dx},${-hh-dy} ${hw},${-hh}" fill="#e0f7ff" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <!-- 右侧面 -->
+      <polygon points="${hw},${-hh} ${hw+dx},${-hh-dy} ${hw+dx},${hh-dy} ${hw},${hh}" fill="#7dd3fc" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/>
+      <!-- 正面 -->
+      <rect x="${(-hw).toFixed(1)}" y="${(-hh).toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${Math.min(rx, 8)}" fill="#bae6fd" stroke="${INK}" stroke-width="3"/>
+      <!-- 冰块高光斜条 -->
+      <path d="M${(-hw*0.62).toFixed(1)} ${(hh*0.35).toFixed(1)} L${(-hw*0.05).toFixed(1)} ${(-hh*0.58).toFixed(1)}" stroke="#fff" stroke-width="${Math.max(3, w*0.09).toFixed(1)}" stroke-linecap="round" opacity=".88"/>
+      <path d="M${(-hw*0.18).toFixed(1)} ${(hh*0.55).toFixed(1)} L${(hw*0.32).toFixed(1)} ${(-hh*0.30).toFixed(1)}" stroke="#fff" stroke-width="${Math.max(2, w*0.05).toFixed(1)}" stroke-linecap="round" opacity=".72"/>
+      <!-- 晶星闪光 -->
+      <path d="M${(-hw*0.52).toFixed(1)} ${(-hh*0.55).toFixed(1)} l0 -6 l0 12 M${(-hw*0.52-6).toFixed(1)} ${(-hh*0.55).toFixed(1)} l12 0" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".95"/>
+    </g>`;
+  };
+
+  // 一眼认出的 3D 分格牛奶巧克力板（带融化拉丝 & 巧克力酱小水洼）
+  const chocBar = (x, y, s = 1, melt = 0.5) => {
+    const droop = melt * 12;
+    const puddleRx = 34 + melt * 32;
+    const sq = (ox, oy) => `<g transform="translate(${ox},${oy})">
+      <rect x="-18" y="-13" width="36" height="26" rx="4" fill="#7c3f1d" stroke="#451a03" stroke-width="2.6"/>
+      <rect x="-13" y="-9" width="26" height="17" rx="2.5" fill="#9a5228" stroke="#5c2a0e" stroke-width="1.6"/>
+      <line x1="-10" y1="-5" x2="2" y2="-5" stroke="#d49b6a" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+    </g>`;
+    return `<g transform="translate(${x},${y}) scale(${s})">
+      <!-- 融化成的巧克力酱水洼 -->
+      <ellipse cx="4" cy="48" rx="${puddleRx.toFixed(1)}" ry="${(11 + melt * 5).toFixed(1)}" fill="#6b3410" stroke="#451a03" stroke-width="2.6"/>
+      <ellipse cx="${(-puddleRx * 0.3).toFixed(1)}" cy="45" rx="${(puddleRx * 0.32).toFixed(1)}" ry="3.8" fill="#c08457" opacity=".62"/>
+      <!-- 正在往下滴落的巧克力丝 -->
+      <path d="M-26,18 Q-24,${(32+droop).toFixed(1)} -22,42" fill="none" stroke="#6b3410" stroke-width="7" stroke-linecap="round"/>
+      <path d="M18,16 Q22,${(30+droop*0.8).toFixed(1)} 24,42" fill="none" stroke="#6b3410" stroke-width="6.5" stroke-linecap="round"/>
+      <circle cx="${(-2 + Math.sin(melt*6)*3).toFixed(1)}" cy="${(26 + melt*14).toFixed(1)}" r="5" fill="#7c3f1d" stroke="#451a03" stroke-width="1.8"/>
+      <!-- 倾斜略软化的 2×3 立体牛奶巧克力板 -->
+      <g transform="rotate(${(-8 + melt * 6).toFixed(1)})">
+        <rect x="-60" y="-32" width="120" height="60" rx="7" fill="#5c2a0e" stroke="#451a03" stroke-width="3.2"/>
+        ${sq(-38, -15)}${sq(0, -15)}${sq(38, -15)}
+        ${sq(-38, 13)}${sq(0, 13)}${sq(38, 13)}
+      </g>
+    </g>`;
+  };
+
+  // 一眼认出的卡通白瓷饭碗 + 粉红冰淇淋奶汤 + 小勺子
+  const ceramicBowlMilk = (x, y, s = 1, tNow = 0) => {
+    const wave = Math.sin(tNow / 260) * 2.5;
+    const bub = (Math.sin(tNow / 340) * 1.5).toFixed(1);
+    return `<g transform="translate(${x},${y}) scale(${s})">
+      <!-- 桌面柔和投影 -->
+      <ellipse cx="0" cy="64" rx="68" ry="12" fill="rgba(90,61,40,.18)"/>
+      <!-- 碗托脚圈 -->
+      <path d="M-32,48 L-28,60 Q0,66 28,60 L32,48 Z" fill="#e2e8f0" stroke="${INK}" stroke-width="3.2" stroke-linejoin="round"/>
+      <!-- 斜插在碗里的小勺子 -->
+      <g transform="translate(36,-28) rotate(24)">
+        <rect x="-5.5" y="-34" width="11" height="58" rx="5.5" fill="#cbd5e1" stroke="${INK}" stroke-width="2.8"/>
+        <ellipse cx="0" cy="-34" rx="8" ry="6" fill="#e2e8f0" stroke="${INK}" stroke-width="2.4"/>
+        <line x1="-1.5" y1="-22" x2="-1.5" y2="12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+      </g>
+      <!-- 白瓷圆润碗肚 -->
+      <path d="M-76,-4 C-74,40 -42,54 0,54 C42,54 74,40 76,-4 Z" fill="#fffdf8" stroke="${INK}" stroke-width="3.8" stroke-linejoin="round"/>
+      <!-- 瓷碗天蓝色手绘装饰边 -->
+      <path d="M-67,16 Q0,30 67,16" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+      <path d="M-54,32 Q0,44 54,32" fill="none" stroke="#bae6fd" stroke-width="3.5" stroke-linecap="round"/>
+      <!-- 瓷面左侧反光高光 -->
+      <path d="M-58,4 Q-52,28 -36,38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+      <!-- 碗口外翻厚白沿 -->
+      <ellipse cx="0" cy="-4" rx="76" ry="24" fill="#fffdf8" stroke="${INK}" stroke-width="3.8"/>
+      <!-- 粉红冰淇淋奶汤液面 -->
+      <ellipse cx="0" cy="-3" rx="68" ry="18.5" fill="#f9a8d4" stroke="${INK}" stroke-width="2.4"/>
+      <!-- 融化奶油旋涡波纹 -->
+      <path d="M-42,${(-4+wave).toFixed(1)} Q-14,${(-13-wave).toFixed(1)} 10,${(-3+wave).toFixed(1)} T44,${(-5-wave).toFixed(1)}" fill="none" stroke="#fce7f3" stroke-width="3.8" stroke-linecap="round" opacity=".9"/>
+      <ellipse cx="-24" cy="-9" rx="16" ry="4.5" fill="#fff" opacity=".68"/>
+      <!-- 小粉红泡泡 -->
+      <circle cx="18" cy="${(-6+Number(bub)).toFixed(1)}" r="4.5" fill="#fbcfe8" stroke="#db2777" stroke-width="1.5"/>
+      <circle cx="-8" cy="${(3-Number(bub)).toFixed(1)}" r="3.2" fill="#fff" opacity=".8"/>
+      <!-- 碗沿挂着的一滴粉红奶滴 -->
+      <path d="M-46,12 Q-52,24 -46,28 Q-40,24 -46,12 Z" fill="#f472b6" stroke="${INK}" stroke-width="1.8"/>
+    </g>`;
+  };
+
+  // 一眼认出的 3D 冰霜粉红冰砖（彻底去掉怪“7”线条！）
+  const pinkIceBrick3D = (x, y, s = 1, solidAmt = 1, tNow = 0) => {
+    const floatY = (1 - solidAmt) * 8;
+    const wisp = Math.sin(tNow / 340) * 5;
+    return `<g transform="translate(${x},${(y + floatY).toFixed(1)}) scale(${s})" opacity="${(0.65 + solidAmt * 0.35).toFixed(2)}">
+      <!-- 投影 -->
+      <ellipse cx="8" cy="56" rx="70" ry="12" fill="rgba(90,61,40,.18)"/>
+      <!-- 蓝色冷气白雾丝 -->
+      <path d="M-56,-48 Q${(-66+wisp).toFixed(1)},-64 -54,-78" fill="none" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <path d="M52,-52 Q${(64-wisp).toFixed(1)},-68 50,-84" fill="none" stroke="#bae6fd" stroke-width="3.6" stroke-linecap="round" opacity=".82"/>
+      <!-- 立体顶面 -->
+      <polygon points="-64,-24 -36,-48 68,-48 40,-24" fill="#fbcfe8" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <!-- 立体右侧厚切面 -->
+      <polygon points="40,-24 68,-48 68,20 40,44" fill="#db2777" stroke="${INK}" stroke-width="3.4" stroke-linejoin="round"/>
+      <!-- 立体正面 -->
+      <rect x="-64" y="-24" width="104" height="68" rx="6" fill="#f472b6" stroke="${INK}" stroke-width="3.4"/>
+      <!-- 冻硬的斜向白色冰面高光（两条利落反光带） -->
+      <path d="M-46,32 L-16,-14" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".68"/>
+      <path d="M-20,34 L12,-14" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".58"/>
+      <!-- 顶面冰霜高光 -->
+      <path d="M-34,-36 L14,-36" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+      <!-- 两颗可爱小雪花冰晶点缀 -->
+      <g transform="translate(-52,-44) scale(0.42)" stroke="#0284c7" stroke-width="5" stroke-linecap="round">
+        <line x1="0" y1="-22" x2="0" y2="22"/><line x1="-19" y1="-11" x2="19" y2="11"/><line x1="19" y1="-11" x2="-19" y2="11"/>
+      </g>
+      <g transform="translate(70,12) scale(0.36)" stroke="#0284c7" stroke-width="5" stroke-linecap="round">
+        <line x1="0" y1="-22" x2="0" y2="22"/><line x1="-19" y1="-11" x2="19" y2="11"/><line x1="19" y1="-11" x2="-19" y2="11"/>
+      </g>
+    </g>`;
+  };
+
+  // “讲到哪里闪哪里”脉冲高亮框
+  const flashRing = (cx, cy, w, h, col, tNow, rx = 26) => {
+    const op = (0.45 + 0.55 * Math.sin(tNow / 140)).toFixed(2);
+    return `<rect x="${(cx - w/2).toFixed(1)}" y="${(cy - h/2).toFixed(1)}" width="${w}" height="${h}" rx="${rx}" fill="none" stroke="${col}" stroke-width="6.5" opacity="${op}"/>`;
+  };
+
+  const snowCrystal = (x, y, s = 1, rot = 0) => `<g transform="translate(${x},${y}) rotate(${rot.toFixed(1)}) scale(${s})" stroke="#0284c7" stroke-width="4" stroke-linecap="round">
+    <line x1="0" y1="-28" x2="0" y2="28"/><line x1="-24" y1="-14" x2="24" y2="14"/><line x1="24" y1="-14" x2="-24" y2="14"/>
+    <circle cx="0" cy="0" r="8" fill="#e0f2fe" stroke="${INK}" stroke-width="2.5"/>
+  </g>`;
+
+  const keyCard = (cx, cy, w, h, fill = CREAM, bd = INK) =>
+    `<rect x="${(cx - w/2 + 4).toFixed(1)}" y="${(cy - h/2 + 5).toFixed(1)}" width="${w}" height="${h}" rx="24" fill="rgba(90,61,40,.13)"/>` +
+    `<rect x="${(cx - w/2).toFixed(1)}" y="${(cy - h/2).toFixed(1)}" width="${w}" height="${h}" rx="24" fill="${fill}" stroke="${bd}" stroke-width="3.5"/>`;
+
+  // =====================================================================
+  // 第 1 幕：故事导入（保留手绘水彩漫画场景 + 两位主角互动）
+  // =====================================================================
+  if (S.mode === 'skit_open') {
+    paperMode = false;
+    bg = 'img_l2/comic_heat_sprite_open.jpg';
+    bgCls = 'comic-crisp';
+    tintCls = '';
+    top = svgPill('🕵️ 冰淇淋去哪了？', CREAM, '#b45309', INK, 21);
+    if (ti === 0) {
+      props = `<text x="540" y="216" text-anchor="middle" font-size="60" font-weight="900" fill="#db2777" stroke="${CREAM}" stroke-width="8" paint-order="stroke" transform="translate(0,${(Math.sin(t/260)*6).toFixed(1)})">?</text>`;
+    } else if (ti === 1) {
+      const mx = Math.sin(t / 380) * 14, my = Math.cos(t / 460) * 7;
+      props = `<g transform="translate(${(640+mx).toFixed(1)},${(284+my).toFixed(1)}) rotate(-26)">
+        <circle cx="0" cy="0" r="44" fill="rgba(224,242,254,.35)" stroke="${INK}" stroke-width="6.5"/>
+        <path d="M-20 -15 Q-7 -26 7 -22" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+        <line x1="31" y1="31" x2="78" y2="78" stroke="#8b5a2b" stroke-width="11" stroke-linecap="round"/>
+      </g>`;
+    } else if (ti === 3) {
+      props = `<g transform="translate(640,180)">
+        <rect x="-126" y="-22" width="252" height="44" rx="22" fill="#fff7ed" stroke="${INK}" stroke-width="3.5"/>
+        <text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="900" fill="#c2410c">🔥 热气 = 让冰融化的热量</text>
+      </g>`;
+    }
+  }
+
+  // =====================================================================
+  // 第 2 幕：一、温度计 —— 热胀冷缩（会动的前后对比！）
+  // =====================================================================
+  else if (S.mode === 'thermometer') {
+    top = svgPill('一、温度计：液体热胀冷缩', CREAM, '#c2410c', INK, 21);
+    const wave = (Math.sin(t / 700) * 0.5 + 0.5);
+    const coldFrac = 0.22 + 0.08 * (1 - wave);
+    const hotFrac = 0.72 + 0.16 * wave;
+    const isRiseFocus = Math.sin(t / 1400) >= 0;
+    const ph = (t / 750) % 1;
+    // 漫画“冷”：高频打哆嗦抖动偏移 + 锯齿弧形抖动线
+    const shiverX = Math.sin(t / 38) * 2.2;
+    // 漫画“热”：缓缓上升的扭曲热浪线
+    const hw = ((t / 28) % 24);
+    const heatWave = (hx, hy) => `<path d="M${hx},${(hy-hw).toFixed(1)} Q${hx-9},${(hy-14-hw).toFixed(1)} ${hx},${(hy-28-hw).toFixed(1)} T${hx},${(hy-56-hw).toFixed(1)}" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round" opacity="${(1 - hw/24 * 0.45).toFixed(2)}"/>`;
+    props =
+      // 左框：遇冷收缩（经典漫画打哆嗦抖动线 + 雪花 + 3D 冰块）
+      keyCard(426, 368, 316, 356, '#f0f9ff', '#0284c7') +
+      `<text x="426" y="226" text-anchor="middle" font-size="22" font-weight="900" fill="#0369a1">遇冷 · 收缩 ↓</text>` +
+      // 左上角雪花点缀
+      snowCrystal(316, 286, 0.55, (t / 80) % 360) +
+      // 3D 立体冰块
+      iceBlock(342, 446, 56, 46, 5, -6) +
+      // 温度计带打哆嗦左右颤抖 + 两侧漫画锯齿抖动线
+      `<g transform="translate(${shiverX.toFixed(1)},0)">` +
+      `<path d="M406,336 L396,352 L408,368 L398,384" fill="none" stroke="#0ea5e9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+      `<path d="M488,336 L498,352 L486,368 L496,384" fill="none" stroke="#0ea5e9" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>` +
+      handThermo(448, 444, coldFrac, '#0ea5e9', 186, '', '液柱变矮') +
+      `</g>` +
+      flowArrow(526, 300, 526, 396, '#0284c7', ph, 6) +
+      `<text x="342" y="502" text-anchor="middle" font-size="14" font-weight="900" fill="#0284c7">抖抖抖~</text>` +
+
+      // 右框：受热膨胀（经典漫画上升热浪波纹线 + 发烫辐射短线 + 火苗）
+      keyCard(854, 368, 316, 356, '#fff7ed', '#ea580c') +
+      `<text x="854" y="226" text-anchor="middle" font-size="22" font-weight="900" fill="#c2410c">受热 · 膨胀 ↑</text>` +
+      // 火焰 + 辐射发烫短线
+      `<g transform="translate(768,448)">
+        <line x1="-30" y1="-20" x2="-42" y2="-28" stroke="#f97316" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="0" y1="-44" x2="0" y2="-56" stroke="#f97316" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="30" y1="-20" x2="42" y2="-28" stroke="#f97316" stroke-width="3.2" stroke-linecap="round"/>
+        ${flameIcon(0, 0, 0.92, t)}
+      </g>` +
+      // 温度计两侧上升热浪波纹线（漫画最经典的“热！”）
+      heatWave(822, 374) +
+      heatWave(912, 364) +
+      handThermo(868, 444, hotFrac, '#ef4444', 186, '', '液柱爬高') +
+      flowArrow(946, 406, 946, 296, '#ea580c', ph, 6) +
+      `<text x="768" y="502" text-anchor="middle" font-size="14" font-weight="900" fill="#ea580c">热乎乎~</text>` +
+
+      // 中间简洁切换提示
+      `<g transform="translate(640,368)">
+        <circle cx="0" cy="0" r="30" fill="${CREAM}" stroke="${INK}" stroke-width="3.5"/>
+        <text x="0" y="2" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="900" fill="${INK}">${isRiseFocus ? '热↑' : '冷↓'}</text>
+      </g>`;
+  }
+
+  else if (S.mode === 'read_eye') {
+    top = svgPill('一、温度计：眼睛平齐红线顶', CREAM, '#065f46', INK, 21);
+    const meniscusY = 342;
+    // ti=0 先演示俯视看歪；ti=1 循环展示 俯视 -> 平视(停久一点) -> 仰视
+    const cyc = (t / 4200) % 1;
+    const modeEye = ti === 0 ? 0 : (cyc < 0.25 ? 0 : (cyc < 0.72 ? 1 : 2));
+    const targetEyeY = modeEye === 0 ? 228 : (modeEye === 1 ? meniscusY : 458);
+    const eyeCol = modeEye === 1 ? '#16a34a' : '#dc2626';
+    const eyeLabel = modeEye === 0 ? '俯视 · 28℃ ✗ 偏大' : (modeEye === 1 ? '平视 · 20℃ ✓ 准确' : '仰视 · 12℃ ✗ 偏小');
+    const eyeSvg = (ey, col, active) => `<g transform="translate(760,${ey})" opacity="${active ? '1' : '0.32'}">
+      <ellipse cx="0" cy="0" rx="28" ry="17" fill="#fffdf8" stroke="${col}" stroke-width="${active ? '4.5' : '3'}"/>
+      <circle cx="-6" cy="0" r="7.5" fill="${INK}"/>
+      <circle cx="-9" cy="-3" r="2.5" fill="#fff"/>
+    </g>`;
+
+    props =
+      keyCard(640, 356, 760, 372, CREAM, INK) +
+      // 左侧大温度计（带清晰 0℃ 基准线）
+      handThermo(448, 444, 0.56, '#ef4444', 240, '', '先找 0℃', true) +
+      `<text x="502" y="${(meniscusY + 5).toFixed(1)}" font-size="18" font-weight="900" fill="#dc2626">20℃</text>` +
+      // 三道视线（当前强调的加粗、其余淡出）
+      `<line x1="468" y1="${meniscusY}" x2="730" y2="228" stroke="#dc2626" stroke-width="${modeEye===0?'5':'2.5'}" stroke-dasharray="9 6" opacity="${modeEye===0?'1':'0.28'}"/>` +
+      `<line x1="468" y1="${meniscusY}" x2="730" y2="${meniscusY}" stroke="#16a34a" stroke-width="${modeEye===1?'6':'3'}" opacity="${modeEye===1?'1':'0.28'}"/>` +
+      `<line x1="468" y1="${meniscusY}" x2="730" y2="458" stroke="#dc2626" stroke-width="${modeEye===2?'5':'2.5'}" stroke-dasharray="9 6" opacity="${modeEye===2?'1':'0.28'}"/>` +
+      // 三只眼睛
+      eyeSvg(228, '#dc2626', modeEye === 0) +
+      eyeSvg(meniscusY, '#16a34a', modeEye === 1) +
+      eyeSvg(458, '#dc2626', modeEye === 2) +
+      // 右侧清晰结论标签
+      `<text x="802" y="234" font-size="18" font-weight="900" fill="#dc2626" opacity="${modeEye===0?'1':'0.35'}">俯视 → 偏大 ✗</text>` +
+      `<text x="802" y="${meniscusY + 6}" font-size="21" font-weight="900" fill="#15803d" opacity="${modeEye===1?'1':'0.35'}">平视 → 准确 ✓</text>` +
+      `<text x="802" y="464" font-size="18" font-weight="900" fill="#dc2626" opacity="${modeEye===2?'1':'0.35'}">仰视 → 偏小 ✗</text>` +
+      // 当前动态提示胶囊
+      `<g transform="translate(640,516)">
+        <rect x="-132" y="-20" width="264" height="40" rx="20" fill="${modeEye===1?'#dcfce7':'#fee2e2'}" stroke="${eyeCol}" stroke-width="3"/>
+        <text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="900" fill="${modeEye===1?'#15803d':'#b91c1c'}">${eyeLabel}</text>
+      </g>`;
+  }
+
+  // =====================================================================
+  // 第 4 幕：二、熔化吸热 & 冰熔化锁在 0℃（真动画！）
+  // =====================================================================
+  else if (S.mode === 'melt_ice') {
+    const ph = (t / 700) % 1;
+    if (ti === 0) {
+      top = svgPill('温度计小结：① 热胀冷缩 · ② 平齐红线', CREAM, INK, INK, 21);
+      const f1 = lp < 0.5;
+      props =
+        `<g opacity="${f1 ? '1' : '0.48'}">` +
+        (f1 ? flashRing(466, 368, 314, 304, '#ea580c', t) : '') +
+        keyCard(466, 368, 300, 290, '#fef9c3', f1 ? '#ea580c' : INK) +
+        `<text x="466" y="266" text-anchor="middle" font-size="22" font-weight="900" fill="#c2410c">① 热胀冷缩</text>` +
+        handThermo(416, 416, 0.78, '#ef4444', 120, '↑热') +
+        handThermo(516, 416, 0.28, '#0ea5e9', 120, '↓冷') +
+        `<text x="466" y="480" text-anchor="middle" font-size="17" font-weight="800" fill="#9a3412">热爬高 · 冷缩矮</text></g>` +
+
+        `<g opacity="${!f1 ? '1' : '0.48'}">` +
+        (!f1 ? flashRing(814, 368, 314, 304, '#16a34a', t) : '') +
+        keyCard(814, 368, 300, 290, '#dcfce7', !f1 ? '#16a34a' : INK) +
+        `<text x="814" y="266" text-anchor="middle" font-size="22" font-weight="900" fill="#065f46">② 平齐红线</text>` +
+        handThermo(764, 416, 0.52, '#ef4444', 120, '') +
+        `<line x1="784" y1="366" x2="862" y2="366" stroke="#16a34a" stroke-width="5"/>` +
+        `<ellipse cx="878" cy="366" rx="18" ry="11" fill="#fff" stroke="#16a34a" stroke-width="3"/><circle cx="876" cy="366" r="5" fill="${INK}"/>` +
+        `<text x="814" y="480" text-anchor="middle" font-size="17" font-weight="800" fill="#065f46">先找 0℃ · 平看 ✓</text></g>`;
+    } else if (ti === 1) {
+      top = svgPill('二、熔化：固态 → 液态（吸热 · 火字旁）', CREAM, '#c2410c', INK, 21);
+      const mp = (t / 3200) % 1;
+      const iceS = (1 - mp * 0.36);
+      const pudRx = 48 + mp * 44;
+      props =
+        keyCard(640, 368, 790, 360, CREAM, INK) +
+        `<text x="415" y="238" text-anchor="middle" font-size="22" font-weight="900" fill="#0369a1">固态 · 冰块</text>` +
+        iceBlock(404, 376, 92 * iceS, 80 * iceS, 6, -4) +
+        flowArrow(282, 316, 344, 348, '#ea580c', ph, 5.5) +
+        flowArrow(282, 428, 344, 398, '#ea580c', ph, 5.5) +
+        flowArrow(415, 260, 415, 312, '#ea580c', ph, 5.5) +
+        flowArrow(415, 480, 415, 428, '#ea580c', ph, 5.5) +
+        `<g transform="translate(415,508)"><rect x="-78" y="-18" width="156" height="36" rx="18" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/><text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="900" fill="#c2410c">🔥 吸收热量</text></g>` +
+        flowArrow(548, 374, 692, 374, '#ea580c', ph, 8) +
+        `<text x="620" y="340" text-anchor="middle" font-size="25" font-weight="900" fill="#c2410c">熔化</text>` +
+        `<text x="620" y="408" text-anchor="middle" font-size="15" font-weight="800" fill="#9a3412">火 + 容 = 熔</text>` +
+        `<text x="850" y="238" text-anchor="middle" font-size="22" font-weight="900" fill="#0369a1">液态 · 水</text>` +
+        `<ellipse cx="850" cy="402" rx="${pudRx.toFixed(1)}" ry="${(22 + mp * 12).toFixed(1)}" fill="#7dd3fc" stroke="${INK}" stroke-width="3.5"/>` +
+        `<ellipse cx="${(850 - pudRx * 0.25).toFixed(1)}" cy="395" rx="${(pudRx * 0.3).toFixed(1)}" ry="6" fill="#fff" opacity=".65"/>` +
+        `<circle cx="${(850 + pudRx * 0.4).toFixed(1)}" cy="378" r="5" fill="#bae6fd" stroke="#0284c7" stroke-width="1.5"/>`;
+    } else {
+      top = svgPill('冰熔化时：一直在加热，温度一直停在 0℃！', CREAM, '#b45309', INK, 21);
+      const mp = (t / 3600) % 1;
+      const waterH = 52 + mp * 74;
+      const iceS = 1 - mp * 0.48;
+      const pulse = (1 + 0.05 * Math.sin(t / 180)).toFixed(3);
+      // 讲到哪一块，哪一块闪！ti=2 烧杯加热闪；ti=3 前半温度计0℃闪，后半平线曲线闪
+      const foc = ti === 2 ? 0 : (lp < 0.52 ? 1 : 2);
+      const bubY = 420 - ((t / 18) % 62);
+      props =
+        keyCard(640, 368, 800, 368, '#fffdf6', INK) +
+        // 区块 0：透明玻璃烧杯 + 3D 晶莹冰块 + 简易三脚架酒精灯加热
+        `<g opacity="${foc === 0 ? '1' : '0.68'}">` +
+        (foc === 0 ? flashRing(406, 368, 224, 316, '#ea580c', t, 20) : '') +
+        `<text x="406" y="246" text-anchor="middle" font-size="18" font-weight="900" fill="#0369a1">① 持续加热 · 冰变少</text>` +
+        // 烧杯水体
+        `<rect x="330" y="${(434 - waterH).toFixed(1)}" width="152" height="${waterH.toFixed(1)}" rx="6" fill="#bae6fd" opacity=".78"/>` +
+        // 上浮气泡
+        `<circle cx="364" cy="${bubY.toFixed(1)}" r="4" fill="#fff" opacity=".75"/>` +
+        `<circle cx="446" cy="${(420 - ((t/18+28)%58)).toFixed(1)}" r="3.5" fill="#fff" opacity=".7"/>` +
+        // 立体 3D 晶莹切面冰块（浮在水面，一眼认出！）
+        iceBlock(376, 434 - waterH + 14, 52 * iceS, 42 * iceS, 5, -10) +
+        iceBlock(436, 434 - waterH + 22, 46 * iceS, 38 * iceS, 5, 12) +
+        // 烧杯玻璃外壳 + 外翻杯口 + 刻度 + 玻璃反光
+        `<path d="M320,282 Q326,282 326,292 L326,432 Q326,442 336,442 L476,442 Q486,442 486,432 L486,292 Q486,282 492,282" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>` +
+        `<line x1="338" y1="306" x2="338" y2="424" stroke="#fff" stroke-width="4.5" stroke-linecap="round" opacity=".62"/>` +
+        `<g stroke="${INK}" stroke-width="2" opacity=".4"><line x1="466" y1="322" x2="480" y2="322"/><line x1="466" y1="354" x2="480" y2="354"/><line x1="466" y1="386" x2="480" y2="386"/></g>` +
+        // 金属加热网与小火苗（像酒精灯）
+        `<line x1="316" y1="448" x2="496" y2="448" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>` +
+        `<line x1="338" y1="448" x2="326" y2="498" stroke="#64748b" stroke-width="4.5" stroke-linecap="round"/>` +
+        `<line x1="474" y1="448" x2="486" y2="498" stroke="#64748b" stroke-width="4.5" stroke-linecap="round"/>` +
+        flameIcon(406, 482, 0.85, t) +
+        `<rect x="378" y="492" width="56" height="18" rx="6" fill="#fef3c7" stroke="${INK}" stroke-width="2.6"/>` +
+        `</g>` +
+        // 区块 1：温度计死死锁在 0℃
+        `<g opacity="${foc === 1 ? '1' : '0.68'}">` +
+        (foc === 1 ? flashRing(604, 368, 150, 316, '#f59e0b', t, 20) : '') +
+        handThermo(592, 434, 0.42, '#ef4444', 176, '', '', true) +
+        `<g transform="translate(604,242) scale(${foc===1?pulse:'1'})">
+          <rect x="-64" y="-19" width="128" height="38" rx="19" fill="#fef3c7" stroke="#d97706" stroke-width="3.5"/>
+          <text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="900" fill="#b45309">🔒 一直 0℃</text>
+        </g></g>` +
+        // 区块 2：0℃ 平平一条线曲线
+        `<g opacity="${foc === 2 ? '1' : '0.68'}">` +
+        (foc === 2 ? flashRing(854, 368, 250, 316, '#0284c7', t, 20) : '') +
+        `<text x="854" y="246" text-anchor="middle" font-size="18" font-weight="900" fill="#0369a1">③ 温度不变 · 画平线</text>` +
+        `<g transform="translate(756,296)">
+          <line x1="0" y1="150" x2="206" y2="150" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="0" y1="150" x2="0" y2="0" stroke="${INK}" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="0" y1="78" x2="206" y2="78" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <text x="-8" y="83" text-anchor="end" font-size="15" font-weight="900" fill="#b45309">0℃</text>
+          <polyline points="0,126 52,78 ${(52 + mp * 124).toFixed(1)},78" fill="none" stroke="#0284c7" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="${(52 + mp * 124).toFixed(1)}" cy="78" r="8" fill="#ef4444" stroke="#fff" stroke-width="2.5"/>
+          <text x="104" y="176" text-anchor="middle" font-size="15" font-weight="800" fill="${INK}">加热时间 →</text>
+          <text x="116" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#0369a1">平平一条线</text>
+        </g></g>`;
+    }
+  }
+
+  else if (S.mode === 'ice_vs_choco') {
+    top = svgPill('三、规律对比：冰块 vs 巧克力（讲到哪里闪哪里）', CREAM, '#1d4ed8', INK, 20);
+    const mp = (t / 3400) % 1;
+    // 讲到哪边，哪边闪卡高亮放大！
+    // ti=0 饺子惊呼巧克力化了 -> 右边巧克力闪；ti=1 前半讲冰 -> 左边冰块闪；后半讲巧克力 -> 右边巧克力闪
+    const focLeft = (ti === 1 && lp < 0.44);
+    const focRight = (ti === 0) || (ti === 1 && lp >= 0.44);
+    const iceX = (36 + mp * 128).toFixed(1);
+    const chX = (18 + mp * 146).toFixed(1);
+    const chY = (76 - mp * 58).toFixed(1);
+    const pulseSc = (1 + 0.025 * Math.sin(t / 150)).toFixed(3);
+    props =
+      // 左闪卡：立体 3D 冰块（有固定温度 0℃）
+      `<g transform="translate(426,368) scale(${focLeft ? pulseSc : '0.97'})" opacity="${focLeft ? '1' : '0.40'}">` +
+      (focLeft ? flashRing(0, 0, 386, 366, '#0284c7', t, 28) : '') +
+      keyCard(0, 0, 370, 350, '#f0f9ff', '#0284c7') +
+      `<text x="0" y="-136" text-anchor="middle" font-size="22" font-weight="900" fill="#0369a1">🧊 冰块：有固定温度</text>` +
+      // 上方大号实物图：3D 晶莹冰块 + 化出的水洼 + 0℃ 锁徽章
+      `<ellipse cx="0" cy="-22" rx="${(62 + mp * 26).toFixed(1)}" ry="14" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>` +
+      iceBlock(-14, -54, 88 * (1 - mp * 0.25), 72 * (1 - mp * 0.25), 6, -6) +
+      `<g transform="translate(92,-56)"><rect x="-46" y="-22" width="92" height="44" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="3.2"/><text x="0" y="2" text-anchor="middle" dominant-baseline="middle" font-size="18" font-weight="900" fill="#b45309">🔒 0℃</text></g>` +
+      // 下方小巧平线示意图（辅助理解）
+      `<g transform="translate(-100,20)">
+        <line x1="0" y1="80" x2="200" y2="80" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="0" y1="80" x2="0" y2="4" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+        <polyline points="0,70 36,42 ${iceX},42" fill="none" stroke="#0284c7" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="${iceX}" cy="42" r="7" fill="#0ea5e9" stroke="#fff" stroke-width="2"/>
+        <text x="108" y="30" text-anchor="middle" font-size="15" font-weight="900" fill="#0369a1">平平不动 · 0℃</text>
+      </g>` +
+      `<text x="0" y="142" text-anchor="middle" font-size="17" font-weight="900" fill="#0369a1">✅ 冰化完前，一直稳稳 0℃</text>` +
+      `</g>` +
+
+      // 右闪卡：3D 分格牛奶巧克力板（无固定温度，越热越软）
+      `<g transform="translate(854,368) scale(${focRight ? pulseSc : '0.97'})" opacity="${focRight ? '1' : '0.40'}">` +
+      (focRight ? flashRing(0, 0, 386, 366, '#ea580c', t, 28) : '') +
+      keyCard(0, 0, 370, 350, '#fff7ed', '#ea580c') +
+      `<text x="0" y="-136" text-anchor="middle" font-size="22" font-weight="900" fill="#c2410c">🍫 巧克力：无固定温度</text>` +
+      // 上方大号实物图：3D 分格巧克力板边软化边滴落
+      chocBar(-16, -62, 1.05, mp) +
+      `<g transform="translate(104,-58)"><rect x="-46" y="-22" width="92" height="44" rx="16" fill="#ffedd5" stroke="#ea580c" stroke-width="3.2"/><text x="0" y="2" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="900" fill="#c2410c">↑ 飙升</text></g>` +
+      // 下方小巧升温示意图（辅助理解）
+      `<g transform="translate(-100,20)">
+        <line x1="0" y1="80" x2="200" y2="80" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="0" y1="80" x2="0" y2="4" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
+        <polyline points="0,78 18,76 ${chX},${chY}" fill="none" stroke="#ea580c" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="${chX}" cy="${chY}" r="7" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+        <text x="86" y="24" text-anchor="middle" font-size="15" font-weight="900" fill="#c2410c">一路往上爬 ↑</text>
+      </g>` +
+      `<text x="0" y="142" text-anchor="middle" font-size="17" font-weight="900" fill="#c2410c">🔥 15℃硬 → 25℃软 → 35℃化汤</text>` +
+      `</g>`;
+  }
+
+  else if (S.mode === 'freeze') {
+    top = svgPill('二、凝固：液态 → 固态（放热 · 停在 0℃）', CREAM, '#0369a1', INK, 20);
+    const ph = (t / 700) % 1;
+    const fp = (t / 3400) % 1;
+    const solidAmt = fp;
+    // 讲到哪边亮哪边：ti=0 奶汤碗亮；ti=1 粉红冰砖+放热亮；ti=2 中间0℃锁亮
+    const focLeft = ti === 0;
+    const focRight = ti === 1;
+    const focMid = ti === 2;
+    const pulse = (1 + 0.06 * Math.sin(t / 150)).toFixed(3);
+    props =
+      keyCard(640, 368, 804, 368, '#f0f9ff', '#0284c7') +
+      // 左边：一眼认出的白瓷碗 + 粉红冰淇淋奶汤 + 小勺子 + 向外放出热量箭头
+      `<g opacity="${focLeft || focRight ? '1' : '0.62'}">` +
+      (focLeft ? flashRing(406, 364, 240, 290, '#ec4899', t, 22) : '') +
+      `<text x="406" y="236" text-anchor="middle" font-size="22" font-weight="900" fill="#be123c">🥣 碗里的粉红奶汤</text>` +
+      ceramicBowlMilk(406, 368, 1.0, t) +
+      flowArrow(326, 336, 268, 296, '#ea580c', ph, 5.5) +
+      flowArrow(486, 336, 540, 296, '#ea580c', ph, 5.5) +
+      flowArrow(326, 404, 268, 438, '#ea580c', ph, 5.5) +
+      flowArrow(406, 306, 406, 256, '#ea580c', ph, 5.5) +
+      `<g transform="translate(406,502)"><rect x="-86" y="-18" width="172" height="36" rx="18" fill="#fff7ed" stroke="#ea580c" stroke-width="3"/><text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="900" fill="#c2410c">💨 向外放出热量</text></g>` +
+      `</g>` +
+
+      // 中间：凝固大箭头 + 0℃ 锁徽章
+      `<g transform="translate(640,368)">` +
+      flowArrow(-86, -4, 72, -4, '#0284c7', ph, 8.5) +
+      `<text x="-6" y="-36" text-anchor="middle" font-size="25" font-weight="900" fill="#0369a1">凝固</text>` +
+      `<g transform="translate(-6,46) scale(${focMid ? pulse : '1'})">` +
+      (focMid ? flashRing(0, 0, 124, 52, '#f59e0b', t, 20) : '') +
+      `<rect x="-54" y="-21" width="108" height="42" rx="16" fill="#fef3c7" stroke="#d97706" stroke-width="3.2"/>` +
+      `<text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="19" font-weight="900" fill="#b45309">🔒 0℃</text></g>` +
+      `</g>` +
+
+      // 右边：一眼认出的 3D 立体冰霜粉红冰砖（彻底去掉怪“7”！）
+      `<g opacity="${focRight ? '1' : (focLeft ? '0.52' : '0.88')}">` +
+      (focRight ? flashRing(874, 364, 240, 290, '#0284c7', t, 22) : '') +
+      `<text x="874" y="236" text-anchor="middle" font-size="22" font-weight="900" fill="#0369a1">🧊 固态 · 粉红冰砖</text>` +
+      pinkIceBrick3D(874, 376, 1.05, solidAmt, t) +
+      `<g transform="translate(874,478)"><rect x="-86" y="-17" width="172" height="34" rx="17" fill="#fce7f3" stroke="#db2777" stroke-width="2.6"/><text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="900" fill="#9d174d">❌ 变不回脆筒！</text></g>` +
+      `</g>`;
+  }
+
+  else if (S.mode === 'snow') {
+    top = svgPill('三、生活破案：为什么下雪不冷、化雪冷？', CREAM, '#0369a1', INK, 20);
+    const ph = (t / 700) % 1;
+    const isMeltTurn = ti === 1 && ((p - 0.48) > 0.16);
+    props =
+      // 左格：下雪 = 凝华 · 放热（箭头从雪花往外散）
+      keyCard(426, 356, 360, 356, '#fff7ed', !isMeltTurn ? '#ea580c' : '#cbd5e1') +
+      `<text x="426" y="218" text-anchor="middle" font-size="22" font-weight="900" fill="#c2410c">下雪 = 凝华 · 放热</text>` +
+      snowCrystal(426, 350, 1.35, (t / 60) % 360) +
+      flowArrow(382, 326, 314, 276, '#ea580c', ph, 6) +
+      flowArrow(470, 326, 538, 276, '#ea580c', ph, 6) +
+      flowArrow(382, 378, 314, 424, '#ea580c', ph, 6) +
+      flowArrow(470, 378, 538, 424, '#ea580c', ph, 6) +
+      `<g transform="translate(426,484)"><rect x="-118" y="-20" width="236" height="40" rx="20" fill="#ffedd5" stroke="#ea580c" stroke-width="3"/><text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="900" fill="#c2410c">热往外散 → 空气暖</text></g>` +
+
+      // 右格：化雪 = 熔化 · 吸热（箭头从空气钻进雪堆）
+      keyCard(854, 356, 360, 356, '#f0f9ff', isMeltTurn ? '#0284c7' : '#cbd5e1') +
+      `<text x="854" y="218" text-anchor="middle" font-size="22" font-weight="900" fill="#0369a1">化雪 = 熔化 · 吸热</text>` +
+      // 地面雪堆
+      `<path d="M742,418 Q806,338 854,358 Q902,332 966,418 Z" fill="#e0f2fe" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>` +
+      // 空气里的热量箭头全钻进雪堆！
+      flowArrow(746, 274, 804, 358, '#ea580c', ph, 6) +
+      flowArrow(854, 256, 854, 344, '#ea580c', ph, 6) +
+      flowArrow(962, 274, 904, 358, '#ea580c', ph, 6) +
+      `<g transform="translate(854,484)"><rect x="-126" y="-20" width="252" height="40" rx="20" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/><text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="16" font-weight="900" fill="#0369a1">热被雪吸走 → 空气冷</text></g>`;
+  }
+
+  // =====================================================================
+  // 第 8 幕：破案结案墙（3 张手绘斜贴便签 + 底部金色铁律）
+  // =====================================================================
+  else {
+    paperMode = false;
+    bg = 'img_l2/comic_summary_board.jpg';
+    bgCls = 'comic-crisp';
+    tintCls = '';
+    top = svgPill('📋 结案墙：记住这 3 条重点', CREAM, '#4a3222', INK, 20);
+    const active = ti === 0 ? (lp < 0.44 ? 1 : (lp < 0.62 ? 2 : (lp < 0.80 ? 3 : 4))) : 0;
+    const pulse = 1 + 0.045 * (0.5 + 0.5 * Math.sin(t / 130));
+    const haloOp = (0.45 + 0.48 * Math.sin(t / 130)).toFixed(2);
+    const op = k => (active === 0 || active === k) ? '1' : '0.58';
+    const sc = k => active === k ? pulse.toFixed(3) : '1';
+    const pin = (col) => `<g transform="translate(0,-102)"><circle cx="2" cy="3" r="9" fill="rgba(90,61,40,.25)"/><circle cx="0" cy="0" r="9" fill="${col}" stroke="${INK}" stroke-width="2.5"/><circle cx="-3" cy="-3" r="2.5" fill="#fff" opacity=".8"/></g>`;
+    props =
+      `<g transform="translate(384,322) rotate(-2) scale(${sc(1)})" opacity="${op(1)}">
+        ${active===1 ? `<rect x="-118" y="-114" width="236" height="228" rx="22" fill="none" stroke="#f59e0b" stroke-width="5" opacity="${haloOp}"/>` : ''}
+        <rect x="-106" y="-102" width="220" height="212" rx="18" fill="rgba(90,61,40,.16)"/>
+        <rect x="-110" y="-106" width="220" height="212" rx="18" fill="#fef9c3" stroke="${INK}" stroke-width="3.5"/>
+        ${pin('#d97706')}
+        <text x="0" y="-74" text-anchor="middle" font-size="18" font-weight="900" fill="#92400e">① 温度计</text>
+        ${handThermo(-40, 2, 0.78, '#ef4444', 66, '')}
+        ${handThermo(2, 2, 0.28, '#38bdf8', 66, '')}
+        <g transform="translate(56,-14)">
+          <ellipse cx="0" cy="0" rx="16" ry="10" fill="#fff" stroke="#16a34a" stroke-width="2.5"/>
+          <circle cx="0" cy="0" r="5" fill="${INK}"/>
+          <text x="0" y="22" text-anchor="middle" font-size="11" font-weight="900" fill="#15803d">平视✓</text>
+        </g>
+        <line x1="-88" y1="30" x2="88" y2="30" stroke="#d97706" stroke-width="2" stroke-dasharray="5 4" opacity=".6"/>
+        <text x="0" y="54" text-anchor="middle" font-size="15" font-weight="900" fill="#78350f">热胀冷缩（热高冷矮）</text>
+        <text x="0" y="79" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">平齐红线 · 先找 0℃</text>
+      </g>` +
+      `<g transform="translate(640,316) scale(${sc(2)})" opacity="${op(2)}">
+        ${active===2 ? `<rect x="-118" y="-114" width="236" height="228" rx="22" fill="none" stroke="#f97316" stroke-width="5" opacity="${haloOp}"/>` : ''}
+        <rect x="-106" y="-102" width="220" height="212" rx="18" fill="rgba(90,61,40,.16)"/>
+        <rect x="-110" y="-106" width="220" height="212" rx="18" fill="#ffedd5" stroke="${INK}" stroke-width="3.5"/>
+        ${pin('#ea580c')}
+        <text x="0" y="-74" text-anchor="middle" font-size="18" font-weight="900" fill="#c2410c">② 熔化 · 吸热</text>
+        <g transform="translate(-58,-12)">
+          <polygon points="-16,2 16,2 0,32" fill="#d97706" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="0" cy="-6" r="15" fill="#f9a8d4" stroke="${INK}" stroke-width="2.5"/>
+          <text x="0" y="46" text-anchor="middle" font-size="11" font-weight="900" fill="#9a3412">固态</text>
+        </g>
+        <g transform="translate(0,-8)">
+          <path d="M-28 0 Q-18 -8 -8 0 T12 0" fill="none" stroke="#ea580c" stroke-width="4.5" stroke-linecap="round"/>
+          <polygon points="10,-8 25,0 10,8" fill="#ea580c"/>
+          <text x="0" y="-16" text-anchor="middle" font-size="12" font-weight="900" fill="#c2410c">🔥 吸热</text>
+        </g>
+        <g transform="translate(60,4)">
+          <ellipse cx="0" cy="4" rx="26" ry="12" fill="#f9a8d4" stroke="${INK}" stroke-width="2.5"/>
+          <text x="0" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#9a3412">液态</text>
+        </g>
+        <line x1="-88" y1="50" x2="88" y2="50" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4" opacity=".55"/>
+        <text x="0" y="76" text-anchor="middle" font-size="15" font-weight="900" fill="#9a3412">固态 → 液态（火字旁）</text>
+      </g>` +
+      `<g transform="translate(896,322) rotate(2) scale(${sc(3)})" opacity="${op(3)}">
+        ${active===3 ? `<rect x="-118" y="-114" width="236" height="228" rx="22" fill="none" stroke="#0284c7" stroke-width="5" opacity="${haloOp}"/>` : ''}
+        <rect x="-106" y="-102" width="220" height="212" rx="18" fill="rgba(90,61,40,.16)"/>
+        <rect x="-110" y="-106" width="220" height="212" rx="18" fill="#e0f2fe" stroke="${INK}" stroke-width="3.5"/>
+        ${pin('#0284c7')}
+        <text x="0" y="-74" text-anchor="middle" font-size="18" font-weight="900" fill="#0369a1">③ 凝固 · 放热</text>
+        <g transform="translate(-58,4)">
+          <ellipse cx="0" cy="4" rx="26" ry="12" fill="#f9a8d4" stroke="${INK}" stroke-width="2.5"/>
+          <text x="0" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#0369a1">液态</text>
+        </g>
+        <g transform="translate(0,-8)">
+          <path d="M-28 0 Q-18 -8 -8 0 T12 0" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>
+          <polygon points="10,-8 25,0 10,8" fill="#0284c7"/>
+          <text x="0" y="-16" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">💨 放热</text>
+        </g>
+        <g transform="translate(58,-2)">
+          <rect x="-22" y="-16" width="44" height="32" rx="6" fill="#f472b6" stroke="${INK}" stroke-width="2.5"/>
+          <text x="0" y="36" text-anchor="middle" font-size="11" font-weight="900" fill="#0369a1">冰砖</text>
+        </g>
+        <line x1="-88" y1="50" x2="88" y2="50" stroke="#0284c7" stroke-width="2" stroke-dasharray="5 4" opacity=".55"/>
+        <text x="0" y="76" text-anchor="middle" font-size="14" font-weight="900" fill="#0369a1">液态 → 固态（变不回脆筒）</text>
+      </g>` +
+      `<g transform="translate(640,478) scale(${active===4?pulse.toFixed(3):'1'})" opacity="${(active===0||active===4)?'1':'0.68'}">
+        ${active===4 ? `<rect x="-220" y="-28" width="440" height="56" rx="28" fill="none" stroke="#f59e0b" stroke-width="5" opacity="${haloOp}"/>` : ''}
+        <rect x="-208" y="-20" width="420" height="44" rx="22" fill="rgba(90,61,40,.18)"/>
+        <rect x="-212" y="-23" width="424" height="46" rx="23" fill="#fef3c7" stroke="${INK}" stroke-width="3.5"/>
+        <text x="0" y="1" text-anchor="middle" dominant-baseline="middle" font-size="17" font-weight="900" fill="#92400e">🔒 铁律：冰熔化 / 水结冰，都稳稳锁在 0℃！</text>
+      </g>`;
+  }
+
+  return { top, props, lookT, bg, bgCls, tintCls, paperMode, jzFx, tyFx };
+}
+
+
+const TALK_SEQ = ['H', 'A', 'M', 'H', 'O', 'A', 'H', 'rest'];
+let lastBgSrc = '';
+let lastFxKey = '';
+
+function drawVidFrame(t) {
+  const S = SLIDES[vi];
+  const p = getProg(t);
+  const info = getTurnInfo(S, p);
+  const ti = info.idx;
+  const turn = S.lines[ti];
+  const isT = turn.spk === 't', isJ = turn.spk === 'j';
+  const popSc = Math.max(0.88, easeOutBack(clamp(info.lp / 0.14)));
+
+  // 更新字幕条
+  const subEl = $('#vSub');
+  const spkHtml = isT ? '<span class="spk-t">汤圆：</span>' : '<span class="spk-j">饺子：</span>';
+  if (subEl.dataset.key !== `${vi}-${ti}`) {
+    subEl.dataset.key = `${vi}-${ti}`;
+    subEl.innerHTML = spkHtml + turn.txt;
+  }
+
+  // 构建当前场景的 3D 背景 + 2D 动态道具 + 气泡 + 漫画特效
+  const fx = buildSceneFX(S, ti, t, p, info.lp);
+  const bgEl = $('#bg3d');
+  if (bgEl && lastBgSrc !== fx.bg) { bgEl.src = fx.bg; lastBgSrc = fx.bg; }
+  if (bgEl) bgEl.className = 'stage-bg3d ' + fx.bgCls;
+  const tintEl = $('#stageTint');
+  if (tintEl) tintEl.className = 'stage-tint ' + fx.tintCls;
+  const boxEl = $('#cinemaBox');
+  if (boxEl) boxEl.classList.toggle('paper-mode', !!fx.paperMode);
+
+  $('#topPill').innerHTML = fx.top;
+  $('#propLayer').innerHTML = fx.props;
+  $('#jzFx').innerHTML = fx.jzFx;
+  $('#tyFx').innerHTML = fx.tyFx;
+  // 清场规则：原理动画页去掉角落小气泡避免 4 层抢注意力，只在故事开场与结案墙保留图画气泡
+  $('#bubbleLayer').innerHTML = (S.mode === 'skit_open' || S.mode === 'summary')
+    ? svgBubble(S.mode, ti, turn.spk, popSc, t, S.mode === 'summary')
+    : '';
+
+  // 口型 & 3D 黏土角色呼吸弹性动作（仅当语音播放或正在推进演示时张嘴）
+  const activeTalk = isAudioPlaying || autoPlay || p < 0.99;
+  const jzP = $('#jzPuppet'), tyP = $('#tyPuppet');
+  if (activeTalk && isJ) {
+    setMouth('j', TALK_SEQ[Math.floor(t / 120) % TALK_SEQ.length]);
+    setMouth('t', 'rest');
+    if (jzP) jzP.setAttribute('transform', `translate(0, ${(Math.sin(t / 95) * 14).toFixed(1)}) rotate(${(Math.sin(t / 220) * 2.4).toFixed(1)} 0 380)`);
+    if (tyP) tyP.setAttribute('transform', `translate(0, ${(Math.sin(t / 600) * 5).toFixed(1)})`);
+  } else if (activeTalk && isT) {
+    setMouth('t', TALK_SEQ[Math.floor(t / 120) % TALK_SEQ.length]);
+    setMouth('j', 'rest');
+    if (tyP) tyP.setAttribute('transform', `translate(0, ${(Math.sin(t / 95) * 14).toFixed(1)}) rotate(${(Math.sin(t / 240) * 2.2).toFixed(1)} 0 380)`);
+    if (jzP) jzP.setAttribute('transform', `translate(0, ${(Math.sin(t / 600) * 5).toFixed(1)})`);
+  } else {
+    setMouth('j', 'rest'); setMouth('t', 'rest');
+    if (jzP) jzP.setAttribute('transform', `translate(0, ${(Math.sin(t / 700) * 6).toFixed(1)})`);
+    if (tyP) tyP.setAttribute('transform', `translate(0, ${(Math.sin(t / 750 + 1) * 6).toFixed(1)})`);
+  }
+
+  // 视线跟随：默认看中央正在讲的动画道具；偶尔看说话的对方
+  aimEyes('j', isT ? 1050 : fx.lookT.x, isT ? 402 : fx.lookT.y);
+  aimEyes('t', isJ ? 230 : fx.lookT.x, isJ ? 402 : fx.lookT.y);
+}
+
+function showPopQ(ask) {
+  $('#popQ').hidden = false;
+  $('#pqTitle').textContent = ask.q;
+  $('#pqFb').hidden = true; $('#pqGo').hidden = true;
+  $('#pqGo').textContent = '继续看剧 ›';
+  $('#pqOpts').innerHTML = ask.opts.map((o, i) => `<button type="button" class="pop-opt" data-i="${i}">${o}</button>`).join('');
+  const readQ = () => speak(ask.q + ' ' + ask.opts.join('。'), null, ask.qClip || null);
+  if ($('#pqReplay')) $('#pqReplay').onclick = (e) => { e.stopPropagation(); readQ(); };
+  readQ();
+  let autoTimer = null;
+  const goNext = () => {
+    if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; }
+    if ($('#popQ').hidden) return;
+    $('#popQ').hidden = true; askedSet.add(vi);
+    if (vi < SLIDES.length - 1) { vi++; renderSlide(true); }
+  };
+  $$('.pop-opt').forEach(b => b.onclick = () => {
+    const idx = +b.dataset.i, ok = idx === ask.a;
+    beep(ok);
+    $$('.pop-opt').forEach((x, j) => { x.disabled = true; if (j === ask.a) x.classList.add('ok'); else if (j === idx) x.classList.add('bad'); });
+    const fb = ok ? ask.fb : ask.wrongFb;
+    $('#pqFb').hidden = false;
+    $('#pqFb').textContent = (ok ? '🎉 ' : '💡 ') + fb;
+    $('#pqGo').hidden = ok;
+    if (ok) {
+      // 等表扬语音完整播完再自动继续（绝不中途截断；点一下提示框可提前跳过）
+      speak(fb, () => { autoTimer = setTimeout(goNext, 450); }, ask.clip);
+      autoTimer = setTimeout(goNext, 18000);
+      $('#pqFb').style.cursor = 'pointer';
+      $('#pqFb').onclick = goNext;
+    } else {
+      speak(fb, null, null);
+    }
+  });
+  $('#pqGo').onclick = goNext;
+}
+
+function renderSlide(doSpeak = true) {
+  sceneT0 = performance.now();
+  const S = SLIDES[vi];
+  const chapEl = $('#vChap');
+  if (chapEl) chapEl.textContent = `温度计与熔化凝固 · ${S.chap}`;
+  const numEl = $('#vNum');
+  if (numEl) numEl.textContent = `小学物理 · 第 2 课 · ${vi + 1} / ${SLIDES.length}`;
+  $('#vPrev').disabled = vi === 0;
+  $('#vNext').title = vi === SLIDES.length - 1 ? '去互动实验室' : '下一幕';
+  $('#popQ').hidden = true;
+  if (typeof renderVMenu === 'function') renderVMenu();
+  if (vi === SLIDES.length - 1) $('[data-tab="vid"]').classList.add('done');
+  if (window._sumHoldTimer) { clearTimeout(window._sumHoldTimer); window._sumHoldTimer = null; }
+  if (doSpeak) {
+    speak(S.lines.map(l => l.txt).join(' '), () => {
+      const holdMs = (S.mode !== 'skit_open' && S.mode !== 'summary') ? 2200 : 300;
+      window._sumHoldTimer = setTimeout(() => {
+        window._sumHoldTimer = null;
+        if (S.ask && !askedSet.has(vi)) { showPopQ(S.ask); return; }
+        if (autoPlay && vi < SLIDES.length - 1) { vi++; renderSlide(true); }
+        else if (autoPlay) { autoPlay = false; updateAutoBtn(); }
+      }, holdMs);
+    }, 's' + vi);
+  }
+}
+function updateAutoBtn() {
+  const b = $('#vAuto');
+  if (b) b.textContent = autoPlay ? '⏸' : '▶';
+  const box = $('#cinemaBox');
+  if (box && !autoPlay) box.classList.add('ctl');
+}
+$('#vPrev').onclick = () => { pausedClip = null; if (window._sumHoldTimer) { clearTimeout(window._sumHoldTimer); window._sumHoldTimer = null; } if (vi > 0) { vi--; renderSlide(true); } };
+$('#vNext').onclick = () => {
+  pausedClip = null;
+  if (window._sumHoldTimer) { clearTimeout(window._sumHoldTimer); window._sumHoldTimer = null; }
+  if (vi < SLIDES.length - 1) { vi++; renderSlide(true); }
+  else switchTab('lab');
+};
+$('#vReplay').onclick = () => { pausedClip = null; sceneT0 = performance.now(); renderSlide(true); };
+let pausedClip = null;
+$('#vAuto').onclick = () => {
+  if (autoPlay) {
+    // 暂停：保留当前播放进度，不清空 src，不回到这一幕开头
+    autoPlay = false; updateAutoBtn();
+    if (window._sumHoldTimer) { clearTimeout(window._sumHoldTimer); window._sumHoldTimer = null; }
+    if (player.src && !player.ended && player.currentTime > 0) {
+      pausedClip = { vi, time: player.currentTime, elapsedMs: performance.now() - sceneT0 };
+      player.pause();
+      isAudioPlaying = false;
+    } else {
+      pausedClip = { vi, time: 0, elapsedMs: performance.now() - sceneT0 };
+      stopVoice();
+    }
+    return;
+  }
+  autoPlay = true; updateAutoBtn();
+  if (pausedClip && pausedClip.vi === vi && player.src && !player.ended && pausedClip.time > 0.05) {
+    const saved = pausedClip;
+    pausedClip = null;
+    sceneT0 = performance.now() - saved.elapsedMs;
+    player.currentTime = saved.time;
+    if (voiceOn) {
+      const tok = playTok;
+      isAudioPlaying = true;
+      player.onended = () => {
+        if (tok !== playTok) return;
+        isAudioPlaying = false;
+        const S = SLIDES[vi];
+        const holdMs = (S.mode !== 'skit_open' && S.mode !== 'summary') ? 2200 : 300;
+        window._sumHoldTimer = setTimeout(() => {
+          window._sumHoldTimer = null;
+          if (S.ask && !askedSet.has(vi)) { showPopQ(S.ask); return; }
+          if (autoPlay && vi < SLIDES.length - 1) { vi++; renderSlide(true); }
+          else if (autoPlay) { autoPlay = false; updateAutoBtn(); }
+        }, holdMs);
+      };
+      player.play().catch(() => { if (tok === playTok) isAudioPlaying = false; });
+    }
+    return;
+  }
+  pausedClip = null;
+  renderSlide(true);
+};
+const toggleCc = () => {
+  const off = $('#cinemaBox').classList.toggle('nocc');
+  $('#vCc').classList.toggle('off', off);
+  if ($('#vCcTop')) $('#vCcTop').classList.toggle('off', off);
+};
+const toggleFs = () => {
+  const box = $('#cinemaBox'), f = document.fullscreenElement || document.webkitFullscreenElement;
+  if (f) (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+  else (box.requestFullscreen || box.webkitRequestFullscreen)?.call(box);
+};
+$('#vCc').onclick = toggleCc;
+if ($('#vCcTop')) $('#vCcTop').onclick = toggleCc;
+$('#vFs').onclick = toggleFs;
+if ($('#vFsTop')) $('#vFsTop').onclick = toggleFs;
+if ($('#vReplayTop')) $('#vReplayTop').onclick = () => $('#vReplay').click();
+if ($('#goLabQuick')) $('#goLabQuick').onclick = () => switchTab('lab');
+
+const SPDS = [1.0, 1.25, 0.85];
+let spdIdx = 0;
+if ($('#vSpd')) {
+  $('#vSpd').onclick = () => {
+    spdIdx = (spdIdx + 1) % SPDS.length;
+    const r = SPDS[spdIdx];
+    player.playbackRate = r;
+    $('#vSpd').textContent = (r === 1 ? '1.0' : String(r)) + '×';
+  };
+}
+
+const totalLessonDur = () => SLIDES.reduce((a, s) => a + s.dur, 0);
+const cumDurBefore = i => SLIDES.slice(0, i).reduce((a, s) => a + s.dur, 0);
+function renderVMenu() {
+  const list = $('#vMenuList');
+  if (!list) return;
+  list.innerHTML = SLIDES.map((s, i) => `
+    <button type="button" class="vitem ${i === vi ? 'on' : ''}" data-go="${i}">
+      <span>${i + 1}. ${s.chap}</span>
+      <small>${fmtSec(s.dur)}</small>
+    </button>`).join('');
+  list.querySelectorAll('[data-go]').forEach(btn => {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      if (window._sumHoldTimer) { clearTimeout(window._sumHoldTimer); window._sumHoldTimer = null; }
+      vi = +btn.dataset.go;
+      $('#vMenu').hidden = true;
+      autoPlay = true; updateAutoBtn();
+      renderSlide(true);
+    };
+  });
+}
+const openMenu = (e) => { e?.stopPropagation(); renderVMenu(); $('#vMenu').hidden = false; $('#cinemaBox').classList.add('ctl'); };
+if ($('#vMenuBtn')) $('#vMenuBtn').onclick = openMenu;
+if ($('#vMenuBtn2')) $('#vMenuBtn2').onclick = openMenu;
+if ($('#vMenuClose')) $('#vMenuClose').onclick = (e) => { e.stopPropagation(); $('#vMenu').hidden = true; };
+
+(function initScrTicks() {
+  const tk = $('#vScrTicks');
+  if (!tk) return;
+  const tot = totalLessonDur();
+  let acc = 0, html = '';
+  for (let i = 0; i < SLIDES.length - 1; i++) {
+    acc += SLIDES[i].dur;
+    const pct = (acc / tot * 100).toFixed(2);
+    html += `<s style="left:${pct}%"></s>`;
+  }
+  tk.innerHTML = html;
+})();
+
+let ctlHideTimer = null;
+function wakeCtl() {
+  const box = $('#cinemaBox');
+  if (!box) return;
+  box.classList.add('ctl');
+  if (ctlHideTimer) clearTimeout(ctlHideTimer);
+  if (autoPlay && $('#vMenu').hidden && $('#popQ').hidden) {
+    ctlHideTimer = setTimeout(() => { if (autoPlay && $('#vMenu').hidden && $('#popQ').hidden) box.classList.remove('ctl'); }, 2800);
+  }
+}
+$('#cinemaBox').addEventListener('pointermove', wakeCtl);
+$('#cinemaBox').addEventListener('click', (e) => {
+  if (e.target.closest('button, .vscr, .vmenu, .pop-card')) return;
+  wakeCtl();
+});
+
+
+// ===== 2. 互动实验室（冰 vs 巧克力熔化曲线 + 视线平齐小实验） =====
+let labMat = 'ice', labEye = 'mid', labHeat = 15;
+const lcC = $('#labCup'), lcCtx = lcC.getContext('2d');
+const lgC = $('#labGraph'), lgCtx = lgC.getContext('2d');
+
+function calcTemp(mat, h) {
+  if (mat === 'ice') {
+    if (h < 25) return -10 + (h / 25) * 10;
+    if (h <= 70) return 0;
+    return ((h - 70) / 30) * 30;
+  }
+  return -5 + (h / 100) * 45;
+}
+function updateLab() {
+  const temp = calcTemp(labMat, labHeat);
+  const shown = labEye === 'high' ? temp + 3 : labEye === 'low' ? temp - 3 : temp;
+  $('#labVal').textContent = `${Math.round(shown)}℃`;
+  const eyeTxt = labEye === 'mid' ? '视线平齐（准确）' : labEye === 'high' ? '俯视（偏大 +3℃）' : '仰视（偏小 -3℃）';
+  if (labMat === 'ice') {
+    const isMix = labHeat >= 25 && labHeat <= 70;
+    $('#labState').className = 'state-tag ' + (labHeat < 25 ? 'solid' : isMix ? 'mix' : 'liquid');
+    $('#labState').textContent = labHeat < 25 ? '固态 · 冰块' : isMix ? '0℃ 冰水混合物' : '液态 · 水';
+    $('#labCurveTag').textContent = '冰：有固定熔点 0℃';
+    $('#labNote').textContent = isMix ? `加热进度 ${labHeat}%：正在熔化吸热，温度稳稳卡在 0℃！当前读法：${eyeTxt}` : `加热进度 ${labHeat}%：当前真实温度 ${Math.round(temp)}℃，当前读法：${eyeTxt}`;
+  } else {
+    $('#labState').className = 'state-tag ' + (labHeat < 30 ? 'solid' : labHeat < 70 ? 'mix' : 'liquid');
+    $('#labState').textContent = labHeat < 30 ? '硬邦邦巧克力' : labHeat < 70 ? '越烤越软' : '融成巧克力酱';
+    $('#labCurveTag').textContent = '巧克力：无固定熔点';
+    $('#labNote').textContent = `加热进度 ${labHeat}%：巧克力没有平停区，边变软边升温（当前 ${Math.round(temp)}℃），读法：${eyeTxt}`;
+  }
+  if (labHeat >= 70) $('[data-tab="lab"]').classList.add('done');
+}
+$('#heatRange').oninput = e => { labHeat = +e.target.value; updateLab(); };
+$$('[data-mat]').forEach(b => b.onclick = () => {
+  labMat = b.dataset.mat; $$('[data-mat]').forEach(x => x.classList.toggle('on', x === b)); updateLab(); beep(true);
+});
+$$('[data-eye]').forEach(b => b.onclick = () => {
+  labEye = b.dataset.eye; $$('[data-eye]').forEach(x => x.classList.toggle('on', x === b)); updateLab();
+});
+$('#labToQuiz').onclick = () => { $('[data-tab="lab"]').classList.add('done'); switchTab('quiz'); };
+
+function drawWhiteGrid(ctx, W, H, tint = '#fffdf9') {
+  ctx.fillStyle = tint; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(148,163,184,.18)'; ctx.lineWidth = 1.5;
+  for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+  for (let y = 0; y < H; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+function drawLab() {
+  const temp = calcTemp(labMat, labHeat);
+  // 左图：温度计 + 烧杯
+  lcCtx.clearRect(0, 0, 480, 300);
+  drawWhiteGrid(lcCtx, 480, 300);
+  const ty = 55, th = 190, frac = clamp((temp + 15) / 60, 0.06, 1);
+  lcCtx.fillStyle = '#e2e8f0'; lcCtx.strokeStyle = '#64748b'; lcCtx.lineWidth = 2.5;
+  lcCtx.beginPath(); lcCtx.roundRect(96, ty, 20, th, 10); lcCtx.fill(); lcCtx.stroke();
+  lcCtx.fillStyle = temp <= 0 ? '#0ea5e9' : '#ef4444';
+  lcCtx.beginPath(); lcCtx.roundRect(100, ty + th - th * frac, 12, th * frac + 6, 6); lcCtx.fill();
+  lcCtx.beginPath(); lcCtx.arc(106, ty + th + 12, 16, 0, Math.PI * 2); lcCtx.fill();
+  // 视线虚线
+  const lineY = ty + th - th * frac;
+  const eyeY = labEye === 'mid' ? lineY : labEye === 'high' ? lineY - 38 : lineY + 38;
+  lcCtx.strokeStyle = labEye === 'mid' ? '#10b981' : '#ef4444'; lcCtx.lineWidth = 3;
+  lcCtx.beginPath(); lcCtx.moveTo(190, eyeY); lcCtx.lineTo(120, lineY); lcCtx.stroke();
+  lcCtx.font = '800 14px sans-serif'; lcCtx.fillStyle = labEye === 'mid' ? '#065f46' : '#991b1b'; lcCtx.textAlign = 'left';
+  lcCtx.fillText(labEye === 'mid' ? '✅ 平视' : labEye === 'high' ? '❌ 俯视' : '❌ 仰视', 194, eyeY + 5);
+  // 烧杯
+  const melt = clamp((labHeat - 20) / 55);
+  lcCtx.fillStyle = labMat === 'ice' ? 'rgba(59,130,246,.38)' : 'rgba(146,64,14,.55)';
+  lcCtx.fillRect(280, 240 - melt * 95, 130, melt * 95);
+  const sz = Math.max(0.18, 1 - melt * 0.8);
+  lcCtx.fillStyle = labMat === 'ice' ? '#bae6fd' : '#78350f';
+  lcCtx.beginPath(); lcCtx.roundRect(345 - 45 * sz, 232 - 80 * sz, 90 * sz, 80 * sz, 10); lcCtx.fill();
+  lcCtx.strokeStyle = '#334155'; lcCtx.lineWidth = 3.5;
+  lcCtx.beginPath(); lcCtx.moveTo(278, 105); lcCtx.lineTo(278, 242); lcCtx.lineTo(412, 242); lcCtx.lineTo(412, 105); lcCtx.stroke();
+
+  // 右图：温度-时间曲线
+  lgCtx.clearRect(0, 0, 480, 300);
+  drawWhiteGrid(lgCtx, 480, 300);
+  lgCtx.strokeStyle = '#475569'; lgCtx.lineWidth = 2.5;
+  lgCtx.beginPath(); lgCtx.moveTo(58, 36); lgCtx.lineTo(58, 250); lgCtx.lineTo(445, 250); lgCtx.stroke();
+  lgCtx.fillStyle = '#475569'; lgCtx.font = 'bold 13px sans-serif'; lgCtx.textAlign = 'right';
+  const y0 = 250 - ((0 + 15) / 60) * 195;
+  lgCtx.setLineDash([5, 5]); lgCtx.beginPath(); lgCtx.moveTo(58, y0); lgCtx.lineTo(445, y0); lgCtx.stroke(); lgCtx.setLineDash([]);
+  lgCtx.fillText('0℃', 50, y0 + 5);
+  // 曲线
+  lgCtx.strokeStyle = labMat === 'ice' ? '#0ea5e9' : '#b45309'; lgCtx.lineWidth = 4;
+  lgCtx.beginPath();
+  for (let x = 0; x <= 100; x += 2) {
+    const px = 58 + (x / 100) * 375;
+    const py = 250 - ((calcTemp(labMat, x) + 15) / 60) * 195;
+    if (x === 0) lgCtx.moveTo(px, py); else lgCtx.lineTo(px, py);
+  }
+  lgCtx.stroke();
+  // 当前圆点
+  const cx = 58 + (labHeat / 100) * 375;
+  const cy = 250 - ((temp + 15) / 60) * 195;
+  lgCtx.fillStyle = '#ef4444'; lgCtx.beginPath(); lgCtx.arc(cx, cy, 9, 0, Math.PI * 2); lgCtx.fill();
+  lgCtx.strokeStyle = '#fff'; lgCtx.lineWidth = 2.5; lgCtx.stroke();
+}
+
+// ===== 3. 生活小测（4道核心题） =====
+const QUIZZES = [
+  {
+    q: '玻璃温度计里面的红线遇热爬高、遇冷缩矮，利用的是什么原理？',
+    opts: ['液体的热胀冷缩', '液体会自己长高', '玻璃变软了'],
+    a: 0,
+    ex: '温度计里面的液体受热膨胀就爬高，遇冷收缩就变矮，这就是热胀冷缩的原理。'
+  },
+  {
+    q: '读温度计时，下列哪种看法的读数才是准确的？',
+    opts: ['从高处往下俯视看', '蹲低了往上仰视看', '眼睛平齐红线顶端看'],
+    a: 2,
+    ex: '读温度计时，眼睛必须平齐液柱顶端。从上往下看会偏大，从下往上看会偏小。'
+  },
+  {
+    q: '标准大气压下，正在熔化的冰水混合物的温度是多少？',
+    opts: ['会一路升到 20℃', '稳稳保持在 0℃', '会降到 -10℃'],
+    a: 1,
+    ex: '标准大气压下，冰正在熔化的时候，冰水混合物的温度会稳稳保持在零度，直到冰全化完才继续升温。'
+  },
+  {
+    q: '俗话说“下雪不冷化雪冷”，为什么雪融化（熔化）时会感觉更冷？',
+    opts: ['化雪时会疯狂吸走空气里的热量', '化雪时会往外放出大量热量', '太阳突然变冷了'],
+    a: 0,
+    ex: '雪熔化成水的时候要疯狂吸收空气里的热量，所以化雪的时候会感觉更冷，这就是下雪不冷化雪冷。'
+  }
+];
+let qi = 0, qScore = 0, qAnswered = false;
+function renderQuiz() {
+  const box = $('#quizBox');
+  if (qi >= QUIZZES.length) {
+    $('[data-tab="quiz"]').classList.add('done');
+    box.innerHTML = `<div style="text-align:center;padding:16px 0">
+      <div style="font-size:56px">${qScore === QUIZZES.length ? '🏆' : '🌟'}</div>
+      <h2 style="margin:8px 0;font-size:28px">闯关完成！答对 ${qScore} / ${QUIZZES.length} 题</h2>
+      <p style="color:var(--mute);font-size:16px">${qScore === QUIZZES.length ? '太棒啦！温度计、熔化和凝固全被你拿下！' : '去知识卡瞄一眼，再挑战一次拿满分！'}</p>
+      <div style="display:flex;justify-content:center;gap:12px;margin-top:20px">
+        <button type="button" class="btn" id="qRetry">再做一遍</button>
+        <button type="button" class="btn pri" id="qToSum">查看知识卡 →</button>
+      </div>
+    </div>`;
+    $('#qRetry').onclick = () => { qi = 0; qScore = 0; renderQuiz(); };
+    $('#qToSum').onclick = () => switchTab('sum');
+    return;
+  }
+  qAnswered = false;
+  const Q = QUIZZES[qi];
+  box.innerHTML = `
+    <div class="q-meta"><span class="chap-pill">生活物理小测 · 第 ${qi + 1} / ${QUIZZES.length} 题</span><span class="prog-num">已答对 ${qScore} 题</span></div>
+    <h2 class="q-title">${Q.q}</h2>
+    <div class="q-opts">${Q.opts.map((o, i) => `<button type="button" class="q-opt" data-i="${i}"><span class="k">${'ABC'[i]}</span><span>${o}</span></button>`).join('')}</div>
+    <div class="q-ex" id="qEx" hidden></div>
+    <div style="display:flex;justify-content:flex-end"><button type="button" class="btn pri" id="qNext" hidden>${qi === QUIZZES.length - 1 ? '查看成绩 →' : '下一题 →'}</button></div>`;
+  $$('.q-opt').forEach(b => b.onclick = () => {
+    if (qAnswered) return; qAnswered = true;
+    const idx = +b.dataset.i, ok = idx === Q.a;
+    if (ok) qScore++;
+    beep(ok);
+    $$('.q-opt').forEach((x, j) => { x.disabled = true; if (j === Q.a) x.classList.add('ok'); else if (j === idx) x.classList.add('bad'); });
+    $('#qEx').hidden = false;
+    $('#qEx').innerHTML = `<b>${ok ? '✅ 答对了！' : '💡 记住这个原理：'}</b>${Q.ex}`;
+    $('#qNext').hidden = false;
+    speak(Q.ex, null, 'q' + qi);
+  });
+  $('#qNext').onclick = () => { qi++; renderQuiz(); };
+}
+$('#sumToLab').onclick = () => switchTab('lab');
+$('#sumToQuiz').onclick = () => { qi = 0; qScore = 0; switchTab('quiz'); };
+
+let isSeeking = false;
+function fmtSec(s) {
+  s = Math.max(0, Math.floor(s || 0));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+function getSceneDur() {
+  const S = SLIDES[vi];
+  return (isAudioPlaying && player.duration && isFinite(player.duration) && player.duration > 0.5) ? player.duration : S.dur;
+}
+function updateSeekUI(p) {
+  if (isSeeking) return;
+  const tot = totalLessonDur();
+  const absT = cumDurBefore(vi) + clamp(p, 0, 1) * SLIDES[vi].dur;
+  const pct = clamp(absT / tot, 0, 1) * 100;
+  const scr = $('#vScr');
+  if (scr) scr.style.setProperty('--p', pct.toFixed(2) + '%');
+  const tm = $('#vTm');
+  if (tm) tm.textContent = `${fmtSec(absT)} / ${fmtSec(tot)}`;
+  const tip = $('#vScrTip');
+  if (tip) tip.textContent = `${vi + 1}. ${SLIDES[vi].chap} · ${fmtSec(absT)}`;
+}
+const scrEl = $('#vScr');
+if (scrEl) {
+  const seekByClientX = (cx, doJump) => {
+    const rect = scrEl.getBoundingClientRect();
+    const frac = clamp((cx - rect.left) / rect.width, 0, 1);
+    const tot = totalLessonDur();
+    const absT = frac * tot;
+    scrEl.style.setProperty('--p', (frac * 100).toFixed(2) + '%');
+    let acc = 0, targetIdx = SLIDES.length - 1, localT = SLIDES[targetIdx].dur;
+    for (let i = 0; i < SLIDES.length; i++) {
+      if (absT <= acc + SLIDES[i].dur || i === SLIDES.length - 1) {
+        targetIdx = i; localT = clamp(absT - acc, 0, SLIDES[i].dur); break;
+      }
+      acc += SLIDES[i].dur;
+    }
+    const tip = $('#vScrTip');
+    if (tip) tip.textContent = `${targetIdx + 1}. ${SLIDES[targetIdx].chap} · ${fmtSec(absT)}`;
+    const tm = $('#vTm');
+    if (tm) tm.textContent = `${fmtSec(absT)} / ${fmtSec(tot)}`;
+    if (doJump) {
+      if (window._sumHoldTimer) { clearTimeout(window._sumHoldTimer); window._sumHoldTimer = null; }
+      const changed = (targetIdx !== vi);
+      vi = targetIdx;
+      const lp = SLIDES[vi].dur > 0 ? localT / SLIDES[vi].dur : 0;
+      pausedClip = null; if (changed) renderSlide(autoPlay);
+      sceneT0 = performance.now() - localT * 1000;
+      if (player.src && player.duration && isFinite(player.duration) && player.duration > 0.5) {
+        player.currentTime = lp * player.duration;
+      }
+      if (curTab === 'vid') drawVidFrame(performance.now());
+    }
+  };
+  scrEl.addEventListener('pointerdown', (e) => { isSeeking = true; scrEl.classList.add('dr'); seekByClientX(e.clientX, false); });
+  scrEl.addEventListener('pointermove', (e) => {
+    if (isSeeking) seekByClientX(e.clientX, false);
+    else {
+      const rect = scrEl.getBoundingClientRect();
+      const frac = clamp((e.clientX - rect.left) / rect.width, 0, 1);
+      const absT = frac * totalLessonDur();
+      let acc = 0, idx = SLIDES.length - 1;
+      for (let i = 0; i < SLIDES.length; i++) {
+        if (absT <= acc + SLIDES[i].dur || i === SLIDES.length - 1) { idx = i; break; }
+        acc += SLIDES[i].dur;
+      }
+      const tip = $('#vScrTip');
+      if (tip) tip.textContent = `${idx + 1}. ${SLIDES[idx].chap} · ${fmtSec(absT)}`;
+    }
+  });
+  window.addEventListener('pointerup', (e) => {
+    if (!isSeeking) return;
+    isSeeking = false; scrEl.classList.remove('dr');
+    seekByClientX(e.clientX, true);
+  });
+}
+
+function loop(t) {
+  if (curTab === 'vid') {
+    drawVidFrame(t);
+    updateSeekUI(getProg(t));
+  }
+  if (curTab === 'lab') drawLab();
+  requestAnimationFrame(loop);
+}
+updateLab();
+renderVMenu();
+renderSlide(false);
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>物理第 4、5 课总结样图</title>
+<style>
+body{margin:0;background:#fff7e8;font-family:"Kaiti SC","STKaiti","KaiTi",sans-serif;color:#4b3423;text-align:center}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px}
+button{font:20px inherit;font-family:inherit;padding:8px 16px;border:2px solid #8a5a35;border-radius:99px;background:#fff;color:#4b3423;cursor:pointer}
+button.on{background:#ffd978}svg{width:min(98vw,150vh);display:block;margin:auto;background:#fffdf7;border:3px solid #6b4a35;border-radius:18px;box-sizing:border-box}
+</style><nav id="nav"></nav><svg id="v" viewBox="0 0 900 500" role="img" aria-label="会动的总结图"></svg>
+<script>
+const B='#5b3d2a',R='#e5532d',C='#3f8fd6',S=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)},mix=(a,b,k)=>a+(b-a)*k,L=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const col=k=>`rgb(${[[111,184,240],[240,96,62]].reduce((a,b)=>a.map((v,i)=>Math.round(mix(v,b[i],k)))).join()})`;
+const g=(x,y,s,h,o=1)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}">${h}</g>`;
+const P=(d,f='none',st=B,w=4)=>`<path d="${d}" fill="${f}" stroke="${st}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const box=(x,y,w,h,f='none',st=B,r=8,k=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" stroke="${st}" stroke-width="${k}"/>`;
+const T=(x,y,s,z=30,f=B,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="${a}" font-weight="700">${s}</text>`;
+const red=(s,k)=>[...s].map(c=>k.includes(c)?`<tspan fill="${R}">${c}</tspan>`:c).join('');
+const mol=(x,y,r=13,f='#a9d8f7',o=1)=>`<g opacity="${o}"><circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${B}" stroke-width="2.5"/><circle cx="${x-r*.33}" cy="${y-r*.12}" r="${r*.13}" fill="${B}"/><circle cx="${x+r*.33}" cy="${y-r*.12}" r="${r*.13}" fill="${B}"/><path d="M${x-r*.3} ${y+r*.3}Q${x} ${y+r*.62} ${x+r*.3} ${y+r*.3}" fill="none" stroke="${B}" stroke-width="2" stroke-linecap="round"/></g>`;
+const fire=(x,y,s=1,o=1)=>g(x,y,s,P('M0 -20C14 -6 13 12 0 16C-13 12 -14 -6 0 -20Z','#f58634',B,2.5)+P('M0 -5C6 2 6 10 0 12C-6 10 -6 2 0 -5Z','#ffd84f','none',0),o);
+const sun=(x,y,r)=>L(12,i=>{const a=i*Math.PI/6;return P(`M${x+Math.cos(a)*(r+10)} ${y+Math.sin(a)*(r+10)}L${x+Math.cos(a)*(r+26)} ${y+Math.sin(a)*(r+26)}`,'none','#f5a623',7)})+`<circle cx="${x}" cy="${y}" r="${r}" fill="#ffd04a" stroke="${B}" stroke-width="4"/>`+g(x,y,r/13,'<circle cx="-4.5" cy="-2" r="1.5" fill="#5b3d2a"/><circle cx="4.5" cy="-2" r="1.5" fill="#5b3d2a"/>'+P('M-4 4Q0 8 4 4','none',B,1.3));
+const kid=(x,y,s=1,hot=0)=>g(x,y,s,P('M-34 74Q-36 34 0 34Q36 34 34 74Z','#7fb2e8')+`<circle r="36" fill="${hot?'#ffc7a8':'#ffe0c4'}" stroke="${B}" stroke-width="4"/>`+P('M-36 -4Q-34 -40 0 -40Q34 -40 36 -4Q16 -22 -36 -4Z',B)+`<circle cx="-12" cy="5" r="3.5" fill="${B}"/><circle cx="12" cy="5" r="3.5" fill="${B}"/><circle cx="-21" cy="15" r="6" fill="#f59a86"/><circle cx="21" cy="15" r="6" fill="#f59a86"/>`+P('M-7 16Q0 23 7 16','none',B,3));
+// ---------- 第 4 课：三层小楼
+const FL=[440,310,180],bott=t=>P('M-22 -80H22V-52Q40 -38 40 -14V78H-40V-14Q-40 -38 -22 -52Z','#ffb45a')+box(-24,-96,48,18,'#d9534f')+L(7,i=>{const k=S(.6+i*.35,1.6+i*.35,t);return `<ellipse cx="${[-32,30,-10,20,-26,8,32][i]}" cy="${[-10,6,20,40,50,64,-26][i]}" rx="${6*k}" ry="${8*k}" fill="#cdeaff" stroke="${C}" stroke-width="2"/>`});
+const EX={
+ 熔化:t=>{const k=S(.5,4,t);return `<ellipse cx="0" cy="62" rx="${30+50*k}" ry="${6+8*k}" fill="#bfe3fb" stroke="${C}" stroke-width="3"/>`+box(-40+14*k,-20+40*k,80-28*k,80-40*k,'#dff3ff',C,12)},
+ 汽化:t=>P('M-60 20H60L48 76H-48Z','#fff')+`<ellipse cx="0" cy="20" rx="60" ry="12" fill="#bfe3fb" stroke="${B}" stroke-width="4"/>`+L(5,i=>{const q=(t*.35+i*.2)%1;return mol(-36+i*18+6*Math.sin(t*3+i),14-q*100,9,'#a9d8f7',1-q)}),
+ 升华:t=>P('M-90 -70H90')+P('M-26 -70L-66 -46L-52 -16L-36 -26V60H36V-26L52 -16L66 -46L26 -70Q0 -52 -26 -70Z','#cfe9fb')+L(4,i=>P(`M${-24+i*16} 60V${72+6*(1-S(1,4,t))}`,'none','#8cc8ee',6))+L(5,i=>{const q=(t*.35+i*.2)%1;return mol(-34+i*17,20-q*105,9,'#a9d8f7',1-q)}),
+ 液化:bott,
+ 凝固:t=>{const k=S(.6,3.6,t);return box(-70,-10,140,70,'#fff',B,10)+L(3,i=>box(-60+i*42,0,36,46,col(0).replace('111,184,240',k>.5?'214,239,255':'111,184,240'),C,6,3)+(k>.5?P(`M${-52+i*42} 14l8 -8M${-50+i*42} 24l14 -14`,'none','#fff',4):''))+T(0,-26,k>.5?'变硬了':'水',24)},
+ 凝华:t=>box(-75,-75,150,150,'#dcefff',B,6,7)+P('M0 -75V75M-75 0H75','none',B,5)+L(4,q=>g(q%2?38:-38,q>1?38:-38,S(.5+q*.6,2+q*.6,t),L(6,i=>`<g transform="rotate(${i*60})">${P('M0 0V-28M0 -16L-8 -23M0 -16L8 -23','none','#fff',4)}${P('M0 0V-28M0 -16L-8 -23M0 -16L8 -23','none',C,1.6)}</g>`)))};
+const ST=[['熔化',0,1,'','冰化成水'],['汽化',1,2,'汽','变成气体'],['升华',0,2,'升','升上去，变成气体'],['液化',2,1,'液','变成液体'],['凝固',1,0,'凝','变成固体'],['凝华',2,0,'凝','变成固体']];
+function house(t){
+ const n=Math.floor(t/5.5)%6,q=t%5.5,[nm,a,b,key,say]=ST[n],k=S(1.2,3.6,q),lift=Math.abs(a-b)===2,up=b>a;
+ let s=P('M232 56L450 8L668 56Z','#e98b5b')+box(250,56,400,388,'#fff',B,4,5);
+ s+=box(250,56,400,124,'#fff3d6',B,0,4)+box(250,184,400,126,'#d8eefc',B,0,4)+box(250,314,400,128,'#eef7ff',B,0,4);
+ s+=box(582,60,64,380,'#e6dccb',B,4,3);                                   // 电梯井
+ s+=P('M262 310H276V328H290V346H304V364H318V382H332V400H346V418H360V438','none','#b98552',7)+P('M360 180H346V198H332V216H318V234H304V252H290V270H276V290H262V308','none','#b98552',7);
+ s+=L(12,i=>{const x=405+(i%4)*42,y=342+Math.floor(i/4)*34;return (i%4<3?P(`M${x} ${y}h42`,'none',C,4):'')+(i<8?P(`M${x} ${y}v34`,'none',C,4):'')})+L(12,i=>mol(405+(i%4)*42+Math.sin(t*9+i),342+Math.floor(i/4)*34,13));
+ s+=P('M384 232Q430 224 480 232T574 232V306H384Z','#8fcbf3','none',0)+L(11,i=>mol(402+(i%6)*31+6*Math.sin(t*2+i*2),252+Math.floor(i/6)*32+4*Math.cos(t*2.4+i),13));
+ s+=L(6,i=>mol(482+78*Math.sin(t*(.9+i*.13)+i*2.1),118+42*Math.cos(t*(1.1+i*.17)+i*1.3),13));
+ s+=T(366,350,'冰',26)+T(366,222,'水',26)+T(330,84,'水蒸气',24);
+ const yo=i=>FL[i]-26;let x,y;
+ if(lift){const e=S(.4,1.3,q),k2=S(1.4,3.4,q),o=S(3.5,4.2,q);y=mix(yo(a),yo(b),k2);x=mix(mix(545,614,e),545,o);s+=box(588,y-26,52,52,'#ffe9a8','#b98552',6,4)}
+ else{const lo=Math.min(a,b),pt=lo?[[262,yo(1)],[360,yo(2)]]:[[372,yo(0)],[268,yo(1)]],p=up?pt:pt.slice().reverse(),out=lo===0?[(up?400:430),(up?300:400)]:[(up?300:400),(up?400:300)];
+  const e=S(.3,1.2,q),o=S(3.5,4.2,q);x=mix(mix(up===(lo===0)?400:300,p[0][0],e),p[1][0],k);y=mix(p[0][1],p[1][1],k);x=mix(x,p[1][0]+(p[1][0]<300?26:36),o)}
+ s+=mol(x,y,21,up?col(.25+.6*k):col(.85-.8*k));
+ s+=L(3,i=>{const f=(q*.9+i/3)%1,d=up?1-f:f,A=-2.5+i*.9;return q>1&&q<3.9?fire(x+Math.cos(A)*(24+58*d),y+Math.sin(A)*(24+58*d),.9,up?S(0,.3,f):1-S(.6,1,f)):''});
+ s+=T(122,150,red(nm,key),64)+(q>3?T(122,206,say,25):'')+fire(up?72:172,262,1.5)+P(up?'M100 262H168M152 248L170 262L152 276':'M150 262H82M98 248L80 262L98 276','none',up?R:C,6).replace('M150 262H82M98 248L80 262L98 276','M76 262H144M128 248L146 262L128 276')+mol(up?194:52,262,17)+T(122,320,up?'上楼　吸热':'下楼　放热',28,up?R:C)+(lift?T(122,370,'坐电梯，不停二楼',24):'');
+ s+=g(780,250,1.05,EX[nm](q));
+ return s}
+// ---------- 第 5 课
+const head=(n,s,k='')=>T(450,48,red(n,k),40)+T(450,86,s,26,'#7a5a42');
+function kuosan(t){const q=t%9;return head('扩散','分子自己散开。跑的是分子，不是热')+P('M90 330H270Q266 430 180 430Q94 430 90 330Z','#f7c9a0')+`<ellipse cx="180" cy="330" rx="90" ry="18" fill="#ffe08a" stroke="${B}" stroke-width="4"/>`+P('M20 432H880','none','#b98552',8)
+ +L(26,i=>{const k=S(i*.12,i*.12+5,q),a=i*2.4;return mol(180+k*(60+((i*137)%560))+14*Math.sin(t*3+a),325-k*(30+((i*89)%190))+12*Math.cos(t*2.6+a),10,'#ffe173')})+kid(800,352,1)+(q>5?T(800,284,'好香！',28,R):'')}
+function chuandao(t){const q=t%8,h=x=>S(0,1,(q*85-(x-0))/90);return head('热传导','挨着的，一个碰一个。大家不跑，热在传')
+ +P('M60 250H260V400Q260 430 230 430H90Q60 430 60 400Z','#c9d2dc')+P('M66 290Q110 280 160 290T254 290V398Q254 424 228 424H92Q66 424 66 398Z','#f8b27a','none',0)
+ +box(150,196,690,84,'#e9edf2',B,40,5)+L(13,i=>{const x=190+i*51,k=h(i*42);return mol(x+Math.sin(t*30+i*2)*(1+5*k),238+Math.cos(t*27+i)*(1+4*k),19,col(k))})
+ +L(3,i=>fire(110+i*50,456+3*Math.sin(t*8+i),1.2))+(()=>{const x=Math.min(802,190+Math.max(0,q-.6)*103);return fire(x,176+4*Math.sin(t*10),1.3)})()+P('M770 400Q724 370 752 296','none',B,22)+P('M770 400Q724 370 752 296','none','#ffe0c4',15)+g(802,340,.95,kid(0,30,1,q>6.4))+(q>6.4?T(668,372,'好烫！',30,R):'')}
+// 一圈跑的空气：热的红，往上；冷的蓝，往下
+const ring=(t,x0,y0,x1,y1,N,dir=1,sp=.085)=>L(N,i=>{const w=x1-x0,h=y1-y0,Z=2*(w+h);let d=((i/N+t*sp)%1)*Z,x,y,k;if(d<h){x=x0;y=y1-d;k=S(0,.35,d/h)}else if(d<h+w){x=x0+d-h;y=y0;k=1-.35*(d-h)/w}else if(d<2*h+w){x=x1;y=y0+d-h-w;k=.65-.65*S(0,.5,(d-h-w)/h)}else{x=x1-(d-2*h-w);y=y1;k=0}
+ x+=10*Math.sin(i*4+t*2);y+=9*Math.cos(i*3+t*2);if(dir<0)x=x0+x1-x;return mol(x,y,14,col(k))+(k>.6?fire(x+17,y-13,.55):'')});
+function nuanqi(t){return head('对流　暖气片','热空气变轻，自己往上跑，把热带走')+box(60,110,780,350,'#fff6df',B,6,6)+box(110,140,150,120,'#cdeafd')+P('M185 140V260','none',B)+L(6,i=>box(108+i*27,340,24,100,'#ffb199',B,10))+P('M700 440V396M790 440V396')+box(686,382,118,16,'#c98a4b')
+ +ring(t,300,150,650,425,26)+T(400,300,'热，往上跑',26,R)+T(548,250,'冷，往下跑',26,C)}
+function kongtiao(t){return head('对流　空调','冷空气变重，自己往下跑，屋里就凉了')+box(60,110,780,350,'#fff6df',B,6,6)+box(95,128,200,60,'#fff')+P('M115 172H275','none',C,6)+P('M640 440V396M740 440V396')+box(626,382,128,16,'#c98a4b')+kid(790,376,.8)
+ +ring(t,350,150,590,425,22,-1).replace(/<g transform[^>]*scale\(0\.55\)[\s\S]*?<\/g>/g,'')+L(5,i=>{const k=(t*.3+i/5)%1;return mol(300+k*50,160+6*Math.sin(t+i),13,col(0),S(0,.2,k)*(1-S(.8,1,k)))})+T(232,300,'冷，往下跑',26,C)+T(700,250,'热，往上跑',26,R)}
+function haibian(t){const day=Math.floor(t/9)%2===0;return `<rect width="900" height="500" fill="${day?'#dff2ff':'#34466f'}"/>`+(day?sun(90,130,34):P('M90 96A36 36 0 1 0 126 144A30 30 0 1 1 90 96Z','#ffe38a'))+`<g>${T(450,48,day?'白天':'晚上',40,day?B:'#fff')}${T(450,86,day?'沙子热，沙滩上的空气往上跑，海上的凉空气跑过来':'海水暖，海上的空气往上跑，沙滩的凉空气跑过去',25,day?'#7a5a42':'#fff')}</g>`
+ +P('M0 420H440L480 500H0Z',day?'#f6b26b':'#c9a878')+P('M440 420Q500 410 560 420T680 420T800 420T900 420V500H480Z',day?'#6fb8f0':'#7a8fd0')+T(180,470,day?'沙子　烫':'沙子　凉了',28)+T(700,470,day?'海水　凉':'海水　还暖和',28)
+ +ring(t,220,190,680,385,24,day?1:-1)+(day?L(4,i=>fire(80+i*42,430+3*Math.sin(t*8+i),.8)):L(4,i=>fire(780+i*28,436+3*Math.sin(t*8+i),.8)))}
+function fushe(t){return `<rect width="900" height="500" fill="#2b3357"/>`+T(450,48,'热辐射',40,'#fff')+T(450,86,'中间空空的，也能过来。热自己直接飞过来',26,'#fff')+L(14,i=>`<circle cx="${(i*173)%880+10}" cy="${120+(i*97)%360}" r="2" fill="#fff" opacity=".6"/>`)+sun(120,290,66)+L(12,i=>{const k=(t*.28+i/12)%1,w=(i%3-1);return fire(200+k*510,290+w*(20+34*k),.95,S(0,.08,k)*(1-S(.92,1,k)))})+kid(780,296,1.35,1)+T(780,440,'没碰到，也暖暖的',26,'#fff')}
+function bi(t){const q=t%12,w=Math.floor(q/4),fr=(i,h)=>g(i*300,0,1,box(12,16,276,468,w===i?'#fff0b8':'#fff',w===i?'#ef9a2e':'#d9c8b4',18,w===i?6:3)+h),u=q%4;
+ return fr(0,T(150,66,'热传导',38)+L(6,i=>{const on=(t*2%7)-i,k=S(0,1,on);return mol(42+i*43+Math.sin(t*30+i)*3*k,190,18,col(k))+P(`M${32+i*43} 214v22M${52+i*43} 214v22`,'none',B,4)})+fire(42+Math.min(5,(t*2)%7)*43,142,1.2)+P('M24 240H276','none','#b98552',7)+T(150,292,'大家不动，热挨个传',24)+g(150,390,.9,P('M-90 -10H40','none','#aeb8c4',16)+P('M40 -10H100','none',R,16)+P('M96 50Q70 10 100 -2','none','#e8b48c',22))+T(150,464,'碰到了才热',26,R))
+ +fr(1,T(150,66,'对流',38)+L(3,i=>{const k=((t*.3+i/3)%1),x=40+k*220;return mol(x,190,18,col(.9))+P(`M${x-7} 208l${-8*Math.sin(t*12+i)} 24M${x+7} 208l${8*Math.sin(t*12+i)} 24`,'none',B,4)+fire(x+16,164,.9)})+P('M24 240H276','none','#b98552',7)+T(150,292,'自己跑，带着热走',24)+box(80,330,140,96,'#e8f4ff',B,10)+ring(t,104,348,196,410,8).replace(/ r="14"/g,' r="8"').replace(/<g transform[^>]*scale\(0\.55\)[\s\S]*?<\/g>/g,'')+T(150,464,'水和空气会流动',26,R))
+ +fr(2,T(150,66,'热辐射',38)+sun(56,190,20)+L(4,i=>{const k=(t*.4+i/4)%1;return fire(96+k*110,190+(i%2?10:-10),.9,S(0,.1,k)*(1-S(.9,1,k)))})+kid(242,186,.62,1)+T(150,292,'谁也不用，热自己飞',24)+g(150,386,.9,L(3,i=>fire(-70+i*20,20+3*Math.sin(t*9+i),1.8))+L(3,i=>{const k=(t*.5+i/3)%1;return fire(-20+k*70,0,.7,1-k)}))+g(222,376,.6,kid(0,0,1,1))+T(150,464,'没碰到也热',26,R))}
+const V=[['第 4 课　小楼',house],['第 5 课　扩散',kuosan],['热传导',chuandao],['对流　暖气片',nuanqi],['对流　空调',kongtiao],['对流　海边',haibian],['热辐射',fushe],['三种放一起比',bi]];
+let cur=+location.hash.slice(1)||0,t0=performance.now();const nav=document.getElementById('nav'),v=document.getElementById('v');
+V.forEach(([n],i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{cur=i;t0=performance.now();location.hash=i;mark()};nav.append(b)});
+const mark=()=>[...nav.children].forEach((b,i)=>b.classList.toggle('on',i===cur));mark();
+window.draw=(i,t)=>v.innerHTML=V[i][1](t);(function f(n){if(!window.HOLD)draw(cur,(n-t0)/1000);requestAnimationFrame(f)})(t0);
+</script></html>
