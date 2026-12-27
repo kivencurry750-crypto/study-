@@ -1,0 +1,5 @@
+样音第三份，3 个，汤圆的声音（Zephyr），放进 /Users/yulan/协作/三下预习/施工方案/录音重录_1226/classmate样音/ ，文件名是编号，mp3，24000 Hz 单声道，说话部分平均音量 -18 到 -14 dBFS。
+课本单词表标的是英式读音 /ˈklɑːsmeɪt/，这一份全部用标准英式发音（British English, Received Pronunciation），像英国小学老师示范。
+g3 /ɑː/：car 里的长元音，英式，嘴张大，后面不卷舌，大约 0.7 秒。只读一遍这个音。
+g8 class：英式 /klɑːs/，比平时慢一点，清楚。
+g10 classmate：英式 /ˈklɑːsmeɪt/，正常速度，清楚。

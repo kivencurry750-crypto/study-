@@ -1,0 +1,6 @@
+JSON.stringify([errors,typeof D,total,pieces.map((s,i)=>i&&s.length!==cuts[i].length+1?i:null).filter(Boolean)])
+pic 封面.jpg
+aud.muted=true;start(1,true);true
+wait 1.5
+JSON.stringify([errors,shot,aud.currentTime,phase,run,aud.error?.message])
+pic 开始.jpg

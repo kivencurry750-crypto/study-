@@ -1,0 +1,4 @@
+<script>
+// 内置小窗口不放行全屏：点了没成功，就告诉怎么办
+document.addEventListener('click',e=>{const F=()=>document.fullscreenElement||document.webkitFullscreenElement;if(!e.target.closest?.('#vfs,#topFs,.lb-fs')||F())return;setTimeout(()=>{if(F()||document.getElementById('fsTip'))return;const d=document.createElement('div');d.id='fsTip';d.setAttribute('role','status');d.textContent='这个小窗口不能全屏，用 Safari 或 Chrome 打开就可以';d.style.cssText='position:fixed;top:14%;left:50%;transform:translateX(-50%);z-index:99999;background:#fff4da;color:#1d1b19;padding:14px 22px;border-radius:24px;font:600 18px/1.4 system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.2);max-width:86vw;text-align:center';document.body.append(d);setTimeout(()=>d.remove(),5000)},900)},true);
+</script>

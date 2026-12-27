@@ -1,0 +1,3 @@
+aud.muted=true;window.logs=[];window.failures=[];window.nextWork=()=>{if(mode==='work'&&phase==='idle'){logs.push([practice+1,clip,Math.round(aud.currentTime),$('#expr').innerText,$('#explain').textContent===D[practice+50].s]);$('#next').click();if(mode!=='work')return true;if($('#expr b')||$('#explain mark'))failures.push(practice);$('#act button').click()}return mode==='home'||phase==='failed'};work(0,true);$('#act button').click();true
+until nextWork()
+JSON.stringify([logs,errors,failures,memo.seen])

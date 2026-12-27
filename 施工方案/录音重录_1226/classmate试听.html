@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>classmate 试听</title>
+<style>body{font:18px/1.7 -apple-system,"PingFang SC",sans-serif;max-width:760px;margin:0 auto;padding:24px 16px;color:#223}h1{font-size:26px}h2{font-size:20px;margin:28px 0 8px}
+button{font:inherit;min-height:48px;padding:6px 16px;margin:4px;border:2px solid #cbd6ea;border-radius:12px;background:#fff;cursor:pointer}button b{font-size:22px}button.on{background:#ffe08a;border-color:#e0a100}button.main{background:#2f63d0;color:#fff;border-color:#2f63d0}small{color:#667}</style>
+<h1>classmate 试听</h1><p>点“从头拼一遍”就能听完整拼读，也可以一个音一个音点。</p>
+<h2>1　照课本单词表（英式）/ˈklɑːsmeɪt/</h2><div id="g"></div><h2>2　美式 /ˈklæsmeɪt/</h2><div id="n"></div>
+<h2>3　现在网页里的旧录音</h2><div id="o"></div>
+<script>
+const N='classmate样音/',O='../第一单元/英语/单音/',ph=['k','l','æ','s','m','eɪ','t'],nf=[1,2,3,4,5,6,7].map(i=>N+'c'+i+'.mp3'),of=['S-k','s_l2','S-ae','S-s','S-m','S-ei','S-t'].map(x=>O+x+'.m4a');
+let a=new Audio(),tk=0;
+function play(f,b,max){const my=++tk;document.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));return new Promise(r=>{a.pause();a=new Audio(f);const me=a;b&&b.classList.add('on');let done=0;const end=()=>{if(done)return;done=1;clearInterval(t);me.pause();b&&b.classList.remove('on');r(my===tk)};
+const t=setInterval(()=>{if(my!==tk)return end();if(max&&me.currentTime>max)me.volume=Math.max(0,me.volume-.2);if(me.volume===0)end()},20);me.onended=end;me.onerror=()=>{b&&(b.title='放不出来');end()};me.play().catch(end)})}
+function row(id,fs,words){const d=document.getElementById(id),B=[],mk=(h,c)=>{const b=document.createElement('button');b.innerHTML=h;b.onclick=c;d.append(b);return b};
+(id=='g'?['k','l','ɑː','s','m','eɪ','t']:ph).forEach((p,i)=>{const b=mk('<b>/'+p+'/</b>',()=>play(fs[i],b,.75));B.push(b)});d.append(document.createElement('br'));
+const W=words.map(([t,f])=>{const b=mk(t,()=>play(f,b));return b});
+const go=mk('从头拼一遍',async()=>{const q=[[0,1,2,3],[4,5,6]];for(let k=0;k<2;k++){for(const i of q[k])if(!await play(fs[i],B[i],.75))return;if(words.length>1&&!await play(words[k][1],W[k]))return}await play(words[words.length-1][1],W[W.length-1])});go.className='main'}
+row('g',nf.map((x,i)=>i==2?N+'g3.mp3':x),[['class',N+'g8.mp3'],['mate',N+'c9.mp3'],['classmate',N+'g10.mp3']]);row('n',nf,[['class',N+'c8.mp3'],['mate',N+'c9.mp3'],['classmate',N+'c10.mp3']]);row('o',of,[['classmate',N+'c10.mp3']]);
+</script></html>

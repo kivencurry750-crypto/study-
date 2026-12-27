@@ -1,0 +1,32 @@
+window.pose=(n,t)=>{enter('video');clip=shot=n;elapsed=t;lastPaint=-1;paint(n,t,true);return JSON.stringify([document.visibilityState,errors])};pose(18,3.8)
+pic 调整18.jpg
+pose(28,3.8)
+pic 调整28.jpg
+pose(35,3.7)
+pic 调整35.jpg
+pose(32,4.3)
+pic 分好.jpg
+size 1050 630
+work(9);aud.muted=true;explain();true
+pic 习题小窗.jpg
+JSON.stringify([innerWidth,innerHeight,document.documentElement.scrollHeight,errors])
+size 390 844
+work(5);explain();true
+pic 习题竖屏.jpg
+JSON.stringify([innerWidth,innerHeight,document.documentElement.scrollHeight,errors])
+play(46);true
+wait 6
+pic 竖题.jpg
+size 844 390
+pic 横题.jpg
+JSON.stringify([innerWidth,innerHeight,document.documentElement.scrollHeight,errors])
+size 1440 780
+play(1);true
+window.fsLog=[];document.addEventListener('fullscreenerror',e=>fsLog.push('error'));document.addEventListener('fullscreenchange',()=>fsLog.push(full()));$('#vfs').click();true
+wait 1
+JSON.stringify([full(),fsLog,errors])
+if(full())$('#vfs').click()
+$('#vx').click();$('#actions').children[1].click();JSON.stringify([mode,clip,shot,errors])
+history.back();true
+wait .6
+JSON.stringify([mode,clip,location.hash,errors])

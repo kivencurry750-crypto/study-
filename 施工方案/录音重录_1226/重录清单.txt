@@ -1,0 +1,62 @@
+重录清单。原来这些句子录得太轻，几乎听不见，要重录。
+每句一个 mp3，文件名就是编号（例如 U1_b02.mp3），放进 /Users/yulan/协作/三下预习/施工方案/录音重录_1226/ 。别的文件夹一个文件都不动。
+声音：汤圆用 Zephyr，和 /Users/yulan/协作/三下预习/英语视频新录/v81.mp3 同一个声音；男声用 Puck；包子用 Leda。24000 Hz 单声道 mp3。
+【最要紧】每一句都要和 v81.mp3 一样响。每录完一句，量一下说话部分的平均音量，要在 -18 到 -14 dBFS 之间，最高不超过 -1 dBFS；太轻就重新录，不要把很轻的录音硬放大。
+只念冒号后面的字，不改、不加、不漏。英文用标准美音，慢而清楚。〔 〕里是单词的一块，斜线里是音标，只按音标念这一块，不念字母名，每块之间停一下，最后读整个单词。
+男声 Puck：Calm, clear, natural, warm standard American English, steady moderate pace, friendly tone, normal full voice (not a whisper).
+Zhang Peng 念中文的张鹏。Linlin 念中文林林。neighbour 念 /ˈneɪbər/。her 念 /hɜːr/。
+
+W6_j101（汤圆）：点一点手指，先听一听。
+U1_b02（汤圆 Zephyr）：请打开课本第七页。
+U1_b04（汤圆 Zephyr）：after.
+U1_b14（男声 Puck）：That's our new neighbour, Amy.
+U1_b25（汤圆 Zephyr）：看见不认识的女孩，就这样问。
+U1_b26（汤圆 Zephyr）：Who's that girl?
+U1_b30（汤圆 Zephyr）：o 和 y 在一起，读这个音。
+U1_b42（汤圆 Zephyr）：指着她，这样介绍。
+U1_b45（汤圆 Zephyr）：Mr.
+U1_p04（男声 Puck）：Hi! I'm John. Where are you from?
+U1_p13（汤圆 Zephyr）：John 应该怎么回答？
+U1_p20（男声 Puck）：Hi! I'm Mike. I'm from Canada.
+U1_p24（汤圆 Zephyr）：What's this boy's name?
+U1_r06（男声 Puck）：We're from China.
+U1_r11（汤圆 Zephyr）：That's my neighbour, Beaver.
+U1_t07（男声 Puck）：That's our new neighbour, Amy.
+U1_t18（男声 Puck）：Hi, Zhang Peng!
+U1_t31（男声 Puck）：I'm from Canada.
+U1_t36（汤圆 Zephyr）：Hi! What's your name?
+U1_t46（汤圆 Zephyr）：I'm from Beijing, China.
+Y1_Z37（汤圆）：我的植物朋友。
+U2_a08（男声 Puck）：It has a long body and short legs.
+U2_a33（汤圆 Zephyr）：right.
+U2_a37（男声 Puck）：Yes, that's right.
+U2_a42（汤圆 Zephyr）：He's old and fat,
+U2_a56（汤圆 Zephyr）：love.
+U2_b08（男声 Puck）：No, I don't. I often make her gifts.
+U2_b57（汤圆 Zephyr）：talk.
+U2_b61（汤圆 Zephyr）：We talk.
+U2_b74（汤圆 Zephyr）：much.
+U2_c03（汤圆 Zephyr）：I have a pet friend.
+U2_c08（男声 Puck）：It has a long body.
+U2_c09（男声 Puck）：I like it.
+U2_c18（男声 Puck）：Do you often play together?
+U2_c23（汤圆 Zephyr）：make a birthday card
+U2_c35（汤圆 Zephyr）：再听 Mike 说他的小狗。
+U2_d05（男声 Puck）：Yes, I do. What about you?
+U2_d24（汤圆 Zephyr）：sing and dance
+U2_d26（汤圆 Zephyr）：Let's draw a picture.
+U2_p04（汤圆 Zephyr）：He likes to run.
+U2_p08（汤圆 Zephyr）：再来一遍，我读一句，你跟一句。
+U2_r09（汤圆 Zephyr）：We have friends.
+U2_r10（汤圆 Zephyr）：We can make fruit friends too.
+U2_r14（汤圆 Zephyr）：We can act as fruit.
+U2_r16（汤圆 Zephyr）：We can be fat or thin.
+U2_r17（汤圆 Zephyr）：We can also "write" with fruit.
+U2_r19（汤圆 Zephyr）：It is fun!
+U2_t02（汤圆 Zephyr）：You are happy.
+U2_t05（汤圆 Zephyr）：Love makes you happy,
+U2_t06（汤圆 Zephyr）：And love is everything!
+U2_t09（男声 Puck）：Your dog is cute.
+U2_t11（男声 Puck）：Yes, I do.
+U2_t12（男声 Puck）：Dogs are friendly.
+U2_t23（男声 Puck）：It has a long tail and big ears.

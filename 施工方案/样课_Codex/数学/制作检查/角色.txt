@@ -1,0 +1,14 @@
+window.pose=(n,t)=>{enter('video');clip=shot=n;elapsed=t;lastPaint=-1;paint(n,t,true);return JSON.stringify([document.visibilityState,errors])};pose(7,3)
+wait .3
+pic 饺子7.jpg
+pose(18,3.8)
+pic 饺子18.jpg
+pose(28,3.8)
+pic 饺子28.jpg
+pose(13,10)
+pic 长句.jpg
+size 390 844
+pose(13,10)
+pic 竖屏.jpg
+pose(18,4)
+pic 竖屏饺子.jpg

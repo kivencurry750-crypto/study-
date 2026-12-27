@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>卡通老师 样图</title>
+<style>body{margin:0;background:#fff7e8;color:#4a3020;font-family:"PingFang SC",sans-serif;padding:24px}h1{font-size:28px;margin:0 0 6px}p{font-size:18px;margin:4px 0 18px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px}.c{background:#fffdf7;border:3px solid #d6b98a;border-radius:22px;padding:12px;text-align:center}.c svg{width:100%;height:auto;display:block}.c b{font-size:24px}.c span{display:block;font-size:17px;margin-top:4px}
+.s{margin-top:22px;background:#fffdf7;border:3px solid #d6b98a;border-radius:22px;overflow:hidden}.s svg{width:100%;display:block}h2{font-size:22px;margin:26px 0 8px}
+.bk{animation:b 4s infinite;transform-box:fill-box;transform-origin:center}@keyframes b{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.mt{animation:m .5s infinite alternate;transform-box:fill-box;transform-origin:center top}@keyframes m{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+.ar{animation:a 1.6s ease-in-out infinite alternate}@keyframes a{from{transform:rotate(-3deg)}to{transform:rotate(5deg)}}</style></head><body>
+<h1>卡通老师，四款样图</h1><p>都有长直发、偏分、驼色外套、白上衣，手里拿小教鞭。会眨眼，会张嘴说话。</p><div class="g" id="g"></div>
+<h2>放进课件里的大小（和包子站在一起）</h2><div class="g" id="s"></div>
+<script>
+const K='#4a3020',H='#5a3a2e',HL='#8a5f4a',SK='#ffe3cf',C='#c07a3a',CD='#9c5f29',W='#fffefb',R='#e2606a';
+const p=(d,f='none',s=K,w=5,x='')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
+const g=(x,y,s,h)=>`<g transform="translate(${x} ${y}) scale(${s})">${h}</g>`;
+// 头：(0,0)=脸中间。L 头发垂到哪；e 眼睛样子
+const back=L=>p(`M-76 0C-84 -104 84 -104 76 0C80 40 84 ${L-40} 74 ${L}Q38 ${L+12} 0 ${L}Q-38 ${L+12} -74 ${L}C-84 ${L-40} -80 40 -76 0Z`,H);
+const eye=(e,x)=>e==='dot'?`<ellipse class="bk" cx="${x}" cy="6" rx="6" ry="8" fill="${K}"/>`:`<g class="bk"><ellipse cx="${x}" cy="6" rx="${e==='big'?13:9.5}" ry="${e==='big'?16:12}" fill="${K}"/><ellipse cx="${x}" cy="${e==='big'?11:9}" rx="${e==='big'?8.5:6}" ry="${e==='big'?8:6}" fill="#8a5a3c"/><circle cx="${x+4}" cy="0" r="${e==='big'?4.6:3.4}" fill="#fff"/><circle cx="${x-4}" cy="12" r="2" fill="#fff"/></g>`+p(x<0?`M${x+12} -9Q${x-2} -17 ${x-15} -5l-5 -3`:`M${x-12} -9Q${x+2} -17 ${x+15} -5l5 -3`,'none',K,4);
+const face=e=>`<ellipse cx="-60" cy="12" rx="10" ry="14" fill="${SK}" stroke="${K}" stroke-width="5"/>`+p('M-58 -8C-60 36 -30 62 0 63C30 62 60 36 58 -8C58 -74 -58 -74 -58 -8Z',SK)+eye(e,-25)+eye(e,25)
+ +p('M-38 -23Q-26 -30 -14 -25M14 -25Q26 -30 38 -23','none',H,4)+`<ellipse cx="-39" cy="27" rx="10" ry="6" fill="#ffab9c" opacity=".75"/><ellipse cx="39" cy="27" rx="10" ry="6" fill="#ffab9c" opacity=".75"/>`+p('M-2 20Q1 23 4 20','none','#d99a7c',3)
+ +`<path class="mt" d="M-13 33Q0 38 13 33Q10 50 0 50Q-10 50 -13 33Z" fill="${R}" stroke="${K}" stroke-width="3.5" stroke-linejoin="round"/>`;
+const front=L=>p(`M12 -82C-40 -86 -80 -56 -78 4C-78 50 -84 ${L-50} -70 ${L}Q-54 ${L-6} -42 ${L-4}C-50 ${L-50} -60 50 -56 10C-50 -30 -20 -44 12 -72Z`,H)+p(`M12 -82C58 -84 80 -50 78 4C78 50 84 ${L-50} 70 ${L}Q54 ${L-6} 42 ${L-4}C50 ${L-50} 60 50 57 10C54 -24 38 -46 12 -72Z`,H)
+ +p(`M-66 -20C-70 20 -68 60 -66 ${L-34}M67 -20C70 20 68 60 65 ${L-34}M-36 -64Q-52 -52 -58 -36M40 -62Q54 -50 60 -34`,'none',HL,4);
+const stick=(x,y,X,Y)=>p(`M${x} ${y}L${X} ${Y}`,'none',K,9)+p(`M${x} ${y}L${X} ${Y}`,'none','#e2a45c',4.5)+`<circle cx="${X}" cy="${Y}" r="6.5" fill="#e5484d" stroke="${K}" stroke-width="3.5"/>`;
+const arm=(d,x,y,w=24)=>p(d,'none',K,w+10)+p(d,'none',C,w)+`<circle cx="${x}" cy="${y}" r="${w*.52}" fill="${SK}" stroke="${K}" stroke-width="5"/>`;
+// 甲：Q 版，大头小身子，全身
+const A=()=>g(0,-150,1.25,back(92))+p('M-17 -34V22M17 -34V22','none',K,27)+p('M-17 -34V22M17 -34V22','none','#5b7aa8',17)+p('M-36 34Q-36 14 -17 14H-3V34ZM36 34Q36 14 17 14H3V34Z','#fff')
+ +arm('M-46 -72L-70 -28',-72,-22)+p('M-44 -86Q0 -98 44 -86L56 -8Q0 4 -56 -8Z',C)+p('M-17 -92H17L13 -4H-13Z',W)+p('M-18 -92L-34 -58L-13 -34M18 -92L34 -58L13 -34','#d08c4c',K,4)
+ +g(0,-150,1.25,face('big')+front(78))+`<g class="ar" style="transform-origin:46px -72px">${stick(82,-66,138,-150)}${arm('M46 -72L76 -62',82,-66)}</g>`;
+// 乙：半身老师
+const Bn=()=>g(0,-86,1.32,back(118))+p('M-112 90C-112 20 -72 -2 -30 -8H30C72 -2 112 20 112 90Z',C)+p('M-22 -26V-2Q0 16 22 -2V-26Z',SK)+p('M-30 -8Q0 22 30 -8L34 90H-34Z',W)+p('M-34 -8L-66 26L-44 34L-34 90M34 -8L66 26L44 34L34 90','#d08c4c',K,4.5)
+ +g(0,-86,1.32,face('soft')+front(122))+`<g class="ar" style="transform-origin:104px 80px">${stick(118,30,166,-64)}${arm('M104 84L118 40',118,30,28)}</g>`;
+// 丙：团子老师，还是汤圆的圆身子
+const D=()=>`<ellipse cy="36" rx="92" ry="11" fill="#5a3d28" opacity=".16"/>`+p('M-108 -44C-112 -166 112 -166 108 -44C112 0 108 22 96 28H-96C-108 22 -112 0 -108 -44Z',H)+p('M-92 -40C-92 -118 92 -118 92 -40C92 14 50 34 0 34C-50 34 -92 14 -92 -40Z','#fffaf2')
+ +p('M-86 -8C-74 24 -40 34 0 34C40 34 74 24 86 -8Q44 14 0 14Q-44 14 -86 -8Z',C)+p('M-20 13L0 32L20 13Q0 16 -20 13Z',W,K,4)+g(0,-44,1.12,eye('soft',-27)+eye('soft',27)+`<ellipse cx="-46" cy="24" rx="11" ry="7" fill="#ffab9c" opacity=".75"/><ellipse cx="46" cy="24" rx="11" ry="7" fill="#ffab9c" opacity=".75"/><path class="mt" d="M-13 24Q0 29 13 24Q10 41 0 41Q-10 41 -13 24Z" fill="${R}" stroke="${K}" stroke-width="3.5"/>`)
+ +p('M14 -146C-50 -152 -112 -116 -108 -40C-108 -6 -112 10 -98 24Q-86 22 -78 14C-92 -10 -90 -30 -86 -48C-70 -96 -20 -100 14 -134Z',H)+p('M14 -146C76 -150 112 -108 108 -40C108 -6 112 10 98 24Q86 22 78 14C92 -10 90 -30 87 -48C74 -92 44 -108 14 -134Z',H)+p('M-97 -50Q-100 -20 -96 4M97 -50Q100 -20 96 4M-52 -124Q-72 -112 -82 -92','none',HL,4)
+ +`<g class="ar" style="transform-origin:100px 0px">${stick(116,-12,152,-88)}<circle cx="114" cy="-8" r="15" fill="#fffaf2" stroke="${K}" stroke-width="5"/></g>`+`<circle cx="-112" cy="-2" r="14" fill="#fffaf2" stroke="${K}" stroke-width="5"/>`;
+// 丁：绘本风，身材修长，全身
+const E=()=>g(0,-236,.92,back(150))+p('M-17 -84V24M17 -84V24','none',K,28)+p('M-17 -84V24M17 -84V24','none','#5b7aa8',18)+p('M-40 36Q-40 16 -20 16H-3V36ZM40 36Q40 16 20 16H3V36Z','#fff')
+ +arm('M-46 -154L-66 -92L-58 -58',-58,-52,22)+p('M-9 -188V-166H9V-188Z',SK)+p('M-48 -166Q0 -182 48 -166L58 -44Q0 -34 -58 -44Z',C)+p('M-20 -172Q0 -158 20 -172L16 -40H-16Z',W)+p('M-20 -173L-38 -138L-22 -130L-16 -92M20 -173L38 -138L22 -130L16 -92','#d08c4c',K,4)+`<circle cx="-28" cy="-74" r="4" fill="${CD}"/><circle cx="28" cy="-74" r="4" fill="${CD}"/>`
+ +g(0,-236,.92,face('dot')+front(124))+`<g class="ar" style="transform-origin:46px -150px">${stick(92,-142,142,-222)}${arm('M46 -152L70 -118L90 -136',92,-142,22)}</g>`;
+const bao=(x,y,s)=>g(x,y,s,`<ellipse cy="36" rx="86" ry="10" fill="#5a3d28" opacity=".16"/>`+p('M-90 -20C-90 -84 -34 -104 -10 -124Q0 -134 10 -124C34 -104 90 -84 90 -20C90 20 50 34 0 34C-50 34 -90 20 -90 -20Z','#fff1d8')+p('M-8 -118Q-40 -96 -56 -62M0 -120V-74M8 -118Q40 -96 56 -62','none','#b98a5c',4)+`<ellipse class="bk" cx="-26" cy="4" rx="7.5" ry="10" fill="${K}"/><ellipse class="bk" cx="26" cy="4" rx="7.5" ry="10" fill="${K}"/>`+`<ellipse cx="-46" cy="18" rx="11" ry="7" fill="#ffab9c"/><ellipse cx="46" cy="18" rx="11" ry="7" fill="#ffab9c"/>`+p('M-10 16Q0 26 10 16','none',K,4)+p('M44 -96q-24 -18 -20 6q2 14 20 2q18 12 22 -2q2 -24 -22 -6Z','#ee7f92',K,4));
+const T=[['甲','Q 版大头，全身，最活泼','-160 -290 320 340',A],['乙','半身老师，最像照片','-170 -225 370 315',Bn],['丙','团子老师，圆身子不变，加头发和外套','-170 -235 340 350',D],['丁','绘本风，身材修长，全身','-170 -345 340 400',E]];
+document.querySelector('#g').innerHTML=T.map(([n,t,v,f])=>{const a=v.split(' ').map(Number),h=380,w=a[2]*h/a[3];return `<div class="c"><svg viewBox="${a[0]+a[2]/2-a[3]*.54} ${a[1]} ${a[3]*1.08} ${a[3]}">${f()}</svg><b>${n}</b><span>${t}</span></div>`}).join('');
+const Z=[[1088,560,.74],[1096,518,.86],[1096,566,.86],[1096,566,.68]];
+document.querySelector('#s').innerHTML=T.map(([n,,,f],i)=>`<div class="s" style="margin:0"><svg viewBox="0 0 1280 720"><rect width="1280" height="720" fill="#fff8e8"/><rect y="596" width="1280" height="124" fill="#241f1c"/><text x="640" y="668" text-anchor="middle" font-size="34" fill="#fff">老师：气体变成液体，叫液化。</text><rect x="330" y="120" width="620" height="420" rx="26" fill="#fffefb" stroke="#d6b98a" stroke-width="6"/><text x="640" y="350" text-anchor="middle" font-size="120" font-weight="900" fill="#0369a1">液化</text>${bao(160,540,.95)}${g(...Z[i],f())}<text x="40" y="70" font-size="50" font-weight="900" fill="${K}">${n}</text></svg></div>`).join('');
+</script></body></html>

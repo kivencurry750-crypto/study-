@@ -1,0 +1,50 @@
+aud.muted=true;window.check=()=>JSON.stringify([mode,shot,clip,phase,run,rate,aud.currentTime,full(),document.fullscreenEnabled,errors]);$('#v0').click();true
+wait 1
+check()
+$('#vfs').click();true
+wait 1
+check()
+$('#vpp').click();check()
+$('#vpp').click();check()
+$('#vnx').click();check()
+$('#vpv').click();check()
+$('#vcc').click();stage.className
+$('#vcc').click();stage.className
+$('[data-m="sp"]').click();menu.querySelectorAll('button')[5].click();check()
+$('[data-m="ch"]').click();menu.querySelectorAll('button')[3].click();check()
+bar.onpointerdown({preventDefault(){},clientX:940});bar.onpointerup({clientX:940});check()
+$('#vrs').click();check()
+$('#vx').click();check()
+pic 返回.jpg
+$('#actions button').click();check()
+play(42);check()
+wait 4
+check()
+pic 小题.jpg
+window.answer=x=>{$('.o button[value="'+x+'"]').click();$('.submit').click();return JSON.stringify([clip,$('.o').innerText])};answer('24')
+wait 1
+pic 提示.jpg
+wait 5
+answer('44')
+wait 2
+pic 二错.jpg
+wait 6
+check()
+play(46);check()
+wait 4
+answer('70')
+wait 2
+pic 答对.jpg
+wait 4
+check()
+home(true);check()
+pic 成绩.jpg
+$('#actions button:last-child').click();check()
+pic 课本.jpg
+$('#act button').click();check()
+wait 1
+pic 讲解.jpg
+$('#act button').click();check()
+$('#act button').click();check()
+$('#next').click();check()
+$('#return').click();check()

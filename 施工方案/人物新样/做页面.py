@@ -1,0 +1,16 @@
+import base64,os
+D=os.path.dirname(os.path.abspath(__file__))+'/'; b=lambda f:'data:image/jpeg;base64,'+base64.b64encode(open(D+'底图/'+f,'rb').read()).decode()
+js=open(D+'人物.js',encoding='utf-8').read(); im={k+t:b(f'{k}_{t}.jpg') for k in('语文','数学','物理') for t in('现在','空')}
+import json
+open(D+'人物新样.html','w',encoding='utf-8').write('''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>汤圆和饺子 · 三种新样子</title><style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#fbf7f1;color:#2b211a;font:18px/1.6 system-ui,"PingFang SC",sans-serif}main{max-width:1240px;margin:auto;padding:28px 20px 60px}h1{font-size:30px;margin:0 0 4px}h2{font-size:25px;margin:0}p{margin:4px 0;color:#6b5d50}section{margin-top:26px;padding:20px;background:#fff;border:1px solid #eadfd1;border-radius:18px}
+.fc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px;background:#fff8ea;border-radius:14px;padding:10px}.fc svg{width:min(31%,165px)}.fc svg,.s svg{overflow:visible}.sc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.s{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;border:0;padding:0;background:#000;cursor:zoom-in;display:block;width:100%}.s img{width:100%;height:100%;display:block}.s svg{position:absolute}
+.s.big{position:fixed;inset:0;margin:auto;width:min(100vw,177.78vh);height:auto;z-index:9;border-radius:0;cursor:zoom-out;box-shadow:0 0 0 100vmax #000}@media(max-width:700px){.sc{grid-template-columns:1fr}.fc svg{width:31%}}
+.eye{animation:bk 4.2s infinite;transform-box:fill-box;transform-origin:center}@keyframes bk{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}.tk .mo{animation:tk .42s infinite alternate;transform-box:fill-box;transform-origin:top}@keyframes tk{from{transform:scaleY(.45)}}.wv{animation:wv 1.6s infinite alternate ease-in-out}@keyframes wv{to{transform:rotate(9deg)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main><h1>汤圆和饺子的新样子</h1><p>点图可以放大。现在的课还没有换。</p><div id="x"></div></main><script>'''+js+'const IM='+json.dumps(im)+''';
+const T={现在:['现在的样子','身上有立体高光，和平涂的背景不搭。'],甲:['甲　圆圆的','最像现在的汤圆，换成深棕描边和平涂。饺子上边五道圆褶，像刘海。'],乙:['乙　小手小脚','汤圆站起来，有手有脚。饺子是两头翘的元宝形，只有三道短褶。'],丙:['丙　淡淡的','线条细、颜色浅，靠近语文课的水彩。饺子是半月形，一圈软花边。']};
+const A={语文:[['t',6,356,269,'smile']],数学:[['t',6,356,269,'think'],['j',1064,404,219,'talk']],物理:[['j',24,434,188,'talk'],['t',1068,434,188,'smile']]};
+const scene=(v,k)=>`<button class="s" aria-label="${k}画面，点一下放大"><img src="${IM[k+(v==='现在'?'现在':'空')]}" alt="">${v==='现在'?'':A[k].map(([w,x,y,s,m])=>CH(v,w,m,`left:${x/12.8}%;top:${y/7.2}%;width:${s/12.8}%`).replace('<svg ',`<svg class="${m==='talk'?'tk':''}" `)).join('')}</button>`;
+document.querySelector('#x').innerHTML=Object.keys(T).map(v=>`<section id="${v}"><h2>${T[v][0]}</h2><p>${T[v][1]}</p>${v==='现在'?'':`<div class="fc">${['t','j'].map(w=>['smile','talk','smile2'].map(m=>CH(v,w,m)).join('')).join('')}</div>`}<div class="sc">${['语文','数学','物理'].map(k=>scene(v,k)).join('')}</div></section>`).join('');
+document.querySelectorAll('.s').forEach(b=>b.onclick=()=>b.classList.toggle('big'));addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.big')?.classList.remove('big')});
+</script></body></html>''')

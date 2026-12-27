@@ -1,0 +1,1 @@
+JSON.stringify([document.title,innerWidth,errors])

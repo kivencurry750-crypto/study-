@@ -1,0 +1,50 @@
+window.report={};window.inspectFrames=()=>{  let issues=[],checks=0;enter('video');controls(false);  for(let n=1;n<=41;n++){   for(let t of [0,D[n].d/2,D[n].d-.02]){    clip=shot=n;lastPaint=-1;elapsed=t;paint(n,t,true);checks++;    const svg=board.querySelector('svg'),b=board.getBoundingClientRect();    if(!svg||!svg.children.length||/NaN|undefined|Infinity/.test(board.innerHTML))issues.push([n,t,'svg']);    if(sub.scrollHeight>sub.clientHeight+2||sub.firstChild.scrollWidth>sub.firstChild.clientWidth+1)issues.push([n,t,'字幕',sub.clientHeight,sub.scrollHeight]);    if(t>D[n].d-.03&&sub.textContent!==D[n].s)issues.push([n,t,'缺字']);    const seen=[];    for(let el of svg.querySelectorAll('text')){     const r=el.getBoundingClientRect();     if(r.x<b.x-1||r.y<b.y-1||r.right>b.right+1||r.bottom>b.bottom+1)issues.push([n,t,'边界',el.textContent]);     for(let [o,v] of seen)if(Math.min(o.right,r.right)-Math.max(o.left,r.left)>4&&Math.min(o.bottom,r.bottom)-Math.max(o.top,r.top)>5)issues.push([n,t,'碰字',v,el.textContent]);     seen.push([r,el.textContent])    }   }  }  return JSON.stringify(report[innerWidth]=[checks,issues,errors]) }  ;true
+pic 封面复验.jpg
+window.checkOther=()=>{const mistakes=[];let checks=0;for(let i=42;i<=63;i++){for(let t of [0,D[i].d/2,D[i].d-.01]){let s=caption(i,t,i>49);if(!s||/NaN|undefined/.test(s))mistakes.push(i);checks++}if(pieces[i].join('')!==D[i].s||cuts[i].length!==pieces[i].length-1)mistakes.push(i)}for(let [n,c] of Object.entries(reveal)){for(let k=0;k<c.length;k+=2)if(caption(+n,c[k]-.01).replace(/<[^>]+>/g,'').includes(c[k+1]))mistakes.push([n,c[k+1]])}return JSON.stringify({checks,mistakes})};checkOther()
+window.checkWork=()=>{let max=0,issues=[];for(let i=0;i<EX.length;i++){work(i);if($('#expr b')||$('#expr').textContent.trim()!==EX[i][0]||!$('#act').innerText.includes('我做好了，看讲解'))issues.push(i);$('#act button').click();if($('#expr b').innerText!==EX[i][1]||$('#explain').textContent!==D[50+i].s)issues.push(i);max=Math.max(max,document.documentElement.scrollHeight);stop()}return JSON.stringify([innerWidth,innerHeight,issues,max])};aud.muted=true;true
+size 1440 780
+inspectFrames()
+checkWork()
+size 1050 630
+inspectFrames()
+checkWork()
+size 390 844
+inspectFrames()
+checkWork()
+pic 做一做复验.jpg
+size 844 390
+inspectFrames()
+checkWork()
+size 1470 923
+inspectFrames()
+checkWork()
+size 1440 780
+enter('video');clip=shot=7;elapsed=2.8;lastPaint=-1;paint(7,2.8,true);true
+pic 皱眉.jpg
+window.finding=[];window.showMarks=()=>JSON.stringify([mode,clip,quiz?.tries,$('.o')?.innerText,memo.marks,errors]);window.pick=x=>{$('.o button[value="'+x+'"]').click();$('.submit').click();return showMarks()};start(42,true);rate=2;aud.playbackRate=rate;true
+until phase==='idle'||phase==='failed'
+pick('24')
+until phase==='idle'||phase==='failed'
+showMarks()
+pick('42')
+until shot===25||phase==='failed'
+play(46);true
+until phase==='idle'||phase==='failed'
+pick('7')
+until phase==='idle'||phase==='failed'
+showMarks()
+pick('700')
+until shot===37||phase==='failed'
+home(true);$('#actions button:nth-child(2)').click();showMarks()
+until phase==='idle'||phase==='failed'
+pick('42')
+until clip===46&&phase==='idle'||phase==='failed'
+pick('70')
+until mode==='home'||phase==='failed'
+JSON.stringify([mode,errors,$('#score').innerText])
+$('#actions button').click();showMarks()
+$('#vx').click();$('#actions button:last-child').click();showMarks()
+$('#return').click();showMarks()
+history.back();true
+wait .7
+showMarks()

@@ -1,0 +1,6 @@
+["vp sx ctl","hidden","0","hidden","<div class=\"vsub\" id=\"vsub\"><span><mark>有！</mark></span></div>",[]]
+["vp sx ctl","hidden","0","hidden","<div class=\"vsub\" id=\"vsub\"><span><mark>有！</mark></span></div>",[]]
+["vp sx ctl","hidden","1","visible","<svg class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M6 4h4v16H6zM14 4h4v16h-4z\" fill=\"currentCol",[]]
+["vp sx ctl","hidden","1","visible","<svg class=\"ico\" viewBox=\"0 0 24 24\"><path d=\"M7 4l13 8-13 8z\" fill=\"currentColor\"></path>",[]]
+["vp sx ctl","hidden","1","visible","<div class=\"vbot\"><div class=\"vscr\" id=\"vpg\" role=\"slider\" tabindex=\"0\" aria-label=\"播放进度\" ",[]]
+["vp sx ctl","hidden","1","visible",null,[]]

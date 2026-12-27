@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>书法与规范书写 · 样板预览（语文 + 英语）</title>
+<style>
+:root {
+  --bg: #FBF9F4;
+  --card: #FFFFFF;
+  --line: #E8E1D5;
+  --ink: #1F2937;
+  --mute: #6B7280;
+  --yw: #D94E28;
+  --yw-soft: #FFF5F0;
+  --en: #6D3FD1;
+  --en-soft: #F5F1FF;
+  --ok: #15803D;
+  --ok-soft: #F0FDF4;
+  --hi: #FEF08A;
+  --heiti: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  --kaiti: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); font-family: var(--heiti); color-scheme: light; }
+
+/* 顶栏：与三下预习课风格统一 */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(251,249,244,.95); backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--line);
+  padding: 12px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; white-space: nowrap; }
+.brand .badge { font-size: 14px; font-weight: 700; padding: 3px 10px; border-radius: 99px; background: #FEF3C7; color: #92400E; }
+.tabs { display: flex; gap: 8px; background: #F1ECE2; padding: 4px; border-radius: 99px; }
+.tab {
+  border: none; background: transparent; padding: 8px 22px; border-radius: 99px;
+  font: 700 18px var(--heiti); color: var(--mute); cursor: pointer; transition: .18s;
+}
+.tab.on[data-m="yw"] { background: var(--yw); color: #fff; }
+.tab.on[data-m="en"] { background: var(--en); color: #fff; }
+.top-acts { display: flex; gap: 10px; }
+.btn-ghost {
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 99px; padding: 8px 16px; font: 700 16px var(--heiti); cursor: pointer; white-space: nowrap;
+}
+.btn-ghost:hover { border-color: #BDB3A2; }
+
+/* 主容器：适配 1440x780 一屏放下 */
+.wrap { max-width: 1240px; margin: 18px auto 28px; padding: 0 24px; }
+.picker { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.picker .lbl { font: 700 18px var(--heiti); color: var(--mute); }
+.chip {
+  border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+  border-radius: 16px; padding: 8px 20px; font: 700 22px var(--kaiti); cursor: pointer;
+  display: inline-flex; align-items: center; gap: 8px; transition: .15s;
+}
+.chip small { font: 600 15px var(--heiti); color: var(--mute); }
+.chip.on.yw { border-color: var(--yw); background: var(--yw-soft); color: var(--yw); }
+.chip.on.en { border-color: var(--en); background: var(--en-soft); color: var(--en); }
+.chip.done::after { content: "✓"; font: 800 16px var(--heiti); color: var(--ok); }
+
+.grid { display: grid; grid-template-columns: 460px 1fr; gap: 22px; align-items: stretch; }
+.card {
+  background: var(--card); border: 1.5px solid var(--line); border-radius: 24px;
+  padding: 22px 24px; display: flex; flex-direction: column; gap: 14px;
+}
+
+/* 左侧：语文田字格舞台 */
+.stage-head { display: flex; align-items: center; justify-content: space-between; }
+.stage-head .py { font: 700 24px var(--heiti); color: var(--yw); }
+.stage-head .st { font: 600 16px var(--heiti); color: var(--mute); background: #F5F2EB; padding: 4px 12px; border-radius: 99px; }
+.tianzige-wrap {
+  position: relative; width: 380px; height: 380px; margin: 0 auto;
+  border: 3px solid #D94E28; border-radius: 16px; background: #FFFDF9; overflow: hidden;
+}
+.tianzige-wrap svg { width: 100%; height: 100%; display: block; }
+.ctrl-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.btn-pri {
+  border: none; border-radius: 99px; padding: 11px 22px;
+  font: 700 18px var(--heiti); color: #fff; cursor: pointer; background: var(--yw);
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.btn-pri.en { background: var(--en); }
+.btn-sec {
+  border: 1.5px solid var(--line); background: #FAF7F2; color: var(--ink);
+  border-radius: 99px; padding: 10px 16px; font: 700 16px var(--heiti); cursor: pointer;
+}
+.btn-sec.on { border-color: var(--yw); color: var(--yw); background: var(--yw-soft); }
+.btn-sec.on.en { border-color: var(--en); color: var(--en); background: var(--en-soft); }
+
+/* 右侧：书法微课讲解要点 + 纸上练字自检 */
+.title-row { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.title-row h1 { margin: 0; font: 800 32px var(--heiti); }
+.title-row .words { display: flex; gap: 8px; }
+.word-pill { background: #F5F2EB; border-radius: 10px; padding: 4px 12px; font: 600 20px var(--kaiti); }
+.say-box {
+  background: #FFFDF4; border: 1.5px solid #F3E5AB; border-radius: 16px;
+  padding: 14px 18px; font: 600 21px/1.55 var(--kaiti); color: #374151;
+}
+.say-box .who { font: 700 16px var(--heiti); color: #B45309; margin-bottom: 4px; display: block; }
+.tips { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.tip {
+  border: 1.5px solid var(--line); border-radius: 14px; padding: 12px 16px;
+  display: flex; align-items: flex-start; gap: 12px; transition: .2s;
+}
+.tip.lit { border-color: #EAB308; background: #FEFCE8; }
+.tip .num {
+  flex: none; width: 28px; height: 28px; border-radius: 99px;
+  background: var(--yw-soft); color: var(--yw); font: 800 16px var(--heiti);
+  display: grid; place-items: center; margin-top: 2px;
+}
+.tip.en .num { background: var(--en-soft); color: var(--en); }
+.tip b { display: block; font: 700 19px var(--heiti); margin-bottom: 2px; }
+.tip span { font: 500 19px/1.45 var(--kaiti); color: #374151; }
+
+/* 纸上精写打卡区 */
+.paper-box {
+  margin-top: auto; background: var(--ok-soft); border: 1.5px solid #BBF7D0;
+  border-radius: 16px; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px;
+}
+.paper-box h3 { margin: 0; font: 700 18px var(--heiti); color: var(--ok); }
+.checks { display: flex; flex-direction: column; gap: 8px; }
+.checks label { display: flex; align-items: center; gap: 10px; font: 600 18px var(--kaiti); cursor: pointer; }
+.checks input { width: 20px; height: 20px; accent-color: var(--ok); }
+
+/* 英语四线三格舞台 */
+.en-grid { display: grid; grid-template-columns: 560px 1fr; gap: 22px; align-items: stretch; }
+.en-board {
+  width: 100%; border: 2px solid #D8CEF5; border-radius: 18px; background: #FFFFFF; padding: 18px 16px 12px;
+}
+.en-board svg { width: 100%; height: auto; display: block; }
+.en-sent {
+  margin-top: 10px; background: #FAF8FF; border: 1.5px solid #E5DDFB; border-radius: 14px;
+  padding: 10px 14px; font: 600 17px var(--heiti); color: #4C1D95;
+}
+.en-sent .sent-line { margin-top: 6px; font: 600 28px/1.4 "Andika", "Comic Sans MS", "Trebuchet MS", sans-serif; letter-spacing: 1px; color: #1F2937; }
+.slot-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.slot-pill {
+  border-radius: 10px; padding: 5px 12px; font: 700 16px var(--heiti);
+  border: 1.5px solid #DDD6FE; background: #F5F3FF; color: #5B21B6;
+}
+.slot-pill.up { background: #EFF6FF; border-color: #BFDBFE; color: #1D4ED8; }
+.slot-pill.dn { background: #FFF7ED; border-color: #FED7AA; color: #C2410C; }
+
+/* 专属打印 A4 规范字帖 */
+#printSheet { display: none; }
+@media print {
+  body { background: #fff; }
+  .topbar, .wrap { display: none !important; }
+  #printSheet { display: block !important; padding: 12mm; }
+  .ps-title { font: 800 22px var(--heiti); margin-bottom: 6mm; display: flex; justify-content: space-between; border-bottom: 1.5px solid #333; padding-bottom: 3mm; }
+  .ps-row { display: flex; align-items: center; gap: 6mm; margin-bottom: 7mm; }
+  .ps-meta { width: 28mm; font: 600 14px var(--heiti); }
+  .ps-boxes { display: flex; gap: 4mm; }
+  .ps-box {
+    width: 24mm; height: 24mm; border: 1.5px solid #D94E28; position: relative;
+    display: grid; place-items: center; font: 400 18mm/1 var(--kaiti);
+  }
+  .ps-box::before { content: ""; position: absolute; inset: 0; background:
+    linear-gradient(to right, transparent 49.5%, rgba(217,78,40,.35) 50%, transparent 50.5%),
+    linear-gradient(to bottom, transparent 49.5%, rgba(217,78,40,.35) 50%, transparent 50.5%); }
+  .ps-box.ghost { color: rgba(31,41,55,.22); }
+  .ps-box.empty { color: transparent; }
+  .en-ps-row { margin-bottom: 8mm; }
+  .en-ps-lbl { font: 700 15px var(--heiti); margin-bottom: 2mm; }
+  .en-ps-lines {
+    position: relative; height: 22mm;
+    background:
+      linear-gradient(#94A3B8 1px, transparent 1px) 0 0 / 100% 7mm,
+      linear-gradient(#6D3FD1 1.2px, transparent 1.2px) 0 7mm / 100% 7mm,
+      linear-gradient(#6D3FD1 1.2px, transparent 1.2px) 0 14mm / 100% 7mm,
+      linear-gradient(#94A3B8 1px, transparent 1px) 0 21mm / 100% 7mm;
+    background-repeat: no-repeat;
+    font: 500 13mm/21mm "Trebuchet MS", sans-serif; color: #1F2937; padding-left: 4mm;
+  }
+  .en-ps-lines .g { color: rgba(31,41,55,.22); margin-left: 14mm; }
+}
+@media (max-width: 1020px) {
+  .grid, .en-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span>✍️ 书法与规范书写微课</span>
+    <span class="badge">样板预览（未改动正式网页）</span>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button type="button" class="tab on" data-m="yw">语文 · 会写字（3 字样板）</button>
+    <button type="button" class="tab" data-m="en">英语 · 四线三格（4 词样板）</button>
+  </nav>
+  <div class="top-acts">
+    <button type="button" class="btn-ghost" id="btnPrint">🖨️ 打印 A4 规范字帖</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- 语文样板 -->
+  <section id="viewYw">
+    <div class="picker" id="ywPicker"></div>
+    <div class="grid">
+      <div class="card">
+        <div class="stage-head">
+          <span class="py" id="ywPy">róng</span>
+          <span class="st" id="ywStep">共 16 笔 · 规范楷书范本</span>
+        </div>
+        <div class="tianzige-wrap">
+          <svg id="ywSvg" viewBox="0 0 1024 1024" aria-label="田字格笔顺示范"></svg>
+        </div>
+        <div class="ctrl-row">
+          <button type="button" class="btn-pri" id="ywPlay">▶ 播放 20 秒书法微课</button>
+          <button type="button" class="btn-sec" id="ywNextStroke">逐笔演示</button>
+          <button type="button" class="btn-sec on" id="ywStructBtn">结构框</button>
+          <button type="button" class="btn-sec" id="ywNumBtn">笔顺号</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="title-row">
+          <h1 id="ywTitle">融</h1>
+          <div class="words" id="ywWords"></div>
+        </div>
+        <div class="say-box">
+          <span class="who">🍡 汤圆老师 20 秒精讲（预览文字稿，确认后用 Zephyr 录原声）</span>
+          <div id="ywSay">点左边「播放 20 秒书法微课」，先看结构框，再一笔一画看运笔和避坑红点！</div>
+        </div>
+        <div class="tips" id="ywTips"></div>
+        <div class="paper-box">
+          <h3>📝 纸上精写 3 遍（落到纸质田字格本上，不靠手指划屏）</h3>
+          <div class="checks">
+            <label><input type="checkbox" id="ck1"> 看着范本占格，在纸上田字格本认真写 3 遍</label>
+            <label><input type="checkbox" id="ck2"> 挑出自己写得最好看的 1 个字，画个小红圈 ✓</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 英语样板 -->
+  <section id="viewEn" hidden>
+    <div class="picker" id="enPicker"></div>
+    <div class="en-grid">
+      <div class="card">
+        <div class="stage-head">
+          <span class="py" style="color:var(--en)" id="enPh">/weə(r)/ · 在哪里</span>
+          <span class="st" id="enStep">四线三格规范范本</span>
+        </div>
+        <div class="en-board">
+          <svg id="enSvg" viewBox="0 0 640 240" aria-label="英语四线三格规范书写"></svg>
+        </div>
+        <div class="ctrl-row">
+          <button type="button" class="btn-pri en" id="enPlay">▶ 播放动态书写示范</button>
+          <button type="button" class="btn-sec on en" id="enSlotBtn">占格色块</button>
+        </div>
+        <div class="en-sent">
+          <div>📏 句子示范（词内紧凑，词与词之间空出一个 <b>o</b> 的宽度）：</div>
+          <div class="sent-line" id="enSent">Where are you from?</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="title-row">
+          <h1 id="enTitle" style="font-family:'Trebuchet MS',sans-serif">where</h1>
+          <div class="slot-pills" id="enSlots"></div>
+        </div>
+        <div class="say-box">
+          <span class="who">🍡 汤圆老师占格口诀（确认后用 Zephyr 录原声）</span>
+          <div id="enSay"></div>
+        </div>
+        <div class="tips" id="enTips"></div>
+        <div class="paper-box">
+          <h3>📝 纸上四线三格本精写 2 遍（不到 3 分钟）</h3>
+          <div class="checks">
+            <label><input type="checkbox" id="eck1"> 中格字母都顶着第 2 线、踩着第 3 线</label>
+            <label><input type="checkbox" id="eck2"> 同一个词里字母挨紧，词和词之间空出一个 o 的宽度</label>
+            <label><input type="checkbox" id="eck3"> 圈出今天写得最像印刷体的 1 个单词 ✓</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="printSheet"></section>
+
+<script>
+const STROKES = {"融": {"strokes": ["M 205 714 Q 168 707 195 691 Q 241 667 295 683 Q 373 701 453 720 Q 490 730 496 735 Q 505 744 500 752 Q 493 764 462 770 Q 431 776 400 762 Q 360 747 314 734 Q 263 721 205 714 Z", "M 230 601 Q 220 605 198 608 Q 188 611 185 606 Q 179 600 187 586 Q 208 549 222 485 Q 226 466 237 454 Q 253 435 258 449 Q 259 453 260 461 L 259 490 Q 249 559 248 577 C 247 595 247 595 230 601 Z", "M 422 515 Q 440 572 463 588 Q 476 604 464 617 Q 451 627 409 645 Q 396 651 378 644 Q 320 620 230 601 C 201 595 219 569 248 577 Q 269 583 369 604 Q 382 608 388 602 Q 395 596 394 583 Q 388 547 382 518 C 376 489 413 487 422 515 Z", "M 260 461 Q 264 461 269 462 Q 321 474 434 486 Q 443 487 444 494 Q 444 501 422 515 C 415 520 412 520 382 518 Q 379 519 377 518 Q 313 502 259 490 C 230 483 230 459 260 461 Z", "M 164 380 Q 137 398 113 396 Q 100 392 106 381 Q 151 296 116 143 Q 92 82 124 44 Q 131 31 140 37 Q 170 59 171 156 Q 171 309 173 346 C 174 374 174 374 164 380 Z", "M 173 346 Q 180 347 189 350 Q 282 389 427 405 Q 440 406 450 398 Q 457 392 454 380 Q 460 142 445 106 Q 441 97 431 99 Q 406 100 380 104 Q 358 104 375 91 Q 432 57 456 29 Q 471 14 484 28 Q 500 47 508 78 Q 517 111 502 285 Q 495 349 512 383 Q 524 401 518 407 Q 511 417 469 440 Q 454 449 420 437 Q 402 433 377 426 Q 325 419 164 380 C 135 373 144 337 173 346 Z", "M 234 314 Q 261 265 271 260 Q 277 259 282 265 Q 288 272 288 291 Q 288 312 240 341 Q 233 345 228 346 Q 224 345 223 337 Q 223 330 234 314 Z", "M 348 335 Q 345 320 327 281 Q 324 271 334 274 Q 355 290 379 314 Q 388 326 401 335 Q 413 345 404 353 Q 394 362 376 367 Q 360 371 352 368 Q 345 367 349 358 Q 353 348 348 335 Z", "M 325 215 Q 373 225 415 229 Q 437 233 429 245 Q 419 258 395 263 Q 373 267 334 257 Q 264 238 203 224 Q 187 221 206 206 Q 209 203 279 208 L 325 215 Z", "M 279 208 Q 273 76 294 58 Q 303 48 312 68 Q 336 122 325 215 C 322 245 280 238 279 208 Z", "M 586 506 Q 576 512 546 516 Q 536 519 532 514 Q 528 508 535 494 Q 562 442 578 354 Q 582 327 597 310 Q 613 291 618 305 Q 619 312 621 324 L 618 355 Q 612 371 597 475 C 593 503 593 503 586 506 Z", "M 861 394 Q 885 475 915 501 Q 931 519 916 536 Q 838 593 790 560 Q 762 551 737 540 L 691 527 Q 639 517 586 506 C 557 500 567 470 597 475 Q 610 476 623 481 Q 657 490 691 496 L 736 507 Q 811 528 823 517 Q 832 510 831 492 Q 824 441 814 399 C 807 370 852 365 861 394 Z", "M 733 344 Q 791 354 873 363 Q 883 364 884 373 Q 884 380 861 394 C 843 405 843 405 814 399 Q 771 390 734 379 L 692 369 Q 652 362 618 355 C 589 349 591 324 621 324 Q 625 323 636 325 Q 658 332 691 337 L 733 344 Z", "M 729 201 Q 730 274 733 344 L 734 379 Q 735 445 736 507 L 737 540 Q 737 634 757 721 Q 761 733 739 748 Q 702 767 677 770 Q 661 774 652 764 Q 645 757 653 741 Q 686 693 686 661 Q 689 597 691 527 L 691 496 Q 692 435 692 369 L 691 337 Q 690 267 686 190 C 685 160 729 171 729 201 Z", "M 839 230 Q 787 217 729 201 L 686 190 Q 637 180 586 167 Q 567 161 536 164 Q 523 163 521 154 Q 520 141 527 133 Q 548 117 579 97 Q 588 94 600 101 Q 646 132 807 191 Q 819 195 850 209 C 877 221 868 237 839 230 Z", "M 850 209 Q 916 82 918 79 Q 925 76 933 82 Q 946 89 948 127 Q 949 181 832 284 Q 826 290 821 281 Q 817 271 823 259 Q 830 246 839 230 L 850 209 Z"], "medians": [[[197, 704], [220, 698], [269, 700], [429, 743], [489, 746]], [[193, 599], [223, 569], [248, 454]], [[240, 599], [252, 592], [379, 625], [409, 619], [426, 598], [407, 537], [389, 523]], [[264, 468], [274, 478], [373, 499], [435, 495]], [[113, 387], [142, 364], [152, 288], [151, 215], [134, 46]], [[176, 353], [185, 367], [221, 380], [388, 416], [445, 423], [467, 415], [481, 402], [476, 318], [483, 162], [475, 88], [466, 74], [437, 76], [385, 95]], [[232, 338], [263, 302], [274, 268]], [[358, 361], [374, 343], [336, 283]], [[204, 215], [265, 220], [376, 244], [419, 239]], [[319, 205], [303, 186], [301, 66]], [[540, 509], [566, 487], [577, 459], [608, 310]], [[594, 503], [608, 494], [744, 523], [806, 544], [840, 542], [871, 515], [844, 420], [823, 405]], [[628, 332], [642, 344], [771, 370], [836, 379], [874, 373]], [[665, 754], [714, 716], [717, 674], [709, 226], [692, 197]], [[535, 150], [586, 132], [782, 200], [832, 214], [839, 210]], [[829, 275], [910, 157], [924, 118], [925, 84]]], "radStrokes": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]}, "燕": {"strokes": ["M 618 655 Q 682 661 760 661 Q 824 658 832 670 Q 836 680 820 694 Q 760 736 708 716 Q 672 710 628 700 L 576 691 Q 539 687 497 679 Q 467 675 437 670 L 388 662 Q 301 652 208 638 Q 187 635 203 619 Q 216 606 234 601 Q 255 597 270 601 Q 328 617 394 628 L 439 636 Q 472 645 571 652 L 618 655 Z", "M 437 670 Q 431 709 435 754 Q 439 773 427 782 Q 411 792 384 801 Q 362 805 343 794 Q 333 785 348 773 Q 370 745 388 662 L 394 628 Q 409 505 423 481 Q 430 471 438 478 Q 442 484 445 501 L 446 533 Q 446 552 444 568 Q 441 604 439 636 L 437 670 Z", "M 596 556 Q 606 608 618 655 L 628 700 Q 635 754 660 802 Q 664 812 649 828 Q 619 850 598 856 Q 585 862 576 855 Q 569 849 573 834 Q 586 807 585 791 Q 582 743 576 691 L 571 652 Q 565 609 557 560 C 552 530 590 527 596 556 Z", "M 445 501 Q 446 501 448 500 Q 458 499 471 501 Q 516 511 613 521 Q 623 522 624 532 Q 624 539 596 556 L 557 560 Q 550 560 547 558 Q 489 542 446 533 C 417 527 416 507 445 501 Z", "M 429 414 Q 419 420 391 424 Q 381 427 378 423 Q 374 417 380 404 Q 402 358 415 280 Q 416 258 430 242 Q 445 223 450 236 Q 454 246 453 261 L 450 290 Q 438 366 437 390 C 436 411 436 411 429 414 Z", "M 583 309 Q 598 370 617 388 Q 636 410 617 424 Q 599 434 576 449 Q 563 458 511 434 Q 484 425 429 414 C 400 408 407 388 437 390 Q 446 390 459 393 Q 540 411 547 401 Q 554 397 548 369 Q 544 344 537 314 C 530 285 576 280 583 309 Z", "M 453 261 Q 462 260 472 262 Q 511 271 594 279 Q 604 280 604 289 Q 604 296 583 309 L 537 314 Q 533 314 532 313 Q 486 300 450 290 C 421 282 423 263 453 261 Z", "M 301 272 Q 304 245 325 225 Q 335 216 342 227 Q 354 251 350 329 Q 341 408 346 460 Q 350 479 332 489 Q 293 507 282 501 Q 278 498 293 447 Q 296 423 300 403 L 303 379 Q 303 325 302 297 L 301 272 Z", "M 300 403 Q 269 421 204 396 Q 201 396 200 395 Q 181 391 158 390 Q 130 386 150 372 Q 186 353 229 364 Q 301 379 303 379 C 333 384 327 389 300 403 Z", "M 302 297 Q 164 252 142 252 Q 132 251 131 242 Q 130 232 138 226 Q 157 214 183 201 Q 190 200 200 206 Q 215 221 301 272 C 327 287 331 306 302 297 Z", "M 701 388 Q 738 401 763 410 Q 821 437 846 441 Q 865 445 860 461 Q 853 477 835 495 Q 819 511 807 511 Q 797 512 797 500 Q 797 482 727 428 Q 715 421 703 410 C 681 390 673 378 701 388 Z", "M 703 410 Q 707 456 720 479 Q 730 504 714 519 Q 671 553 658 549 Q 645 545 651 529 Q 667 498 663 449 Q 657 290 681 265 Q 688 250 743 238 Q 782 231 844 231 Q 901 232 923 243 Q 948 256 938 283 Q 922 326 913 400 Q 912 413 905 418 Q 898 422 895 405 Q 882 314 868 297 Q 853 279 781 275 Q 742 276 725 282 Q 710 289 707 298 Q 701 317 701 388 L 703 410 Z", "M 213 145 Q 186 93 150 47 Q 123 17 141 -22 Q 148 -41 171 -30 Q 226 9 235 83 Q 244 117 238 143 Q 234 152 228 154 Q 218 153 213 145 Z", "M 357 131 Q 405 37 424 30 Q 437 26 448 41 Q 454 54 450 76 Q 444 98 421 116 Q 387 147 369 156 Q 360 160 356 149 Q 352 142 357 131 Z", "M 536 139 Q 597 45 619 40 Q 634 36 643 54 Q 647 67 640 91 Q 633 113 605 129 Q 565 159 546 166 Q 536 169 533 157 Q 530 150 536 139 Z", "M 723 138 Q 774 84 832 7 Q 848 -15 863 -21 Q 873 -24 881 -13 Q 896 0 886 47 Q 877 104 727 171 Q 718 178 715 164 Q 714 151 723 138 Z"], "medians": [[[206, 628], [261, 622], [508, 665], [742, 692], [824, 675]], [[352, 785], [375, 778], [399, 756], [432, 486]], [[585, 845], [621, 804], [580, 581], [564, 567]], [[448, 506], [469, 520], [556, 537], [588, 538], [614, 531]], [[385, 418], [413, 389], [441, 242]], [[439, 411], [451, 404], [545, 426], [567, 422], [584, 403], [565, 334], [545, 320]], [[458, 269], [473, 280], [543, 294], [594, 289]], [[286, 498], [319, 456], [326, 277], [333, 231]], [[152, 382], [203, 377], [272, 392], [300, 385]], [[144, 239], [186, 232], [264, 266], [271, 274], [285, 275], [291, 291]], [[809, 499], [817, 467], [716, 407], [707, 393]], [[661, 537], [693, 494], [680, 389], [688, 296], [701, 273], [720, 263], [804, 254], [854, 258], [897, 273], [903, 306], [903, 411]], [[227, 143], [202, 66], [167, 10], [159, -16]], [[367, 144], [419, 78], [429, 45]], [[545, 153], [603, 95], [624, 59]], [[726, 159], [842, 56], [867, -6]]], "radStrokes": [12, 13, 14, 15]}, "鸳": {"strokes": ["M 271 652 Q 296 680 326 717 L 337 732 Q 353 757 366 767 Q 373 774 371 785 Q 368 795 348 812 Q 329 827 316 827 Q 303 827 307 810 Q 319 780 252 682 Q 221 639 178 590 Q 171 583 168 579 Q 165 572 176 572 Q 198 576 256 636 L 271 652 Z", "M 326 717 Q 335 710 360 713 Q 405 720 408 715 Q 412 703 393 662 Q 377 616 325 556 Q 274 490 192 430 Q 171 418 189 419 Q 250 419 341 514 Q 398 575 444 656 Q 466 695 480 706 Q 490 713 486 724 Q 482 734 439 754 Q 429 758 410 750 Q 388 740 337 732 C 307 727 298 725 326 717 Z", "M 256 636 Q 259 632 268 625 Q 287 610 307 591 Q 316 584 325 584 Q 331 585 334 593 Q 337 600 331 619 Q 325 640 271 652 C 242 659 236 659 256 636 Z", "M 599 742 Q 600 743 603 744 Q 664 763 707 772 Q 717 773 720 771 Q 724 765 724 749 Q 723 703 715 682 Q 702 658 683 662 Q 659 669 639 677 Q 621 683 634 665 Q 671 634 689 607 Q 699 595 710 604 Q 743 625 764 723 Q 764 753 781 772 Q 788 782 785 789 Q 778 796 741 812 Q 726 818 713 808 Q 683 790 590 771 C 561 765 571 732 599 742 Z", "M 884 604 Q 874 620 856 677 Q 855 690 849 694 Q 843 695 840 681 Q 819 620 805 601 Q 795 588 762 579 Q 690 558 628 579 Q 604 589 598 603 Q 582 639 599 742 C 602 763 602 763 590 771 Q 580 780 564 786 Q 554 789 547 785 Q 541 781 546 767 Q 556 736 555 705 Q 549 581 583 551 Q 647 503 790 529 Q 800 532 812 535 Q 846 545 880 569 Q 896 582 884 604 Z", "M 399 459 Q 445 496 475 525 Q 488 541 507 552 Q 523 562 512 576 Q 499 588 476 597 Q 454 606 445 602 Q 435 599 439 588 Q 445 567 397 487 Q 391 478 385 467 C 370 441 376 440 399 459 Z", "M 403 424 Q 407 424 414 425 Q 597 476 607 462 Q 613 455 611 436 Q 610 384 598 359 Q 582 331 557 334 Q 539 335 524 339 Q 503 343 520 325 Q 551 297 566 276 Q 576 263 589 272 Q 634 300 658 417 Q 665 447 676 461 Q 686 471 682 480 Q 675 490 631 509 Q 615 516 598 506 Q 544 478 399 459 C 369 455 373 420 403 424 Z", "M 426 387 Q 462 344 478 342 Q 488 341 492 354 Q 493 364 487 379 Q 472 400 429 407 Q 422 408 421 400 Q 420 394 426 387 Z", "M 390 177 Q 418 196 476 208 Q 594 236 720 242 Q 750 246 763 235 Q 776 225 765 183 Q 744 74 724 48 Q 714 35 688 39 Q 661 45 638 49 Q 622 53 623 47 Q 623 41 631 34 Q 677 -15 693 -47 Q 700 -68 719 -57 Q 774 -29 788 20 Q 804 83 819 153 Q 826 190 846 222 Q 859 238 847 251 Q 831 270 793 292 Q 772 305 744 292 Q 690 271 640 266 Q 570 259 426 233 Q 401 223 394 244 Q 394 295 395 346 Q 394 395 403 424 C 412 472 409 457 385 467 Q 375 474 363 478 Q 347 484 339 475 Q 335 471 341 460 Q 360 423 350 260 Q 347 238 343 216 Q 337 197 352 181 Q 371 165 390 177 Z", "M 422 90 Q 453 93 484 97 Q 553 106 647 102 Q 668 101 673 108 Q 679 120 668 130 Q 608 178 545 159 Q 233 105 173 102 Q 161 101 161 91 Q 161 81 178 69 Q 193 59 221 50 Q 231 47 246 55 Q 285 73 422 90 Z"], "medians": [[[316, 816], [337, 781], [305, 724], [239, 637], [177, 581]], [[331, 719], [425, 732], [442, 714], [397, 618], [321, 519], [256, 459], [194, 424]], [[262, 638], [278, 637], [294, 627], [312, 614], [323, 595]], [[598, 750], [609, 760], [718, 790], [740, 787], [748, 776], [740, 697], [721, 653], [703, 636], [643, 668]], [[553, 778], [572, 757], [576, 743], [571, 650], [578, 601], [593, 574], [618, 557], [663, 546], [722, 545], [788, 557], [820, 571], [846, 596], [846, 687]], [[502, 566], [469, 564], [411, 483], [392, 470]], [[408, 430], [433, 449], [602, 486], [630, 480], [641, 468], [634, 411], [608, 332], [582, 306], [527, 330]], [[431, 396], [464, 375], [479, 355]], [[349, 469], [374, 443], [377, 427], [371, 234], [378, 209], [412, 209], [546, 239], [744, 267], [775, 265], [803, 241], [805, 217], [775, 91], [752, 25], [740, 10], [720, -4], [631, 43]], [[172, 91], [221, 78], [398, 112], [572, 134], [620, 130], [663, 115]]], "radStrokes": [5, 6, 7, 8, 9]}};
+
+const YW_DATA = [
+  {
+    ch: '融', py: 'róng', words: ['融化', '融合'],
+    struct: '左右结构 · 左宽右窄',
+    boxes: [
+      { x: 75, y: 120, w: 470, h: 780, c: 'rgba(217,78,40,.10)', s: '#D94E28', lb: '左宽 55%' },
+      { x: 565, y: 120, w: 385, h: 780, c: 'rgba(14,165,233,.10)', s: '#0284C7', lb: '右窄 45%' }
+    ],
+    warnStrokes: [8, 9], // 左下框内一横与提（0-based index）
+    tips: [
+      ['看结构占位', '左右结构，左边“鬲”略宽占过竖中线，右边“虫”略窄偏高，四周留出 30% 白边。'],
+      ['找主笔拉长', '左边第一横不要太长；右边“虫”的最后一笔点要顿稳，撑住右下角重心。'],
+      ['易错避坑红点', '左下框里面只有“一横”加下面短竖，千万别多写一横！']
+    ],
+    script: [
+      '先看结构：“融”是左右结构，左边略宽、右边略窄，四周留白不顶格。',
+      '一笔一画慢慢看——注意写到左下框里时，里面只有一横，千万别多写一笔！',
+      '定格看范本！现在拿笔在纸上田字格本认真写 3 遍，挑最好看的画红圈。'
+    ]
+  },
+  {
+    ch: '燕', py: 'yàn', words: ['燕子', '海燕'],
+    struct: '上中下结构 · 上紧下展',
+    boxes: [
+      { x: 140, y: 80,  w: 744, h: 210, c: 'rgba(217,78,40,.10)', s: '#D94E28', lb: '上：草字头' },
+      { x: 140, y: 310, w: 744, h: 390, c: 'rgba(14,165,233,.10)', s: '#0284C7', lb: '中：北夹口' },
+      { x: 140, y: 720, w: 744, h: 220, c: 'rgba(22,163,74,.10)', s: '#16A34A', lb: '下：四点底' }
+    ],
+    warnStrokes: [3, 12, 13, 14, 15],
+    tips: [
+      ['看结构占位', '上中下三层要写紧凑，避免拉得太长顶出格子；中间“口”写在正中。'],
+      ['找主笔拉长', '底部“四点底”要向两边微微展开，第一点向左、后三点向右，稳稳托住整个字。'],
+      ['易错避坑红点', '草字头下面有一短横，中间是“北”字夹着一个“口”，不是“甘”字！']
+    ],
+    script: [
+      '先看结构：“燕”分上中下三层，草字头下面藏着短横，中间是“北”夹“口”。',
+      '看运笔——最后四点底要左点朝左、右三点朝右，像小燕子展开的尾巴托住全身！',
+      '定格看范本！在纸上认真写 3 遍，看看哪一只“小燕子”站得最稳。'
+    ]
+  },
+  {
+    ch: '鸳', py: 'yuān', words: ['鸳鸯'],
+    struct: '上下结构 · 上窄下宽',
+    boxes: [
+      { x: 140, y: 90,  w: 744, h: 380, c: 'rgba(217,78,40,.10)', s: '#D94E28', lb: '上：夗（扁紧）' },
+      { x: 140, y: 490, w: 744, h: 430, c: 'rgba(14,165,233,.10)', s: '#0284C7', lb: '下：鸟（扁宽）' }
+    ],
+    warnStrokes: [5, 8],
+    tips: [
+      ['看结构占位', '上下结构，上半部写扁写紧，给下半部“鸟”留足空间，整体重心落在竖中线上。'],
+      ['找主笔拉长', '下面“鸟”的竖折折钩要写宽一点，最后一长横稳稳托底。'],
+      ['易错避坑红点', '上半部左边是“夕”（里面一点不出头），下半部“鸟”里有一点，别漏掉！']
+    ],
+    script: [
+      '先看结构：“鸳”是上下结构，上面写扁紧，下面“鸟”字写宽托底。',
+      '注意避坑红点：下面“鸟”字框里的点千万别写漏，最后一长横拉平稳！',
+      '定格看范本！在纸上写 3 遍，圈出写得最端正的那一个。'
+    ]
+  }
+];
+
+const EN_DATA = [
+  {
+    word: 'where', ph: '/weə(r)/ · 在哪里', sent: 'Where are you from?',
+    slots: [['w','mid','中格'],['h','up','上两格'],['e','mid','中格'],['r','mid','中格'],['e','mid','中格']],
+    say: '记住口诀：w、e、r、e 四个字母全在中间一格，必须顶着第 2 线、踩着第 3 线；只有高个子 h 往上伸到第 1 线！',
+    tips: [
+      ['中格顶线踩线', 'w、e、r、e 必须顶住第 2 条线、踩实第 3 条线，不能飘在半空。'],
+      ['高个子 h 站直', 'h 的竖画从第 1 线直直落到第 3 线，右半圆拱起紧贴第 2 线。'],
+      ['词内紧凑', '五个字母轻轻靠拢，不要写成 w  h  e  r  e 散开一排。']
+    ]
+  },
+  {
+    word: 'from', ph: '/frɒm/ · 来自', sent: "I'm from Shandong, China.",
+    slots: [['f','all','三格'],['r','mid','中格'],['o','mid','中格'],['m','mid','中格']],
+    say: '注意明星字母 f！它是全员里少数占满三格的字母，顶部靠近第 1 线，短横刚好压在第 2 线上，r、o、m 全部稳稳待在中格！',
+    tips: [
+      ['f 占满三格', 'f 从第 1 线下方弯钩起笔，竖画一直穿到第 3 线下方，小横压在第 2 线上。'],
+      ['o 画圆饱满', 'o 要上下顶满中格，圆润饱满不压扁。'],
+      ['m 两个门洞一样宽', 'm 的两道圆拱高度齐平，顶住第 2 线。']
+    ]
+  },
+  {
+    word: 'about', ph: '/əˈbaʊt/ · 关于；大约', sent: 'What about you?',
+    slots: [['a','mid','中格'],['b','up','上两格'],['o','mid','中格'],['u','mid','中格'],['t','up','上两格']],
+    say: 'b 和 t 是高个子，b 顶到第 1 线，t 从第 1 线下方一点起笔、短横压在第 2 线上；a、o、u 全部饱满占满中格！',
+    tips: [
+      ['b 竖直肚圆', 'b 先写垂直长竖（第 1 线到第 3 线），再写中格饱满半圆。'],
+      ['t 不顶死第 1 线', 't 比 b 略矮一点点，小短横稳稳压在第 2 条线上。'],
+      ['a 和 u 尾巴收齐', 'a、u 底部都踩实第 3 条线，整体一排像尺子量过一样齐。']
+    ]
+  },
+  {
+    word: 'China', ph: '/ˈtʃaɪnə/ · 中国', sent: "I'm from China.",
+    slots: [['C','up','大写上两格'],['h','up','上两格'],['i','up','点在上格'],['n','mid','中格'],['a','mid','中格']],
+    say: '国家名首字母必须大写！大写 C 和高个子 h 占上两格，i 的小圆点点在第 1 线和第 2 线中间，n、a 占满中格！',
+    tips: [
+      ['大写 C 占上两格', '所有大写字母都稳稳占第 1～3 线（上两格），不进下格。'],
+      ['i 的点别画成大圆圈', 'i 的竖占中格，上面的点轻轻一点在上格偏下，不要画成空心泡泡。'],
+      ['专有名词不忘大写', 'China 首字母 C 永远大写，这是三年级书写必考细节！']
+    ]
+  }
+];
+
+const $ = s => document.querySelector(s);
+let mode = 'yw', ywIdx = 0, enIdx = 0;
+let showStruct = true, showNum = false, curStep = 999, timer = 0;
+const ywDone = new Set(), enDone = new Set();
+
+// 切换语文 / 英语
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  clearInterval(timer);
+  mode = b.dataset.m;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
+  $('#viewYw').hidden = mode !== 'yw';
+  $('#viewEn').hidden = mode !== 'en';
+  if (mode === 'yw') renderYw(); else renderEn();
+});
+
+// ===== 语文渲染 =====
+function renderYwPicker() {
+  $('#ywPicker').innerHTML = '<span class="lbl">《古诗三首》样板字：</span>' + YW_DATA.map((d, i) =>
+    `<button type="button" class="chip yw ${i === ywIdx ? 'on' : ''} ${ywDone.has(i) ? 'done' : ''}" data-i="${i}">${d.ch}<small>${d.py}</small></button>`
+  ).join('');
+  $('#ywPicker').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    clearInterval(timer); ywIdx = +b.dataset.i; curStep = 999; renderYw();
+  });
+}
+
+function drawYwSvg(litCount, warnLit = false) {
+  const d = YW_DATA[ywIdx], st = STROKES[d.ch];
+  const n = st.strokes.length;
+  const shown = Math.min(n, litCount);
+  let h = '';
+  // 田字格辅助虚线 + 四周 30% 留白参考框
+  h += `<line x1="512" y1="0" x2="512" y2="1024" stroke="#F0B8A8" stroke-width="4" stroke-dasharray="18 14"/>`;
+  h += `<line x1="0" y1="512" x2="1024" y2="512" stroke="#F0B8A8" stroke-width="4" stroke-dasharray="18 14"/>`;
+  h += `<rect x="115" y="115" width="794" height="794" fill="none" stroke="#E5DDD0" stroke-width="3" stroke-dasharray="10 10" rx="12"/>`;
+  // 结构辅助框
+  if (showStruct) {
+    d.boxes.forEach(b => {
+      h += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="18" fill="${b.c}" stroke="${b.s}" stroke-width="4" stroke-dasharray="14 10"/>`;
+      h += `<text x="${b.x + 16}" y="${b.y - 16}" fill="${b.s}" font-size="32" font-weight="800" font-family="PingFang SC,sans-serif">${b.lb}</text>`;
+    });
+  }
+  // 楷书矢量笔画（YUXI_STROKES 坐标系需要垂直翻转 transform="translate(0,900) scale(1,-1)"）
+  h += `<g transform="translate(0, 900) scale(1, -1)">`;
+  // 底层淡灰范字底影
+  st.strokes.forEach(p => { h += `<path d="${p}" fill="#E5E0D8"/>`; });
+  // 已写出笔画
+  for (let i = 0; i < shown; i++) {
+    const isWarn = d.warnStrokes.includes(i) && (warnLit || i === shown - 1);
+    const isCur = i === shown - 1 && shown < n;
+    const fill = isWarn ? '#DC2626' : isCur ? '#D94E28' : '#1F2937';
+    h += `<path d="${p = st.strokes[i]}" fill="${fill}"/>`;
+  }
+  h += `</g>`;
+  // 笔顺编号
+  if (showNum) {
+    st.medians.forEach((m, i) => {
+      const [mx, my] = m[0];
+      const sx = mx, sy = 900 - my;
+      const isW = d.warnStrokes.includes(i);
+      h += `<circle cx="${sx}" cy="${sy}" r="22" fill="${isW ? '#DC2626' : '#0F766E'}"/>`;
+      h += `<text x="${sx}" y="${sy + 9}" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">${i + 1}</text>`;
+    });
+  }
+  $('#ywSvg').innerHTML = h;
+  $('#ywStep').textContent = shown >= n ? `共 ${n} 笔 · 规范楷书范本` : `第 ${shown} / ${n} 笔演示中`;
+}
+
+function renderYw() {
+  renderYwPicker();
+  const d = YW_DATA[ywIdx], n = STROKES[d.ch].strokes.length;
+  $('#ywPy').textContent = `${d.py} · ${d.struct}`;
+  $('#ywTitle').textContent = d.ch;
+  $('#ywWords').innerHTML = d.words.map(w => `<span class="word-pill">${w}</span>`).join('');
+  $('#ywTips').innerHTML = d.tips.map(([t, s], i) => `<div class="tip" data-ti="${i}"><span class="num">${i + 1}</span><div><b>${t}</b><span>${s}</span></div></div>`).join('');
+  $('#ywSay').textContent = d.script[0];
+  $('#ywStructBtn').classList.toggle('on', showStruct);
+  $('#ywNumBtn').classList.toggle('on', showNum);
+  $('#ck1').checked = ywDone.has(ywIdx);
+  $('#ck2').checked = ywDone.has(ywIdx);
+  drawYwSvg(curStep >= n ? n : curStep);
+}
+
+$('#ywPlay').onclick = () => {
+  clearInterval(timer);
+  const d = YW_DATA[ywIdx], n = STROKES[d.ch].strokes.length;
+  showStruct = true; $('#ywStructBtn').classList.add('on');
+  curStep = 0;
+  const tips = document.querySelectorAll('#ywTips .tip');
+  tips.forEach((el, i) => el.classList.toggle('lit', i === 0));
+  $('#ywSay').textContent = d.script[0];
+  drawYwSvg(0);
+  // 第 1 步停 2 秒看结构，再逐笔演示
+  let tick = -3;
+  timer = setInterval(() => {
+    tick++;
+    if (tick < 0) return;
+    if (tick === 0) {
+      tips.forEach((el, i) => el.classList.toggle('lit', i === 1 || i === 2));
+      $('#ywSay').textContent = d.script[1];
+    }
+    curStep = tick + 1;
+    drawYwSvg(curStep, d.warnStrokes.includes(curStep - 1));
+    if (curStep >= n) {
+      clearInterval(timer);
+      tips.forEach(el => el.classList.remove('lit'));
+      $('#ywSay').textContent = d.script[2];
+    }
+  }, 650);
+};
+
+$('#ywNextStroke').onclick = () => {
+  clearInterval(timer);
+  const n = STROKES[YW_DATA[ywIdx].ch].strokes.length;
+  curStep = curStep >= n ? 1 : curStep + 1;
+  drawYwSvg(curStep, true);
+};
+$('#ywStructBtn').onclick = () => { showStruct = !showStruct; $('#ywStructBtn').classList.toggle('on', showStruct); drawYwSvg(curStep); };
+$('#ywNumBtn').onclick = () => { showNum = !showNum; $('#ywNumBtn').classList.toggle('on', showNum); drawYwSvg(curStep); };
+['ck1', 'ck2'].forEach(id => $('#' + id).onchange = () => {
+  if ($('#ck1').checked && $('#ck2').checked) ywDone.add(ywIdx); else ywDone.delete(ywIdx);
+  renderYwPicker();
+});
+
+// ===== 英语四线三格渲染 =====
+let showEnSlot = true, enLit = 99;
+function renderEnPicker() {
+  $('#enPicker').innerHTML = '<span class="lbl">Unit 1 样板词：</span>' + EN_DATA.map((d, i) =>
+    `<button type="button" class="chip en ${i === enIdx ? 'on' : ''} ${enDone.has(i) ? 'done' : ''}" data-i="${i}" style="font-family:'Trebuchet MS',sans-serif">${d.word}</button>`
+  ).join('');
+  $('#enPicker').querySelectorAll('.chip').forEach(b => b.onclick = () => {
+    clearInterval(timer); enIdx = +b.dataset.i; enLit = 99; renderEn();
+  });
+}
+
+function drawEnSvg(count) {
+  const d = EN_DATA[enIdx];
+  const L1 = 44, L2 = 96, L3 = 148, L4 = 200; // 四线纵坐标
+  let h = '';
+  // 中格浅底色高亮（帮助一眼看清顶第 2 线、踩第 3 线）
+  h += `<rect x="24" y="${L2}" width="592" height="${L3 - L2}" fill="rgba(109,63,209,.07)"/>`;
+  // 四条标准横线
+  [[L1,'#94A3B8',2,'1'],[L2,'#6D3FD1',2.6,'2'],[L3,'#6D3FD1',2.6,'3'],[L4,'#94A3B8',2,'4']].forEach(([y,c,w,n]) => {
+    h += `<line x1="36" y1="${y}" x2="616" y2="${y}" stroke="${c}" stroke-width="${w}"/>`;
+    h += `<text x="16" y="${y + 6}" font-size="16" font-weight="700" fill="${c}">${n}</text>`;
+  });
+  // 字母逐个排版（模拟规范手写体占位）
+  const letters = d.slots;
+  const totalW = letters.length * 76;
+  const x0 = 320 - totalW / 2 + 38;
+  letters.forEach(([ch, slot], i) => {
+    const cx = x0 + i * 76;
+    if (showEnSlot) {
+      const yTop = slot === 'up' || slot === 'all' ? L1 : L2;
+      const yBot = slot === 'dn' || slot === 'all' ? L4 : L3;
+      const sc = slot === 'up' ? 'rgba(37,99,235,.10)' : slot === 'all' ? 'rgba(234,88,12,.12)' : 'rgba(109,63,209,.10)';
+      h += `<rect x="${cx - 30}" y="${yTop}" width="60" height="${yBot - yTop}" rx="8" fill="${sc}"/>`;
+    }
+    const shown = i < count;
+    const isCur = i === count - 1 && count <= letters.length;
+    const col = !shown ? '#E5E7EB' : isCur ? '#6D3FD1' : '#1F2937';
+    // 精准对齐第 3 条基准线 L3 = 148
+    h += `<text x="${cx}" y="${L3 - 2}" text-anchor="middle" font-size="100" font-weight="500" font-family="'Trebuchet MS','Andika',sans-serif" fill="${col}">${ch}</text>`;
+    if (isCur) {
+      h += `<circle cx="${cx}" cy="${slot === 'up' || slot === 'all' ? L1 + 10 : L2 + 10}" r="7" fill="#EF4444"/>`;
+    }
+  });
+  $('#enSvg').innerHTML = h;
+  $('#enStep').textContent = count <= 0 ? '准备开始逐字母示范…' : count >= letters.length ? '四线三格规范范本' : `正在示范第 ${count} / ${letters.length} 个字母：${letters[count-1][0]}`;
+}
+
+function renderEn() {
+  renderEnPicker();
+  const d = EN_DATA[enIdx];
+  $('#enPh').textContent = d.ph;
+  $('#enTitle').textContent = d.word;
+  $('#enSent').textContent = d.sent;
+  $('#enSay').textContent = d.say;
+  $('#enSlots').innerHTML = d.slots.map(([ch, sl, lb]) => `<span class="slot-pill ${sl}">${ch} · ${lb}</span>`).join('');
+  $('#enTips').innerHTML = d.tips.map(([t, s], i) => `<div class="tip en"><span class="num">${i + 1}</span><div><b>${t}</b><span>${s}</span></div></div>`).join('');
+  $('#enSlotBtn').classList.toggle('on', showEnSlot);
+  const done = enDone.has(enIdx);
+  ['eck1','eck2','eck3'].forEach(id => $('#' + id).checked = done);
+  drawEnSvg(enLit);
+}
+
+$('#enPlay').onclick = () => {
+  clearInterval(timer);
+  const len = EN_DATA[enIdx].slots.length;
+  enLit = 0; drawEnSvg(0);
+  timer = setInterval(() => {
+    enLit++;
+    drawEnSvg(enLit);
+    if (enLit >= len) clearInterval(timer);
+  }, 750);
+};
+$('#enSlotBtn').onclick = () => { showEnSlot = !showEnSlot; $('#enSlotBtn').classList.toggle('on', showEnSlot); drawEnSvg(enLit); };
+['eck1','eck2','eck3'].forEach(id => $('#' + id).onchange = () => {
+  if ($('#eck1').checked && $('#eck2').checked && $('#eck3').checked) enDone.add(enIdx); else enDone.delete(enIdx);
+  renderEnPicker();
+});
+
+// ===== 一键打印 A4 规范字帖 =====
+$('#btnPrint').onclick = () => {
+  if (mode === 'yw') {
+    $('#printSheet').innerHTML = `<div class="ps-title"><span>三下语文 · 规范硬笔字帖（《古诗三首》样板）</span><span>每日精写 3 遍 · 圈出最美 1 字</span></div>` +
+      YW_DATA.map(d => `<div class="ps-row"><div class="ps-meta"><b>${d.py}</b><br>${d.words.join(' / ')}<br><small>${d.struct}</small></div><div class="ps-boxes"><div class="ps-box">${d.ch}</div><div class="ps-box ghost">${d.ch}</div><div class="ps-box empty">.</div><div class="ps-box empty">.</div><div class="ps-box empty">.</div></div></div>`).join('');
+  } else {
+    $('#printSheet').innerHTML = `<div class="ps-title"><span>三下英语 · 四线三格规范字帖（Unit 1 样板）</span><span>中格顶 2 踩 3 · 词内紧词间松</span></div>` +
+      EN_DATA.map(d => `<div class="en-ps-row"><div class="en-ps-lbl">${d.word}　${d.ph}　（例句：${d.sent}）</div><div class="en-ps-lines">${d.word}<span class="g">${d.word}</span></div></div>`).join('');
+  }
+  window.print();
+};
+
+renderYw();
+</script>
+</body>
+</html>

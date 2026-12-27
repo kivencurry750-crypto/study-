@@ -1,0 +1,13 @@
+aud.muted=true;start(8,true);controls(true);window.statusBar=()=>JSON.stringify([vp.className,document.visibilityState,getComputedStyle($('.vbot')).opacity,getComputedStyle($('.vbot')).visibility,document.elementFromPoint(165,704)?.outerHTML.slice(0,90),errors]);statusBar()
+wait 1.2
+statusBar()
+pic 正常控件.jpg
+window.tmpStyle=document.createElement('style');tmpStyle.textContent='.vtopb,.vbot{transition:none!important}';document.head.append(tmpStyle);controls(true);statusBar()
+pic 控件布局.jpg
+$('#vpp').click();statusBar()
+size 390 844
+statusBar()
+pic 小屏控件.jpg
+size 844 390
+statusBar()
+pic 横屏控件.jpg

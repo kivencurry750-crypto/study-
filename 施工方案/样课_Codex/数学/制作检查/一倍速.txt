@@ -1,0 +1,82 @@
+aud.muted=true;window.playLog=[];window.choiceLog=[];aud.addEventListener('playing',()=>playLog.push([clip,aud.playbackRate,Math.round(performance.now()/1000)]));window.auto=setInterval(()=>{if(mode==='video'&&quiz&&!quiz.done&&phase==='idle'){let x=(shot===42?['24','44']:['700','70'])[quiz.tries.length];choiceLog.push([shot,x,document.querySelectorAll('.wrong').length,document.querySelectorAll('.right').length]);document.querySelector('.o button[value="'+x+'"]').click();document.querySelector('.submit').click()}if(mode==='home')clearInterval(auto)},250);start(1,true);true
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+wait 10
+JSON.stringify([mode,shot,clip,phase,Math.round(aud.currentTime),errors])
+JSON.stringify([playLog,choiceLog,memo,errors,document.querySelector('#score').textContent])

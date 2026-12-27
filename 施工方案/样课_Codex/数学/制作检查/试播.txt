@@ -1,0 +1,6 @@
+aud.muted=true;start(1,true);true
+wait 2
+JSON.stringify([document.visibilityState,errors,shot,aud.currentTime,aud.src,aud.readyState,aud.networkState,aud.paused,aud.duration,phase,run,aud.error?.message])
+wait 2
+JSON.stringify([errors,shot,aud.currentTime,aud.readyState,aud.networkState,aud.paused,aud.duration,phase,run,aud.error?.message])
+pic 试播.jpg

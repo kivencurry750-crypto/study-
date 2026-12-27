@@ -1,0 +1,4 @@
+aud.muted=true;window.playLog=[];window.choiceLog=[];aud.addEventListener('playing',()=>playLog.push([clip,aud.playbackRate,Math.round(performance.now()/1000)]));window.step=()=>{if(mode==='video'&&quiz&&!quiz.done&&phase==='idle'){let x=(shot===42?'42':'70');choiceLog.push([shot,x]);document.querySelector('.o button[value="'+x+'"]').click();document.querySelector('.submit').click()}return mode==='home'||phase==='failed'};start(1,true);true
+until step()
+JSON.stringify([playLog,choiceLog,memo,errors,document.querySelector('#score').textContent])
+pic 直通成绩.jpg
