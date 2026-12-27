@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>笔算除法1 新讲法样图</title>
+<style>body{margin:0;background:#eef3fd;font-family:"Kaiti SC","STKaiti","KaiTi",serif;color:#1f2f4f;text-align:center}
+main{max-width:980px;margin:auto;padding:14px}svg{width:100%;display:block;background:#fff;border:4px solid #2f62d0;border-radius:18px;box-sizing:border-box}
+#cap{font-size:clamp(20px,3vw,30px);min-height:2.9em;line-height:1.45;margin:12px 0;color:#1f2f4f}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}button{font:18px "PingFang SC",sans-serif;padding:10px 14px;border:1px solid #b9c8ea;border-radius:12px;background:#fff;color:#1f2f4f;cursor:pointer}button[aria-pressed=true]{background:#2f62d0;color:#fff}
+p{font:15px "PingFang SC",sans-serif;color:#5a6783;margin:0 0 10px}</style>
+<main><nav id="nav"></nav><svg id="v" viewBox="0 0 900 470" role="img" aria-label="会动的讲解画面"></svg><div id="cap" aria-live="off"></div>
+<nav><button id="again">再放一遍</button><button id="next">下一幅</button></nav><p>这是样图，没有声音，下面的字就是汤圆要说的话。</p></main>
+<script>
+const B='#2f62d0',N='#22355c',R='#d1482f',G='#3f9f8f',O='#f3b663',S='#97bcec',Y='#ffe27a';
+const cl=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+const T=(x,y,s,z=32,c=N,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}" dominant-baseline="central">${s}</text>`;
+const Bx=(x,y,w,h,f,st='none',sw=0,r=6)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="${r}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
+const L=(a,b,c,d,s=N,w=3,k='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${k}"/>`;
+const P=(d,s,w,f='none')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const op=(o,s)=>`<g opacity="${cl(o)}">${s}</g>`;
+const flash=(t,a)=>t<a||t>a+1.1?0:Math.abs(Math.sin(Math.PI*(t-a)/.55));
+
+const X10=700,X1=775,Y0=88,Y1=155,Y2=213,Y3=278,Y4=336,Y5=402;
+const ring=(x,y,c=R,w=27,h=30,o=1)=>op(o,`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c===R?'#ffe9e2':c===B?'#e2ecff':'#dff3ec'}" stroke="${c}" stroke-width="4"/>`);
+const go1=(x,y,a,b,q,c=R)=>{const mx=(x+a)/2+(b-y)*.28,my=(y+b)/2;return q<=0?'':`<path d="M${x} ${y}Q${mx} ${my} ${a} ${b}" pathLength="1" stroke-dasharray="${q} 2" fill="none" stroke="${c}" stroke-width="4"/>`+(q>=1?`<circle cx="${a}" cy="${b}" r="6" fill="${c}"/>`:'')};
+// 竖式：写到哪一步，哪些数就出现；o 里是 0～1
+function form(o,rings=''){const n=(x,y,s,c=N,q=1)=>op(q,T(x,y,s,46,c));const v=k=>o[k]||0;
+ return rings+T(X10,36,'十',25,B)+T(X1,36,'个',25,B)+L(738,54,738,430,'#bcd0ea',2,'5 7')+n(X10,Y0,'1',G,v('q1'))+n(X1,Y0,'8',G,v('q8'))+op(o.house??1,P('M652 190Q680 165 678 122H822',N,4))+n(628,Y1,'2',N,o.d??1)+n(X10,Y1,'3',N,o.n??1)+n(X1,Y1,'6',N,o.n??1)
+ +n(X10,Y2,'2',N,v('a2'))+op(v('a2'),L(668,244,815,244,N,3))+n(X10,Y3,'1',N,v('a1'))+op(v('a6')>0?1:0,T(X1,mix(Y1,Y3,sm(v('a6'))),'6',46,B))+n(X10,Y4,'1',N,v('b'))+n(X1,Y4,'6',N,v('b'))+op(v('b'),L(668,368,815,368,N,3))+n(X1,Y5,'0',N,v('z'))}
+const stick=(x,y,c='#c07a35',q=1)=>op(q,L(x,y-32,x,y+32,c,5));
+const bundle=(x,y)=>[-10,-5,0,5,10].map(i=>L(x+i,y-32,x+i,y+32,'#c07a35',4)).join('')+Bx(x-16,y-7,32,14,'#ea7c6c','#c9543f',1.5,3);
+// b：送出几捆(0～2)；u：第三捆拆开；r：16 根分了几轮(0～8)；hot：哪份亮
+function sticks(b,u,r,hot=-1){let s='';for(let i=0;i<2;i++)s+=Bx(24+i*262,210,250,92,hot===i||hot===2?'#fff3c4':'#f4f8ff',hot===i||hot===2?O:S,3,12)+T(149+i*262,326,'第'+(i+1)+'份',23,'#5a6783');
+ for(let i=0;i<2;i++){const q=sm(b-i);s+=bundle(mix(60+i*55,56+i*262,q),mix(100,256,q))}
+ if(u<.5)s+=bundle(170,100);
+ for(let j=0;j<16;j++){const own=j<10;if(own&&u<.5)continue;const q=sm(r-Math.floor(j/2)),x0=own?mix(170,170+(j-4.5)*17,sm(u*2-1)):mix(300,335,sm(u))+(j-10)*17;s+=stick(mix(x0,100+(j%2)*262+Math.floor(j/2)*20,q),mix(100,256,q),own?'#c07a35':B)}
+ return s}
+const step=(i)=>['商','乘','减','落'].map((c,j)=>Bx(48+j*118,374,96,46,j===i?Y:'#fff',j===i?R:'#c7d3ea',j===i?4:2,12)+T(96+j*118,398,c,30,j===i?R:'#8a96b0')).join('');
+const say=(q,s,c=R)=>op(q,T(268,36,s,34,c));
+const F=(t,a,d=.45)=>sm((t-a)/d);
+const C=[
+['1 谁住哪儿',[['先认认名字。要分的三十六，叫被除数。',3.6],['分成两份，这个二，叫除数。',3.2],['每份分到几个，这个数叫商。',3.2],['写竖式时，除号像一间小屋。被除数住在屋里，',3.8],['除数站在门外，',2.4],['商写在屋顶上。',3]],(t,a)=>{
+ const z=[a[0]+1.4,a[1]+1.2,a[2]+1.3],x=[110,232,350],w=['36','2','？'],nm=['被除数','除数','商'],mean=['要分的总数','分成几份','每份几个'],c=[B,R,G];let s=T(171,110,'÷',48)+T(291,110,'＝',48);
+ for(let i=0;i<3;i++){s+=ring(x[i],110,c[i],40,36,flash(t,z[i])>.05||t>z[i]?1:0)+T(x[i],110,w[i],48,c[i])+op(F(t,z[i]),T(x[i],180,nm[i],30,c[i])+T(x[i],218,mean[i],21,'#5a6783'))}
+ const m=[a[3]+2,a[4]+.6,a[5]+.6],to=[[737,Y1+70],[600,Y1+70],[737,Y0]];
+ s+=op(F(t,a[3]),P('M632 285Q672 250 670 180H842',N,6));
+ const A=F(t,m[0],.9),D=F(t,m[1],.9),Q=F(t,m[2],.9);
+ s+=op(A>0?1:0,T(mix(110,755,A),mix(110,232,A),'36',58,B))+op(D>0?1:0,T(mix(232,605,D),mix(110,232,D),'2',58,R))+op(Q>0?1:0,T(mix(350,755,Q),mix(110,140,Q),'？',52,G));
+ return s+op(A>=1?1:0,T(755,284,'被除数',26,B))+op(D>=1?1:0,T(592,284,'除数',26,R))+op(Q>=1?1:0,T(755,96,'商',26,G))+op(Q,T(270,360,'屋里：被除数　门外：除数　屋顶：商',27,N))}],
+['2 商：每份几捆',[['先看十位的三，就是三捆。',2.6],['三捆分两份，每份一捆。',3.4],['一捆是一个十，商一写在十位上，正对着三。',4]],(t,a)=>{const b=cl((t-a[1]-.4)/2)*2,q=F(t,a[2]+1.4);return step(0)+sticks(b,0,0,t>a[1]+2.4?2:-1)+form({q1:q},ring(X10,Y1,B,27,30,F(t,.6))+ring(X10,Y0,G,27,30,q))+say(F(t,a[1]+1.6),'3 个十 ÷ 2，每份 1 个十')+go1(X10+30,Y1-6,X10+30,Y0+6,F(t,a[2]+1),G)}],
+['3 乘：分掉几捆',[['一共分掉了几捆？用屋顶的商一，',3],['乘门外的除数二。',2.2],['一乘二得二，分掉两捆，写在三的下面。',4]],(t,a)=>{const e=F(t,a[2]+.8);return step(1)+sticks(2,0,0,2)+form({q1:1,a2:e},ring(X10,Y0,G,27,30,F(t,a[0]+1.6))+ring(628,Y1,R,27,30,F(t,a[1]+.4))+ring(X10,Y2,B,27,30,e))+op(F(t,a[1]+.4),T(662,112,'×',34,R))+say(F(t,a[1]+.6),'商 1 × 除数 2'+(e>.5?' ＝ 2':''))}],
+['4 减：还剩几捆',[['上面的三，是原来的三捆。',2.6],['下面的二，是分掉的两捆。',2.6],['三减二得一，还剩一捆，写在横线下面。',4]],(t,a)=>{const e=F(t,a[2]+.8),l=t>a[2]+1.4;return step(2)+(l?ring(170,100,R,34,46):'')+sticks(2,0,0)+form({q1:1,a2:1,a1:e},ring(X10,Y1,B,27,30,F(t,.4))+ring(X10,Y2,R,27,30,F(t,a[1]+.3))+ring(X10,Y3,G,27,30,e))+op(F(t,a[2]),T(648,Y2,'－',34,R))+say(F(t,a[2]+.2),'3 － 2'+(e>.5?' ＝ 1（个十）':''))}],
+['5 落：合成十六',[['剩下的一捆不够分，拆成十根。',3.4],['把个位的六落下来，十根加六根，是十六根。',4.2],['十六根分两份，每份八根。八写在屋顶的个位上。',5.2]],(t,a)=>{const u=F(t,.8,1.4),d=F(t,a[1]+.4,.9),r=cl((t-a[2]-.3)/2.6)*8,q=F(t,a[2]+3.6);return step(t<a[2]?3:0)+sticks(2,u,r,t>a[2]+3?2:-1)+form({q1:1,a2:1,a1:1,a6:d,q8:q},ring((X10+X1)/2,Y3,B,70,31,t>a[1]+1.6?1:0)+ring(X1,Y0,G,27,30,q))+go1(X1+22,Y1+10,X1+22,Y3-22,t<a[2]?d:0,B)+say(F(t,a[1]+1.8),t<a[2]?'10 ＋ 6 ＝ 16':'16 ÷ 2 ＝ 8',B)}],
+['6 八乘二是谁乘谁',[['这回分掉几根？还是用商乘除数。',3],['屋顶的八，是每份八根。',2.6],['门外的二，是有两份。',2.4],['八乘二得十六，分掉了十六根，写在十六的下面。',4.4]],(t,a)=>{const e=F(t,a[3]+1),h=t<a[1]?-1:t<a[2]?0:2;return step(1)+sticks(2,1,8,h)+(t>a[1]+.4?P('M94 308H246',R,5)+T(222,330,'8 根',26,R):'')+(t>a[2]+.4?P('M356 308H508',R,5)+T(484,330,'8 根',26,R):'')+form({q1:1,a2:1,a1:1,a6:1,q8:1,b:e},ring(X1,Y0,G,27,30,F(t,a[1]+.2))+ring(628,Y1,R,27,30,F(t,a[2]+.2))+ring((X10+X1)/2,Y4,B,70,30,e))+go1(X1-28,Y0+8,650,Y1-14,F(t,a[2]+.4,.6),R)+op(F(t,a[2]+.6),T(712,118,'',30))+say(F(t,a[1]+.3),(t<a[2]?'商 8':'商 8 × 除数 2')+(e>.5?' ＝ 16':''))}],
+['7 谁减谁',[['上面的十六，是要分的十六根。',3],['下面的十六，是分掉的十六根。',3],['十六减十六得零，全分完了，个位写零。',4],['三十六除以二，得十八。',2.8]],(t,a)=>{const e=F(t,a[2]+1);return step(2)+sticks(2,1,t<a[1]?8*(1-F(t,.3,.8)*(1-0)):8*F(t,a[1]+.2,1.6),t>a[1]+1.6?2:-1)+form({q1:1,a2:1,a1:1,a6:1,q8:1,b:1,z:e},ring((X10+X1)/2,Y3,B,70,30,F(t,.3))+ring((X10+X1)/2,Y4,R,70,30,F(t,a[1]+.2))+ring(X1,Y5,G,27,28,e))+op(F(t,.4),T(866,Y3,'要分的',20,B))+op(F(t,a[1]+.3),T(866,Y4,'分掉的',20,R))+op(F(t,a[2]),T(640,Y4,'－',34,R))+say(F(t,a[2]+.2),t<a[3]?'16 － 16'+(e>.5?' ＝ 0':''):'36 ÷ 2 ＝ 18')}],
+['8 为什么用乘法验算',[['算得对不对？把两份合回去，看看是不是三十六。',4.2],['一份十八，有两份，就是十八乘二。',4],['合回去，正好三十六，算对了！',4.4],['所以，没有余数时，用商乘除数，看看等不等于被除数。',5.4]],(t,a)=>{const m=cl((t-a[2]-.2)/2.8),r=8*(1-sm(cl(m*2.2))),u=1-sm(cl((m-.45)*4)),b=2*(1-sm(cl((m-.65)*3)));
+ const c=[G,R,B],w=['18','2','36'],nm=['商','除数','被除数'],x=[620,730,845],z=[a[1]+.5,a[1]+1.7,a[2]+3];let s=sticks(b,u,r,t<a[1]||t>a[2]?-1:2);s+=op((t>a[1]&&t<a[2])?1:0,T(149,366,'18',34,G)+T(411,366,'18',34,G));
+ for(let i=0;i<3;i++)s+=ring(x[i],175,c[i],38,36,F(t,z[i]))+op(F(t,z[i]),T(x[i],175,w[i],44,c[i]))+op(F(t,a[3]+.8+i*.9),T(x[i],240,nm[i],30,c[i]));
+ return s+op(F(t,z[1]),T(675,175,'×',38))+op(F(t,z[2]),T(785,175,'＝',38))+op(F(t,a[2]+3.2),T(269,400,'3 捆 6 根，正好 36',32,R))+op(F(t,a[3]+.8),T(735,320,'商 × 除数 ＝ 被除数',32,R))}],
+['9 乘法竖式指着算',[['先用下面的二，乘上面个位的八。二八十六，',4],['个位写六，向十位进一。',3],['再用二，乘十位的一，得二。',3.2],['加上进来的一，得三。十位写三。',3.6],['积是三十六，跟要分的三十六一样，对了！',4]],(t,a)=>{const x1=470,x10=390,y=[110,190,300];const p1=t<a[2],e6=F(t,a[1]+.5),c1=F(t,a[1]+1.6),e3=F(t,a[3]+1.4);const n=(x,yy,s,c=N,q=1)=>op(q,T(x,yy,s,56,c));
+ let s=ring(x1,y[1],R,32,35,t<a[3]?F(t,.8):0)+ring(x1,y[0],G,32,35,p1?F(t,1.8):0)+ring(x10,y[0],G,32,35,t>a[2]&&t<a[3]?F(t,a[2]+1):0)+ring(x10+8,252,O,18,18,t>a[3]&&t<a[4]?1:0);
+ s+=n(x10,y[0],'1')+n(x1,y[0],'8')+n(310,y[1],'×')+n(x1,y[1],'2')+L(280,232,520,232,N,4)+n(x1,y[2],'6',B,e6)+op(c1,T(x10+8,252,'1',26,R))+n(x10,y[2],'3',B,e3);
+ s+=T(x1+75,y[0],'商 18',25,G,'start')+T(x1+75,y[1],'除数 2',25,R,'start');
+ s+=p1?go1(x1+30,y[1]-10,x1+30,y[0]+12,F(t,2),R):t<a[3]?go1(x1-24,y[1]-24,x10+16,y[0]+30,F(t,a[2]+1),R):'';
+ const m=t<a[2]?'2 × 8 ＝ 16，写 6 进 1':t<a[3]?'2 × 1 ＝ 2':t<a[4]?'2 ＋ 1 ＝ 3':'18 × 2 ＝ 36，对了！';return s+op(t<a[2]?F(t,2.8):1,T(450,400,m,38,R))}]
+];
+let k=0,t0=0;const v=document.getElementById('v'),cap=document.getElementById('cap'),nav=document.getElementById('nav');
+C.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>go(i);nav.appendChild(b)});
+function draw(i,t){const c=C[i];let a=[],q=0;for(const [,d] of c[1]){a.push(q);q+=d}const j=Math.max(0,a.findLastIndex(x=>x<=t));v.innerHTML=c[2](Math.min(t,q),a);if(cap.textContent!==c[1][j][0])cap.textContent=c[1][j][0];return q}
+function go(i){k=i;t0=performance.now();[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+document.getElementById('again').onclick=()=>go(k);document.getElementById('next').onclick=()=>go((k+1)%C.length);
+let hold=false;function loop(n){if(!hold)draw(k,(n-t0)/1000);requestAnimationFrame(loop)}go(0);requestAnimationFrame(loop);
+</script></html>

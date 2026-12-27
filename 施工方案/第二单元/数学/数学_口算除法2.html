@@ -1,0 +1,1038 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>口算除法2</title><style>
+:root{color-scheme:light;--yw:#e0452b;--sx:#1d6fe0;--en:#7440c4;--sun:#ffc83d;--okc:#0e9f6e;--bad:#e0452b;
+--bg:#ffffff;--ink:#1d1b19;--mute:#6b645c;--line:#e7e1d8;--soft:#f6f2ec;--card:#ffffff;
+--c:var(--yw);--cs:#fde9e4}
+/* tangyuan */
+.ty .e-h,.ty .e-w,.ty .e-k,.ty .e-t{display:none}
+.ty.f-happy .e-n,.ty.f-wow .e-n,.ty.f-wink .e-n,.ty.f-think .e-n{display:none}
+.ty.f-happy .e-h,.ty.f-wow .e-w,.ty.f-wink .e-k,.ty.f-think .e-t{display:inline}
+.ty .mth{display:none}
+.ty:not([data-m]) .m-rest,.ty[data-m=rest] .m-rest,.ty[data-m=A] .m-A,.ty[data-m=E] .m-E,.ty[data-m=I] .m-I,.ty[data-m=O] .m-O,.ty[data-m=U] .m-U,.ty[data-m=M] .m-M,.ty[data-m=H] .m-H{display:inline}
+.ty .tyb{transform-origin:100px 183px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:scale(1.035,.965)}}
+.ty .e-n{transform-origin:100px 116px;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}
+/* video */
+.vstage{--ink:#1d1b19;--card:#fff;--soft:#f6f2ec;--line:#e7e1d8;--mute:#6b645c;color-scheme:light;color:#1d1b19;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;container-type:inline-size;background:linear-gradient(160deg,#fff6f0,#ffe3d8);user-select:none;-webkit-user-select:none}
+.vstage.sx{background:linear-gradient(160deg,#f3f8ff,#dce9ff)}
+.vstage:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
+.vboard{position:absolute;left:21%;right:2.5%;top:4%;bottom:17%;background:#fff;border-radius:2.2cqw;border:.45cqw solid var(--c);overflow:hidden}
+.vboard>div{position:absolute;inset:0}
+.vty{position:absolute;left:.5%;bottom:13%;width:21%}
+.vty svg{width:100%;display:block}
+.vsub{position:absolute;left:0;right:0;bottom:0;height:15%;display:grid;place-items:center;padding:0 4cqw;background:rgba(29,27,25,.82);color:#fff;font-size:2.6cqw;line-height:1.35;text-align:center}
+.nocc .vsub{visibility:hidden}
+.vin{position:absolute;inset:0;display:grid;place-items:center;padding:2.4cqw 3cqw;animation:vpop .45s ease-out}
+@keyframes vpop{from{opacity:0;transform:translateY(1.6cqw) scale(.97)}}
+.v-q{text-align:center;width:100%}.v-q .t{display:inline-block;background:#ffc83d;border-radius:1.4cqw;padding:.4cqw 1.6cqw;font-size:max(13px,2.6cqw);font-weight:700}
+.v-q p{font-size:max(15px,3.8cqw);margin:1.4cqw 0 2cqw}.v-q .o{display:flex;gap:1.6cqw;justify-content:center;flex-wrap:wrap}
+.v-q button{font-size:max(15px,3cqw);min-height:max(44px,7cqw);min-width:16cqw;padding:0 2cqw;border-radius:1.6cqw;border:.45cqw solid var(--c);background:#fff;color:#1d1b19}
+.v-q button.right{background:#e6f7ef;border-color:#0e9f6e}.v-q button.wrong{background:#fdebe6;border-color:#e0452b}
+.v-sum{width:100%;background:#fffbea;border-radius:2cqw;padding:2cqw 3cqw;border:.45cqw dashed #ffc83d}
+.v-sum h4{font-size:max(15px,3.8cqw);margin:0 0 1cqw;color:var(--c)}.v-sum ul{margin:0;padding-left:3cqw}.v-sum li{font-size:max(13px,2.8cqw);margin:.6cqw 0}
+.vcover{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:2.4cqw;background:rgba(255,255,255,.93);z-index:2}
+.vcover[hidden]{display:none}
+.vct{text-align:center;display:grid;gap:1cqw}.vcty{width:max(64px,13cqw);margin:0 auto}.vcty svg{width:100%;display:block}.vct b{font-size:6cqw;color:var(--c)}.vct span{font-size:max(13px,2.6cqw);color:#6b645c}
+.vbig{width:13cqw;height:13cqw;min-width:64px;min-height:64px;border-radius:50%;border:0;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 1cqw 3cqw rgba(0,0,0,.2)}
+.vbig .ico{width:45%;height:45%}
+@media (max-width:600px){.vstage{aspect-ratio:1/0.86}.vboard{left:2.5%;right:2.5%;top:2.5%;bottom:31%}.vty{width:27%;left:0;bottom:1%}.vsub{left:26%;height:30%;background:transparent;color:#1d1b19;font-size:14px;place-items:center start;text-align:left;padding:0 3% 0 2%}.vstage:fullscreen .vsub{font-size:18px}.v-list li,.v-sum li{padding-top:.6cqw;padding-bottom:.6cqw}}
+.hero2{position:relative;width:var(--hw);aspect-ratio:200/214}.hero2 .ty{position:absolute;inset:0 0 auto;width:100%;height:auto;animation:idle 2.6s ease-in-out infinite;transform-origin:50% 100%}.hero2 .feet{position:absolute;left:0;bottom:0;width:100%;height:auto}
+:root{--ui:"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--big:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.yw{--c:#d2452d;--cd:#a32f1b;--cs:light-dark(#fdeae4,#3a1d16)}.sx{--c:#1766d6;--cd:#0d4699;--cs:light-dark(#e3eefd,#13233d)}.en{--cd:#532a94}
+.vp{position:fixed;inset:0;z-index:80;overflow:hidden;container-type:size;display:grid;place-items:center;touch-action:manipulation;font-family:"LXGW WenKai Screen","Kaiti SC",STKaiti,KaiTi,system-ui,sans-serif;background:linear-gradient(160deg,#fff6f0,#ffe3d8);color:#1d1b19;color-scheme:light}
+.vp.sx{background:linear-gradient(160deg,#f3f8ff,#dce9ff)}.vp.en{background:linear-gradient(160deg,#faf6ff,#e8dcfb);--c:#7440c4}
+.vp:fullscreen{width:100%;height:100%}
+.vp .vstage{width:min(100cqw,177.78cqh);height:min(100cqh,75cqw);aspect-ratio:auto;border-radius:0;overflow:visible;background:none}
+.vp .vsub::before{content:"";position:absolute;inset:0 -60vw;background:inherit;z-index:-1}.vp .vsub{isolation:isolate}
+.vp .vcover{inset:0 -60vw;background:rgba(255,255,255,.94)}
+.vp button{font-family:var(--ui)}
+.vtopb,.vbot{position:absolute;z-index:10;color:#fff;font-family:var(--ui);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.vp.ctl .vtopb,.vp.ctl .vbot,.vp:has(.vcover:not([hidden])) .vtopb{opacity:1;visibility:visible}
+.vtopb{inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 46px max(18px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(10,16,30,.78),transparent)}
+.vtopb>div{flex:1;min-width:0;font-size:15px}.vtopb>div b{display:block;font:900 20px/1.3 var(--big);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp:not(.ctl):has(.vcover:not([hidden])) .vtopb{background:none;color:#1d1b19}.vp:not(.ctl):has(.vcover:not([hidden])) .vtopb>:not(#vx){visibility:hidden}
+.vcb{border:0;color:inherit;background:rgba(255,255,255,.18);border-radius:26px;min-width:52px;min-height:52px;padding:0 18px;font-weight:600;font-size:17px;display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap}
+.vcb .ico{width:26px;height:26px}.vcb.sq{padding:0}.vcb.off{opacity:.55}.vp:not(.ctl) #vx{background:rgba(20,30,50,.1)}
+.vmid{display:flex;align-items:center;gap:8px;margin-right:8px}
+.vmid button{border:0;border-radius:50%;width:56px;height:56px;background:none;color:#fff;display:grid;place-items:center}.vmid .ico{width:28px;height:28px}.vmid #vpp{width:64px;height:64px;background:#fff;color:#15243a}.vmid #vpp .ico{width:34px;height:34px}.vmid button:disabled{opacity:.4}
+.vmid button{border:0;border-radius:50%;width:68px;height:68px;background:rgba(10,16,30,.62);color:#fff;display:grid;place-items:center}.vmid .ico{width:32px;height:32px}.vmid #vpp{width:96px;height:96px}.vmid #vpp .ico{width:48px;height:48px}.vmid button:disabled{opacity:.4}
+.vbot{inset:auto 0 0;padding:64px max(24px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,rgba(10,16,30,.88) 45%)}
+.vscr{position:relative;height:36px;cursor:pointer;touch-action:none}
+.vscr::before,.vscr>i{content:"";position:absolute;left:0;top:14px;height:8px;border-radius:4px}.vscr::before{right:0;background:rgba(255,255,255,.32)}.vscr>i{width:var(--p,0%);background:var(--sun)}
+.vscr>s{position:absolute;top:14px;width:3px;height:8px;background:rgba(10,16,30,.75);margin-left:-1px}
+.vscr>b{position:absolute;left:var(--p,0%);top:7px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.vscr>span{position:absolute;bottom:40px;left:clamp(90px,var(--p,0%),calc(100% - 90px));transform:translateX(-50%);background:#fff;color:#15243a;border-radius:12px;padding:6px 14px;font-size:15px;font-weight:600;white-space:nowrap;display:none}.vscr.dr>span{display:block}
+.vrow{display:flex;align-items:center;gap:10px;margin-top:4px}.vp #vtm{margin:0 auto 0 0;font-size:17px;color:#fff}.vp.ctl .vsub{color:transparent}
+.vmenu{position:absolute;z-index:12;inset:0 0 0 auto;width:min(340px,82cqw);background:rgba(16,22,38,.96);color:#fff;font-family:var(--ui);padding:20px 14px;overflow:auto;display:flex;flex-direction:column;gap:4px}.vmenu[hidden]{display:none}
+.vmenu h4{margin:2px 12px 10px;font:900 20px/1.3 var(--big)}.vmenu button{border:0;background:none;color:inherit;min-height:54px;flex:none;border-radius:14px;text-align:left;padding:8px 14px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}.vmenu button.on{background:var(--sun);color:#1d1b19;font-weight:700}.vmenu button:disabled{opacity:.45}.vmenu small{font-variant-numeric:tabular-nums;opacity:.8}
+.vp #vback{position:absolute;z-index:9;left:50%;bottom:20%;transform:translateX(-50%)}.vp .hidsel,.vp [hidden]{display:none!important}
+.vturn{display:none}
+@media(orientation:portrait) and (max-width:600px){.vp .vturn{display:block;position:absolute;bottom:22%;left:0;right:0;text-align:center;color:#6b645c;font:15px var(--ui)}.vp.ctl .vturn{visibility:hidden}}
+
+@media(max-width:600px){.top{padding-inline:12px}.top .nav{padding:0 14px}.top .ttl{font-size:18px}.vbigc{aspect-ratio:4/3;border-radius:24px}.vbigc .cap{padding:80px 18px 20px}.vbigc .pl{width:64px;height:64px}.vbigc .cap span{font-size:15px}.job{padding:14px;gap:12px;grid-template-columns:52px minmax(0,1fr) auto}.job .ic{width:52px;height:52px}.caps{grid-template-columns:1fr 1fr}.caps button{padding:10px 12px;gap:8px;font-size:16px;flex-wrap:wrap}.caps button small{display:none}
+ .vbot{padding-inline:14px}.vcb{min-height:46px;min-width:46px;padding:0 12px;font-size:15px}.vtopb{padding-inline:12px;gap:8px}.vtopb>div b{font-size:16px}.vrow{gap:6px}.vp #vtm{font-size:14px}}
+@media(max-width:600px) and (orientation:portrait){.vmid{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);gap:18px;margin:0}.vmid button{background:rgba(10,16,30,.62)}.vmid #vpp{background:var(--c);color:#fff}.vp.ctl .vsub{color:inherit}}
+@media(max-height:560px) and (orientation:landscape){.world{min-height:100svh}.guide .say{padding:12px 16px;margin-bottom:12px}.guide .say p{margin-bottom:8px;font-size:15px}.guide .say p b{font-size:19px}.guide>.who1{width:120px}.go1{min-height:46px;font-size:17px}.doors{padding-top:78px;gap:12px}.doors h1{font-size:24px}.doors h1 small{font-size:14px}.door{min-height:104px;padding:14px 18px}.door.main{min-height:118px}.door span.d{display:none}.vmid button{width:46px;height:46px}.vmid #vpp{width:52px;height:52px}.vbot{padding-top:34px}.vtopb{padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.go1,.door,.vtopb,.vbot{transition:none}}
+*{box-sizing:border-box}body{margin:0;background:#fbf9f4;color:#1d1b19;font:22px/1.55 "Kaiti SC",STKaiti,KaiTi,system-ui,sans-serif}
+button{font:600 20px/1.3 var(--ui);cursor:pointer;border:1px solid #dedbd4;background:white;color:inherit;border-radius:30px;padding:12px 23px}
+button:hover:enabled{filter:brightness(.965)}button:disabled{cursor:default}button:focus-visible,[tabindex]:focus-visible{outline:4px solid #ffb321;outline-offset:3px}
+[hidden]{display:none!important}.vmid button,.vbig{padding:0}.vbig{margin:0 auto}
+.vboard{left:21%;right:2.5%}.vty{left:.5%;right:auto;pointer-events:none}
+#vb>svg{width:100%;height:100%;display:block}
+.vp .vsub{font-weight:500;padding:0 2cqw;font-size:2.6cqw;line-height:1.3}
+.vp .vsub.long{font-size:2.6cqw}.vsub mark{color:#ffe98a;background:none}
+.vct{line-height:1.22}.vcty{width:12cqw}.vcover{gap:1.7cqw}.vct b{font-family:var(--big)}
+.girl{position:absolute;right:0;bottom:15%;width:16%;--hw:100%;pointer-events:none;transform-origin:50% 100%;opacity:0}
+.girl .hero2 .ty{animation:none}.girl .jz-m,.girl.speak .rest{display:none}.girl.speak .jz-m{display:inline}
+.wave{transform-origin:176px 139px}.point{transform-origin:175px 144px}
+#vb{display:grid;place-items:center}.v-q{line-height:1.25}.v-q button{font-family:inherit}
+.v-q .o .sel{background:#e3eefd;box-shadow:0 0 0 .24cqw #1766d6}
+.v-q .o strong{font:800 2.7cqw system-ui;margin-right:.65cqw}.right strong{color:#088057}.wrong strong{color:#ce3720}
+.v-q .submit{margin-top:2cqw;background:#1766d6;color:white;font:600 2.1cqw var(--ui);min-height:4.9cqw;padding:.4cqw 2cqw;border:0;border-radius:5cqw}
+.submit:disabled{opacity:.45}.v-q .answer{margin-top:2cqw;height:5cqw;color:#1766d6;font-weight:600;font-size:2.4cqw}
+.vtip{position:absolute;top:22%;left:50%;transform:translateX(-50%);background:#fff4da;padding:15px 25px;z-index:11;border-radius:24px}
+.vp.quiz .vbot,.vp.quiz .vtopb{pointer-events:none}.vp.quiz :is(.vrow,.vscr,.vtopb button){pointer-events:auto}
+.vp.quiz .vbot{padding-top:12px}.vp.quiz .vmid button{height:48px;width:48px}.vp.quiz .vmid #vpp{height:58px;width:58px}
+main{width:min(100% - 32px,1040px);margin:auto;padding:clamp(16px,5vh,52px) 0}
+header,.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header{margin-bottom:22px}
+h1,h2,h3,p{margin:0}h1{font:700 32px var(--big)}h2{font:700 24px var(--big)}
+section{background:white;border:1px solid #e7e1d8;border-radius:26px;padding:28px;margin-bottom:18px}
+.row{justify-content:center}.spread{justify-content:space-between}.pri{background:#1766d6;border-color:#1766d6;color:white}
+small{font:500 18px var(--ui);color:#6b645c}#home{text-align:center}#home .ty{width:min(21vh,174px);display:block;margin:0 auto 12px}
+#home .row{margin:20px auto 4px}.grade{color:#1766d6;font:800 58px var(--big)}
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin:18px auto}
+.tabs button{padding:8px 0;min-width:48px;border-radius:14px}.tabs .seen{color:#087858;background:#e6f7ef}.tabs .on{background:#1766d6;color:white}
+#work{text-align:center}#work h2{color:#1766d6}#expr{font-size:clamp(40px,6vw,66px);margin:20px 0}#expr b{color:#1766d6}
+#explain{font-size:26px;max-width:780px;margin:0 auto 20px;min-height:3.1em;text-align:left}#explain mark{background:linear-gradient(transparent 52%,#ffe98a 52%)}
+#work footer{border-top:1px solid #e7e1d8;padding-top:17px;margin-top:24px}footer button:disabled{opacity:.4}
+@media(max-height:660px){main{padding:12px 0}section{padding:17px}header{margin-bottom:10px}#expr{margin:10px 0}.tabs{margin:10px 0}}
+@media(max-width:600px) and (orientation:portrait){
+ .vp .vstage{height:100cqw}.vboard{left:2%;right:2%;height:55%;top:0}.vty{width:23%;bottom:21%;left:1%;right:auto}
+ .girl{width:21%;bottom:21%}.vp .vsub,.vp .vsub.long{left:0;right:0;background:#353c49;color:white;height:20%;font-size:4cqw;text-align:center;place-items:center;padding:0 3%}
+ .vcover{gap:4cqw}.vcty{width:22cqw}.vct b{font-size:9cqw}.vct span{font-size:4cqw}
+ .vp .vturn{bottom:12%}.vp .v-q button{font-size:4.6cqw;min-width:20cqw;min-height:9cqw}.v-q .submit{font-size:4cqw}
+ .vp.quiz .vmid{position:static;transform:none;gap:4px}.vp.quiz #vtm{display:none}.vp.quiz .vrow{justify-content:center}.vp.quiz .vmid button{height:38px;width:38px}.vp.quiz .vmid #vpp{width:42px;height:42px}
+ .vtopb>div{font-size:12px}.vcb{padding:0 9px}.vtopb #vchn{display:none}
+ h1{font-size:26px}section{padding:18px}button{padding:10px 14px;font-size:18px}#explain{font-size:22px}
+}
+@media(max-height:490px) and (orientation:landscape){.vp.quiz .vbot{padding:0 12px 3px}.vp.quiz .vmid button,.vp.quiz .vmid #vpp{width:38px;height:38px}.vp.quiz .vcb{min-height:36px}.vp.quiz .vscr{height:25px}.v-q button{min-height:6cqw}}
+.vp.ctl .vsub mark{color:transparent}.vsub span{display:block}.vp .vsub{background:#373737;color:#fff}@media(max-width:600px) and (orientation:landscape){.vp .vsub{left:0;right:0;padding:0 28% 0 3%}}.vcty{pointer-events:none}
+.vp.ctl .vsub span{visibility:hidden}
+.vp .vsub::before{background:#373737}
+.vp:not(.ctl) .vtopb,.vp:not(.ctl) .vbot{pointer-events:none}
+.vp:has(.vcover:not([hidden])) #vx{pointer-events:auto}
+.vp:not(.ctl) .vtopb:has(+ .vbot){transition:none}
+.vstage:not(:has(.vcover[hidden])) .vboard,.vstage:not(:has(.vcover[hidden])) .vty,.vstage:not(:has(.vcover[hidden])) .vsub,.vstage:not(:has(.vcover[hidden])) .girl{visibility:hidden}
+.vp .vcover{background:#fff}
+.v-q .o button{font-family:"Kaiti SC",STKaiti,KaiTi,system-ui}
+#work #explain{text-wrap:pretty}
+@media(max-width:600px){
+ main{padding:14px 0}header{margin-bottom:12px;gap:8px}section{padding:15px}
+ .tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:14px 0}.tabs button{min-width:0;min-height:42px}
+ #work footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:12px}
+ #count{grid-row:1;grid-column:1/3}#expr{margin:10px 0}#explain{margin-bottom:14px}
+ .v-q .answer{font-size:3.8cqw}.v-q .o strong{font-size:4.4cqw}
+}
+@media (min-width:810px) and (max-height:500px) and (orientation:landscape){
+ main{padding:6px 0}header{margin:0 0 6px}header button{padding:8px 20px}
+ #work{display:grid;grid-template-columns:270px 1fr;grid-template-rows:auto 1fr auto auto;column-gap:16px;row-gap:5px;padding:10px 15px;margin:0}
+ #work>.row:first-child{grid-area:1/1/2/2;justify-content:center;gap:3px}
+ #work .tabs{grid-area:2/1/4/2;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-self:center;margin:0}
+ #work #expr{grid-area:1/2/2/3;font-size:42px;line-height:1.2;margin:0}
+ #work #explain{grid-area:2/2/3/3;margin:0;font-size:22px;line-height:1.38;min-height:0;align-self:center}
+ #work #act{grid-area:3/2/4/3}#work footer{grid-area:4/1/5/3;margin-top:4px;padding-top:6px}
+ #work .row button{padding:8px 20px}
+}
+#hold{position:absolute;left:21%;right:2.5%;bottom:17.7%;display:flex;justify-content:center;z-index:5}
+#hold button,.quizrow button{padding:.7em 1.1em;min-height:0;font-size:clamp(14px,2cqw,26px);border-radius:1em}
+#hold button{padding:.39em 1em;border:2px solid #fff;box-shadow:0 2px 8px #1138752a}
+#vb>svg,#expr svg{font-family:"Kaiti SC",STKaiti,KaiTi,"PingFang SC",system-ui}
+#vb.compact>svg{position:absolute;top:0;height:86%}
+#vb.ask>svg{position:absolute;top:0;height:74%}
+.quizrow{position:absolute;bottom:2%;left:2%;right:2%;display:flex;align-items:center;justify-content:center;gap:1cqw}
+.quizrow button{padding:.45em .72em}
+.quizrow button.sel{border-color:#1766d6;background:#e2eeff;color:#1053b8}
+.quizrow button.right{background:#def8e8;color:#087d59}
+.quizrow button.wrong{background:#ffebe6;color:#ad3024}
+.quizrow button:disabled.pri{opacity:.5}
+.vp.quiz .vsub span,.vp.quiz.ctl .vsub span{visibility:visible}
+.vp.quiz.ctl .vsub mark{color:#ffe98a}
+.vp.quiz.ctl .vbot{transform:translateY(80%);visibility:hidden}
+.vp.quiz.ctl .vtopb{opacity:1;visibility:visible}
+.vp .vsub,.vp .vsub.long{line-height:1.21;font-size:min(2.6cqw,4.3vh);padding:0 1.5cqw}
+.vp .vsub span{max-width:100%;text-wrap:balance}
+#work #expr{margin:0 auto;width:min(100%,66vh,740px);line-height:1}
+#work #expr svg{width:100%;display:block}
+#work #explain{font-size:clamp(19px,2vw,27px);min-height:0;text-align:center;margin:4px auto 12px;line-height:1.3}
+#work #explain mark{background:#ffe98a}
+#work .tabs{display:flex;justify-content:center;gap:8px;margin:10px 0}
+#work .tabs button{padding:6px 11px}
+#work footer{margin-top:14px;padding-top:12px}
+#work{padding:16px 20px}
+body:has(#work:not([hidden])) main{padding:10px 0}
+body:has(#work:not([hidden])) header{margin:0 0 9px}
+@media(orientation:portrait) and (max-width:600px){
+ .vp .vstage{height:118cqw}.vp .vboard{height:53%;left:1%;right:1%}
+ .vp .vsub,.vp .vsub.long{font-size:4.4cqw;height:22%;padding:0 2cqw}
+ .vp .vty,.vp .girl{bottom:23%}#hold{bottom:29%;left:21%;right:19%}
+ #vb.compact>svg{height:100%}.quizrow{flex-wrap:wrap;gap:3px}.quizrow button{font-size:13px;padding:4px 6px;max-width:37%;line-height:1.2}
+ .vp .vturn{display:none}#work .tabs{gap:4px}#work .tabs button{min-width:32px;padding:6px 8px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #work{display:block;padding:8px}#work #expr{width:54%;float:left}#work footer{clear:both}
+ #work .tabs{margin:4px 0}#work #explain{font-size:19px;margin:10px auto}#work button{font-size:16px;padding:6px 10px}
+ .vp .vboard{left:19%;right:1%}.vp .vty{width:19%}
+}
+.vp.feedback .vstage.nocc .vsub{visibility:visible}.vp.feedback .vsub,.vp.feedback .vsub.long{font-size:min(2.3cqw,4vh)}@media(max-width:600px) and (orientation:portrait){.vp.feedback .vsub,.vp.feedback .vsub.long{font-size:3.9cqw}}
+/* 袖子延伸至白板底边，由白板裁切，暂停时也不在缩小的 SVG 内截断。 */
+#vb>svg:has(.sleeve){overflow:visible}
+#work #expr svg{height:auto}
+#work .tabs button{min-width:38px}
+.vp.quiz.ctl:has(.quizrow) .vbot{visibility:visible;transform:none}
+.vp.quiz.ctl:has(.quizrow) .vsub span{visibility:hidden}
+#tabs small{align-self:center;color:#47688e}
+.quizrow button{max-width:28%;line-height:1.18;white-space:normal}
+#work:has(#tabs small) #expr{width:min(100%,57vh,710px)}
+#sheet{clear:both;margin:12px auto;max-width:900px;font:500 19px/1.4 var(--ui);color:#284465}
+.answers,.response,.choices{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.answers{align-items:flex-start;gap:10px}
+.response,.written{padding:8px 12px;border-radius:14px;background:#f1f7ff;max-width:100%}
+.response.wide,.response.wide label{width:100%}
+#sheet input,#sheet textarea{border:2px solid #8bb7e7;border-radius:8px;background:white;text-align:center;color:#174f99;font:600 20px/1.2 var(--ui);padding:5px;width:74px;margin:0 5px}
+#sheet textarea{display:block;width:100%;margin:6px 0 0;text-align:left;font-size:17px}
+#sheet button{padding:6px 10px;font-size:18px;min-height:38px;min-width:39px;border-radius:10px}
+#sheet button[aria-pressed=true]{background:#1766d6;color:white}
+#sheet input.correct,#sheet .correct button[aria-pressed=true]{border-color:#087d59;background:#dcf9ec;color:#046044}
+#sheet input.incorrect,#sheet .incorrect button[aria-pressed=true]{border-color:#d84a2d;background:#fff1ea;color:#aa321e}
+.solution:not(:empty){display:block;flex-basis:100%;color:#08644c;font-size:16px}
+.solution:empty,.result:empty{display:none}
+.result{margin:10px auto;color:#17539b}
+.written>div{display:flex;justify-content:center;align-items:center}
+.written span{width:38px;height:38px;display:grid;place-items:center;font:600 22px var(--ui)}
+#sheet .written input{width:34px;height:34px;margin:0;padding:0}
+.written .dividend span:not(:first-child){border-top:2px solid #284465}
+.written .dividend span:nth-child(2){border-left:2px solid #284465;border-bottom-left-radius:8px}
+.written .product span:not(:first-child){border-bottom:2px solid #284465}
+#work #act{gap:8px}
+@media(max-width:600px){
+ #sheet{font-size:17px}.response,.written{padding:6px}.choices,.answers{gap:5px}
+ #sheet button{font-size:16px;padding:5px 7px}.response label{max-width:100%}
+ #work #act button{font-size:17px;padding:8px 12px}
+}
+</style></head>
+<body class="sx"><main id="main" hidden><header><button id="return">返回</button><h1>口算除法2</h1><small>第二单元 · 第 12 页</small></header>
+<section id="home"><div id="face"></div><h2 id="headline"></h2><div id="score"></div><div class="row" id="actions"></div></section>
+<section id="work" hidden><div class="row spread"><h2>课本上的题 · 做一做</h2><small id="page"></small></div>
+<div class="tabs" id="tabs"></div><div id="expr"></div><p id="explain"></p><div id="sheet"></div><div id="act" class="row"></div>
+<footer class="row spread"><button id="prev">上一题</button><small id="count"></small><button id="next">下一题</button></footer></section></main>
+<div class="vp sx" id="vp"><div class="vstage sx" id="vs"><div class="vboard"><div id="vb"></div></div><div class="vty"><svg viewBox="0 0 200 200" class="ty f-smile" aria-label="汤圆老师"><defs><radialGradient id="tyg-v" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f9f3eb"/><stop offset="1" stop-color="#e2d4c2"/></radialGradient></defs>
+<ellipse cx="100" cy="187" rx="64" ry="9" fill="#000" opacity=".13"/>
+<g class="tyb"><clipPath id="tyg-vk"><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z"/></clipPath><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="#fffaf0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#tyg-vk)"><path d="M4 146Q96 200 190 104V210H4Z" fill="#f3e2c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="wave" style="transform-origin:178px 146px"><path d="M184 136L201 100" fill="none" stroke="#5a3d28" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 136L201 100" fill="none" stroke="#d99b52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="201" cy="99" rx="4" ry="4" fill="#e4574c" stroke="#5a3d28" stroke-width="2"/><ellipse cx="183" cy="140" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/></g><ellipse cx="17" cy="144" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/><g transform="translate(100 43) scale(1.08)"><path d="M-23 4V19Q0 30 23 19V4L0 14Z" fill="#2f467a" stroke="#5a3d28" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 -3L0 -21L46 -3L0 15Z" fill="#3f5c9a" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3Q24 0 38 5V21" fill="none" stroke="#f0a92e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="24" rx="4.2" ry="5.2" fill="#ffc84a" stroke="#5a3d28" stroke-width="2.2"/></g><ellipse cx="53" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/></g><g class="e-h"><path d="M62 120Q71 109 80 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-w"><ellipse cx="71" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="71" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="129" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="129" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/></g><g class="e-k"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-t"><ellipse cx="74" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="76.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="132" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="134.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M62 100L80 97M120 97L138 100" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mouth"><g class="mth m-rest"><path d="M90 133Q100 143 110 133" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-M"><path d="M91 137Q100 139.5 109 137" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-H"><path d="M90 134Q100 132.500 110 134Q106 142 100 142Q94 142 90 134Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-A"><path d="M87 131Q100 128 113 131Q112 153 100 154Q88 153 87 131Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="148" rx="6.5" ry="3.6" fill="#f39a90" stroke="none" stroke-width="0"/></g><g class="mth m-E"><path d="M87 132Q100 130 113 132Q110 146 100 147Q90 146 87 132Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-I"><path d="M86 133Q100 131 114 133Q108 141 100 141Q92 141 86 133Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 133.8Q100 132.200 110 133.8L109 136Q100 135 91 136Z" fill="#fff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-O"><ellipse cx="100" cy="139" rx="7.5" ry="9.5" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g><g class="mth m-U"><ellipse cx="100" cy="138" rx="5.2" ry="6" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g></g></g></svg></div><div class="girl"><div class="hero2 jz"><svg class="feet" viewBox="0 0 200 40" aria-hidden="true"><style>.hero2 .ty{inset:auto 0 0!important}</style></svg><svg class="ty" viewBox="0 0 200 200" aria-label="包子"><defs><radialGradient id="jg1" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff7f0"/><stop offset="1" stop-color="#f1d9cb"/></radialGradient><radialGradient id="jr1" cx="42%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdfa"/><stop offset=".6" stop-color="#ffeee4"/><stop offset="1" stop-color="#f3d2c4"/></radialGradient></defs><ellipse class="gsh" cx="100" cy="187" rx="64" ry="9" fill="#000" opacity=".13"/><g class="tyb"><style>.girl .jz-m{display:inline!important}.jz .jo,.ty .jo{display:none}.wb.say .jo,.duo.jzt .vjz .jo,.girl.speak .jo,.ph2-lay .ty[data-m]:not([data-m=rest]) .jo{display:inline}.wb.say .jr,.duo.jzt .vjz .jr,.girl.speak .jr,.ph2-lay .ty[data-m]:not([data-m=rest]) .jr{display:none}.duo.jzt .vjz .jo,.girl.speak .jo{animation:bzt .24s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes bzt{from{transform:scaleY(.4)}}</style><g class="point"><path d="M178 145Q195 140 198 122Q196 112 187 117Q184 127 175 129Z" fill="#fff1d8" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="left-hand"><path d="M25 131Q7 132 4 147Q6 157 15 152Q18 146 25 147Z" fill="#fff1d8" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g><clipPath id="jg1k"><path d="M100 46C116 46 124 56 138 66C168 82 186 106 186 134C186 168 148 184 100 184C52 184 14 168 14 134C14 106 32 82 62 66C76 56 84 46 100 46Z"/></clipPath><path d="M100 46C116 46 124 56 138 66C168 82 186 106 186 134C186 168 148 184 100 184C52 184 14 168 14 134C14 106 32 82 62 66C76 56 84 46 100 46Z" fill="#fff1d8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#jg1k)"><path d="M4 146Q94 198 192 112V210H4Z" fill="#f3d6a8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 46C116 46 124 56 138 66C168 82 186 106 186 134C186 168 148 184 100 184C52 184 14 168 14 134C14 106 32 82 62 66C76 56 84 46 100 46Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 50Q72 62 44 92M100 50Q82 66 70 88M100 50Q103 68 100 86M100 50Q118 66 130 88M100 50Q128 62 156 92" fill="none" stroke="#5a3d28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 52C80 38 90 30 100 34C110 28 122 38 116 52C110 58 90 58 84 52Z" fill="#fff1d8" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 36Q94 44 99 52" fill="none" stroke="#5a3d28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(146 60) rotate(20) scale(.92)"><path d="M0 0C-8 -17 -27 -19 -28 -5C-29 11 -11 13 0 0Z" fill="#ee6f8e" stroke="#5a3d28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0C8 -17 27 -19 28 -5C29 11 11 13 0 0Z" fill="#ee6f8e" stroke="#5a3d28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="-1" rx="6.5" ry="7" fill="#ee6f8e" stroke="#5a3d28" stroke-width="4"/></g><ellipse cx="53" cy="137" rx="10" ry="6.5" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="137" rx="10" ry="6.5" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="124" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="120.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="124" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="120.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M65 117L59 112M63.500 121.500L57.500 119.500M135 117L141 112M136.500 121.500L142.500 119.500" fill="none" stroke="#3d2a1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g class="brows" style="display:none"><path d="M62 107L77 102M123 102L138 107" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jz-m"><g class="jr"><path d="M91 138Q100 147 109 138" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jo"><path d="M89 137Q100 134 111 137Q110 153 100 153Q90 153 89 137Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="149" rx="5" ry="2.8" fill="#f39a90" stroke="none" stroke-width="0"/></g></g></g></svg></div></div><div class="vsub" id="vsub"></div>
+      <div id="hold" hidden></div><div class="vtip" id="vtip" role="status" hidden></div><div class="vcover" id="vc"><div class="vct"><div class="vcty"><svg viewBox="0 0 200 200" class="ty f-happy" aria-label="汤圆老师"><defs><radialGradient id="tyg-c" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f9f3eb"/><stop offset="1" stop-color="#e2d4c2"/></radialGradient></defs>
+<ellipse cx="100" cy="187" rx="64" ry="9" fill="#000" opacity=".13"/>
+<g class="tyb"><clipPath id="tyg-ck"><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z"/></clipPath><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="#fffaf0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#tyg-ck)"><path d="M4 146Q96 200 190 104V210H4Z" fill="#f3e2c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="wave" style="transform-origin:178px 146px"><path d="M184 136L201 100" fill="none" stroke="#5a3d28" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 136L201 100" fill="none" stroke="#d99b52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="201" cy="99" rx="4" ry="4" fill="#e4574c" stroke="#5a3d28" stroke-width="2"/><ellipse cx="183" cy="140" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/></g><ellipse cx="17" cy="144" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/><g transform="translate(100 43) scale(1.08)"><path d="M-23 4V19Q0 30 23 19V4L0 14Z" fill="#2f467a" stroke="#5a3d28" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 -3L0 -21L46 -3L0 15Z" fill="#3f5c9a" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3Q24 0 38 5V21" fill="none" stroke="#f0a92e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="24" rx="4.2" ry="5.2" fill="#ffc84a" stroke="#5a3d28" stroke-width="2.2"/></g><ellipse cx="53" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/></g><g class="e-h"><path d="M62 120Q71 109 80 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-w"><ellipse cx="71" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="71" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="129" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="129" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/></g><g class="e-k"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-t"><ellipse cx="74" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="76.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="132" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="134.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M62 100L80 97M120 97L138 100" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mouth"><g class="mth m-rest"><path d="M90 133Q100 143 110 133" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-M"><path d="M91 137Q100 139.5 109 137" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-H"><path d="M90 134Q100 132.500 110 134Q106 142 100 142Q94 142 90 134Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-A"><path d="M87 131Q100 128 113 131Q112 153 100 154Q88 153 87 131Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="148" rx="6.5" ry="3.6" fill="#f39a90" stroke="none" stroke-width="0"/></g><g class="mth m-E"><path d="M87 132Q100 130 113 132Q110 146 100 147Q90 146 87 132Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-I"><path d="M86 133Q100 131 114 133Q108 141 100 141Q92 141 86 133Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 133.8Q100 132.200 110 133.8L109 136Q100 135 91 136Z" fill="#fff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-O"><ellipse cx="100" cy="139" rx="7.5" ry="9.5" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g><g class="mth m-U"><ellipse cx="100" cy="138" rx="5.2" ry="6" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g></g></g></svg></div><span>汤圆老师讲</span><b>口算除法2</b><span><i id="vmin" style="font-style:normal">约 5 分钟</i> · 例 4 · 估算</span></div><button type="button" class="vbig" id="v0" aria-label="播放"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button></div></div>
+      <div class="vtopb"><button type="button" class="vcb sq" id="vx" aria-label="退出播放"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>口算除法2</b><span id="vchn"></span></div><button type="button" class="vcb" id="vrs">重头看</button><button type="button" class="vcb" data-m="ch">目录</button><button type="button" class="vcb" data-m="vx">声音</button></div>
+      <div class="vbot"><div class="vscr" id="vpg" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100"><i></i><b></b><span></span></div><div class="vrow"><div class="vmid"><button type="button" id="vpv" aria-label="上一句"><svg class="ico" viewBox="0 0 24 24"><path d="M19 5v14L8 12zM5 5h2.500v14H5z" fill="currentColor"/></svg></button><button type="button" id="vpp" aria-label="播放或暂停"></button><button type="button" id="vnx" aria-label="下一句"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5v14l11-7zM16.500 5H19v14h-2.500z" fill="currentColor"/></svg></button></div><span class="vtm" id="vtm" aria-label="已播时间和总时间"></span><button type="button" class="vcb" data-m="sp" id="vsb" aria-label="播放速度"></button><button type="button" class="vcb" id="vcc">字幕</button><button type="button" class="vcb" id="vfs">全屏</button></div></div>
+      <div class="vmenu" id="vmenu" hidden></div><div class="vturn">把手机横过来，画面更大</div></div><script>
+'use strict';
+const I={  play: '<svg class="ico" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
+  pause: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>',  back: '<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',};const RATES = [.8, 1, 1.25, 1.5, 1.75, 2];const D=[null, {"id": "M01", "who": "汤圆", "j": false, "s": "同学们好，我是汤圆老师。请翻到第十二页，看例四。", "board": "口算除法　例 4", "page": "12", "file": "录音_新讲法/M01.mp3", "d": 5.55, "lip": "4444444444400444444444444443000003444444443444444444442003444244444440", "times": [0.0, 0.21, 0.43, 0.64, 0.64, 1.1, 1.28, 1.49, 1.67, 1.85, 2.04, 2.04, 2.69, 2.91, 3.2, 3.48, 3.7, 3.92, 4.14, 4.14, 4.63, 4.88, 5.22, 5.22]}, {"id": "A02", "who": "汤圆", "j": false, "s": "李叔叔骑车旅行，三天一共骑行二百八十三千米。李叔叔平均每天大约骑行多少千米？", "board": "3天一共骑行283千米　李叔叔平均每天大约骑行多少千米？", "page": "12", "file": "录音/A02.mp3", "d": 10.54, "lip": "444444444444444444444400000044444444440034444444444441344444444444444444410000111004444444434444441034444440444444444444444444444443", "times": [0.01, 0.26, 0.51, 0.79, 1.04, 1.29, 1.54, 1.54, 2.26, 2.51, 2.75, 3.0, 3.49, 3.74, 3.99, 4.23, 4.6, 4.91, 5.16, 5.4, 5.65, 5.65, 6.66, 6.9, 7.13, 7.36, 7.59, 7.87, 8.28, 8.51, 8.84, 9.07, 9.34, 9.57, 9.83, 10.06, 10.29, 10.29]}, {"id": "A03", "who": "汤圆", "j": false, "s": "请你在问句里找两个字，告诉我，这道题用不用算出准确结果？", "board": "李叔叔平均每天大约骑行多少千米？", "page": "12", "file": "录音/A03.mp3", "d": 7.52, "lip": "4444444444444444411344444143441000000044434444100003444434442000444444444444444044444444444441", "times": [0.01, 0.22, 0.44, 0.67, 0.88, 1.09, 1.3, 1.71, 1.92, 2.25, 2.25, 3.09, 3.3, 3.51, 3.51, 4.14, 4.39, 4.65, 5.2, 5.44, 5.67, 5.91, 6.14, 6.47, 6.7, 6.94, 7.2, 7.2]}, {"id": "A04", "who": "汤圆", "j": false, "s": "找到了吗？大约！求每天大约骑行多少千米，不用算出准确结果。像这样算个大概，叫估算。", "board": "大约　估算", "page": "12", "file": "录音/A04.mp3", "d": 11.51, "lip": "444444443000000044444444440000001034444444434444000444444444444444444444443000004444444444444444444400001104444444444444444420044441004444434440", "times": [0.0, 0.18, 0.37, 0.56, 0.56, 1.28, 1.69, 1.69, 2.76, 3.02, 3.28, 3.6, 4.11, 4.37, 4.63, 4.93, 5.22, 5.47, 5.74, 5.74, 6.42, 6.62, 6.81, 7.01, 7.22, 7.42, 7.63, 7.83, 7.83, 8.59, 8.81, 9.05, 9.28, 9.51, 9.78, 10.25, 10.25, 10.75, 10.97, 11.21, 11.21]}, {"id": "A05", "who": "汤圆", "j": false, "s": "平均每天，就是把三天的总路程平均分成三份，求一份有多长。怎样列式呢？", "board": "三天共283千米　每天大约？", "page": "12", "file": "录音/A05.mp3", "d": 9.78, "lip": "344444444442344401110444444410444444434444244344444444000134444444444444443440000002444444344444444430000000024444444444400", "times": [0.0, 0.3, 0.62, 1.0, 1.0, 1.71, 1.96, 2.29, 2.7, 2.97, 3.22, 3.56, 3.84, 4.1, 4.67, 4.92, 5.17, 5.45, 5.69, 5.94, 5.94, 6.71, 6.93, 7.21, 7.41, 7.65, 7.87, 7.87, 8.78, 8.96, 9.14, 9.32, 9.5, 9.5]}, {"id": "A06", "who": "汤圆", "j": false, "s": "用二百八十三除以三。二百八十三不太好口算，换成一个跟它接近、又好除以三的数，你想到了几？", "board": "283÷3", "page": "12", "file": "录音/A06.mp3", "d": 11.05, "lip": "4444144444424444344402444444444000011110444444444444442444444344442000210244444444444044444444444441144434444444444444443000444444444444441", "times": [0.0, 0.24, 0.6, 0.87, 1.17, 1.41, 1.79, 2.03, 2.29, 2.29, 3.22, 3.42, 3.66, 3.85, 4.04, 4.23, 4.51, 4.7, 4.93, 5.15, 5.15, 5.92, 6.14, 6.35, 6.57, 6.91, 7.14, 7.43, 7.67, 7.67, 8.09, 8.31, 8.52, 8.79, 9.01, 9.22, 9.44, 9.44, 9.98, 10.19, 10.4, 10.6, 10.83, 10.83]}, {"id": "A07", "who": "汤圆", "j": false, "s": "左边这位同学把二百八十三千米看成三百千米，瞧，路往前接了一小段。", "board": "283 看成 300", "page": "12", "file": "录音/A07.mp3", "d": 8.67, "lip": "4444444444444444444111444444444324444444444444411244444444444434444410000004440110444440444444444444444444430", "times": [0.02, 0.26, 0.55, 0.79, 1.04, 1.28, 1.56, 2.04, 2.35, 2.66, 2.9, 3.14, 3.38, 3.62, 4.07, 4.31, 4.55, 4.79, 5.03, 5.27, 5.27, 6.02, 6.02, 6.59, 6.81, 7.18, 7.42, 7.64, 7.9, 8.12, 8.34, 8.34]}, {"id": "M02", "who": "汤圆", "j": false, "s": "把二百八十三看成三百，三百里有三个百。三天平分，每天分到一个百。三百除以三，等于一百。", "board": "每格 10 千米　每排 100 千米", "page": "12", "file": "录音_新讲法/M02.mp3", "d": 11.63, "lip": "44440444444444444444344444444442000110344444444444443444444443000000244444444444444420444244444444434343430001004444444434444344440034444441444431", "times": [0.0, 0.23, 0.55, 0.84, 1.09, 1.33, 1.56, 1.83, 2.06, 2.29, 2.29, 2.82, 3.29, 3.55, 3.8, 4.14, 4.41, 4.67, 4.67, 5.51, 5.81, 6.11, 6.44, 6.44, 6.92, 7.14, 7.36, 7.58, 7.79, 8.0, 8.25, 8.25, 8.97, 9.24, 9.54, 9.85, 10.12, 10.12, 10.63, 10.83, 11.03, 11.35, 11.35]}, null, {"id": "A10", "who": "汤圆", "j": false, "s": "把路算长了一点儿，得到的是估算结果。二百八十三除以三，约等于一百。", "board": "283÷3≈100（千米）", "page": "12", "file": "录音/A10.mp3", "d": 11.11, "lip": "4444444430444444444444444444000000344444441044400444444444444440000000000000344444444444444444102444444444444400000034444444444420044434443", "times": [0.0, 0.26, 0.53, 0.94, 1.2, 1.46, 1.73, 1.99, 1.99, 2.79, 3.04, 3.29, 3.67, 4.1, 4.35, 4.59, 4.85, 4.85, 6.13, 6.49, 6.88, 7.17, 7.46, 7.94, 8.23, 8.53, 8.53, 9.34, 9.62, 9.95, 10.23, 10.78, 10.78]}, {"id": "A11", "who": "汤圆", "j": false, "s": "看，这两条弯弯的线叫约等号，读作“约等于”。", "board": "≈　约等于", "page": "12", "file": "录音/A11.mp3", "d": 7.0, "lip": "4444000004444443444444444444444442000244420444444444444200000004444444000344441444434444", "times": [0.0, 0.0, 0.75, 1.03, 1.34, 1.64, 1.92, 2.21, 2.49, 3.11, 3.55, 3.85, 4.17, 4.17, 5.07, 5.35, 5.35, 5.86, 6.21, 6.65, 6.65, 6.65]}, {"id": "A12", "who": "汤圆", "j": false, "s": "要是少算一点儿，能把二百八十三看成几呢？往回找找，三几二十七？", "board": "比 283 小，又好除以 3", "page": "12", "file": "录音/A12.mp3", "d": 7.81, "lip": "44444444434444444400004444434444444444444400444444444400000114444444444000000034444434444344444444", "times": [0.0, 0.21, 0.42, 0.62, 0.83, 1.04, 1.25, 1.25, 1.77, 1.98, 2.26, 2.46, 2.75, 2.95, 3.15, 3.52, 3.74, 3.95, 4.15, 4.15, 4.93, 5.12, 5.32, 5.51, 5.51, 6.27, 6.55, 6.92, 7.22, 7.51, 7.51]}, {"id": "A13", "who": "汤圆", "j": false, "s": "三九二十七！右边这位同学就把二百八十三千米看成二百七十千米。", "board": "283 看成 270", "page": "12", "file": "录音/A13.mp3", "d": 9.96, "lip": "34444444444344444434444000000000004444444444344444421034444430444434424444444444444440000034444444000444444444444444444442000", "times": [0.01, 0.36, 0.72, 1.18, 1.54, 1.54, 2.73, 2.99, 3.24, 3.51, 3.76, 4.0, 4.46, 4.73, 5.14, 5.44, 5.75, 6.0, 6.24, 6.48, 6.72, 7.35, 7.6, 8.12, 8.39, 8.68, 8.96, 9.2, 9.45, 9.45]}, {"id": "M03", "who": "汤圆", "j": false, "s": "把二百八十三看成二百七十，二百七十是二十七个十。三天平分，每天九个十，就是九十。二百七十除以三，等于九十。", "board": "27个十÷3＝9个十　270÷3＝90", "page": "12", "file": "录音_新讲法/M03.mp3", "d": 15.37, "lip": "4444404444444444444444434444044443444444440000000000444444444444413444244444444444444200000000034444444444444124433444444044444420024444444444400000000002444444444444444444400044144444444443000", "times": [0.0, 0.25, 0.61, 0.93, 1.19, 1.44, 1.73, 1.99, 2.35, 2.64, 2.91, 3.16, 3.16, 4.19, 4.44, 4.71, 4.95, 5.36, 5.6, 5.9, 6.14, 6.39, 6.64, 6.64, 7.65, 7.91, 8.17, 8.42, 8.42, 8.8, 9.17, 9.44, 9.77, 10.03, 10.03, 10.55, 10.78, 11.01, 11.24, 11.24, 12.31, 12.53, 12.75, 12.96, 13.19, 13.4, 13.62, 13.62, 14.09, 14.43, 14.69, 14.91, 14.91]}, {"id": "A15", "who": "汤圆", "j": false, "s": "这回少算了一点儿。回到原题，二百八十三除以三约等于九十。", "board": "283÷3≈90（千米）", "page": "12", "file": "录音/A15.mp3", "d": 7.63, "lip": "444444444442444444444000001444444434430000000144444444444444444224444444430000044444444444444444", "times": [0.0, 0.21, 0.41, 0.61, 0.81, 1.05, 1.26, 1.47, 1.47, 2.15, 2.37, 2.59, 2.82, 2.82, 3.67, 3.93, 4.21, 4.53, 4.78, 5.03, 5.37, 5.62, 5.87, 6.56, 6.85, 7.12, 7.37, 7.37]}, {"id": "A16", "who": "汤圆", "j": false, "s": "一个估到一百，一个估到九十，实际平均每天骑的路，比谁多，比谁少？", "board": "270　283　300（千米）", "page": "12", "file": "录音/A16.mp3", "d": 9.26, "lip": "44444442444444444344420000044444441444444444444440000000014444444443444444434444444440000044444443444410144444444430", "times": [0.0, 0.31, 0.62, 0.91, 1.17, 1.48, 1.48, 2.2, 2.5, 2.85, 3.13, 3.42, 3.68, 3.68, 4.63, 4.86, 5.11, 5.41, 5.64, 5.88, 6.13, 6.36, 6.6, 6.6, 7.22, 7.53, 7.88, 7.88, 8.46, 8.69, 8.93, 8.93]}, {"id": "M04", "who": "汤圆", "j": false, "s": "我们把三条路放在一起。中间这条，二百八十三，是李叔叔真正骑的路。上面这条，二百七十，少估了一点。下面这条，三百，多估了一点。二百八十三比二百七十长，比三百短。", "board": "270＜283＜300", "page": "12", "file": "录音_新讲法/M04.mp3", "d": 19.39, "lip": "444444444444444444444444200000044444443444400044444444444440011444444444444444444444400000000024444444444400344444444444000044443444444300000010004444444344400244444443000004444444444410000001100024444444444444344444444444444200044444444344440", "times": [0.0, 0.19, 0.39, 0.58, 0.77, 0.97, 1.17, 1.36, 1.58, 1.78, 1.78, 2.52, 2.74, 2.96, 3.2, 3.2, 3.73, 3.92, 4.15, 4.37, 4.56, 4.56, 5.06, 5.25, 5.44, 5.63, 5.82, 6.05, 6.25, 6.44, 6.64, 6.64, 7.58, 7.8, 8.03, 8.26, 8.26, 8.7, 8.92, 9.18, 9.4, 9.4, 9.92, 10.1, 10.35, 10.53, 10.74, 10.74, 11.69, 11.91, 12.13, 12.35, 12.35, 12.79, 13.11, 13.11, 13.84, 14.02, 14.25, 14.43, 14.63, 14.63, 15.74, 15.94, 16.2, 16.39, 16.58, 16.76, 17.06, 17.28, 17.47, 17.66, 17.85, 17.85, 18.37, 18.6, 18.83, 19.13, 19.13]}, {"id": "M05", "who": "汤圆", "j": false, "s": "三条路，都平均分成三段，一段就是一天骑的路。二百七十这条，一天是九十。三百这条，一天是一百。二百八十三这条，一天是多少呢？比九十长一点，比一百短一点。", "board": "90＜283÷3＜100", "page": "12", "file": "录音_新讲法/M05.mp3", "d": 18.66, "lip": "344444444432434444444444444444400210444444124444444444444444000010004444444444444444210443444444444444442100100344444443444300443444434414444400011100044244444444444444444441044344444444444000122044444444444444322342442444404444444420", "times": [0.01, 0.28, 0.55, 0.55, 0.95, 1.2, 1.43, 1.63, 1.84, 2.06, 2.28, 2.28, 2.69, 3.05, 3.26, 3.6, 3.79, 4.02, 4.23, 4.42, 4.62, 4.62, 5.49, 5.7, 5.92, 6.12, 6.31, 6.51, 6.51, 6.97, 7.25, 7.52, 7.83, 8.11, 8.11, 8.91, 9.14, 9.39, 9.66, 9.66, 10.12, 10.35, 10.56, 10.89, 11.19, 11.19, 12.09, 12.37, 12.65, 12.86, 13.07, 13.27, 13.49, 13.49, 13.7, 14.04, 14.27, 14.48, 14.72, 14.93, 14.93, 15.45, 15.85, 16.04, 16.22, 16.43, 16.64, 16.64, 16.96, 17.31, 17.6, 17.79, 18.09, 18.38, 18.38]}, {"id": "M06", "who": "汤圆", "j": false, "s": "看，李叔叔平均一天骑到哪儿？过了九十千米的牌子。还没到一百千米的牌子。所以，二百八十三除以三，比九十大，比一百小。", "board": "比90千米多，比100千米少", "page": "12", "file": "录音_新讲法/M06.mp3", "d": 15.52, "lip": "34440111034444444344444443444444444444443000000000024444444444444444444444011003444444444444443444444444440000000002444444221024444441444444444442444444444311104444444444444200044044444444444444", "times": [0.0, 0.0, 0.75, 0.98, 1.21, 1.46, 1.68, 1.9, 2.13, 2.36, 2.62, 2.85, 3.07, 3.07, 4.15, 4.34, 4.54, 4.75, 4.94, 5.13, 5.32, 5.52, 5.71, 5.71, 6.35, 6.61, 6.89, 7.22, 7.51, 7.79, 8.06, 8.32, 9.31, 9.56, 9.56, 10.15, 10.4, 10.4, 10.72, 10.93, 11.14, 11.35, 11.56, 11.84, 12.05, 12.26, 12.26, 12.83, 13.12, 13.36, 13.64, 13.64, 14.16, 14.55, 14.91, 15.2, 15.2]}, {"id": "A20", "who": "汤圆", "j": false, "s": "你刚才用了哪一种估法？用二百七十来估，就填九十。用三百来估，就填一百。按你的算法填一个。", "board": "答：李叔叔平均每天大约骑行____千米。", "page": "12", "file": "录音/A20.mp3", "d": 10.15, "lip": "4444444444444444344444444442001101443444434444444444430343444444444400011144434444444344310443444444442000004444444444402444444", "times": [0.01, 0.23, 0.44, 0.66, 0.87, 1.09, 1.32, 1.53, 1.77, 2.0, 2.0, 2.73, 2.94, 3.2, 3.42, 3.62, 3.82, 4.07, 4.07, 4.45, 4.71, 4.95, 5.2, 5.2, 5.76, 6.16, 6.38, 6.61, 6.85, 6.85, 7.3, 7.53, 7.75, 8.0, 8.0, 8.66, 8.82, 8.98, 9.15, 9.31, 9.48, 9.79, 9.95, 9.95]}, {"id": "A21", "who": "汤圆", "j": false, "s": "换条路试试，三天一共骑行二百三十七千米。", "board": "237千米　3天", "page": "12", "file": "录音/A21.mp3", "d": 5.11, "lip": "3444444444444200110244434440444444444434444444444444444444444410", "times": [0.03, 0.24, 0.45, 0.67, 0.88, 0.88, 1.58, 1.83, 2.06, 2.39, 2.67, 2.91, 3.24, 3.5, 3.74, 3.98, 4.24, 4.48, 4.72, 4.72]}, {"id": "A22", "who": "汤圆", "j": false, "s": "今天咱们学了估算。先找一个接近原数、又容易口算的数，再算一算。写估算结果时，记得用约等号。", "board": "接近、好算　≈", "page": "12", "file": "录音/A22.mp3", "d": 11.17, "lip": "44434444444444444444443000100344444344424444444444444110044444444433444444300144444444300001000444244444444444444430001444444440344444324440", "times": [0.0, 0.22, 0.44, 0.66, 0.88, 1.1, 1.4, 1.62, 1.62, 2.34, 2.57, 2.79, 3.02, 3.31, 3.57, 3.8, 4.02, 4.02, 4.57, 4.75, 4.93, 5.17, 5.41, 5.6, 5.78, 5.78, 6.23, 6.42, 6.6, 6.79, 6.79, 7.61, 7.84, 8.16, 8.41, 8.7, 8.93, 8.93, 9.51, 9.74, 9.97, 10.32, 10.54, 10.9, 10.9]}, {"id": "A23", "who": "汤圆", "j": false, "s": "看完啦！请做第十二页的两道“做一做”，说说你把哪个数看成了几。", "board": "看完啦！", "page": "12", "file": "录音/A23.mp3", "d": 7.41, "lip": "344444441001024444444344444444444444344424444444000010134444441044444443444440034444444444000", "times": [0.04, 0.26, 0.47, 0.47, 1.11, 1.33, 1.55, 1.83, 2.05, 2.28, 2.5, 2.72, 2.94, 2.94, 3.25, 3.45, 3.66, 3.66, 3.66, 4.38, 4.59, 4.81, 5.2, 5.44, 5.65, 5.91, 6.12, 6.52, 6.73, 6.97, 6.97]}, {"id": "A24", "who": "汤圆", "j": false, "s": "山东舰航母在海上航行了一百五十三千米，共用了三小时，它每小时大约行驶多少千米？", "board": "153千米　3小时", "page": "12", "file": "录音/A24.mp3", "d": 10.42, "lip": "34444444444444442124444444444444444444344244444444444444444400003444444444444444444300010034444444444444114444444444414434444444441", "times": [0.02, 0.27, 0.52, 0.77, 1.01, 1.27, 1.69, 1.94, 2.18, 2.43, 2.68, 2.92, 3.26, 3.56, 3.81, 4.06, 4.3, 4.56, 4.56, 5.19, 5.44, 5.7, 5.95, 6.21, 6.46, 6.46, 7.25, 7.49, 7.72, 7.96, 8.19, 8.67, 8.9, 9.14, 9.43, 9.67, 9.93, 10.16, 10.16]}, {"id": "A25", "who": "汤圆", "j": false, "s": "要估每小时走多远，就用一百五十三除以三。附近哪个整十数好除以三？", "board": "153÷3", "page": "12", "file": "录音/A25.mp3", "d": 8.47, "lip": "4444444444444444444344444320000444444024444444444444432444344440000000124444440244444444444444234434444444", "times": [0.01, 0.31, 0.56, 0.81, 1.06, 1.31, 1.62, 1.89, 1.89, 2.49, 2.72, 3.0, 3.37, 3.6, 3.83, 4.06, 4.38, 4.61, 4.86, 4.86, 5.71, 5.94, 6.17, 6.53, 6.77, 7.02, 7.25, 7.47, 7.75, 8.01, 8.23, 8.23]}, {"id": "A26", "who": "汤圆", "j": false, "s": "把一百五十三看成一百五十。十五个十平均分成三份，每份五个十，就是五十。", "board": "150÷3＝50", "page": "12", "file": "录音/A26.mp3", "d": 9.2, "lip": "4424444444444444402444444344444444444400011014444444444444203444444444344444441000000444344444344444000444444444440", "times": [0.0, 0.29, 0.57, 0.79, 1.02, 1.25, 1.62, 1.84, 2.11, 2.36, 2.59, 2.82, 2.82, 3.59, 3.84, 4.09, 4.37, 4.62, 5.02, 5.28, 5.54, 5.79, 6.04, 6.04, 6.82, 7.05, 7.29, 7.52, 7.79, 7.79, 8.3, 8.5, 8.71, 8.91, 8.91]}, {"id": "A27", "who": "汤圆", "j": false, "s": "所以，山东舰航母每小时大约行驶五十千米。", "board": "153÷3≈50（千米）", "page": "12", "file": "录音/A27.mp3", "d": 5.49, "lip": "344444441112444444444344444442444444444444444444444400444444444444444", "times": [0.01, 0.33, 0.33, 0.95, 1.21, 1.47, 1.73, 1.99, 2.26, 2.62, 2.88, 3.14, 3.43, 3.69, 3.95, 4.44, 4.7, 4.96, 5.22, 5.22]}, {"id": "A28", "who": "汤圆", "j": false, "s": "王伯伯一共摘了一百九十六个桃子，装在五个同样的筐里。估计一下平均每筐大约装几十个桃子。", "board": "196个　5个筐", "page": "12", "file": "录音/A28.mp3", "d": 11.63, "lip": "44444444444314444444444344444244444444444444444000103444444444344103444444444444440000000244444444301002344444444433443214444444414444444444444442", "times": [0.05, 0.26, 0.47, 0.72, 1.07, 1.35, 1.56, 1.77, 2.12, 2.37, 2.61, 2.82, 3.06, 3.31, 3.53, 3.53, 4.21, 4.45, 4.69, 4.93, 5.35, 5.61, 5.85, 6.1, 6.34, 6.34, 7.2, 7.42, 7.65, 8.05, 8.5, 8.73, 8.96, 9.25, 9.48, 9.83, 10.08, 10.37, 10.62, 10.85, 11.11, 11.35, 11.35]}, {"id": "A29", "who": "汤圆", "j": false, "s": "要估每筐装几十个，就用桃子总数除以五。一百九十六再添四个，凑到几了？", "board": "196÷5", "page": "12", "file": "录音/A29.mp3", "d": 8.61, "lip": "444344411444324444443444444000044444444444444420444444444444000000004444444444430004423444444410003444444430", "times": [0.0, 0.25, 0.51, 0.9, 1.23, 1.47, 1.7, 1.93, 1.93, 2.49, 2.73, 2.97, 3.22, 3.46, 3.81, 4.09, 4.33, 4.57, 4.57, 5.49, 5.7, 5.9, 6.09, 6.29, 6.75, 6.98, 7.17, 7.37, 7.37, 7.89, 8.05, 8.19, 8.36, 8.36]}, {"id": "A30", "who": "汤圆", "j": false, "s": "凑到二百。二十盘平均放进五个筐，每筐四盘，每盘十个，四盘就是四十个。", "board": "200÷5＝40", "page": "12", "file": "录音/A30.mp3", "d": 10.14, "lip": "3444444440444444344000000000044444444411334444444444444444344400000044434444444442000044444444443440000034444444424444444444430", "times": [0.01, 0.34, 0.77, 1.23, 1.23, 2.34, 2.57, 2.81, 3.05, 3.47, 3.7, 3.93, 4.16, 4.46, 4.75, 4.75, 5.47, 5.77, 6.02, 6.28, 6.28, 6.93, 7.2, 7.43, 7.67, 7.67, 8.35, 8.57, 8.8, 9.08, 9.34, 9.56, 9.79, 9.79]}, {"id": "A31", "who": "汤圆", "j": false, "s": "添的四个桃子只是帮我们估一估。原来这批桃子，平均每筐大约装四十个。", "board": "196÷5≈40（个）", "page": "12", "file": "录音/A31.mp3", "d": 8.71, "lip": "3444444444444444400034444444444444444400100001444444442104444444444410003444444444334442214444444444444444444", "times": [0.0, 0.24, 0.48, 0.72, 0.98, 1.22, 1.73, 1.98, 2.24, 2.51, 2.77, 3.39, 3.89, 4.13, 4.13, 4.58, 4.72, 4.89, 5.04, 5.18, 5.31, 5.31, 5.76, 6.02, 6.29, 6.55, 6.87, 7.32, 7.57, 7.89, 8.15, 8.41, 8.41]}, {"id": "A32", "who": "汤圆", "j": false, "s": "估算一百九十八除以二，把一百九十八看成二百，算出一百。原式里该填哪个符号？", "board": "200÷2＝100　198÷2 □ 100", "page": "题目", "file": "录音/A32.mp3", "d": 9.38, "lip": "4444444114444444444444444444440000004424444444434410344444344444440002344444404444444200000044444444314444444344444441", "times": [0.0, 0.21, 0.41, 0.8, 1.06, 1.29, 1.5, 1.75, 1.98, 2.22, 2.22, 2.89, 3.17, 3.39, 3.6, 3.82, 4.2, 4.41, 4.59, 4.86, 5.1, 5.1, 5.57, 5.85, 6.14, 6.58, 6.58, 7.4, 7.59, 7.79, 7.98, 8.33, 8.53, 8.73, 8.97, 9.17, 9.17]}, {"id": "A33", "who": "汤圆", "j": false, "s": "看看，上下两行分的总数一样吗？", "board": "200　198", "page": "提示", "file": "录音/A33.mp3", "d": 3.4, "lip": "4444440001444444444444444444434444444444443", "times": [0.0, 0.23, 0.23, 0.79, 1.02, 1.25, 1.48, 1.72, 1.96, 2.19, 2.46, 2.7, 2.93, 3.16, 3.16]}, {"id": "A34", "who": "汤圆", "j": false, "s": "对，用约等号！一百是估出来的。", "board": "198÷2≈100", "page": "答对反馈", "file": "录音/A34.mp3", "d": 3.89, "lip": "4444011444444434444430000044443440344134443444443", "times": [0.0, 0.0, 0.6, 0.85, 1.1, 1.4, 1.4, 2.09, 2.33, 2.55, 2.87, 3.18, 3.41, 3.62, 3.62]}, {"id": "A35", "who": "汤圆", "j": false, "s": "二百除以二才正好是一百，一百九十八除以二约等于一百，填约等号。", "board": "200÷2＝100　198÷2≈100", "page": "讲解", "file": "录音/A35.mp3", "d": 8.33, "lip": "444444444444443444211344444444434444444400000044444443444443444444000444444444444444440001444444444444410", "times": [0.01, 0.26, 0.55, 0.82, 1.07, 1.37, 1.82, 2.12, 2.37, 2.67, 2.98, 2.98, 3.69, 3.91, 4.14, 4.35, 4.58, 4.82, 5.05, 5.28, 5.74, 5.96, 6.2, 6.42, 6.68, 6.68, 7.2, 7.45, 7.71, 7.99, 7.99]}, {"id": "A36", "who": "汤圆", "j": false, "s": "估算每天骑多远，哪个数最接近二百三十七，平均分成三份后，每份又都是整十数？", "board": "237÷3≈？", "page": "题目", "file": "录音/A36.mp3", "d": 9.43, "lip": "4444444444324444444444441001024443444444244434444444444444444444000002444443444444444444200144424444444444244344444440", "times": [0.0, 0.27, 0.54, 0.81, 1.14, 1.41, 1.69, 1.69, 2.39, 2.62, 2.91, 3.14, 3.43, 3.69, 3.93, 4.23, 4.46, 4.69, 4.92, 4.92, 5.52, 5.74, 5.96, 6.17, 6.39, 6.61, 6.86, 6.86, 7.35, 7.58, 7.84, 8.15, 8.41, 8.68, 8.9, 9.13, 9.13]}, {"id": "A37", "who": "汤圆", "j": false, "s": "先比一比相差多少，再想想哪些数能按整十来分。", "board": "237÷3≈？", "page": "提示", "file": "录音/A37.mp3", "d": 6.52, "lip": "3444443444444134444444444444440000004444444410444444444444044444442443444444444440", "times": [0.01, 0.28, 0.57, 0.87, 1.27, 1.55, 1.86, 2.13, 2.13, 2.9, 3.15, 3.4, 3.86, 4.11, 4.36, 4.68, 5.05, 5.37, 5.64, 5.89, 6.14, 6.14]}, {"id": "A38", "who": "汤圆", "j": false, "s": "对，二百四十只差三，二十四个十平分三份，每份八个十，大约八十千米。", "board": "237÷3≈80（千米）", "page": "答对反馈", "file": "录音/A38.mp3", "d": 8.9, "lip": "4444000034444444444444244424444444000100244444444444420234444444444411044444440444444444000144444300444444444442", "times": [0.0, 0.0, 0.71, 0.97, 1.26, 1.54, 1.9, 2.2, 2.47, 2.47, 3.27, 3.48, 3.69, 3.94, 4.15, 4.56, 4.77, 4.97, 5.2, 5.2, 5.73, 5.97, 6.24, 6.56, 6.8, 6.8, 7.35, 7.57, 7.94, 8.23, 8.45, 8.67, 8.67]}, {"id": "A39", "who": "汤圆", "j": false, "s": "二百一十差了二十七，二十五个十用三的口诀分不完。选二百四十，只差三，除以三得八十，每天大约八十千米。", "board": "240÷3＝80　237÷3≈80（千米）", "page": "讲解", "file": "录音/A39.mp3", "d": 14.42, "lip": "4444444444444440044444444444444000000014444444444444000444444443443444144444444200000044444444444444444400000443444444200000002444444441044444444430000004443444104444441444444444440", "times": [0.0, 0.25, 0.52, 0.79, 1.04, 1.47, 1.72, 2.0, 2.27, 2.27, 3.11, 3.33, 3.54, 3.77, 3.99, 4.45, 4.69, 4.91, 5.15, 5.39, 5.7, 5.94, 6.16, 6.16, 6.9, 7.16, 7.52, 7.79, 8.05, 8.05, 8.72, 9.0, 9.26, 9.26, 10.13, 10.37, 10.59, 10.9, 11.29, 11.52, 11.52, 12.25, 12.49, 12.72, 13.15, 13.38, 13.7, 13.93, 14.16, 14.16]}];
+const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),mix=(a,b,f)=>a+(b-a)*f;
+const blue='#1766d6',green='#087d59',ink='#1d1b19',red='#d84a2d',gold='#ffe98a';
+ const box=(x,y,w,h,fill,stroke='none',r=17,sw=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ const text=(x,y,z,f=40,c=ink,w=600)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dy=".34em" font-size="'+f+'" fill="'+c+'" font-weight="'+w+'">'+z+'</text>';
+ const g=(body,opacity=1,tr='')=>opacity<=0?'':'<g opacity="'+opacity+'" transform="'+tr+'">'+body+'</g>';
+ const move=(x,y,k=1)=>'translate('+x+' '+y+') scale('+k+')';
+ const list=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('');
+ function label(x,y,z,size=40,c=ink,a=1,hi=0,w=0){
+   let width=w||size*([...String(z)].reduce((v,k)=>v+(/[0-9]/.test(k)?.65:k===' '?.33:1),0)+.55);
+   return g(g(box(-width/2,-size*.64,width,size*1.28,gold,'none',10),hi)+text(0,0,z,size,c),a,move(x,y+8*(1-a),1+.045*hi));
+ }
+const navy='#284465',sun='#efa525',sky='#eaf5ff',aqua='#11a599',paper='#fa766b',pi=Math.PI;
+const pathD=(d,f='none',c=navy,w=3,dash='')=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+(dash||'none')+'" fill-rule="evenodd"/>';
+const dot=(x,y,r,f,c='none',w=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const oval=(x,y,rx,ry,f,c=navy,w=3)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const seg=(x,y,u,v,c=navy,w=4,d='')=>pathD('M'+x+' '+y+'L'+u+' '+v,'none',c,w,d);
+const put=(x,y,a,k=1,o=1)=>g(a,o,move(x,y,k));
+const rotate=(a,v,x=0,y=0)=>g(a,1,'rotate('+v+' '+x+' '+y+')');
+const scale=(a,x,y=1)=>g(a,1,'scale('+x+' '+y+')');
+const rad=d=>d*pi/180,point=(r,d)=>[Math.sin(rad(d))*r,-Math.cos(rad(d))*r];
+function arc(r,a,b,c=red,w=6,arrow=true){
+ if(Math.abs(b-a)<.01)return '';
+ let delta=Math.sign(b-a)*Math.min(359.99,Math.abs(b-a)),[x,y]=point(r,a),[u,v]=point(r,a+delta);
+ return pathD('M'+x+' '+y+'A'+r+' '+r+' 0 '+(Math.abs(delta)>180?1:0)+' '+(delta>0?1:0)+' '+u+' '+v,'none',c,w)+(arrow?put(u,v,rotate(pathD('M5 0L-14 -9V9Z',c,c,1),b+(delta<0?180:0)),Math.min(1,Math.abs(delta)/12)):'')
+}
+function arrow(x,y,u,v,c=blue,w=5){
+ return seg(x,y,u,v,c,w)+put(u,v,rotate(pathD('M3 0L-14 -9V9Z',c,c),Math.atan2(v-y,u-x)*180/pi))
+}
+const ring=(x,y,r=19,c=sun)=>dot(x,y,r,'none',c,6);
+function digits(mark=[],size=30,r=145){
+ return list(12,i=>{let n=i||12,[x,y]=point(r,30*i);return (mark.includes(n)?dot(x,y,size*.78,gold):'')+text(x,y,n,size,mark.includes(n)?red:ink)})
+}
+function scene(n,t){
+ const row=D[n],d=row.d;
+ function at(v){if(typeof v==='number')return v;let i=row.s.indexOf(v);return i<0?0:row.times[i]}
+ const p=(a=0,b=at(a)+.25)=>smooth((t-at(a))/Math.max(.03,at(b)-at(a)));
+ const on=a=>t>=at(a)?1:0;
+ const during=(a,b=d)=>on(a)*(1-on(b));
+ return {at,p,on,during,d,B:row.board}
+}
+function title(s,y=46,size=41,c=blue){
+ let z=String(s).replaceAll('｜','　'),len=[...z].reduce((v,x)=>v+(/[a-zA-Z0-9 .]/.test(x)?.62:1),0);
+ return text(450,y,z,Math.min(size,830/Math.max(1,len)),c)
+}
+function terms(arr,y=48,size=39){
+ const len=s=>[...s].reduce((v,x)=>v+(/[a-zA-Z0-9 .]/.test(x)?.62:1),0);
+ let total=arr.reduce((a,[s])=>a+len(s),0),z=Math.min(size,810/total),x=450-z*total/2;
+ // 先画读到的那块（带黄底），再画旁边的字，黄底不会盖住旁边的数
+ const A=arr.map(([s,v=1,c=blue,h=0])=>{let w=len(s)*z;x+=w;return [h,label(x-w/2,y,s,z,c,v,h)]});
+ return A.filter(q=>q[0]).concat(A.filter(q=>!q[0])).map(q=>q[1]).join('')
+}
+function svg(s,n){
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-label="'+D[n].id+'">'+s+'</svg>'
+}
+const line=(y,s,z=40,c=ink,x=450,width=825)=>text(x,y,s,Math.min(z,width/Math.max(1,[...String(s)].reduce((a,b)=>a+(/[0-9a-zA-Z. ]/.test(b)?.64:1),0))),c);
+const tile=(x,y,w,h,active=false)=>box(x-w/2,y-h/2,w,h,active?'#fff5ca':'#f1f8ff',active?sun:'#a6cbea',13,2);
+const tag=(x,y,s,w=182,lit=false,z=34)=>tile(x,y,w,z+31,lit)+line(y,s,z,lit?red:navy,x,w-12);
+const frames=(count,y=287,h=112,w=840,lit=-1)=>list(count,i=>tile(450+w*((i+.5)/count-.5),y,w/count-11,h,i===lit));
+const bead=(x,y,c=aqua,r=9)=>dot(x,y,r,c)+dot(x-.27*r,y-.32*r,.28*r,'#ffffffaa');
+function cues(n,t){
+ const r=D[n],s=r.s,d=r.d;
+ function time(a){
+ if(typeof a==='number')return a;
+ if(!a)return 0;
+ let k=a[0]==='~'?s.lastIndexOf(a.slice(1)):s.indexOf(a);
+ return k<0?d*.82:r.times[k]
+ }
+ const yes=a=>t>=time(a);
+ const prog=(a,b=d)=>smooth((t-time(a))/Math.max(.08,time(b)-time(a)));
+ const show=(a,body)=>yes(a)?body:'';
+ const say=(a,b)=>yes(a)&&!yes(b);
+ const write=(y,parts,z=42)=>terms(parts.map(v=>typeof v==='string'?[v]:[v[1],+yes(v[0]),v[2]||red,+(yes(v[0])&&t<time(v[0])+.48)]),y,z);
+ return {s,d,time,yes,prog,show,say,write,B:r.board}
+}
+function share(count,groups,f,y=128,to=287,w=810,unit='格',lit=false){
+ return groupsOf(count,groups,f,'十',1,y,to)
+}
+function grid(rows,y=230,w=830,h=82,lit=()=>false,z=34,header=false){
+ return rows.map((row,j)=>row.map((s,i)=>{
+ let a=w/row.length,x=450+(i-(row.length-1)/2)*a,b=y+(j-(rows.length-1)/2)*h,on=lit(i,j);
+ return box(x-a/2,b-h/2,a,h,on?gold:!j&&header?sky:'white','#9bbbd1',0,2)+line(b,s,z,on?red:navy,x,a-9)
+ }).join('')).join('')
+}
+function promptGrid(n,y=242,z=37){
+ const rows=D[n].board.split('<br>').map(r=>r.split(/　+/));
+ return rows.map((row,j)=>row.map((s,i)=>tag(450+(i-(row.length-1)/2)*850/row.length,y+(j-(rows.length-1)/2)*119,s,850/row.length-13,false,z)).join('')).join('')
+}
+const stick=(bundle=true,c='#cd7a22')=>bundle?list(10,i=>seg((i-4.5)*2.4,-30+i%3,(i-4.5)*2.4,29+i%3,c,1.8))+box(-14,-6,28,12,paper,red,2,1):seg(0,-28,0,28,c,4);
+function rods(num,groups,f,ones=f,y=135,b=282,w=825){
+ let tens=num/10|0,lo=num%10,per=Math.floor(tens/groups),r=Math.floor(lo/groups),size=Math.min(1,w/groups/(per*30+r*12+18));
+ return frames(groups,b,96,w,f===1&&ones===1?0:-1)+list(tens+lo,i=>{
+ let single=i>=tens,k=single?i-tens:i,j=k%groups,v=smooth((single?ones:f)*((single?lo:tens)+1)-k);
+ let x=450-(tens*33+lo*16)/2+(single?tens*33+16*k+8:33*k+16);
+ let u=450+w*((j+.5)/groups-.5)+size*(-(per*30+r*12)/2+(single?per*30+12*(k/groups|0)+6:30*(k/groups|0)+15));
+ return put(mix(x,u,v),mix(y,b,v),stick(!single,v===1?green:'#bd7822'),mix(1,size,v))
+ })
+}
+function groupsOf(count,groups,f,unit='十',change=1,y=138,b=288,bars=false){
+ let per=count/groups,cols=Math.min(10,per),dist=Math.min(36,760/groups/cols),src=Math.min(20,count),old=Math.floor(count/10);
+ const piece=(v,higher=false)=>put(0,0,rodPiece('一十百千'.indexOf(unit)+Number(higher),v>0&&v<1),Math.min(.82,dist/42,count>20?.46:.88));
+ return frames(groups,b,94,830,f===1?0:-1)+g(list(old,i=>put(450+(i-(old-1)/2)*48,y,piece(0,true))),1-change)+list(count,i=>{
+ let j=i%groups,k=i/groups|0,v=smooth((count+4)*f-i<0?0:((count+4)*f-i)/5),q=change;
+ let x=450+(i%src-(src-1)/2)*Math.min(36,740/src),a=y+((i/src|0)-(Math.ceil(count/src)-1)/2)*34;
+ let end=450+830*((j+.5)/groups-.5)+dist*((k%cols)-(cols-1)/2);
+ return put(mix(mix(450+((i/10|0)-(old-1)/2)*48,x,q),end,v),mix(mix(y,a,q),b+((k/cols|0)-(Math.ceil(per/cols)-1)/2)*30,v),piece(v),mix(bars?.8:1,1,v),i<old*10?q:1)
+ })
+}
+const building=(name,c=blue)=>pathD('M-65 -30L0 -78L65 -30Z',c,navy)+box(-54,-30,108,86,sky,navy,3)+box(-16,18,32,38,c,navy,1)+text(0,-4,name,23,navy);
+const flower=seg(0,0,0,16,green,3)+list(5,i=>put(0,0,rotate(dot(0,-6,5,paper),72*i)))+dot(0,0,4,sun)+pathD('M-9 13H9L6 24H-6Z','#d49153',navy,1);
+
+// 单根、整捆、百根箱和十箱装。中心对齐，按可用宽度缩放。
+const roles=['#2f62d0','#d1482f','#3f9f8f'];
+function rodPiece(p,hot=false){
+ const c=hot?roles[1]:'#b8732c';
+ if(!p)return seg(0,-23,0,23,c,5);
+ if(p===1)return stick(true,c);
+ const crate=box(-22,-18,44,39,'#f7c788',c,4,2)+list(10,i=>seg(-18+i*4,-23-i%3,-18+i*4,-15,c,2.7))+box(-21,-11,42,26,'#fff0cb','none',2)+text(0,2,'100',18,c);
+ if(p===2)return crate;
+ return box(-28,-36,56,72,'#fff1d0',c,4,2)+list(10,i=>put(i%2?12:-12,-26+13*(i>>1),crate,.45))
+}
+function rodNumber(num,x,y,w=500,z=1){
+ const items=[...String(num)].flatMap((d,i,a)=>Array(+d).fill(a.length-i-1));
+ const space=p=>[15,36,51,64][p],width=items.reduce((a,p)=>a+space(p),0);
+ let u=-width/2;
+ return put(x,y,items.map(p=>{const x=u+space(p)/2;u+=space(p);return put(x,0,rodPiece(p))}).join(''),Math.min(z,w/Math.max(width,1)))
+}
+function factPair(left,right,y=45){
+ return [[left,250,0],[right,650,1]].map(([s,x,j])=>oval(x,y,183,35,'none',roles[j],4)+line(y,s,34,roles[j],x,320)).join('')
+}
+// 新讲法画面，取自 kevin 12-27 同意的两个样图。NV.play(哪组,第几幅,n,t) 按台词里每句开始的时刻走
+const NV=(()=>{
+const ride=(()=>{const B='#2f62d0',N='#22355c',R='#d1482f',G='#3f9f8f',O='#f3b663',S='#97bcec',Y='#ffe27a';
+const cl=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+const T=(x,y,s,z=32,c=N,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}" dominant-baseline="central">${s}</text>`;
+const Bx=(x,y,w,h,f,st='none',sw=0,r=6)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="${r}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
+const L=(a,b,c,d,s=N,w=3,k='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${k}"/>`;
+const P=(d,s,w,f='none')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const op=(o,s)=>`<g opacity="${cl(o)}">${s}</g>`;
+const flash=(t,a)=>t<a||t>a+1.1?0:Math.abs(Math.sin(Math.PI*(t-a)/.55));
+function bike(x,y,z,d){const r=22,a=d/(r*z)/1.6;
+ const wheel=cx=>`<circle cx="${cx}" cy="0" r="${r}" fill="#fff" stroke="${N}" stroke-width="3.5"/>`+[0,1,2,3].map(i=>{const q=d/(r*z)+i*Math.PI/4;return L(cx-r*Math.cos(q),-r*Math.sin(q),cx+r*Math.cos(q),r*Math.sin(q),'#9fb0cf',1.3)}).join('');
+ const hip=[-13,-54],leg=(p,c)=>{const f=[2+9*Math.cos(p),-2+9*Math.sin(p)],dx=f[0]-hip[0],dy=f[1]-hip[1],D=Math.hypot(dx,dy),l=33,h=Math.sqrt(Math.max(0,l*l-D*D/4)),k=[hip[0]+dx/2+h*dy/D,hip[1]+dy/2-h*dx/D];return P(`M${hip}L${k}L${f}`,c,8)+L(f[0]-3,f[1]+2,f[0]+8,f[1]+2,c,5)};
+ return `<g transform="translate(${x} ${y-r*z}) scale(${z})">`+wheel(-32)+wheel(32)+leg(a+Math.PI,'#5b6f9c')+P('M-32 0L-14 -34L22 -36L2 -2L-32 0M-14 -34L2 -2M22 -36L32 0M-19 -40H-7M22 -36L20 -48H30',G,4.5)+leg(a,N)+P(`M${hip}L6 -84`,'#e0644f',14)+P('M6 -80L14 -62L27 -50',"#ffd6a2",6)+`<circle cx="13" cy="-101" r="12" fill="#ffd6a2" stroke="${N}" stroke-width="2"/>`+P('M-1 -104Q4 -122 18 -118Q27 -114 26 -103Z',N,2,O)+'</g>'}
+const day=(x,y,i,f)=>Bx(x-50,y-22,100,44,f?Y:'#fff',R,3,9)+T(x,y+1,'第'+(i+1)+'天',25);
+const flag=(x,y,s,f,m=1)=>L(x,y,x,y-185,R,5)+P(`M${x} ${y-185}H${x+86*m}L${x+70*m} ${y-163}L${x+86*m} ${y-141}H${x}Z`,R,2,f?Y:'#fff')+T(x+36*m,y-162,s,30,R);
+// 每幅：名字，台词[话,秒]，画法(t, 每句开始的时刻)
+const C=[
+['1 李叔叔骑车',[['请翻到第十二页，看例四。',2.4],['李叔叔骑车去旅行，三天一共骑了二百八十三千米。',5]],(t,a)=>{const k=sm((t-a[1])/4.6),x=mix(95,775,k);
+ return T(450,50,'例 4',40,B)+[0,1,2].map(i=>day(208+227*i,102,i,t>a[1]&&k>i/3&&(k<=(i+1)/3||i===2))).join('')+Bx(95,300,680,26,'#e3ebfa',S,2)+Bx(95,300,680*k,26,S)+[0,1,2,3].map(i=>L(95+227*i,294,95+227*i,332,B,3)).join('')+bike(x,300,1.05,x-95)+op(sm((t-a[1]-3)/.6),T(450,390,'3 天一共 283 千米',38,R))}],
+['2 看成 300',[['把二百八十三看成三百，三百里有三个百。',4.4],['三天平分，每天分到一个百。',4],['三百除以三，等于一百。',3]],(t,a)=>{const q=sm((t-a[1]-.5)/2.4);
+ return T(450,45,'283 看成 300',36,B)+[0,1,2].map(i=>{const fl=flash(t,1.7+i*.75),v=sm(q*3-i),x=mix(135+i*210,65+i*270,v),y=mix(95,268,v);return Bx(65+i*270,262,230,72,'#f4f8ff',S,2,12)+day(180+i*270,228,i,q*3>i&&q*3<i+1)+op(sm((t-1)/.5),Bx(mix(135+i*210,75+i*270,v),y,210,60,fl>.05?`rgb(255,${226-20*fl|0},${122})`:S,fl>.05?R:B,3+3*fl,8)+T(mix(135+i*210,75+i*270,v)+105,y+31,'100',34))}).join('')+op(sm((t-a[2])/.5),T(450,405,'300÷3＝100',44,R))}],
+['3 看成 270',[['把二百八十三看成二百七十，二百七十是二十七个十。',5],['三天平分，每天九个十，就是九十。',4.4],['二百七十除以三，等于九十。',3]],(t,a)=>{const n=Math.floor(cl((t-a[1]-.3)/2.9)*9.001),all=cl((t-2.4)/1.8)*27;
+ let s=T(450,45,'283 看成 270',36,B);for(let i=0;i<3;i++){s+=Bx(65+i*270,262,238,72,'#f4f8ff',S,2,12)+day(184+i*270,228,i,0)}
+ for(let j=0;j<27;j++){const d=j%3,r=Math.floor(j/3),v=sm(cl((t-a[1]-.3)/2.9)*9-r),x=mix(112+j*25,70+d*270+r*25.3,v),y=mix(110,276,v),hot=t<a[1]&&j<all&&j>all-2;s+=Bx(x,y,24,44,hot?Y:'#a8dcd2',G,2,4)+T(x+12,y+23,'10',15)}
+ return s+op((a[1]-t)/.3,T(450,186,'每小块是 10 千米',24,'#5a6783'))+op(sm((t-a[1]-3.2)/.4),[0,1,2].map(i=>T(184+i*270,357,'9个十，90',27,G)).join(''))+op(sm((t-a[2])/.5),T(450,418,'270÷3＝90',44,R))}],
+['4 三条路',[['我们把三条路放在一起。',2],['中间这条，二百八十三，是李叔叔真正骑的路。',4],['上面这条，二百七十，少估了一点。',3.4],['下面这条，三百，多估了一点。',3.2],['二百八十三比二百七十长，比三百短。',4]],(t,a)=>{const w=[270,283,300],c=['#a8dcd2',O,S],k=[a[2],a[1],a[3]],nm=['少估一点','真正骑的','多估一点'];let s='';
+ for(let i=0;i<3;i++){const y=95+i*105,h=flash(t,k[i]),cur=t>=k[i]&&t<k[i]+[3.4,4,3.2][i],dim=t>a[1]&&t<a[4]&&!cur;s+=op(dim?.35:1,T(105,y-14,w[i],36,B)+T(105,y+20,t>=k[i]?nm[i]:'',22,R)+Bx(190,y-24,w[i]*2.1,48,h>.05?Y:c[i],cur?R:N,cur?4+2*h:2))}
+ const e=sm((t-a[4])/.5);s+=op(e,L(757,60,757,335,R,3,'8 7')+L(820,60,820,335,R,3,'8 7'));s+=op(e,T(450,410,'270＜283＜300',44,R));if(t>=a[4]){const b=t<a[4]+2;s+=Bx(b?757:784.3,b?176:176,b?27.3:35.7,48,b?R:'#fff',R,2.5,3)}return s}],
+['5 都分成三段',[['三条路，都平均分成三段，一段就是一天骑的路。',3],['二百七十这条，一天是九十。',3],['三百这条，一天是一百。',3],['二百八十三这条，一天是多少呢？比九十长一点，比一百短一点。',5]],(t,a)=>{const w=[270,283,300],c=['#a8dcd2',O,S],k=[a[1],a[3],a[2]],lab=['90','283÷3','100'];let s='';
+ for(let i=0;i<3;i++){const y=95+i*105,u=w[i]*2.1/3,cut=sm((t-.8)/.8),h=flash(t,k[i]);s+=T(105,y,w[i],36,B);for(let j=0;j<3;j++){const g=j*14*cut;s+=op(j&&t>=a[1]?.28:1,Bx(190+u*j+g,y-24,u,48,!j&&h>.05?Y:c[i],!j&&t>=k[i]?R:N,!j&&t>=k[i]?4:2)+(j&&t>=a[1]?'':T(190+u*j+g+u/2,y+1,t>=k[i]?lab[i]:'第'+(j+1)+'天',26)))}}
+ const e=sm((t-a[3]-1.6)/.5);return s+op(e,L(379,60,379,335,R,3,'8 7')+L(400,60,400,335,R,3,'8 7'))+op(e,T(450,410,'比 90 长一点，比 100 短一点',36,R))}],
+['6 一天骑到哪儿',[['看，李叔叔平均一天骑到哪儿？',2.4],['过了九十千米的牌子，',3],['还没到一百千米的牌子。',2.6],['所以，二百八十三除以三，比九十大，比一百小。',5]],(t,a)=>{const X=v=>70+v*7.1,v=t<a[1]?mix(0,72,sm(t/a[1])):t<a[2]?mix(72,93,sm((t-a[1])/2.4)):94.3-1.3*(1-sm((t-a[2])/.8)),x=X(v);let s=L(70,270,870,270,N,6);for(let i=0;i<=10;i++)s+=L(X(i*10),270,X(i*10),282,N,3)+T(X(i*10),302,i*10,22,'#5a6783');
+ return s+flag(X(90),270,'90',flash(t,a[1]+1.5)>.05||flash(t,a[3]+2.2)>.05,-1)+flag(X(100),270,'100',flash(t,a[2]+.6)>.05||flash(t,a[3]+3.3)>.05)+bike(x-39,268,.78,x-70)+L(x,262,x,292,O,6)+op(sm((t-a[3])/.5),T(450,390,'90 ＜ 283÷3 ＜ 100',46,R))}]
+];
+;return {C,bike,day,flag}})();
+const two=(()=>{const B='#2f62d0',N='#22355c',R='#d1482f',G='#3f9f8f',O='#f3b663',S='#97bcec',Y='#ffe27a';
+const cl=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+const T=(x,y,s,z=32,c=N,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}" dominant-baseline="central">${s}</text>`;
+const Bx=(x,y,w,h,f,st='none',sw=0,r=6)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="${r}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
+const L=(a,b,c,d,s=N,w=3,k='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${k}"/>`;
+const P=(d,s,w,f='none')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const op=(o,s)=>`<g opacity="${cl(o)}">${s}</g>`;
+const flash=(t,a)=>t<a||t>a+1.1?0:Math.abs(Math.sin(Math.PI*(t-a)/.55));
+
+const X10=700,X1=775,Y0=88,Y1=155,Y2=213,Y3=278,Y4=336,Y5=402;
+const ring=(x,y,c=R,w=27,h=30,o=1)=>op(o,`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c===R?'#ffe9e2':c===B?'#e2ecff':'#dff3ec'}" stroke="${c}" stroke-width="4"/>`);
+const go1=(x,y,a,b,q,c=R)=>{const mx=(x+a)/2+(b-y)*.28,my=(y+b)/2;return q<=0?'':`<path d="M${x} ${y}Q${mx} ${my} ${a} ${b}" pathLength="1" stroke-dasharray="${q} 2" fill="none" stroke="${c}" stroke-width="4"/>`+(q>=1?`<circle cx="${a}" cy="${b}" r="6" fill="${c}"/>`:'')};
+// 竖式：写到哪一步，哪些数就出现；o 里是 0～1
+function form(o,rings=''){const n=(x,y,s,c=N,q=1)=>op(q,T(x,y,s,46,c));const v=k=>o[k]||0;
+ return rings+T(X10,36,'十',25,B)+T(X1,36,'个',25,B)+L(738,54,738,430,'#bcd0ea',2,'5 7')+n(X10,Y0,'1',G,v('q1'))+n(X1,Y0,'8',G,v('q8'))+op(o.house??1,P('M652 190Q680 165 678 122H822',N,4))+n(628,Y1,'2',N,o.d??1)+n(X10,Y1,'3',N,o.n??1)+n(X1,Y1,'6',N,o.n??1)
+ +n(X10,Y2,'2',N,v('a2'))+op(v('a2'),L(668,244,815,244,N,3))+n(X10,Y3,'1',N,v('a1'))+op(v('a6')>0?1:0,T(X1,mix(Y1,Y3,sm(v('a6'))),'6',46,B))+n(X10,Y4,'1',N,v('b'))+n(X1,Y4,'6',N,v('b'))+op(v('b'),L(668,368,815,368,N,3))+n(X1,Y5,'0',N,v('z'))}
+const stick=(x,y,c='#c07a35',q=1)=>op(q,L(x,y-32,x,y+32,c,5));
+const bundle=(x,y)=>[-10,-5,0,5,10].map(i=>L(x+i,y-32,x+i,y+32,'#c07a35',4)).join('')+Bx(x-16,y-7,32,14,'#ea7c6c','#c9543f',1.5,3);
+// b：送出几捆(0～2)；u：第三捆拆开；r：16 根分了几轮(0～8)；hot：哪份亮
+function sticks(b,u,r,hot=-1){let s='';for(let i=0;i<2;i++)s+=Bx(24+i*262,210,250,92,hot===i||hot===2?'#fff3c4':'#f4f8ff',hot===i||hot===2?O:S,3,12)+T(149+i*262,326,'第'+(i+1)+'份',23,'#5a6783');
+ for(let i=0;i<2;i++){const q=sm(b-i);s+=bundle(mix(60+i*55,56+i*262,q),mix(100,256,q))}
+ if(u<.5)s+=bundle(170,100);
+ for(let j=0;j<16;j++){const own=j<10;if(own&&u<.5)continue;const q=sm(r-Math.floor(j/2)),x0=own?mix(170,170+(j-4.5)*17,sm(u*2-1)):mix(300,335,sm(u))+(j-10)*17;s+=stick(mix(x0,100+(j%2)*262+Math.floor(j/2)*20,q),mix(100,256,q),own?'#c07a35':B)}
+ return s}
+const step=(i)=>['商','乘','减','落'].map((c,j)=>Bx(48+j*118,374,96,46,j===i?Y:'#fff',j===i?R:'#c7d3ea',j===i?4:2,12)+T(96+j*118,398,c,30,j===i?R:'#8a96b0')).join('');
+const say=(q,s,c=R)=>op(q,T(268,36,s,34,c));
+const F=(t,a,d=.45)=>sm((t-a)/d);
+const C=[
+['1 谁住哪儿',[['先认认名字。要分的三十六，叫被除数。',3.6],['分成两份，这个二，叫除数。',3.2],['每份分到几个，这个数叫商。',3.2],['写竖式时，除号像一间小屋。被除数住在屋里，',3.8],['除数站在门外，',2.4],['商写在屋顶上。',3]],(t,a)=>{
+ const z=[a[0]+1.4,a[1]+1.2,a[2]+1.3],x=[110,232,350],w=['36','2','？'],nm=['被除数','除数','商'],mean=['要分的总数','分成几份','每份几个'],c=[B,R,G];let s=T(171,110,'÷',48)+T(291,110,'＝',48);
+ for(let i=0;i<3;i++){s+=ring(x[i],110,c[i],40,36,t>=z[i]&&t<a[i+1]?1:0)+T(x[i],110,w[i],48,c[i])+op(F(t,z[i]),T(x[i],180,nm[i],30,c[i])+T(x[i],218,mean[i],21,'#5a6783'))}
+ const m=[a[3]+2,a[4]+.6,a[5]+.6],to=[[737,Y1+70],[600,Y1+70],[737,Y0]];
+ s+=op(F(t,a[3]),P('M632 285Q672 250 670 180H842',N,6));
+ const A=F(t,m[0],.9),D=F(t,m[1],.9),Q=F(t,m[2],.9);
+ s+=op(A>0?1:0,T(mix(110,755,A),mix(110,232,A),'36',58,B))+op(D>0?1:0,T(mix(232,605,D),mix(110,232,D),'2',58,R))+op(Q>0?1:0,T(mix(350,755,Q),mix(110,140,Q),'？',52,G));
+ return s+op(A>=1?1:0,T(755,284,'被除数',26,B))+op(D>=1?1:0,T(592,284,'除数',26,R))+op(Q>=1?1:0,T(755,96,'商',26,G))+op(Q,T(270,360,'屋里：被除数　门外：除数　屋顶：商',27,N))}],
+['2 商：每份几捆',[['先看十位的三，就是三捆。',2.6],['三捆分两份，每份一捆。',3.4],['一捆是一个十，商一写在十位上，正对着三。',4]],(t,a)=>{const b=cl((t-a[1]-.4)/2)*2,q=F(t,a[2]+1.4);return step(0)+sticks(b,0,0,t>a[1]+2.4?2:-1)+form({q1:q},ring(X10,Y1,B,27,30,F(t,.6))+ring(X10,Y0,G,27,30,q))+say(F(t,a[1]+1.6),'3 个十 ÷ 2，每份 1 个十')+go1(X10+30,Y1-6,X10+30,Y0+6,F(t,a[2]+1),G)}],
+['3 乘：分掉几捆',[['一共分掉了几捆？用屋顶的商一，',3],['乘门外的除数二。',2.2],['一乘二得二，分掉两捆，写在三的下面。',4]],(t,a)=>{const e=F(t,a[2]+.8);return step(1)+sticks(2,0,0,2)+form({q1:1,a2:e},ring(X10,Y0,G,27,30,F(t,a[0]+1.6))+ring(628,Y1,R,27,30,F(t,a[1]+.4))+ring(X10,Y2,B,27,30,e))+op(F(t,a[1]+.4),T(662,112,'×',34,R))+say(F(t,a[1]+.6),'商 1 × 除数 2'+(e>.5?' ＝ 2':''))}],
+['4 减：还剩几捆',[['上面的三，是原来的三捆。',2.6],['下面的二，是分掉的两捆。',2.6],['三减二得一，还剩一捆，写在横线下面。',4]],(t,a)=>{const e=F(t,a[2]+.8),l=t>a[2]+1.4;return step(2)+(l?ring(170,100,R,34,46):'')+sticks(2,0,0)+form({q1:1,a2:1,a1:e},ring(X10,Y1,B,27,30,F(t,.4))+ring(X10,Y2,R,27,30,F(t,a[1]+.3))+ring(X10,Y3,G,27,30,e))+op(F(t,.4),T(852,Y1,'要分的',23,B))+op(F(t,a[1]+.3),T(852,Y2,'分掉的',23,R))+op(F(t,a[2]),T(648,Y2,'－',34,R))+say(F(t,a[2]+.2),'3 － 2'+(e>.5?' ＝ 1（个十）':''))}],
+['5 落：合成十六',[['剩下的一捆不够分，拆成十根。',3.4],['把个位的六落下来，十根加六根，是十六根。',4.2],['十六根分两份，每份八根。八写在屋顶的个位上。',5.2]],(t,a)=>{const u=F(t,.8,1.4),d=F(t,a[1]+.4,.9),r=cl((t-a[2]-.3)/2.6)*8,q=F(t,a[2]+3.6);return step(t<a[2]?3:0)+sticks(2,u,r,t>a[2]+3?2:-1)+form({q1:1,a2:1,a1:1,a6:d,q8:q},ring((X10+X1)/2,Y3,B,70,31,t>a[1]+1.6?1:0)+ring(X1,Y0,G,27,30,q))+go1(X1+22,Y1+10,X1+22,Y3-22,t<a[2]?d:0,B)+say(F(t,a[1]+1.8),t<a[2]?'10 ＋ 6 ＝ 16':'16 ÷ 2'+(t>a[2]+1.55?' ＝ 8':''),B)}],
+['6 八乘二是谁乘谁',[['这回分掉几根？还是用商乘除数。',3],['屋顶的八，是每份八根。',2.6],['门外的二，是有两份。',2.4],['八乘二得十六，分掉了十六根，写在十六的下面。',4.4]],(t,a)=>{const e=F(t,a[3]+1),h=t<a[1]?-1:t<a[2]?0:2;return step(1)+sticks(2,1,8,h)+(t>a[1]+.4?P('M94 308H246',R,5)+T(222,330,'8 根',26,R):'')+(t>a[2]+.4?P('M356 308H508',R,5)+T(484,330,'8 根',26,R):'')+form({q1:1,a2:1,a1:1,a6:1,q8:1,b:e},ring(X1,Y0,G,27,30,F(t,a[1]+.2))+ring(628,Y1,R,27,30,F(t,a[2]+.2))+ring((X10+X1)/2,Y4,B,70,30,e))+go1(X1-28,Y0+8,650,Y1-14,F(t,a[2]+.4,.6),R)+op(F(t,a[2]+.6),T(712,118,'',30))+say(F(t,a[1]+.3),(t<a[2]?'商 8':'商 8 × 除数 2')+(e>.5?' ＝ 16':''))}],
+['7 谁减谁',[['上面的十六，是要分的十六根。',3],['下面的十六，是分掉的十六根。',3],['十六减十六得零，全分完了，个位写零。',4],['三十六除以二，得十八。',2.8]],(t,a)=>{const e=F(t,a[2]+1);return step(2)+sticks(2,1,t<a[1]?8*(1-F(t,.3,.8)*(1-0)):8*F(t,a[1]+.2,1.6),t>a[1]+1.6?2:-1)+form({q1:1,a2:1,a1:1,a6:1,q8:1,b:1,z:e},ring((X10+X1)/2,Y3,B,70,30,F(t,.3))+ring((X10+X1)/2,Y4,R,70,30,F(t,a[1]+.2))+ring(X1,Y5,G,27,28,e))+op(F(t,.4),T(866,Y3,'要分的',20,B))+op(F(t,a[1]+.3),T(866,Y4,'分掉的',20,R))+op(F(t,a[2]),T(640,Y4,'－',34,R))+say(F(t,a[2]+.2),t<a[3]?'16 － 16'+(e>.5?' ＝ 0':''):'36 ÷ 2 ＝ 18')}],
+['8 为什么用乘法验算',[['算得对不对？把两份合回去，看看是不是三十六。',4.2],['一份十八，有两份，就是十八乘二。',4],['合回去，正好三十六，算对了！',4.4],['所以，没有余数时，用商乘除数，看看等不等于被除数。',5.4]],(t,a)=>{const m=cl((t-a[2]-.2)/2.8),r=8*(1-sm(cl(m*2.2))),u=1-sm(cl((m-.45)*4)),b=2*(1-sm(cl((m-.65)*3)));
+ const c=[G,R,B],w=['18','2','36'],nm=['商','除数','被除数'],x=[620,730,845],z=[a[1]+.5,a[1]+1.7,a[2]+3];let s=sticks(b,u,r,t<a[1]||t>a[2]?-1:2);s+=op((t>a[1]&&t<a[2])?1:0,T(149,366,'18',34,G)+T(411,366,'18',34,G));
+ for(let i=0;i<3;i++)s+=ring(x[i],175,c[i],38,36,F(t,z[i]))+op(F(t,z[i]),T(x[i],175,w[i],44,c[i]))+op(F(t,a[3]+.8+i*.9),T(x[i],240,nm[i],30,c[i]));
+ return s+op(F(t,z[1]),T(675,175,'×',38))+op(F(t,z[2]),T(785,175,'＝',38))+op(F(t,a[2]+3.2),T(269,400,'3 捆 6 根，正好 36',32,R))+op(F(t,a[3]+.8),T(735,320,'商 × 除数 ＝ 被除数',32,R))}],
+['9 乘法竖式指着算',[['先用下面的二，乘上面个位的八。二八十六，',4],['个位写六，向十位进一。',3],['再用二，乘十位的一，得二。',3.2],['加上进来的一，得三。十位写三。',3.6],['积是三十六，跟要分的三十六一样，对了！',4]],(t,a)=>{const x1=470,x10=390,y=[110,190,300];const p1=t<a[2],e6=F(t,a[1]+.5),c1=F(t,a[1]+1.6),e3=F(t,a[3]+1.4);const n=(x,yy,s,c=N,q=1)=>op(q,T(x,yy,s,56,c));
+ let s=ring(x1,y[1],R,32,35,t<a[3]?F(t,.8):0)+ring(x1,y[0],G,32,35,p1?F(t,1.8):0)+ring(x10,y[0],G,32,35,t>a[2]&&t<a[3]?F(t,a[2]+1):0)+ring(x10+8,252,O,18,18,t>a[3]&&t<a[4]?1:0);
+ s+=n(x10,y[0],'1')+n(x1,y[0],'8')+n(310,y[1],'×')+n(x1,y[1],'2')+L(280,232,520,232,N,4)+n(x1,y[2],'6',B,e6)+op(c1,T(x10+8,252,'1',26,R))+n(x10,y[2],'3',B,e3);
+ s+=T(x1+75,y[0],'商 18',25,G,'start')+T(x1+75,y[1],'除数 2',25,R,'start');
+ s+=p1?go1(x1+30,y[1]-10,x1+30,y[0]+12,F(t,2),R):t<a[3]?go1(x1-24,y[1]-24,x10+16,y[0]+30,F(t,a[2]+1),R):'';
+ const m=t<a[2]?'2 × 8'+(t>a[1]-.5?' ＝ 16':'')+(e6?'，写 6':'')+(c1?' 进 1':''):t<a[3]?'2 × 1'+(t>=a[3]-.8?' ＝ 2':''):t<a[4]?'2 ＋ 1'+(e3?' ＝ 3':''):'18 × 2 ＝ 36，对了！';return s+op(t<a[2]?F(t,2.8):1,T(450,400,m,38,R))}]
+];
+;return {C,form,sticks,ring,go1,step,stick,bundle,F,T,Bx,L,P,op,sm,cl,mix,flash,c:{B,N,R,G,O,S,Y}}})();
+const CUE={"ride": [null, ["把二百八十三看成三百", "三天平分", "三百除以三"], ["把二百八十三看成二百七十", "三天平分", "二百七十除以三"], ["我们把", "中间这条", "上面这条", "下面这条", "~二百八十三比"], ["三条路", "二百七十", "三百", "二百八十三"], ["看，", "过了九十", "还没到", "所以"]], "split": [["先认认", "分成两份", "每份分到", "写竖式时", "除数站在", "商写在"], ["先看十位", "三捆分两份", "一捆是一个十"], ["一共分掉", "乘门外", "一乘二"], ["上面的三", "下面的二", "三减二"], ["剩下的一捆", "把个位的六", "十六根分两份"], ["这回分掉", "屋顶的八", "门外的二", "八乘二"], ["上面的十六", "下面的十六", "十六减十六", "三十六除以二"], ["算得对", "一份十八", "合回去，", "所以"], ["先用下面", "个位写六", "再用二", "加上进来", "积是"]]};
+// 真实时刻换成样图里的时刻，每句各自拉伸
+function warp(n,t,cue,durs){
+ const s=D[n].s,T=D[n].times,at=c=>{const i=c[0]==='~'?s.lastIndexOf(c.slice(1)):s.indexOf(c);if(i<0)throw Error(D[n].id+' 没有 '+c);return T[i]};
+ const r=cue.map((c,i)=>i?at(c):0).concat(D[n].d),a=[0];for(const d of durs)a.push(a.at(-1)+d);
+ let j=0;while(j<cue.length-1&&t>=r[j+1])j++;
+ const k=Math.min(1,(t-r[j])/Math.max(.1,r[j+1]-r[j]));
+ return [a[j]+k*(a[j+1]-a[j]),a.slice(0,-1)]
+}
+const play=(who,i,n,t)=>{const c=(who==='ride'?ride:two).C[i],[u,a]=warp(n,t,CUE[who][i],c[1].map(x=>x[1]));return put(0,15,c[2](u,a))};
+return {ride,two,warp,play}
+})();
+const lesson={key:'sx2-k2',title:'口算除法2',pages:'第 12 页',topic:'做一做',end:23,ex:[[24,27,'第 1 题'],[28,31,'第 2 题']],ch:[[1,'例 4'],[7,'往多估'],[12,'往少估'],[16,'比一比'],[21,'试一试'],[22,'小结']],sequences:{'-1':[...Array.from({length:23},(_,i)=>i+1)].flatMap(i=>i===9?[]:i===11?[11,32]:i===21?[21,36]:[i])},
+ gaps:{3:1.2,5:1.2,6:1.2,8:1.2,12:1.2,16:1.2},wait:{24:'我做好了，看讲解',28:'我做好了，看讲解'},q:{32:[['＝','≈'],'≈',34,33,35],36:[['210','240','250'],'240',38,37,39]}};
+lesson.cards={
+ 24:'山东舰航母在海上航行了153千米，共用了3小时，它每小时大约行驶多少千米？',
+ 28:'王伯伯一共摘了196个桃子，装在5个同样的筐里。估计一下平均每筐大约装几十个桃子。'
+};
+const bike=list(2,i=>dot(i*78-39,0,28,'white',navy,5))+pathD('M-39 0L-12 -38L4 0H-39L-12 -38H23L39 0L19 -52H31M4 0L23 -38','none',aqua,5)+pathD('M-12 -40L-21 -66L8 -84L24 -55M-18 -59L9 -42L1 -6','none',navy,10)+dot(11,-98,15,'#ffd6a2',navy)+pathD('M-6 -99Q6 -132 31 -100Z',sun);
+const ship=pathD('M-102 -14H103L72 21H-74Z','#80acce')+box(-47,-48,52,32,sky,navy,4)+seg(-22,-48,-22,-77)+pathD('M-20 -76H10L-20 -60Z',red,red)+list(4,i=>dot(i*32-52,2,5,'white'))+pathD('M-107 29q26 17 53 0t53 0t53 0t53 0','none',blue);
+const peach=pathD('M0 -9Q-21 -17 -14 4Q-10 13 0 16Q17 10 16 -2Q16 -15 0 -9Z','#ffa59c','#e66151',1.8)+oval(5,-12,7,3,green,green,2);
+const day=(i,lit)=>box(-42,-34,84,73,'white',lit?red:blue,9)+box(-42,-34,84,20,lit?paper:blue,'none',6)+text(0,10,'第'+(i+1)+'天',24,navy);
+const journey=(v=283,y=260,mark=283)=>box(65,y-14,v*2.49,28,'#92d7e9',blue,6)+seg(65+mark*2.49,y-32,65+mark*2.49,y+32,red,4)+dot(65,y,10,blue);
+function baskets(lit=false){
+ return list(5,i=>put(114+i*168,349,pathD('M-76 -63L-64 57H64L76 -63Z',lit?gold:'#fff3d1','#c48633')+seg(-76,-56,76,-56,sun,7)))
+}
+function fruit(f,added){
+ return baskets()+list(20,i=>{
+ let j=i%5,k=i/5|0,v=smooth((f*22-i)/3),x=mix(114+j*168,81+j*168+k%2*66,v),y=mix(94+k*51,323+(k>>1)*53,v);
+ return put(x,y,box(-30,-21,60,34,'white',aqua,6,2)+list(10,u=>{
+ let a=(u%5-2)*11,b=(u/5|0)*14-11,ghost=i===19&&u>=6;
+ return (ghost?dot(a,b,6,'none',red,1):'')+put(a,b,peach,.32,!ghost||added*4>=u-5?1:.09)
+ }))
+ })
+}
+function frame(n,t,state){
+ const {yes:Y,prog:P,show:S,write:W,d,say:H}=cues(n,t);
+ let a='',days=(y=155)=>list(3,i=>put(180+270*i,y,day(i,n!==2||Y('三天')))),clocks=y=>list(3,i=>put(180+270*i,y,dot(0,0,33,'white',n!==24||t/d>.54+.07*i?blue:navy)+seg(0,0,0,-24)+seg(0,0,18*Math.sin((i+1)*pi/6),-18*Math.cos((i+1)*pi/6),red)));
+ if(n===1)a=title('口算除法　例 4',184,58)+S('第十二',tag(450,307,'第 12 页',275,true,43));
+ else if(n===2){
+   a=put(0,0,NV.ride.C[0][2](5*P(0,'李叔叔平均'),[0,0]))+S('李叔叔平均',line(460,'平均每天大约骑行多少千米？',36,blue))
+ }else if(D[n].id.startsWith('M'))a=NV.play('ride',Number(D[n].id.slice(1))-1,n,t);
+ else if(n<=6){
+ a=days(n===6?118:155)+journey()+put(96,224,bike,.7);
+ if(n>=2&&n<=4)a+=label(450,51,'3天一共骑行283千米',39,blue,1,+H('二百','李叔叔平均'))+text(263,345,'李叔叔平均每天',38)+text(450,345,'大约',38,n===4&&Y('大约')?red:ink)+text(637,345,'骑行多少千米？',38)+(n===4?S('大约！',oval(450,345,46,31,'none',red))+S('不用',line(420,'不用算出准确结果',34,green))+S('估算',tag(720,419,'估算',138,true)):'');
+ if(n>=5)a+=title('三天共283千米　每天大约？')+frames(3,345,64,810)+(n===6?W(439,[['二百','283'],['除以','÷3']],52)+tag(768,195,'283',106,true):'')
+ }else if([7,12,13,21,22].includes(n)){
+ let up=n===7||n===22&&!Y('容易'),x=n===21?237:283,v=n===7?P('三百','小段'):n===13?P('二百七十',d-.1):n===22?1:0;
+ a=journey(x,231,x)+tag(65+x*2.49,159,x,112,true)+put(122,196,bike,.88);
+ if(n===21)a+=title('237千米　3天')+days(365);
+ else if(n===12)a+=title('比 283 小，又好除以 3')+list(7,i=>seg(65+(220+i*10)*2.49,245,65+(220+i*10)*2.49,262))+arrow(768,326,755-140*P('往回','三几'),326)+S('三几',line(413,'三几二十七？'));
+ else{
+ a+=box(up?770:770-32.37*v,217,(up?42.33:32.37)*v,28,up?gold:'#ffffffbd',red,2,2)+seg(770,231,770+(up?42:-32)*v,231,red,4,'5 6');
+ if(n!==22)a+=title('283 千米')+tag(up?240:660,360,'283 看成 '+(Y(up?'三百':'二百七十')?(up?'300':'270'):'？'),365,true,40);
+ else a+=title('接近、好算')+list(2,i=>put(235+i*430,365,terms([],0)+text(-80,0,'283÷3',40)+label(27,0,'≈',47,red,1,+Y('约等号'))+text(102,0,i?90:100,40,green)))
+ }
+ }else if(n===10){
+ a=journey(300,192,283)+box(770,178,42,28,gold,red,2,2)+title('283 千米，看成 300 千米')+line(300,'300÷3＝100',40,green)+W(413,[['二百','283÷3'],['约等于','≈'],['一百','100（千米）']],47)
+ }else if(n===11)a=label(450,170,'≈',170,red)+S('读作',line(361,'约等于',59,blue));
+ else if(n===15)a=journey(270,117)+box(737,103,33,28,'#ffeee8',red,3)+list(2,i=>put(225+450*i,252,
+ text(-153,0,'283',36,blue)+text(-87,0,'÷3',36)+seg(-153,37,-153,96,navy,4,'2 10')+text(-153,140,i?270:300,38,green)
+ +g(text(-36,0,'≈',36,red),!i||Y('约等于')?1:0)
+ +g(text(19,0,i?90:100,36)+text(123,0,'（千米）',32),!i||Y('九十')?1:0)));
+ else if(n===16){
+ a=title('比一比，哪条路长？')+list(3,i=>text(94,147+110*i,[270,283,300][i],36,blue)+box(166,128+110*i,[270,283,300][i]*2.21,38,[aqua,sun,sky][i],blue,5,2))
+ }else if(n===20){
+ let high=Y('三百'),fill=Y(high?'一百':'九十');
+ a=journey(high?300:270,108)+line(235,Y('二百')?'283÷3≈'+(fill?(high?'100':'90'):'？')+'（千米）':'283÷3≈？',47,blue)+line(365,'答：李叔叔平均每天大约骑行'+(fill?(high?'100':'90'):'____')+'千米。',37)
+ }else if(n===23)a=title('看完啦！',102,68)+put(255,255,ship)+put(640,214,peach,4)+text(255,368,'1',45,blue)+text(640,368,'2',45,blue);
+ else if(n<=27){
+ a=title('153千米　3小时')+clocks(n===26?196:124);
+ if(n===26)a+=share(15,3,P('十五个','每份'),101,299,810,'格',Y('每份'))+W(424,[['一百五十。','150÷3'],['五十。','＝50']],48);
+ else a+=journey(153*1.8,303,153*1.8)+put(n===24?mix(134,751,P(0,'共用了')):733,264,ship,.78)+(n===24?line(410,'它每小时大约行驶多少千米？',40):n===25?frames(3,361,40,810)+W(442,[['一百','153÷3']]):seg(66,303,294,303,red,12)+W(422,['153÷3',['大约','≈'],['五十','50（千米）']]))
+ }else if(n===28){
+ a=tile(450,118,422,152,H('一百九十六','装在'))+put(333,120,peach,3.2)+text(512,118,'196个桃子',43,blue)
+ +baskets(H('五个','估计'))+line(256,'5个筐',31,blue)+line(455,'平均每筐大约装几十个桃子？',37);
+ }else if(n<=31){
+ let f=n===30?P('二十盘','每筐'):n===31?1:0;
+ a=title(n===30&&Y('二百')?'200个　5个筐':'196个　5个筐',35,33)+fruit(f,n===30?P(0,'二十盘'):n===31?1:0);
+ if(n===29)a+=S('总数',line(453,'196÷5',45,blue));
+ if(n===29&&Y('添四个'))a+=list(4,i=>g(ring(775+i*11,250,6,red),Math.sin(7*t-i)*.4+.6));
+ if(n===30&&Y('二十盘'))a=factPair('200 个桃子','5 个筐')+groupsOf(20,5,f,'十',1,142,279)+line(373,'一捆代表一盘，10 个桃子',30,navy);
+ if(n===30)a+=W(453,[['二百','200÷5'],['四十','＝40']]);
+ if(n===31)a+=W(453,['196÷5',['大约','≈'],['四十','40（个）']])
+ }else if(n<=35){
+ let done=n===34&&Y('约等号')||n===35&&Y('约等于');
+ let filling=n===32&&!Y('二百');
+ a=(filling?rodNumber(198,450,109)+frames(2,229,86):share(20,2,n>32?1:P('二百','算出'),90,222,820,'十'))+W(337,[[n>32?0:'二百','200÷2'],[n>32?0:'一百。','＝100']])+line(433,'198÷2 '+(done?'≈':'□')+' '+(n>32||Y('一百。')?'100':''),53,done?red:blue);
+ a+=n===32?S('看成',line(296,'198 看成 200',28,green)):line(296,'198 看成 200',28,green);
+ if(n===33)a+=arrow(227,380,308,380)
+ }else{
+ let f=n===38?P('二十四','每份'):n===39?P('二百四十','得八十'):0;
+ a=list(3,i=>tag(180+270*i,54,[210,240,250][i],144,n>=38&&Y('二百四十')&&i===1))+(n<38?journey(237,178,237)+frames(3,289,85):share(24,3,f,134,285,810,'十'))+(n===39?S('得八十',line(370,'240÷3＝80',37,green)):'')+line(438,'237÷3≈'+(n>=38&&Y('~八十')?'80（千米）':'？'),48,blue)
+ }
+ return svg(a,n)
+}
+
+function tasks(n){
+ return n===24?[['每小时约',50,'千米']]:[['每筐约',40,'个桃子']]
+}
+const gaps={"4":1.1,"7":1.1,"9":1.7,"10":1.3,"13":1.5,"15":1.1,"19":1,"22":0.8,"27":1.1,"29":2.1,"30":1.3,"31":1.3,"38":0.7,"39":0.6};
+
+function voicePath(n){
+ const row=D[n];
+ if(!row.silent)return row.file;
+ if(row.silenceURL)return row.silenceURL;
+ const len=Math.round(row.d*8000),buf=new Uint8Array(44+len),view=new DataView(buf.buffer);
+ const ascii=(pos,s)=>[...s].forEach((c,j)=>buf[pos+j]=c.charCodeAt(0));
+ ascii(0,'RIFF');ascii(8,'WAVEfmt ');ascii(36,'data');
+ for(const [i,x] of [[4,36+len],[16,16],[24,8000],[28,8000],[40,len]])view.setUint32(i,x,true);
+ for(const [i,x] of [[20,1],[22,1],[32,1],[34,8]])view.setUint16(i,x,true);
+ buf.fill(128,44);
+ return row.silenceURL=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))
+}
+const $=q=>document.querySelector(q),vp=$('#vp'),board=$('#vb'),stage=$('#vs'),cover=$('#vc'),sub=$('#vsub'),bar=$('#vpg'),menu=$('#vmenu'),girl=$('.girl'),teacher=$('.vty .ty');
+const aud=new Audio(),path=voicePath,keys='yuxi-pg-'+lesson.key;
+// 放在预习课里时：把看到哪里、看完了告诉外面；按“返回”由外面收起来
+const host=parent!==window&&parent,tell=(t,x)=>host&&host.postMessage({yx:1,t,...x},'*');let goName='返回目录';
+if(host)history.pushState=()=>{};
+addEventListener('message',e=>{if(host&&e.source===host&&e.data?.yx&&e.data.go){goName=e.data.go;const b=document.querySelector('.goout');if(b)b.textContent=goName}});
+['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>tell('act'),true));
+let memo={last:1,seen:[],marks:{},done:false};
+try{Object.assign(memo,JSON.parse(localStorage.getItem(keys)||'{}'))}catch{}
+function save(){try{localStorage.setItem(keys,JSON.stringify(memo))}catch{}}
+// 每道题在切换题卡、看讲解时保留本次填写的内容。
+const drafts=new Map();
+function quotients(pairs,places=false){
+ return pairs.flatMap(([v,d])=>{
+  const s=v+'÷'+d,q=Math.floor(v/d),r=v%d;
+  return [...(places?[[s+' 的商',String(q).length+'位数',['2位数','3位数']]]:[]),
+   [s+'＝',q],...(r?[[s+' 的余数',r]]:[])]
+ })
+}
+function written(num,div){
+ const width=String(num).length,align=(v,pos)=>String(v).padStart(pos+1).padEnd(width);
+ const rows=[String(Math.floor(num/div)).padStart(width),String(num)];
+ const parts=steps(num,div);
+ parts.forEach(({i,prod,r},j)=>{
+  rows.push(align(prod,i),parts[j+1]?align(parts[j+1].part,i+1):align(r,i))
+ });
+ return {div,rows,given:rows.map((s,i)=>i===1?s:s.replace(/\d/g,'□'))}
+}
+function worksheet(n){
+ const area=$('#sheet'),data=tasks(n),checks=[],saved=drafts.get(n)||{};
+ drafts.set(n,saved);area.replaceChildren();
+ const make=(parent,tag,cls='',title='')=>{
+  const el=document.createElement(tag);el.className=cls;el.textContent=title;parent.append(el);return el
+ };
+ const list=make(area,'div','answers'),status=make(area,'div','result');
+ status.setAttribute('role','status');
+ function clear(){
+  status.replaceChildren();area.querySelectorAll('.correct,.incorrect').forEach(e=>e.classList.remove('correct','incorrect'));
+  area.querySelectorAll('.solution').forEach(e=>e.textContent='')
+ }
+ function mark(el,ok){
+  el.classList.toggle('correct',ok);el.classList.toggle('incorrect',!ok)
+ }
+ function field(parent,id,name,key,single=false){
+  const el=make(parent,'input');el.inputMode='numeric';el.autocomplete='off';
+  el.maxLength=single?1:5;el.setAttribute('aria-label',name);el.value=saved[id]||'';
+  el.oninput=()=>{
+   clear();saved[id]=el.value=el.value.normalize('NFKC').replace(/\D/g,'');
+   if(single&&el.value){
+    const boxes=[...parent.closest('.written').querySelectorAll('input')];
+    boxes[boxes.indexOf(el)+1]?.focus()
+   }
+  };
+  checks.push(()=>{const ok=el.value===String(key);mark(el,ok);return ok});
+  return el
+ }
+ function column({rows,div,given},i){
+  const wrap=make(list,'div','written'),name=(i?'右':'左')+'式';
+  rows.forEach((s,j)=>{
+   const row=make(wrap,'div',j===1?'dividend':j>1&&j%2===0?'product':'');
+   make(row,'span','',j===1?div:'');
+   [...s].forEach((v,k)=>{
+    const cell=make(row,'span');
+    if(given[j][k]==='□')field(cell,[i,j,k],name+'第'+(j+1)+'行第'+(k+1)+'格',v,true);
+    else cell.textContent=v
+   })
+  });
+  const ref=make(wrap,'small','solution');
+  checks.push(()=>{ref.textContent='从上到下填 '+rows.map((s,j)=>[...s].filter((v,k)=>given[j][k]==='□').join('')).filter(Boolean).join('、');return true})
+ }
+ data.forEach((item,i)=>{
+  if(item.rows)return column(item,i);
+  const [name,key,kind='',multi=false]=item,options=Array.isArray(kind);
+  const wrap=make(list,'div','response'+(multi||key===null?' wide':''));
+  if(key===null){
+   const label=make(wrap,'label','',name),el=make(label,'textarea');
+   el.rows=2;el.placeholder='写出你的想法，也可以说一说';el.value=saved[i]||'';
+   el.oninput=()=>{clear();saved[i]=el.value};
+   const ref=make(wrap,'small','solution');
+   checks.push(()=>{ref.textContent='示例　'+kind;return true});return
+  }
+  if(options){
+   make(wrap,'span','',name+(multi?'（可多选）':''));
+   const group=make(wrap,'div','choices');
+   function paintChoices(){
+    [...group.children].forEach((b,j)=>{
+     const picked=multi?(saved[i]||'').includes(kind[j]):saved[i]===kind[j];
+     b.setAttribute('aria-pressed',String(picked));
+     b.textContent=(multi&&picked?(key.includes(kind[j])?'✓':'×'):'')+kind[j]
+    })
+   }
+   for(const v of kind)group.append(btn(v,()=>{
+    clear();
+    if(multi){
+     const set=new Set(saved[i]);if(set.has(v))set.delete(v);else set.add(v);
+     saved[i]=[...set].sort().join('');
+     if(set.has(v))status.textContent=key.includes(v)?'✓ 这个数可以填。':'这个数不合适，再点一下取消。'
+    }else{
+     saved[i]=v;const ok=v===key;
+     mark(group,ok);status.textContent=ok?'✓ 答对了！':'再想一想，换一个试试。'
+    }
+    paintChoices()
+   }));
+   paintChoices();
+   checks.push(()=>{const ok=saved[i]===key;mark(group,ok);return ok})
+  }else{
+   const [before,after='']=name.split('□'),label=make(wrap,'label','',before);
+   field(label,i,name,key);label.append(after+kind)
+  }
+  const ref=make(wrap,'small','solution');
+  checks.push(()=>{ref.textContent=(wrap.querySelector('.correct')?'✓ ':'参考答案 ')+(multi?[...key].join('、'):key)+(options?'':kind);return true})
+ });
+ return ()=>{
+  clear();
+  const right=checks.map(check=>check()).every(Boolean);
+  status.textContent=right?(data.some(x=>x[1]===null)?'编题可以有不同的答案，和示例比一比。':'✓ 都答对了！'):'对照参考答案，看看哪些地方还能改。'
+ }
+}
+let series=false,exercise=false,seq=[],at={},chapters=[],total=0,lastPaint=-1,waiting=null,queue=[],hold=$('#hold'),feedback=null;
+const gap=n=>gaps[n]??lesson.gaps?.[n]??.38,chapter=i=>chapters.filter(([k])=>at[k]<=at[i]).pop()||chapters[0];
+function range(i=-1){
+ exercise=i>=0;
+ const [start,end,title]=exercise?lesson.ex[i]:[1,lesson.end,''];
+ // 练习在题卡听题，视频和所有导航只用讲解序列。
+ const first=exercise&&!lesson.end&&end>start?start+(lesson.readCount?.[start]||1):start;
+ seq=lesson.sequences?.[i]??Array.from({length:end-first+1},(_,j)=>first+j);
+ chapters=exercise?[[seq[0],title]]:lesson.ch;
+ total=0;at={};
+ for(let k of seq){at[k]=total;total+=D[k].d+gap(k)}
+ bar.querySelectorAll('s').forEach(e=>e.remove());
+ for(let [n] of chapters.slice(1))bar.insertAdjacentHTML('afterbegin','<s style="left:'+100*at[n]/total+'%"></s>');
+ shot=seq[0];
+}
+function resetHold(){
+ queue=[];waiting=null;feedback=null;hold.hidden=true;board.classList.remove('compact','ask');vp.classList.remove('quiz','feedback');
+}
+function prepare(n,off){
+ if(mode!=='video')return;
+ queue=(lesson.mid?.[n]||[]).filter(([s])=>s>off);
+}
+function checkHold(){
+ if(!queue.length||elapsed<queue[0][0]||phase==='voice'&&queue[0][0]>=D[shot].d)return;
+ const [when,title]=queue.shift();
+ if(phase==='voice'){aud.pause();aud.currentTime=when;elapsed=when}
+ else{rest+=elapsed-when;elapsed=when}
+ run=false;pauseFor(title,()=>{run=true;tick=performance.now();if(phase==='voice')aud.play().catch(()=>{run=false;controls(true);ui()});ui()});
+}
+function pauseFor(label,next){
+ waiting=next;board.classList.add('compact');vp.classList.add('quiz');
+ hold.hidden=false;hold.replaceChildren(btn(label,resumeHold,'pri'));
+ animate(shot,elapsed,false);controls(false);ui();
+}
+function resumeHold(){
+ if(!waiting)return;
+ const go=waiting;waiting=null;hold.hidden=true;board.classList.remove('compact');vp.classList.remove('quiz');controls(false);go()
+}
+function caption(n,t){
+ let {s,times}=D[n],j=0;
+ while(j<s.length&&times[j]<=t+.015)j++;
+ let a=Math.max(0,j-1);if(/[，。！？、]/.test(s[a]))a--;
+ while(a>0&&!/[，。！？、]/.test(s[a-1])&&j-a<13)a--;
+ a=Math.max(0,a);
+ const limit=matchMedia('(max-width:600px) and (orientation:portrait)').matches?35:32;
+ let start=Math.max(0,j-limit);
+ if(start>0){let k=s.slice(start,a).search(/[，。！？、]/);if(k>=0)start+=k+1}
+ return s.slice(start,a)+'<mark>'+s.slice(a,j)+'</mark>'
+}
+function paint(n,t,live=false){
+ if(mode==='work'){
+  $('#explain').innerHTML=caption(n,t);
+  if(lesson.readFrames?.includes(n))$('#expr').innerHTML=frame(n,t);
+  return
+ }
+ if(mode!=='video')return;
+ const drawing=frame(n,t,feedback);
+ if(board._frame!==drawing||!board.firstChild){if(quiz&&board.querySelector('.quizrow'))board.firstElementChild.outerHTML=drawing;else board.innerHTML=drawing;board._frame=drawing}
+ const html='<span>'+caption(n,t)+'</span>';if(sub.innerHTML!==html)sub.innerHTML=html;
+ animate(n,t,live);progress()
+}
+function play(n,offset=0){
+ if(!seq.includes(n))return;
+ enter('video');shot=n;if(!exercise)memo.last=n;save();tell('act');quiz=null;
+ board.innerHTML='';sub.textContent='';
+ speak(n,()=>{
+   if(lesson.q[n])return ask(n);
+   const next=()=>lesson.after?.[n]?showAfter(n):advance();
+   if(lesson.wait[n])pauseFor(lesson.wait[n],next);
+   else next()
+ },gap(n),offset)
+}
+function showAfter(n){
+ board.innerHTML=frame(n,elapsed,'after');let id=token;setTimeout(()=>{if(id===token)advance()},1600)
+}
+function advance(){
+ if(retry){if(retry.length)play(retry.shift());else home(true);return}
+ const next=seq.indexOf(shot)+1;
+ if(next<seq.length)return play(seq[next]);
+ if(exercise){
+   if(!memo.seen.includes(practice))memo.seen.push(practice);
+   if(!lesson.end&&memo.seen.length===lesson.ex.length){memo.done=true;tell('done')}
+   save();if(series&&practice+1<lesson.ex.length)return work(practice+1,true);series=false;work(practice,false,true)
+ }else{memo.done=true;save();home(true);tell('done')}
+}
+function ask(n){
+ const [opts,key,yes,hint,no]=lesson.q[n],wrong=new Set();
+ const q=quiz={done:false};
+ vp.classList.add('feedback','quiz');board.classList.add('ask');controls(false);ui();
+ const row=document.createElement('div');row.className='quizrow';
+ const options=(lesson.ordered?.includes(n)?opts:shuffled(opts)).map(x=>{
+   const b=btn(x,()=>answer(x));
+   b.value=x;return b
+ });
+ const help=btn('我还不会',()=>answer(null),'pri');
+ help.hidden=true;
+ row.append(...options,help);board.append(row);
+ function answer(choice){
+   if(q!==quiz||q.done||phase!=='idle'||(!choice&&!wrong.size))return;
+   const ok=choice===key;
+   if(!wrong.size&&(!(n in memo.marks)||retry)){memo.marks[n]=ok;save()}
+   // 二选一错过一次后只剩正确项。也可点“我还不会”直接听讲解。
+   q.done=ok||wrong.size>0;
+   if(choice&&!ok)wrong.add(choice);
+   feedback=q.done?'answer':'hint';
+   for(const b of options){
+     b.disabled=true;b.classList.remove('sel');
+     if(wrong.has(b.value)){b.classList.add('wrong');b.textContent='× '+b.value}
+     if(q.done&&b.value===key){b.classList.add('right');b.textContent='✓ '+b.value}
+   }
+   help.hidden=true;
+   controls(false);
+   speak(ok?yes:q.done?no:hint,()=>{
+     if(q.done){quiz=null;resetHold();return advance()}
+
+     for(const b of options)b.disabled=wrong.has(b.value);
+     help.hidden=false;ui()
+   })
+ }
+}
+function start(n=1,reset=false){
+ retry=null;range();
+ if(reset){memo.marks={};memo.last=1;memo.done=false;save()}
+ enterVideo(seq.includes(n)?n:1)
+}
+function enterVideo(n){
+ if(location.hash!=='#video')history.pushState(null,'','#video');
+ play(n)
+}
+function leave(){series=false;if(exercise)work(practice);else home()}
+function home(finished=false,push=true){
+ stop();quiz=null;retry=null;if(full())fs(true);
+ enter('home');if(push&&location.hash!=='#lesson')history.pushState(null,'','#lesson');
+ const area=$('#actions');area.replaceChildren();
+ $('#headline').textContent=lesson.title;
+ $('#score').innerHTML=finished?'<div class="grade">看完啦！</div>':'<small>'+lesson.pages+'</small>';
+ if(lesson.end){
+   range();
+   if(!finished)area.append(btn('继续播放',()=>start(memo.last),'pri'));
+   area.append(btn('重新播放',()=>start(1,true)));
+   let pending=Object.keys(lesson.q).map(Number).filter(k=>!memo.marks[k]);
+   if((finished||memo.done)&&pending.length)area.append(btn('再做小题',()=>{retry=pending;enterVideo(retry.shift())}))
+ }
+ if(host)area.append(btn(finished?goName:'返回目录',()=>tell('exit',{p:memo.done?0:lesson.end?Math.round(100*(at[memo.last]||0)/total):Math.round(memo.seen.length/lesson.ex.length*100),fin:finished}), 'goout'));
+ area.append(btn(lesson.end?'课本上的题 · '+lesson.topic:'选题',()=>work(0,true),'pri'));
+}
+function work(i,push=false,done=false){
+ stop();quiz=null;retry=null;if(full())fs(true);enter('work');practice=i;
+ if(push&&location.hash!=='#work')history.pushState(null,'','#work');
+ const tabs=$('#tabs');tabs.replaceChildren();
+ lesson.ex.forEach(([a,b,s,t],j)=>{let v=btn(t||j+1,()=>{series=false;work(j)},(memo.seen.includes(j)?'seen ':'')+(j===i?'on':''));v.setAttribute('aria-label',s);tabs.append(v)});
+ let [a,b,s]=lesson.ex[i];
+ if(!lesson.end){
+   let prev='';[...tabs.children].forEach((el,j)=>{
+    const page=D[lesson.ex[j][0]].page;
+    if(page!==prev){let name=document.createElement('small');name.textContent=page+'页';tabs.insertBefore(name,el);prev=page}
+   })
+ }
+ $('#work h2').textContent=lesson.topic;$('#page').textContent=s.includes('页')?s:'第 '+D[a].page+' 页 · '+s;
+ $('#expr').innerHTML=frame(done?b:a,done?D[b].d:0,done?'last':'preview');
+ let words=lesson.cards?.[a]??D.slice(a,a+(lesson.readCount?.[a]||1)).map(r=>r.s).join('');
+ $('#explain').textContent=done?'看完啦！':words;
+ function listen(k){
+   speak(k,()=>{if(k+1<a+(lesson.readCount?.[a]||1))return listen(k+1);$('#explain').textContent=words;$('#act').firstChild.textContent='听题'});
+   $('#act').firstChild.textContent='暂停听题'
+ }
+ const launch=(explain=true)=>{stop();range(i);if(series&&lesson.extra?.[i]){at[lesson.extra[i]]=total;seq.push(lesson.extra[i]);total+=D[lesson.extra[i]].d+gap(lesson.extra[i])}enterVideo(seq[lesson.end&&explain&&seq.length>1?1:0])};
+ $('#sheet').hidden=done;
+ const check=done?null:worksheet(a);
+ const buttons=done?[btn('再听一遍',()=>launch(),'pri'),btn('再做一次',()=>{drafts.delete(a);work(i)})]:
+ [btn('听题',()=>{if(lesson.end)return launch(false);if(phase==='voice')return toggle();stop();listen(a)}),
+ btn('对答案',check),btn('我做好了，看讲解',()=>launch(),'pri')];
+ if(!lesson.end&&!done)buttons.push(btn(series?'结束连看':'从本题连看',()=>{series=!series;if(series)launch();else work(i)}));
+ $('#act').replaceChildren(...buttons);
+ $('#count').textContent='已看讲解 '+memo.seen.length+' / '+lesson.ex.length;
+ $('#prev').disabled=i===0;$('#next').textContent=i===lesson.ex.length-1?'完成':'下一题';
+}
+function init(){
+ if(lesson.end)range();else range(0);
+ $('#next').onclick=()=>practice===lesson.ex.length-1?home(memo.done):work(practice+1);
+ $('#prev').onclick=()=>work(practice-1);$('#return').onclick=()=>home(memo.done);
+ $('#v0').onclick=()=>{if(!full())fs();start(memo.done?1:memo.last,memo.done)};
+ $('#vx').onclick=leave;$('#vrs').onclick=()=>exercise?play(seq[0]):start(1,true);
+ addEventListener('popstate',()=>{if(location.hash==='#work'||!lesson.end)work(practice);else if(location.hash==='#video'){stop();enter('cover')}else home(memo.done,false)});
+ addEventListener('pagehide',stop);
+ if(lesson.end){$('#vmin').textContent='约 '+Math.round(total/60)+' 分钟';ui();progress()}
+ else work(0)
+}
+function animate(n,t,speaking){
+ let j=D[n].j,amp=speaking?+D[n].lip[Math.floor(t/.08)]||0:0;
+ teacher.setAttribute('data-m',j||!amp?'rest':amp<3?'M':['E','A','H','O','I'][Math.floor(t*7)%5]);
+ let greet=n===1||n===lesson.end;
+ const face=greet?'happy':lesson.wait[n]||lesson.gaps?.[n]?'think':j?'wow':'smile';
+ teacher.setAttribute('class','ty f-'+face);
+ teacher.querySelector('.wave').style.transform='rotate('+(greet?12*Math.sin(7*t):0)+'deg)';
+ girl.classList.toggle('speak',j&&amp>1);
+ const show=j?smooth(t/.32)*smooth((D[n].d+.26-t)/.4):0;
+ girl.style.opacity=show;
+ girl.style.transform='translateX('+(60*(1-show))+'%) scaleX(-1) rotate('+(show*Math.sin(6*t)*4)+'deg)';
+ girl.querySelector('.brows').style.display='none';
+ girl.querySelector('.left-hand').style.transform='';
+ girl.querySelector('.point').style.transform='translate('+(show*6)+'px,'+(-show*22)+'px)';
+}
+function stop(keep=false){
+ if(!keep)resetHold();++token;aud.ontimeupdate=aud.onpause=aud.onended=aud.onerror=aud.onloadedmetadata=null;aud.pause();phase='idle';run=false;rest=0;
+ teacher.setAttribute('data-m','rest');girl.classList.remove('speak');$('#vtip').hidden=true;
+}
+function speak(n,end,delay=gap(n),offset=0){
+ stop(!!quiz);let id=token;clip=n;elapsed=offset;lastPaint=-1;phase='voice';run=true;
+ aud.src=path(n);aud.defaultPlaybackRate=mode==='work'?1:rate;aud.playbackRate=mode==='work'?1:rate;
+ const fail=()=>{
+   if(id!==token)return;
+   run=false;phase='failed';
+   if(mode==='video'){$('#vtip').hidden=false;$('#vtip').innerHTML='原音还没录好　<button id="again">重试声音</button>';$('#again').onclick=()=>speak(n,end,delay);controls(true);ui()}
+   else{$('#count').textContent='原音还没录好';$('#act').firstChild.textContent='重试声音'}
+ };
+ aud.onerror=fail;
+ aud.onpause=()=>{
+   if(id===token&&run&&phase==='voice'&&aud.paused&&!aud.ended&&aud.currentTime>0&&aud.duration-aud.currentTime>.05){
+     run=false;if(mode==='video'){animate(n,elapsed,false);controls(true);ui()}else if(mode==='work')$('#act').firstChild.textContent='继续听';
+   }
+ };
+ aud.onloadedmetadata=()=>{if(id===token&&offset)aud.currentTime=Math.min(offset,aud.duration-.03)};
+ aud.onended=()=>{
+   if(id!==token)return;
+   elapsed=D[n].d;paint(n,elapsed,false);
+   rest=delay;phase='gap';tick=performance.now();
+ };
+ prepare(n,offset);paint(n,elapsed);ui();
+ function loop(){
+   if(id!==token||phase==='failed')return;
+   const now=performance.now();
+   if(run&&phase==='voice'){
+     elapsed=offset&&aud.readyState<2?offset:aud.currentTime;checkHold();paint(n,elapsed,!aud.paused&&!aud.ended);
+   }else if(run&&phase==='gap'){
+     rest-=Math.max(0,now-tick)*rate/1000;elapsed=D[n].d+delay-Math.max(0,rest);
+     checkHold();paint(n,elapsed,false);
+     if(run&&rest<=0){phase='idle';run=false;end();return}
+   }
+   tick=now;
+   setTimeout(loop,38);
+ }
+ aud.play().catch(()=>{if(id===token&&run)fail()});loop();
+}
+function toggle(){
+ if(waiting)return resumeHold();
+ if(phase==='failed'){if(mode==='work')$('#act').firstChild.click();else $('#again').click();return}
+ if(phase==='idle'||phase==='feedback')return;
+ if(run){run=false;aud.pause();if(mode==='video')animate(clip,elapsed,false)}
+ else{run=true;tick=performance.now();if(phase==='voice')aud.play().catch(()=>{run=false;ui()})}
+ if(mode==='work')$('#act').firstChild.textContent=run?'暂停讲解':'继续听';
+ else {controls(!run);ui()}
+}
+function openMenu(m){
+ menu.innerHTML='<h4>'+({ch:'目录',sp:'播放速度',vx:'老师的声音'})[m]+'</h4>';
+ const add=(s,on,action)=>menu.append(btn(s,()=>{controls(false);action();ui()},on?'on':''));
+ if(m==='ch'&&!exercise)for(let [i,s] of chapters)add(s+'　'+clock(at[i]/rate),chapter(shot)[0]===i,()=>{retry=null;play(i)});
+ if(m==='ch')lesson.ex.forEach((e,i)=>add(e[2],exercise&&practice===i,()=>work(i,true)));
+ if(m==='sp')for(let v of RATES)add(v+' 倍',rate===v,()=>{aud.playbackRate=rate=v;progress()});
+ if(m==='vx'){add('1 号声音',!aud.muted,()=>aud.muted=false);add('静音',aud.muted,()=>aud.muted=true)}
+ menu.hidden=false;arm();
+}
+const clock=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const duration=()=>clock(total/rate);
+let mode='cover',shot=1,clip=0,rate=1,run=false,token=0,drag=false,ctlT,elapsed=0,rest=0,tick=0,phase='idle',quiz=null,practice=0,retry=null;
+$('#vmin').textContent='约 '+Math.round(total/60)+' 分钟';
+$('#face').innerHTML=$('.vcty').innerHTML.replaceAll('tyg-c','tyg-h');
+function btn(title,action,cls=''){
+ const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=title;b.onclick=action;return b;
+}
+function arm(){clearTimeout(ctlT);if(!drag&&menu.hidden&&mode==='video'&&(run||quiz&&phase==='idle'))ctlT=setTimeout(()=>controls(false),3000)}
+function controls(on){vp.classList.toggle('ctl',on&&mode==='video');if(!on)menu.hidden=true;arm()}
+function ui(){
+ $('#vpp').innerHTML=run?I.pause:I.play;$('#vpp').disabled=!!quiz&&phase==='idle';
+ $('#vsb').textContent=rate===1?'倍速':rate+' 倍';
+ $('#vchn').textContent=chapter(shot)[1];
+ $('#vnx').disabled=!!quiz&&!quiz.done;
+ $('#vpp').setAttribute('aria-label',run?'暂停':'播放');
+ $('#vfs').textContent=full()?'退出全屏':'全屏';
+ arm();
+}
+function progress(){
+ const now=Math.min(total,at[shot]+Math.min(D[shot].d+gap(shot),clip===shot?elapsed:D[shot].d));
+ let percent=100*now/total;
+ $('#vtm').textContent=clock(now/rate)+' / '+duration();
+ if(!drag)bar.style.setProperty('--p',percent+'%');
+ bar.setAttribute('aria-valuenow',Math.round(percent));
+}
+function enter(view){
+ mode=view;const video=view==='video'||view==='cover';
+ vp.hidden=!video;cover.hidden=view!=='cover';$('#main').hidden=video;
+ $('#home').hidden=view!=='home';$('#work').hidden=view!=='work';
+ $('#return').hidden=view==='home';controls(false);
+}
+function shuffled(a){
+ const b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b;
+}
+function full(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fs(leave=false){
+ const target=full()?document:vp,fn=full()?document.exitFullscreen||document.webkitExitFullscreen:vp.requestFullscreen||vp.webkitRequestFullscreen;
+ if(fn&&(!leave||full())){try{fn.call(target)?.catch(()=>{})}catch{}}
+}
+$('#vpp').onclick=toggle;
+function skip(d){if(waiting&&d>0)return resumeHold();retry=null;play(seq[Math.max(0,Math.min(seq.length-1,seq.indexOf(shot)+d))])}
+$('#vpv').onclick=()=>skip(-1);$('#vnx').onclick=()=>skip(1);
+$('#vcc').onclick=e=>e.currentTarget.classList.toggle('off',stage.classList.toggle('nocc'));
+$('#vfs').onclick=()=>{const want=!full();fs();if(want)setTimeout(()=>{if(full())return;const tip=$('#vtip'),m='这个小窗口不能全屏，用 Safari 或 Chrome 打开就可以';tip.textContent=m;tip.hidden=false;setTimeout(()=>{if(tip.textContent===m)tip.hidden=true},5000)},900)};
+for(let ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,ui);
+document.addEventListener('fullscreenerror',()=>{
+ if(mode!=='video'||phase==='failed')return;
+ const tip=$('#vtip');tip.textContent='浏览器未允许全屏，已铺满窗口';tip.hidden=false;
+ setTimeout(()=>{if(tip.textContent==='浏览器未允许全屏，已铺满窗口')tip.hidden=true},2200)
+});
+if(!vp.requestFullscreen&&!vp.webkitRequestFullscreen)$('#vfs').hidden=true;
+function spot(x){
+ const r=bar.getBoundingClientRect(),v=clamp((x-r.left)/r.width),time=total*v;
+ let n=seq.filter(i=>at[i]<=time).pop();
+ bar.style.setProperty('--p',v*100+'%');bar.querySelector('span').textContent=clock(time/rate)+'　'+chapter(n)[1];
+ return [n,Math.min(D[n].d-.1,time-at[n])];
+}
+bar.onpointerdown=e=>{e.preventDefault();drag=true;bar.classList.add('dr');try{bar.setPointerCapture(e.pointerId)}catch{}spot(e.clientX);arm()};
+bar.onpointermove=e=>{if(drag)spot(e.clientX)};
+bar.onpointerup=e=>{if(drag){drag=false;bar.classList.remove('dr');retry=null;play(...spot(e.clientX))}};
+bar.onpointercancel=()=>{drag=false;bar.classList.remove('dr');progress();arm()};
+for(let b of document.querySelectorAll('button[data-m]'))b.onclick=e=>{e.stopPropagation();openMenu(b.dataset.m)};
+vp.addEventListener('click',e=>{
+ if(mode!=='video'||e.composedPath().includes(menu))return;
+ if(!menu.hidden){controls(false);return}
+ if(e.composedPath().some(x=>x.matches?.('button,.v-q,.vscr,.vcover')))return;
+ controls(!vp.classList.contains('ctl'));
+});
+vp.onpointermove=e=>{
+ if(mode==='video'&&!waiting&&!quiz&&e.pointerType==='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>2&&(!quiz||e.clientY<95||e.clientY>innerHeight-95))controls(true)
+};
+addEventListener('keydown',e=>{
+ if(mode!=='video')return;
+ if(e.key==='Escape'){if(!menu.hidden)controls(false);else if(!full())leave();return}
+ if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('#vpp').click()}
+ if(e.key==='ArrowLeft')$('#vpv').click();
+ if(e.key==='ArrowRight')$('#vnx').click();
+});
+
+init();
+</script></body></html>

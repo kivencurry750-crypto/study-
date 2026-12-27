@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>口算除法2 新讲法样图</title>
+<style>body{margin:0;background:#eef3fd;font-family:"Kaiti SC","STKaiti","KaiTi",serif;color:#1f2f4f;text-align:center}
+main{max-width:980px;margin:auto;padding:14px}svg{width:100%;display:block;background:#fff;border:4px solid #2f62d0;border-radius:18px;box-sizing:border-box}
+#cap{font-size:clamp(20px,3vw,30px);min-height:2.9em;line-height:1.45;margin:12px 0;color:#1f2f4f}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 12px}button{font:18px "PingFang SC",sans-serif;padding:10px 14px;border:1px solid #b9c8ea;border-radius:12px;background:#fff;color:#1f2f4f;cursor:pointer}button[aria-pressed=true]{background:#2f62d0;color:#fff}
+p{font:15px "PingFang SC",sans-serif;color:#5a6783;margin:0 0 10px}</style>
+<main><nav id="nav"></nav><svg id="v" viewBox="0 0 900 470" role="img" aria-label="会动的讲解画面"></svg><div id="cap" aria-live="off"></div>
+<nav><button id="again">再放一遍</button><button id="next">下一幅</button></nav><p>这是样图，没有声音，下面的字就是汤圆要说的话。</p></main>
+<script>
+const B='#2f62d0',N='#22355c',R='#d1482f',G='#3f9f8f',O='#f3b663',S='#97bcec',Y='#ffe27a';
+const cl=x=>Math.max(0,Math.min(1,x)),sm=x=>{x=cl(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+const T=(x,y,s,z=32,c=N,a='middle')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}" dominant-baseline="central">${s}</text>`;
+const Bx=(x,y,w,h,f,st='none',sw=0,r=6)=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="${r}" fill="${f}" stroke="${st}" stroke-width="${sw}"/>`;
+const L=(a,b,c,d,s=N,w=3,k='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${k}"/>`;
+const P=(d,s,w,f='none')=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const op=(o,s)=>`<g opacity="${cl(o)}">${s}</g>`;
+const flash=(t,a)=>t<a||t>a+1.1?0:Math.abs(Math.sin(Math.PI*(t-a)/.55));
+function bike(x,y,z,d){const r=22,a=d/(r*z)/1.6;
+ const wheel=cx=>`<circle cx="${cx}" cy="0" r="${r}" fill="#fff" stroke="${N}" stroke-width="3.5"/>`+[0,1,2,3].map(i=>{const q=d/(r*z)+i*Math.PI/4;return L(cx-r*Math.cos(q),-r*Math.sin(q),cx+r*Math.cos(q),r*Math.sin(q),'#9fb0cf',1.3)}).join('');
+ const hip=[-13,-54],leg=(p,c)=>{const f=[2+9*Math.cos(p),-2+9*Math.sin(p)],dx=f[0]-hip[0],dy=f[1]-hip[1],D=Math.hypot(dx,dy),l=33,h=Math.sqrt(Math.max(0,l*l-D*D/4)),k=[hip[0]+dx/2+h*dy/D,hip[1]+dy/2-h*dx/D];return P(`M${hip}L${k}L${f}`,c,8)+L(f[0]-3,f[1]+2,f[0]+8,f[1]+2,c,5)};
+ return `<g transform="translate(${x} ${y-r*z}) scale(${z})">`+wheel(-32)+wheel(32)+leg(a+Math.PI,'#5b6f9c')+P('M-32 0L-14 -34L22 -36L2 -2L-32 0M-14 -34L2 -2M22 -36L32 0M-19 -40H-7M22 -36L20 -48H30',G,4.5)+leg(a,N)+P(`M${hip}L6 -84`,'#e0644f',14)+P('M6 -80L14 -62L27 -50',"#ffd6a2",6)+`<circle cx="13" cy="-101" r="12" fill="#ffd6a2" stroke="${N}" stroke-width="2"/>`+P('M-1 -104Q4 -122 18 -118Q27 -114 26 -103Z',N,2,O)+'</g>'}
+const day=(x,y,i,f)=>Bx(x-50,y-22,100,44,f?Y:'#fff',R,3,9)+T(x,y+1,'第'+(i+1)+'天',25);
+const flag=(x,y,s,f,m=1)=>L(x,y,x,y-185,R,5)+P(`M${x} ${y-185}H${x+86*m}L${x+70*m} ${y-163}L${x+86*m} ${y-141}H${x}Z`,R,2,f?Y:'#fff')+T(x+36*m,y-162,s,30,R);
+// 每幅：名字，台词[话,秒]，画法(t, 每句开始的时刻)
+const C=[
+['1 李叔叔骑车',[['请翻到第十二页，看例四。',2.4],['李叔叔骑车去旅行，三天一共骑了二百八十三千米。',5]],(t,a)=>{const k=sm((t-a[1])/4.6),x=mix(95,775,k);
+ return T(450,50,'例 4',40,B)+[0,1,2].map(i=>day(208+227*i,102,i,t>a[1]&&k>i/3&&(k<=(i+1)/3||i===2))).join('')+Bx(95,300,680,26,'#e3ebfa',S,2)+Bx(95,300,680*k,26,S)+[0,1,2,3].map(i=>L(95+227*i,294,95+227*i,332,B,3)).join('')+bike(x,300,1.05,x-95)+op(sm((t-a[1]-3)/.6),T(450,390,'3 天一共 283 千米',38,R))}],
+['2 看成 300',[['把二百八十三看成三百，三百里有三个百。',4.4],['三天平分，每天分到一个百。',4],['三百除以三，等于一百。',3]],(t,a)=>{const q=sm((t-a[1]-.5)/2.4);
+ return T(450,45,'283 看成 300',36,B)+[0,1,2].map(i=>{const fl=flash(t,1.7+i*.75),v=sm(q*3-i),x=mix(135+i*210,65+i*270,v),y=mix(95,268,v);return Bx(65+i*270,262,230,72,'#f4f8ff',S,2,12)+day(180+i*270,228,i,q*3>i&&q*3<i+1)+op(sm((t-1)/.5),Bx(mix(135+i*210,75+i*270,v),y,210,60,fl>.05?`rgb(255,${226-20*fl|0},${122})`:S,fl>.05?R:B,3+3*fl,8)+T(mix(135+i*210,75+i*270,v)+105,y+31,'100',34))}).join('')+op(sm((t-a[2])/.5),T(450,405,'300÷3＝100',44,R))}],
+['3 看成 270',[['把二百八十三看成二百七十，二百七十是二十七个十。',5],['三天平分，每天九个十，就是九十。',4.4],['二百七十除以三，等于九十。',3]],(t,a)=>{const n=Math.floor(cl((t-a[1]-.3)/2.9)*9.001),all=cl((t-2.4)/1.8)*27;
+ let s=T(450,45,'283 看成 270',36,B);for(let i=0;i<3;i++){s+=Bx(65+i*270,262,238,72,'#f4f8ff',S,2,12)+day(184+i*270,228,i,0)}
+ for(let j=0;j<27;j++){const d=j%3,r=Math.floor(j/3),v=sm(cl((t-a[1]-.3)/2.9)*9-r),x=mix(112+j*25,70+d*270+r*25.3,v),y=mix(110,276,v),hot=t<a[1]&&j<all&&j>all-2;s+=Bx(x,y,24,44,hot?Y:'#a8dcd2',G,2,4)+T(x+12,y+23,'10',15)}
+ return s+op((a[1]-t)/.3,T(450,186,'每小块是 10 千米',24,'#5a6783'))+op(sm((t-a[1]-3.2)/.4),[0,1,2].map(i=>T(184+i*270,357,'9个十，90',27,G)).join(''))+op(sm((t-a[2])/.5),T(450,418,'270÷3＝90',44,R))}],
+['4 三条路',[['我们把三条路放在一起。',2],['中间这条，二百八十三，是李叔叔真正骑的路。',4],['上面这条，二百七十，少估了一点。',3.4],['下面这条，三百，多估了一点。',3.2],['二百八十三比二百七十长，比三百短。',4]],(t,a)=>{const w=[270,283,300],c=['#a8dcd2',O,S],k=[a[2],a[1],a[3]],nm=['少估一点','真正骑的','多估一点'];let s='';
+ for(let i=0;i<3;i++){const y=95+i*105,h=flash(t,k[i]),cur=t>=k[i]&&t<k[i]+[3.4,4,3.2][i],dim=t>a[1]&&t<a[4]&&!cur;s+=op(dim?.35:1,T(105,y-14,w[i],36,B)+T(105,y+20,t>=k[i]?nm[i]:'',22,R)+Bx(190,y-24,w[i]*2.1,48,h>.05?Y:c[i],cur?R:N,cur?4+2*h:2))}
+ const e=sm((t-a[4])/.5);s+=op(e,L(757,60,757,335,R,3,'8 7')+L(820,60,820,335,R,3,'8 7'));s+=op(e,T(450,410,'270＜283＜300',44,R));if(t>=a[4]){const b=t<a[4]+2;s+=Bx(b?757:784.3,b?176:176,b?27.3:35.7,48,b?R:'#fff',R,2.5,3)}return s}],
+['5 都分成三天',[['三条路，都平均分成三天。',3],['二百七十的一天，是九十。',3],['三百的一天，是一百。',3],['二百八十三的一天呢？比九十长一点，比一百短一点。',5]],(t,a)=>{const w=[270,283,300],c=['#a8dcd2',O,S],k=[a[1],a[3],a[2]],lab=['90','283÷3','100'];let s='';
+ for(let i=0;i<3;i++){const y=95+i*105,u=w[i]*2.1/3,cut=sm((t-.8)/.8),h=flash(t,k[i]);s+=T(105,y,w[i],36,B);for(let j=0;j<3;j++){const g=j*14*cut;s+=op(j&&t>=a[1]?.28:1,Bx(190+u*j+g,y-24,u,48,!j&&h>.05?Y:c[i],!j&&t>=k[i]?R:N,!j&&t>=k[i]?4:2)+(j&&t>=a[1]?'':T(190+u*j+g+u/2,y+1,t>=k[i]?lab[i]:'第'+(j+1)+'天',26)))}}
+ const e=sm((t-a[3]-1.6)/.5);return s+op(e,L(379,60,379,335,R,3,'8 7')+L(400,60,400,335,R,3,'8 7'))+op(e,T(450,410,'比 90 长一点，比 100 短一点',36,R))}],
+['6 一天骑到哪儿',[['看，李叔叔平均一天骑到哪儿？',2.4],['过了九十千米的牌子，',3],['还没到一百千米的牌子。',2.6],['所以，二百八十三除以三，比九十大，比一百小。',5]],(t,a)=>{const X=v=>70+v*7.1,v=t<a[1]?mix(0,72,sm(t/a[1])):t<a[2]?mix(72,93,sm((t-a[1])/2.4)):94.3-1.3*(1-sm((t-a[2])/.8)),x=X(v);let s=L(70,270,870,270,N,6);for(let i=0;i<=10;i++)s+=L(X(i*10),270,X(i*10),282,N,3)+T(X(i*10),302,i*10,22,'#5a6783');
+ return s+flag(X(90),270,'90',flash(t,a[1]+1.5)>.05||flash(t,a[3]+2.2)>.05,-1)+flag(X(100),270,'100',flash(t,a[2]+.6)>.05||flash(t,a[3]+3.3)>.05)+bike(x-39,268,.78,x-70)+L(x,262,x,292,O,6)+op(sm((t-a[3])/.5),T(450,390,'90 ＜ 283÷3 ＜ 100',46,R))}]
+];
+let k=0,t0=0;const v=document.getElementById('v'),cap=document.getElementById('cap'),nav=document.getElementById('nav');
+C.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c[0];b.onclick=()=>go(i);nav.appendChild(b)});
+function draw(i,t){const c=C[i];let a=[],q=0;for(const [,d] of c[1]){a.push(q);q+=d}const j=Math.max(0,a.findLastIndex(x=>x<=t));v.innerHTML=c[2](Math.min(t,q),a);if(cap.textContent!==c[1][j][0])cap.textContent=c[1][j][0];return q}
+function go(i){k=i;t0=performance.now();[...nav.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i))}
+document.getElementById('again').onclick=()=>go(k);document.getElementById('next').onclick=()=>go((k+1)%C.length);
+let hold=false;function loop(n){if(!hold)draw(k,(n-t0)/1000);requestAnimationFrame(loop)}go(0);requestAnimationFrame(loop);
+</script></html>

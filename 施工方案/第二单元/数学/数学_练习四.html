@@ -1,0 +1,1315 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>练习四</title><style>
+:root{color-scheme:light;--yw:#e0452b;--sx:#1d6fe0;--en:#7440c4;--sun:#ffc83d;--okc:#0e9f6e;--bad:#e0452b;
+--bg:#ffffff;--ink:#1d1b19;--mute:#6b645c;--line:#e7e1d8;--soft:#f6f2ec;--card:#ffffff;
+--c:var(--yw);--cs:#fde9e4}
+/* tangyuan */
+.ty .e-h,.ty .e-w,.ty .e-k,.ty .e-t{display:none}
+.ty.f-happy .e-n,.ty.f-wow .e-n,.ty.f-wink .e-n,.ty.f-think .e-n{display:none}
+.ty.f-happy .e-h,.ty.f-wow .e-w,.ty.f-wink .e-k,.ty.f-think .e-t{display:inline}
+.ty .mth{display:none}
+.ty:not([data-m]) .m-rest,.ty[data-m=rest] .m-rest,.ty[data-m=A] .m-A,.ty[data-m=E] .m-E,.ty[data-m=I] .m-I,.ty[data-m=O] .m-O,.ty[data-m=U] .m-U,.ty[data-m=M] .m-M,.ty[data-m=H] .m-H{display:inline}
+.ty .tyb{transform-origin:100px 183px;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:scale(1.035,.965)}}
+.ty .e-n{transform-origin:100px 116px;animation:blink 4.5s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.12)}}
+/* video */
+.vstage{--ink:#1d1b19;--card:#fff;--soft:#f6f2ec;--line:#e7e1d8;--mute:#6b645c;color-scheme:light;color:#1d1b19;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;container-type:inline-size;background:linear-gradient(160deg,#fff6f0,#ffe3d8);user-select:none;-webkit-user-select:none}
+.vstage.sx{background:linear-gradient(160deg,#f3f8ff,#dce9ff)}
+.vstage:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh}
+.vboard{position:absolute;left:21%;right:2.5%;top:4%;bottom:17%;background:#fff;border-radius:2.2cqw;border:.45cqw solid var(--c);overflow:hidden}
+.vboard>div{position:absolute;inset:0}
+.vty{position:absolute;left:.5%;bottom:13%;width:21%}
+.vty svg{width:100%;display:block}
+.vsub{position:absolute;left:0;right:0;bottom:0;height:15%;display:grid;place-items:center;padding:0 4cqw;background:rgba(29,27,25,.82);color:#fff;font-size:2.6cqw;line-height:1.35;text-align:center}
+.nocc .vsub{visibility:hidden}
+.vin{position:absolute;inset:0;display:grid;place-items:center;padding:2.4cqw 3cqw;animation:vpop .45s ease-out}
+@keyframes vpop{from{opacity:0;transform:translateY(1.6cqw) scale(.97)}}
+.v-q{text-align:center;width:100%}.v-q .t{display:inline-block;background:#ffc83d;border-radius:1.4cqw;padding:.4cqw 1.6cqw;font-size:max(13px,2.6cqw);font-weight:700}
+.v-q p{font-size:max(15px,3.8cqw);margin:1.4cqw 0 2cqw}.v-q .o{display:flex;gap:1.6cqw;justify-content:center;flex-wrap:wrap}
+.v-q button{font-size:max(15px,3cqw);min-height:max(44px,7cqw);min-width:16cqw;padding:0 2cqw;border-radius:1.6cqw;border:.45cqw solid var(--c);background:#fff;color:#1d1b19}
+.v-q button.right{background:#e6f7ef;border-color:#0e9f6e}.v-q button.wrong{background:#fdebe6;border-color:#e0452b}
+.v-sum{width:100%;background:#fffbea;border-radius:2cqw;padding:2cqw 3cqw;border:.45cqw dashed #ffc83d}
+.v-sum h4{font-size:max(15px,3.8cqw);margin:0 0 1cqw;color:var(--c)}.v-sum ul{margin:0;padding-left:3cqw}.v-sum li{font-size:max(13px,2.8cqw);margin:.6cqw 0}
+.vcover{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:2.4cqw;background:rgba(255,255,255,.93);z-index:2}
+.vcover[hidden]{display:none}
+.vct{text-align:center;display:grid;gap:1cqw}.vcty{width:max(64px,13cqw);margin:0 auto}.vcty svg{width:100%;display:block}.vct b{font-size:6cqw;color:var(--c)}.vct span{font-size:max(13px,2.6cqw);color:#6b645c}
+.vbig{width:13cqw;height:13cqw;min-width:64px;min-height:64px;border-radius:50%;border:0;background:var(--c);color:#fff;display:grid;place-items:center;box-shadow:0 1cqw 3cqw rgba(0,0,0,.2)}
+.vbig .ico{width:45%;height:45%}
+@media (max-width:600px){.vstage{aspect-ratio:1/0.86}.vboard{left:2.5%;right:2.5%;top:2.5%;bottom:31%}.vty{width:27%;left:0;bottom:1%}.vsub{left:26%;height:30%;background:transparent;color:#1d1b19;font-size:14px;place-items:center start;text-align:left;padding:0 3% 0 2%}.vstage:fullscreen .vsub{font-size:18px}.v-list li,.v-sum li{padding-top:.6cqw;padding-bottom:.6cqw}}
+.hero2{position:relative;width:var(--hw);aspect-ratio:200/214}.hero2 .ty{position:absolute;inset:0 0 auto;width:100%;height:auto;animation:idle 2.6s ease-in-out infinite;transform-origin:50% 100%}.hero2 .feet{position:absolute;left:0;bottom:0;width:100%;height:auto}
+:root{--ui:"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;--big:"Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif}
+.yw{--c:#d2452d;--cd:#a32f1b;--cs:light-dark(#fdeae4,#3a1d16)}.sx{--c:#1766d6;--cd:#0d4699;--cs:light-dark(#e3eefd,#13233d)}.en{--cd:#532a94}
+.vp{position:fixed;inset:0;z-index:80;overflow:hidden;container-type:size;display:grid;place-items:center;touch-action:manipulation;font-family:"LXGW WenKai Screen","Kaiti SC",STKaiti,KaiTi,system-ui,sans-serif;background:linear-gradient(160deg,#fff6f0,#ffe3d8);color:#1d1b19;color-scheme:light}
+.vp.sx{background:linear-gradient(160deg,#f3f8ff,#dce9ff)}.vp.en{background:linear-gradient(160deg,#faf6ff,#e8dcfb);--c:#7440c4}
+.vp:fullscreen{width:100%;height:100%}
+.vp .vstage{width:min(100cqw,177.78cqh);height:min(100cqh,75cqw);aspect-ratio:auto;border-radius:0;overflow:visible;background:none}
+.vp .vsub::before{content:"";position:absolute;inset:0 -60vw;background:inherit;z-index:-1}.vp .vsub{isolation:isolate}
+.vp .vcover{inset:0 -60vw;background:rgba(255,255,255,.94)}
+.vp button{font-family:var(--ui)}
+.vtopb,.vbot{position:absolute;z-index:10;color:#fff;font-family:var(--ui);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.vp.ctl .vtopb,.vp.ctl .vbot,.vp:has(.vcover:not([hidden])) .vtopb{opacity:1;visibility:visible}
+.vtopb{inset:0 0 auto;display:flex;align-items:center;gap:12px;padding:max(14px,env(safe-area-inset-top,0px)) max(18px,env(safe-area-inset-right,0px)) 46px max(18px,env(safe-area-inset-left,0px));background:linear-gradient(rgba(10,16,30,.78),transparent)}
+.vtopb>div{flex:1;min-width:0;font-size:15px}.vtopb>div b{display:block;font:900 20px/1.3 var(--big);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vp:not(.ctl):has(.vcover:not([hidden])) .vtopb{background:none;color:#1d1b19}.vp:not(.ctl):has(.vcover:not([hidden])) .vtopb>:not(#vx){visibility:hidden}
+.vcb{border:0;color:inherit;background:rgba(255,255,255,.18);border-radius:26px;min-width:52px;min-height:52px;padding:0 18px;font-weight:600;font-size:17px;display:inline-flex;align-items:center;justify-content:center;flex:none;white-space:nowrap}
+.vcb .ico{width:26px;height:26px}.vcb.sq{padding:0}.vcb.off{opacity:.55}.vp:not(.ctl) #vx{background:rgba(20,30,50,.1)}
+.vmid{display:flex;align-items:center;gap:8px;margin-right:8px}
+.vmid button{border:0;border-radius:50%;width:56px;height:56px;background:none;color:#fff;display:grid;place-items:center}.vmid .ico{width:28px;height:28px}.vmid #vpp{width:64px;height:64px;background:#fff;color:#15243a}.vmid #vpp .ico{width:34px;height:34px}.vmid button:disabled{opacity:.4}
+.vmid button{border:0;border-radius:50%;width:68px;height:68px;background:rgba(10,16,30,.62);color:#fff;display:grid;place-items:center}.vmid .ico{width:32px;height:32px}.vmid #vpp{width:96px;height:96px}.vmid #vpp .ico{width:48px;height:48px}.vmid button:disabled{opacity:.4}
+.vbot{inset:auto 0 0;padding:64px max(24px,env(safe-area-inset-right,0px)) max(18px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));background:linear-gradient(transparent,rgba(10,16,30,.88) 45%)}
+.vscr{position:relative;height:36px;cursor:pointer;touch-action:none}
+.vscr::before,.vscr>i{content:"";position:absolute;left:0;top:14px;height:8px;border-radius:4px}.vscr::before{right:0;background:rgba(255,255,255,.32)}.vscr>i{width:var(--p,0%);background:var(--sun)}
+.vscr>s{position:absolute;top:14px;width:3px;height:8px;background:rgba(10,16,30,.75);margin-left:-1px}
+.vscr>b{position:absolute;left:var(--p,0%);top:7px;width:22px;height:22px;margin-left:-11px;border-radius:50%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.vscr>span{position:absolute;bottom:40px;left:clamp(90px,var(--p,0%),calc(100% - 90px));transform:translateX(-50%);background:#fff;color:#15243a;border-radius:12px;padding:6px 14px;font-size:15px;font-weight:600;white-space:nowrap;display:none}.vscr.dr>span{display:block}
+.vrow{display:flex;align-items:center;gap:10px;margin-top:4px}.vp #vtm{margin:0 auto 0 0;font-size:17px;color:#fff}.vp.ctl .vsub{color:transparent}
+.vmenu{position:absolute;z-index:12;inset:0 0 0 auto;width:min(340px,82cqw);background:rgba(16,22,38,.96);color:#fff;font-family:var(--ui);padding:20px 14px;overflow:auto;display:flex;flex-direction:column;gap:4px}.vmenu[hidden]{display:none}
+.vmenu h4{margin:2px 12px 10px;font:900 20px/1.3 var(--big)}.vmenu button{border:0;background:none;color:inherit;min-height:54px;flex:none;border-radius:14px;text-align:left;padding:8px 14px;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:10px}.vmenu button.on{background:var(--sun);color:#1d1b19;font-weight:700}.vmenu button:disabled{opacity:.45}.vmenu small{font-variant-numeric:tabular-nums;opacity:.8}
+.vp #vback{position:absolute;z-index:9;left:50%;bottom:20%;transform:translateX(-50%)}.vp .hidsel,.vp [hidden]{display:none!important}
+.vturn{display:none}
+@media(orientation:portrait) and (max-width:600px){.vp .vturn{display:block;position:absolute;bottom:22%;left:0;right:0;text-align:center;color:#6b645c;font:15px var(--ui)}.vp.ctl .vturn{visibility:hidden}}
+
+@media(max-width:600px){.top{padding-inline:12px}.top .nav{padding:0 14px}.top .ttl{font-size:18px}.vbigc{aspect-ratio:4/3;border-radius:24px}.vbigc .cap{padding:80px 18px 20px}.vbigc .pl{width:64px;height:64px}.vbigc .cap span{font-size:15px}.job{padding:14px;gap:12px;grid-template-columns:52px minmax(0,1fr) auto}.job .ic{width:52px;height:52px}.caps{grid-template-columns:1fr 1fr}.caps button{padding:10px 12px;gap:8px;font-size:16px;flex-wrap:wrap}.caps button small{display:none}
+ .vbot{padding-inline:14px}.vcb{min-height:46px;min-width:46px;padding:0 12px;font-size:15px}.vtopb{padding-inline:12px;gap:8px}.vtopb>div b{font-size:16px}.vrow{gap:6px}.vp #vtm{font-size:14px}}
+@media(max-width:600px) and (orientation:portrait){.vmid{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);gap:18px;margin:0}.vmid button{background:rgba(10,16,30,.62)}.vmid #vpp{background:var(--c);color:#fff}.vp.ctl .vsub{color:inherit}}
+@media(max-height:560px) and (orientation:landscape){.world{min-height:100svh}.guide .say{padding:12px 16px;margin-bottom:12px}.guide .say p{margin-bottom:8px;font-size:15px}.guide .say p b{font-size:19px}.guide>.who1{width:120px}.go1{min-height:46px;font-size:17px}.doors{padding-top:78px;gap:12px}.doors h1{font-size:24px}.doors h1 small{font-size:14px}.door{min-height:104px;padding:14px 18px}.door.main{min-height:118px}.door span.d{display:none}.vmid button{width:46px;height:46px}.vmid #vpp{width:52px;height:52px}.vbot{padding-top:34px}.vtopb{padding-bottom:24px}}
+@media(prefers-reduced-motion:reduce){.go1,.door,.vtopb,.vbot{transition:none}}
+*{box-sizing:border-box}body{margin:0;background:#fbf9f4;color:#1d1b19;font:22px/1.55 "Kaiti SC",STKaiti,KaiTi,system-ui,sans-serif}
+button{font:600 20px/1.3 var(--ui);cursor:pointer;border:1px solid #dedbd4;background:white;color:inherit;border-radius:30px;padding:12px 23px}
+button:hover:enabled{filter:brightness(.965)}button:disabled{cursor:default}button:focus-visible,[tabindex]:focus-visible{outline:4px solid #ffb321;outline-offset:3px}
+[hidden]{display:none!important}.vmid button,.vbig{padding:0}.vbig{margin:0 auto}
+.vboard{left:21%;right:2.5%}.vty{left:.5%;right:auto;pointer-events:none}
+#vb>svg{width:100%;height:100%;display:block}
+.vp .vsub{font-weight:500;padding:0 2cqw;font-size:2.6cqw;line-height:1.3}
+.vp .vsub.long{font-size:2.6cqw}.vsub mark{color:#ffe98a;background:none}
+.vct{line-height:1.22}.vcty{width:12cqw}.vcover{gap:1.7cqw}.vct b{font-family:var(--big)}
+.girl{position:absolute;right:0;bottom:15%;width:16%;--hw:100%;pointer-events:none;transform-origin:50% 100%;opacity:0}
+.girl .hero2 .ty{animation:none}.girl .jz-m,.girl.speak .rest{display:none}.girl.speak .jz-m{display:inline}
+.wave{transform-origin:176px 139px}.point{transform-origin:175px 144px}
+#vb{display:grid;place-items:center}.v-q{line-height:1.25}.v-q button{font-family:inherit}
+.v-q .o .sel{background:#e3eefd;box-shadow:0 0 0 .24cqw #1766d6}
+.v-q .o strong{font:800 2.7cqw system-ui;margin-right:.65cqw}.right strong{color:#088057}.wrong strong{color:#ce3720}
+.v-q .submit{margin-top:2cqw;background:#1766d6;color:white;font:600 2.1cqw var(--ui);min-height:4.9cqw;padding:.4cqw 2cqw;border:0;border-radius:5cqw}
+.submit:disabled{opacity:.45}.v-q .answer{margin-top:2cqw;height:5cqw;color:#1766d6;font-weight:600;font-size:2.4cqw}
+.vtip{position:absolute;top:22%;left:50%;transform:translateX(-50%);background:#fff4da;padding:15px 25px;z-index:11;border-radius:24px}
+.vp.quiz .vbot,.vp.quiz .vtopb{pointer-events:none}.vp.quiz :is(.vrow,.vscr,.vtopb button){pointer-events:auto}
+.vp.quiz .vbot{padding-top:12px}.vp.quiz .vmid button{height:48px;width:48px}.vp.quiz .vmid #vpp{height:58px;width:58px}
+main{width:min(100% - 32px,1040px);margin:auto;padding:clamp(16px,5vh,52px) 0}
+header,.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header{margin-bottom:22px}
+h1,h2,h3,p{margin:0}h1{font:700 32px var(--big)}h2{font:700 24px var(--big)}
+section{background:white;border:1px solid #e7e1d8;border-radius:26px;padding:28px;margin-bottom:18px}
+.row{justify-content:center}.spread{justify-content:space-between}.pri{background:#1766d6;border-color:#1766d6;color:white}
+small{font:500 18px var(--ui);color:#6b645c}#home{text-align:center}#home .ty{width:min(21vh,174px);display:block;margin:0 auto 12px}
+#home .row{margin:20px auto 4px}.grade{color:#1766d6;font:800 58px var(--big)}
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin:18px auto}
+.tabs button{padding:8px 0;min-width:48px;border-radius:14px}.tabs .seen{color:#087858;background:#e6f7ef}.tabs .on{background:#1766d6;color:white}
+#work{text-align:center}#work h2{color:#1766d6}#expr{font-size:clamp(40px,6vw,66px);margin:20px 0}#expr b{color:#1766d6}
+#explain{font-size:26px;max-width:780px;margin:0 auto 20px;min-height:3.1em;text-align:left}#explain mark{background:linear-gradient(transparent 52%,#ffe98a 52%)}
+#work footer{border-top:1px solid #e7e1d8;padding-top:17px;margin-top:24px}footer button:disabled{opacity:.4}
+@media(max-height:660px){main{padding:12px 0}section{padding:17px}header{margin-bottom:10px}#expr{margin:10px 0}.tabs{margin:10px 0}}
+@media(max-width:600px) and (orientation:portrait){
+ .vp .vstage{height:100cqw}.vboard{left:2%;right:2%;height:55%;top:0}.vty{width:23%;bottom:21%;left:1%;right:auto}
+ .girl{width:21%;bottom:21%}.vp .vsub,.vp .vsub.long{left:0;right:0;background:#353c49;color:white;height:20%;font-size:4cqw;text-align:center;place-items:center;padding:0 3%}
+ .vcover{gap:4cqw}.vcty{width:22cqw}.vct b{font-size:9cqw}.vct span{font-size:4cqw}
+ .vp .vturn{bottom:12%}.vp .v-q button{font-size:4.6cqw;min-width:20cqw;min-height:9cqw}.v-q .submit{font-size:4cqw}
+ .vp.quiz .vmid{position:static;transform:none;gap:4px}.vp.quiz #vtm{display:none}.vp.quiz .vrow{justify-content:center}.vp.quiz .vmid button{height:38px;width:38px}.vp.quiz .vmid #vpp{width:42px;height:42px}
+ .vtopb>div{font-size:12px}.vcb{padding:0 9px}.vtopb #vchn{display:none}
+ h1{font-size:26px}section{padding:18px}button{padding:10px 14px;font-size:18px}#explain{font-size:22px}
+}
+@media(max-height:490px) and (orientation:landscape){.vp.quiz .vbot{padding:0 12px 3px}.vp.quiz .vmid button,.vp.quiz .vmid #vpp{width:38px;height:38px}.vp.quiz .vcb{min-height:36px}.vp.quiz .vscr{height:25px}.v-q button{min-height:6cqw}}
+.vp.ctl .vsub mark{color:transparent}.vsub span{display:block}.vp .vsub{background:#373737;color:#fff}@media(max-width:600px) and (orientation:landscape){.vp .vsub{left:0;right:0;padding:0 28% 0 3%}}.vcty{pointer-events:none}
+.vp.ctl .vsub span{visibility:hidden}
+.vp .vsub::before{background:#373737}
+.vp:not(.ctl) .vtopb,.vp:not(.ctl) .vbot{pointer-events:none}
+.vp:has(.vcover:not([hidden])) #vx{pointer-events:auto}
+.vp:not(.ctl) .vtopb:has(+ .vbot){transition:none}
+.vstage:not(:has(.vcover[hidden])) .vboard,.vstage:not(:has(.vcover[hidden])) .vty,.vstage:not(:has(.vcover[hidden])) .vsub,.vstage:not(:has(.vcover[hidden])) .girl{visibility:hidden}
+.vp .vcover{background:#fff}
+.v-q .o button{font-family:"Kaiti SC",STKaiti,KaiTi,system-ui}
+#work #explain{text-wrap:pretty}
+@media(max-width:600px){
+ main{padding:14px 0}header{margin-bottom:12px;gap:8px}section{padding:15px}
+ .tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:14px 0}.tabs button{min-width:0;min-height:42px}
+ #work footer{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px;padding-top:12px}
+ #count{grid-row:1;grid-column:1/3}#expr{margin:10px 0}#explain{margin-bottom:14px}
+ .v-q .answer{font-size:3.8cqw}.v-q .o strong{font-size:4.4cqw}
+}
+@media (min-width:810px) and (max-height:500px) and (orientation:landscape){
+ main{padding:6px 0}header{margin:0 0 6px}header button{padding:8px 20px}
+ #work{display:grid;grid-template-columns:270px 1fr;grid-template-rows:auto 1fr auto auto;column-gap:16px;row-gap:5px;padding:10px 15px;margin:0}
+ #work>.row:first-child{grid-area:1/1/2/2;justify-content:center;gap:3px}
+ #work .tabs{grid-area:2/1/4/2;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;align-self:center;margin:0}
+ #work #expr{grid-area:1/2/2/3;font-size:42px;line-height:1.2;margin:0}
+ #work #explain{grid-area:2/2/3/3;margin:0;font-size:22px;line-height:1.38;min-height:0;align-self:center}
+ #work #act{grid-area:3/2/4/3}#work footer{grid-area:4/1/5/3;margin-top:4px;padding-top:6px}
+ #work .row button{padding:8px 20px}
+}
+#hold{position:absolute;left:21%;right:2.5%;bottom:17.7%;display:flex;justify-content:center;z-index:5}
+#hold button,.quizrow button{padding:.7em 1.1em;min-height:0;font-size:clamp(14px,2cqw,26px);border-radius:1em}
+#hold button{padding:.39em 1em;border:2px solid #fff;box-shadow:0 2px 8px #1138752a}
+#vb>svg,#expr svg{font-family:"Kaiti SC",STKaiti,KaiTi,"PingFang SC",system-ui}
+#vb.compact>svg{position:absolute;top:0;height:86%}
+#vb.ask>svg{position:absolute;top:0;height:74%}
+.quizrow{position:absolute;bottom:2%;left:2%;right:2%;display:flex;align-items:center;justify-content:center;gap:1cqw}
+.quizrow button{padding:.45em .72em}
+.quizrow button.sel{border-color:#1766d6;background:#e2eeff;color:#1053b8}
+.quizrow button.right{background:#def8e8;color:#087d59}
+.quizrow button.wrong{background:#ffebe6;color:#ad3024}
+.quizrow button:disabled.pri{opacity:.5}
+.vp.quiz .vsub span,.vp.quiz.ctl .vsub span{visibility:visible}
+.vp.quiz.ctl .vsub mark{color:#ffe98a}
+.vp.quiz.ctl .vbot{transform:translateY(80%);visibility:hidden}
+.vp.quiz.ctl .vtopb{opacity:1;visibility:visible}
+.vp .vsub,.vp .vsub.long{line-height:1.21;font-size:min(2.6cqw,4.3vh);padding:0 1.5cqw}
+.vp .vsub span{max-width:100%;text-wrap:balance}
+#work #expr{margin:0 auto;width:min(100%,66vh,740px);line-height:1}
+#work #expr svg{width:100%;display:block}
+#work #explain{font-size:clamp(19px,2vw,27px);min-height:0;text-align:center;margin:4px auto 12px;line-height:1.3}
+#work #explain mark{background:#ffe98a}
+#work .tabs{display:flex;justify-content:center;gap:8px;margin:10px 0}
+#work .tabs button{padding:6px 11px}
+#work footer{margin-top:14px;padding-top:12px}
+#work{padding:16px 20px}
+body:has(#work:not([hidden])) main{padding:10px 0}
+body:has(#work:not([hidden])) header{margin:0 0 9px}
+@media(orientation:portrait) and (max-width:600px){
+ .vp .vstage{height:118cqw}.vp .vboard{height:53%;left:1%;right:1%}
+ .vp .vsub,.vp .vsub.long{font-size:4.4cqw;height:22%;padding:0 2cqw}
+ .vp .vty,.vp .girl{bottom:23%}#hold{bottom:29%;left:21%;right:19%}
+ #vb.compact>svg{height:100%}.quizrow{flex-wrap:wrap;gap:3px}.quizrow button{font-size:13px;padding:4px 6px;max-width:37%;line-height:1.2}
+ .vp .vturn{display:none}#work .tabs{gap:4px}#work .tabs button{min-width:32px;padding:6px 8px}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #work{display:block;padding:8px}#work #expr{width:54%;float:left}#work footer{clear:both}
+ #work .tabs{margin:4px 0}#work #explain{font-size:19px;margin:10px auto}#work button{font-size:16px;padding:6px 10px}
+ .vp .vboard{left:19%;right:1%}.vp .vty{width:19%}
+}
+.vp.feedback .vstage.nocc .vsub{visibility:visible}.vp.feedback .vsub,.vp.feedback .vsub.long{font-size:min(2.3cqw,4vh)}@media(max-width:600px) and (orientation:portrait){.vp.feedback .vsub,.vp.feedback .vsub.long{font-size:3.9cqw}}
+/* 袖子延伸至白板底边，由白板裁切，暂停时也不在缩小的 SVG 内截断。 */
+#vb>svg:has(.sleeve){overflow:visible}
+#work #expr svg{height:auto}
+#work .tabs button{min-width:38px}
+.vp.quiz.ctl:has(.quizrow) .vbot{visibility:visible;transform:none}
+.vp.quiz.ctl:has(.quizrow) .vsub span{visibility:hidden}
+#tabs small{align-self:center;color:#47688e}
+.quizrow button{max-width:28%;line-height:1.18;white-space:normal}
+#work:has(#tabs small) #expr{width:min(100%,57vh,710px)}
+#sheet{clear:both;margin:12px auto;max-width:900px;font:500 19px/1.4 var(--ui);color:#284465}
+.answers,.response,.choices{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+.answers{align-items:flex-start;gap:10px}
+.response,.written{padding:8px 12px;border-radius:14px;background:#f1f7ff;max-width:100%}
+.response.wide,.response.wide label{width:100%}
+#sheet input,#sheet textarea{border:2px solid #8bb7e7;border-radius:8px;background:white;text-align:center;color:#174f99;font:600 20px/1.2 var(--ui);padding:5px;width:74px;margin:0 5px}
+#sheet textarea{display:block;width:100%;margin:6px 0 0;text-align:left;font-size:17px}
+#sheet button{padding:6px 10px;font-size:18px;min-height:38px;min-width:39px;border-radius:10px}
+#sheet button[aria-pressed=true]{background:#1766d6;color:white}
+#sheet input.correct,#sheet .correct button[aria-pressed=true]{border-color:#087d59;background:#dcf9ec;color:#046044}
+#sheet input.incorrect,#sheet .incorrect button[aria-pressed=true]{border-color:#d84a2d;background:#fff1ea;color:#aa321e}
+.solution:not(:empty){display:block;flex-basis:100%;color:#08644c;font-size:16px}
+.solution:empty,.result:empty{display:none}
+.result{margin:10px auto;color:#17539b}
+.written>div{display:flex;justify-content:center;align-items:center}
+.written span{width:38px;height:38px;display:grid;place-items:center;font:600 22px var(--ui)}
+#sheet .written input{width:34px;height:34px;margin:0;padding:0}
+.written .dividend span:not(:first-child){border-top:2px solid #284465}
+.written .dividend span:nth-child(2){border-left:2px solid #284465;border-bottom-left-radius:8px}
+.written .product span:not(:first-child){border-bottom:2px solid #284465}
+#work #act{gap:8px}
+@media(max-width:600px){
+ #sheet{font-size:17px}.response,.written{padding:6px}.choices,.answers{gap:5px}
+ #sheet button{font-size:16px;padding:5px 7px}.response label{max-width:100%}
+ #work #act button{font-size:17px;padding:8px 12px}
+}
+</style></head>
+<body class="sx"><main id="main" hidden><header><button id="return">返回</button><h1>练习四</h1><small>第二单元 · 第 25～26 页</small></header>
+<section id="home"><div id="face"></div><h2 id="headline"></h2><div id="score"></div><div class="row" id="actions"></div></section>
+<section id="work" hidden><div class="row spread"><h2>课本上的题 · 做一做</h2><small id="page"></small></div>
+<div class="tabs" id="tabs"></div><div id="expr"></div><p id="explain"></p><div id="sheet"></div><div id="act" class="row"></div>
+<footer class="row spread"><button id="prev">上一题</button><small id="count"></small><button id="next">下一题</button></footer></section></main>
+<div class="vp sx" id="vp"><div class="vstage sx" id="vs"><div class="vboard"><div id="vb"></div></div><div class="vty"><svg viewBox="0 0 200 200" class="ty f-smile" aria-label="汤圆老师"><defs><radialGradient id="tyg-v" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f9f3eb"/><stop offset="1" stop-color="#e2d4c2"/></radialGradient></defs>
+<ellipse cx="100" cy="187" rx="64" ry="9" fill="#000" opacity=".13"/>
+<g class="tyb"><clipPath id="tyg-vk"><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z"/></clipPath><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="#fffaf0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#tyg-vk)"><path d="M4 146Q96 200 190 104V210H4Z" fill="#f3e2c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="wave" style="transform-origin:178px 146px"><path d="M184 136L201 100" fill="none" stroke="#5a3d28" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 136L201 100" fill="none" stroke="#d99b52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="201" cy="99" rx="4" ry="4" fill="#e4574c" stroke="#5a3d28" stroke-width="2"/><ellipse cx="183" cy="140" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/></g><ellipse cx="17" cy="144" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/><g transform="translate(100 43) scale(1.08)"><path d="M-23 4V19Q0 30 23 19V4L0 14Z" fill="#2f467a" stroke="#5a3d28" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 -3L0 -21L46 -3L0 15Z" fill="#3f5c9a" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3Q24 0 38 5V21" fill="none" stroke="#f0a92e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="24" rx="4.2" ry="5.2" fill="#ffc84a" stroke="#5a3d28" stroke-width="2.2"/></g><ellipse cx="53" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/></g><g class="e-h"><path d="M62 120Q71 109 80 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-w"><ellipse cx="71" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="71" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="129" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="129" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/></g><g class="e-k"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-t"><ellipse cx="74" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="76.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="132" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="134.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M62 100L80 97M120 97L138 100" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mouth"><g class="mth m-rest"><path d="M90 133Q100 143 110 133" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-M"><path d="M91 137Q100 139.5 109 137" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-H"><path d="M90 134Q100 132.500 110 134Q106 142 100 142Q94 142 90 134Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-A"><path d="M87 131Q100 128 113 131Q112 153 100 154Q88 153 87 131Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="148" rx="6.5" ry="3.6" fill="#f39a90" stroke="none" stroke-width="0"/></g><g class="mth m-E"><path d="M87 132Q100 130 113 132Q110 146 100 147Q90 146 87 132Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-I"><path d="M86 133Q100 131 114 133Q108 141 100 141Q92 141 86 133Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 133.8Q100 132.200 110 133.8L109 136Q100 135 91 136Z" fill="#fff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-O"><ellipse cx="100" cy="139" rx="7.5" ry="9.5" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g><g class="mth m-U"><ellipse cx="100" cy="138" rx="5.2" ry="6" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g></g></g></svg></div><div class="girl"><div class="hero2 jz"><svg class="feet" viewBox="0 0 200 40" aria-hidden="true"><style>.hero2 .ty{inset:auto 0 0!important}</style></svg><svg class="ty" viewBox="0 0 200 200" aria-label="包子"><defs><radialGradient id="jg1" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#fff7f0"/><stop offset="1" stop-color="#f1d9cb"/></radialGradient><radialGradient id="jr1" cx="42%" cy="30%" r="80%"><stop offset="0" stop-color="#fffdfa"/><stop offset=".6" stop-color="#ffeee4"/><stop offset="1" stop-color="#f3d2c4"/></radialGradient></defs><ellipse class="gsh" cx="100" cy="187" rx="64" ry="9" fill="#000" opacity=".13"/><g class="tyb"><style>.girl .jz-m{display:inline!important}.jz .jo,.ty .jo{display:none}.wb.say .jo,.duo.jzt .vjz .jo,.girl.speak .jo,.ph2-lay .ty[data-m]:not([data-m=rest]) .jo{display:inline}.wb.say .jr,.duo.jzt .vjz .jr,.girl.speak .jr,.ph2-lay .ty[data-m]:not([data-m=rest]) .jr{display:none}.duo.jzt .vjz .jo,.girl.speak .jo{animation:bzt .24s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}@keyframes bzt{from{transform:scaleY(.4)}}</style><g class="point"><path d="M178 145Q195 140 198 122Q196 112 187 117Q184 127 175 129Z" fill="#fff1d8" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g><g class="left-hand"><path d="M25 131Q7 132 4 147Q6 157 15 152Q18 146 25 147Z" fill="#fff1d8" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></g><clipPath id="jg1k"><path d="M100 46C116 46 124 56 138 66C168 82 186 106 186 134C186 168 148 184 100 184C52 184 14 168 14 134C14 106 32 82 62 66C76 56 84 46 100 46Z"/></clipPath><path d="M100 46C116 46 124 56 138 66C168 82 186 106 186 134C186 168 148 184 100 184C52 184 14 168 14 134C14 106 32 82 62 66C76 56 84 46 100 46Z" fill="#fff1d8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#jg1k)"><path d="M4 146Q94 198 192 112V210H4Z" fill="#f3d6a8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 46C116 46 124 56 138 66C168 82 186 106 186 134C186 168 148 184 100 184C52 184 14 168 14 134C14 106 32 82 62 66C76 56 84 46 100 46Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 50Q72 62 44 92M100 50Q82 66 70 88M100 50Q103 68 100 86M100 50Q118 66 130 88M100 50Q128 62 156 92" fill="none" stroke="#5a3d28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M84 52C80 38 90 30 100 34C110 28 122 38 116 52C110 58 90 58 84 52Z" fill="#fff1d8" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 36Q94 44 99 52" fill="none" stroke="#5a3d28" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(146 60) rotate(20) scale(.92)"><path d="M0 0C-8 -17 -27 -19 -28 -5C-29 11 -11 13 0 0Z" fill="#ee6f8e" stroke="#5a3d28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 0C8 -17 27 -19 28 -5C29 11 11 13 0 0Z" fill="#ee6f8e" stroke="#5a3d28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="0" cy="-1" rx="6.5" ry="7" fill="#ee6f8e" stroke="#5a3d28" stroke-width="4"/></g><ellipse cx="53" cy="137" rx="10" ry="6.5" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="137" rx="10" ry="6.5" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="124" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="120.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="124" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="120.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M65 117L59 112M63.500 121.500L57.500 119.500M135 117L141 112M136.500 121.500L142.500 119.500" fill="none" stroke="#3d2a1e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g><g class="brows" style="display:none"><path d="M62 107L77 102M123 102L138 107" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jz-m"><g class="jr"><path d="M91 138Q100 147 109 138" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="jo"><path d="M89 137Q100 134 111 137Q110 153 100 153Q90 153 89 137Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="149" rx="5" ry="2.8" fill="#f39a90" stroke="none" stroke-width="0"/></g></g></g></svg></div></div><div class="vsub" id="vsub"></div>
+      <div id="hold" hidden></div><div class="vtip" id="vtip" role="status" hidden></div><div class="vcover" id="vc"><div class="vct"><div class="vcty"><svg viewBox="0 0 200 200" class="ty f-happy" aria-label="汤圆老师"><defs><radialGradient id="tyg-c" cx="38%" cy="30%" r="78%"><stop offset="0" stop-color="#ffffff"/><stop offset=".62" stop-color="#f9f3eb"/><stop offset="1" stop-color="#e2d4c2"/></radialGradient></defs>
+<ellipse cx="100" cy="187" rx="64" ry="9" fill="#000" opacity=".13"/>
+<g class="tyb"><clipPath id="tyg-ck"><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z"/></clipPath><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="#fffaf0" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/><g clip-path="url(#tyg-ck)"><path d="M4 146Q96 200 190 104V210H4Z" fill="#f3e2c8" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M100 48C152 48 184 86 184 128C184 170 146 188 100 188C54 188 16 170 16 128C16 86 48 48 100 48Z" fill="none" stroke="#5a3d28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="wave" style="transform-origin:178px 146px"><path d="M184 136L201 100" fill="none" stroke="#5a3d28" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 136L201 100" fill="none" stroke="#d99b52" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="201" cy="99" rx="4" ry="4" fill="#e4574c" stroke="#5a3d28" stroke-width="2"/><ellipse cx="183" cy="140" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/></g><ellipse cx="17" cy="144" rx="11" ry="9.5" fill="#fffaf0" stroke="#5a3d28" stroke-width="4.2"/><g transform="translate(100 43) scale(1.08)"><path d="M-23 4V19Q0 30 23 19V4L0 14Z" fill="#2f467a" stroke="#5a3d28" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M-46 -3L0 -21L46 -3L0 15Z" fill="#3f5c9a" stroke="#5a3d28" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M0 -3Q24 0 38 5V21" fill="none" stroke="#f0a92e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="38" cy="24" rx="4.2" ry="5.2" fill="#ffc84a" stroke="#5a3d28" stroke-width="2.2"/></g><ellipse cx="53" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><ellipse cx="147" cy="131" rx="10.5" ry="6.8" fill="#f6a595" stroke="none" stroke-width="0"/><g class="e-n"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="129" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="131.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/></g><g class="e-h"><path d="M62 120Q71 109 80 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-w"><ellipse cx="71" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="71" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="129" cy="117" rx="12.5" ry="13" fill="#fff" stroke="#3d2a1e" stroke-width="3.4"/><ellipse cx="129" cy="118" rx="5.6" ry="6.4" fill="#3d2a1e" stroke="none" stroke-width="0"/></g><g class="e-k"><ellipse cx="71" cy="118" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="73.2" cy="114.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M120 120Q129 109 138 120" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="e-t"><ellipse cx="74" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="76.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><ellipse cx="132" cy="114" rx="7" ry="8.8" fill="#3d2a1e" stroke="none" stroke-width="0"/><ellipse cx="134.2" cy="110.8" rx="2.4" ry="2.8" fill="#fff" stroke="none" stroke-width="0"/><path d="M62 100L80 97M120 97L138 100" fill="none" stroke="#3d2a1e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mouth"><g class="mth m-rest"><path d="M90 133Q100 143 110 133" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-M"><path d="M91 137Q100 139.5 109 137" fill="none" stroke="#3d2a1e" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-H"><path d="M90 134Q100 132.500 110 134Q106 142 100 142Q94 142 90 134Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-A"><path d="M87 131Q100 128 113 131Q112 153 100 154Q88 153 87 131Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="148" rx="6.5" ry="3.6" fill="#f39a90" stroke="none" stroke-width="0"/></g><g class="mth m-E"><path d="M87 132Q100 130 113 132Q110 146 100 147Q90 146 87 132Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-I"><path d="M86 133Q100 131 114 133Q108 141 100 141Q92 141 86 133Z" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M90 133.8Q100 132.200 110 133.8L109 136Q100 135 91 136Z" fill="#fff" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round"/></g><g class="mth m-O"><ellipse cx="100" cy="139" rx="7.5" ry="9.5" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g><g class="mth m-U"><ellipse cx="100" cy="138" rx="5.2" ry="6" fill="#c4453c" stroke="#3d2a1e" stroke-width="3.5"/></g></g></g></svg></div><span>汤圆老师讲</span><b>练习四</b><span><i id="vmin" style="font-style:normal">约 5 分钟</i> · 第 1～12 题</span></div><button type="button" class="vbig" id="v0" aria-label="播放"><svg class="ico" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg></button></div></div>
+      <div class="vtopb"><button type="button" class="vcb sq" id="vx" aria-label="退出播放"><svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div><b>练习四</b><span id="vchn"></span></div><button type="button" class="vcb" id="vrs">重头看</button><button type="button" class="vcb" data-m="ch">目录</button><button type="button" class="vcb" data-m="vx">声音</button></div>
+      <div class="vbot"><div class="vscr" id="vpg" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100"><i></i><b></b><span></span></div><div class="vrow"><div class="vmid"><button type="button" id="vpv" aria-label="上一句"><svg class="ico" viewBox="0 0 24 24"><path d="M19 5v14L8 12zM5 5h2.500v14H5z" fill="currentColor"/></svg></button><button type="button" id="vpp" aria-label="播放或暂停"></button><button type="button" id="vnx" aria-label="下一句"><svg class="ico" viewBox="0 0 24 24"><path d="M5 5v14l11-7zM16.500 5H19v14h-2.500z" fill="currentColor"/></svg></button></div><span class="vtm" id="vtm" aria-label="已播时间和总时间"></span><button type="button" class="vcb" data-m="sp" id="vsb" aria-label="播放速度"></button><button type="button" class="vcb" id="vcc">字幕</button><button type="button" class="vcb" id="vfs">全屏</button></div></div>
+      <div class="vmenu" id="vmenu" hidden></div><div class="vturn">把手机横过来，画面更大</div></div><script>
+'use strict';
+const I={  play: '<svg class="ico" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
+  pause: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>',  back: '<svg class="ico" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',};const RATES = [.8, 1, 1.25, 1.5, 1.75, 2];const D=[null, {"id": "G01", "s": "翻到第二十五页，练习四。先把四个竖式写完，再比一比，前两题被除数的十位都是零，商的十位一样吗？", "who": "汤圆", "j": false, "board": "2⟌604　3⟌504　2⟌416　4⟌836", "page": "25", "file": "录音/G01.mp3", "d": 10.69, "lip": "44444442444444344400004444444444000111244444444444444444442000443444444400000144444444412444444444444442444444444000344444444444444444", "times": [0.01, 0.2, 0.39, 0.67, 0.86, 1.05, 1.25, 1.25, 1.8, 2.06, 2.31, 2.31, 3.1, 3.3, 3.49, 3.69, 3.89, 4.09, 4.28, 4.48, 4.48, 4.98, 5.17, 5.39, 5.6, 5.6, 6.23, 6.44, 6.67, 6.86, 7.26, 7.5, 7.71, 7.92, 8.13, 8.41, 8.62, 8.83, 8.83, 9.31, 9.51, 9.7, 9.9, 10.1, 10.3, 10.49, 10.49]}, {"id": "G02", "s": "六百零四除以二，六个百，三乘二得六，每份三个百，百位写三。正好分完。", "who": "汤圆", "j": false, "board": "2⟌604　百位商3　3×2＝6　6－6＝0（个百）", "page": "25", "file": "录音/G02.mp3", "d": 9.07, "lip": "444444444444244443443000000044444444300004444444444444440000044444444344444440000044444444434442000000044444444440", "times": [0.01, 0.24, 0.46, 0.69, 0.91, 1.21, 1.46, 1.46, 2.24, 2.45, 2.72, 2.72, 3.28, 3.51, 3.74, 4.01, 4.28, 4.28, 4.94, 5.17, 5.45, 5.69, 5.96, 5.96, 6.61, 6.87, 7.14, 7.4, 7.4, 8.28, 8.45, 8.66, 8.83, 8.83]}, {"id": "G03", "s": "六个百分完了，十位上是零。零除以二得零，商的十位写零。", "who": "汤圆", "j": false, "board": "0÷2＝0　十位商0", "page": "25", "file": "录音/G03.mp3", "d": 6.19, "lip": "444444442444444300003444444444444440011044444444444344444400044444444444444440", "times": [0.0, 0.19, 0.39, 0.62, 0.87, 1.06, 1.06, 1.62, 1.85, 2.09, 2.32, 2.56, 2.56, 3.26, 3.48, 3.7, 3.93, 4.21, 4.43, 4.43, 4.88, 5.09, 5.3, 5.5, 5.71, 5.92, 5.92]}, {"id": "G04", "s": "直接把个位的四落下来，四个一，每份两个一，个位写二。二乘二分掉四个一，相减得零。商是三百零二。", "who": "汤圆", "j": false, "board": "落4　个位商2　2×2＝4　4－4＝0（个一）<br>604÷2＝302", "page": "25", "file": "录音/G04.mp3", "d": 11.24, "lip": "444444344444444444444410000444444444300024424444444442000344444444000000000444444443010444444444444010244444444441000034444443003444444344443", "times": [0.0, 0.18, 0.37, 0.59, 0.76, 0.94, 1.11, 1.29, 1.46, 1.63, 1.63, 2.18, 2.43, 2.69, 2.69, 3.27, 3.48, 3.7, 3.91, 4.1, 4.1, 4.63, 4.8, 4.97, 5.16, 5.16, 6.04, 6.22, 6.41, 6.68, 7.13, 7.33, 7.52, 7.72, 7.72, 8.22, 8.45, 8.64, 8.87, 8.87, 9.47, 9.72, 9.96, 10.4, 10.68, 10.93, 10.93]}, {"id": "G05", "s": "验一验，三百零二乘二得六百零四。", "who": "汤圆", "j": false, "board": "验　302×2＝604", "page": "25", "file": "录音/G05.mp3", "d": 4.05, "lip": "444444400121134444444444444440004444004444444444440", "times": [0.0, 0.2, 0.39, 0.39, 1.04, 1.26, 1.5, 1.72, 1.96, 2.18, 2.66, 3.05, 3.29, 3.54, 3.76, 3.76]}, {"id": "G06", "s": "五百零四分成三份，五个百，每份一个百，百位写一。一乘三分掉三个百，五减三还剩两个百。", "who": "汤圆", "j": false, "board": "3⟌504　百位商1　1×3＝3　5－3＝2（个百）", "page": "25", "file": "录音/G06.mp3", "d": 10.48, "lip": "44444444440044444444440000003444444420044444444444300000444444444444000000244444444440004444444444444000000444444444203444444324441", "times": [0.0, 0.18, 0.4, 0.6, 0.87, 1.17, 1.36, 1.57, 1.57, 2.31, 2.48, 2.73, 2.73, 3.18, 3.35, 3.56, 3.73, 3.93, 3.93, 4.5, 4.74, 4.97, 5.2, 5.2, 5.99, 6.21, 6.44, 6.66, 7.16, 7.4, 7.62, 7.84, 7.84, 8.62, 8.82, 9.01, 9.19, 9.53, 9.72, 9.9, 10.19, 10.19]}, {"id": "G07", "s": "剩下的两个百换成二十个十。十位上的零落在二的右边，写成二十。每份六个十，十位写六。六乘三得十八，二十减十八还剩两个十。", "who": "汤圆", "j": false, "board": "落0得20　十位商6　6×3＝18　20－18＝2（个十）", "page": "25", "file": "录音/G07.mp3", "d": 14.39, "lip": "344444444444440244444244444444440000110344444444443144444444444440044444444444400000110444344034444444440023444444444400000004444444441444444400000444444344444443114444404432444444", "times": [0.04, 0.23, 0.41, 0.6, 0.79, 1.0, 1.35, 1.53, 1.81, 2.0, 2.21, 2.39, 2.39, 3.16, 3.41, 3.66, 3.91, 4.27, 4.59, 4.84, 5.12, 5.55, 5.87, 6.12, 6.12, 6.98, 7.09, 7.21, 7.34, 7.34, 7.59, 7.73, 7.87, 8.02, 8.17, 8.17, 8.53, 8.76, 8.99, 9.22, 9.22, 10.05, 10.26, 10.45, 10.65, 10.97, 11.17, 11.17, 11.83, 12.04, 12.26, 12.53, 12.76, 13.16, 13.37, 13.68, 13.94, 14.15, 14.15]}, {"id": "G08", "s": "两个十换成二十个一，落下四，合成二十四个一，八乘三得二十四，每份八个一，个位写八。相减得零。商是一百六十八。", "who": "汤圆", "j": false, "board": "落4得24　个位商8　8×3＝24　24－24＝0（个一）<br>504÷3＝168", "page": "25", "file": "录音/G08.mp3", "d": 15.43, "lip": "4444444444412444444344444444443112204444444400002444444404444444444444400000111044444444440444444444440000044444443444444410004444442444304430000000044444444444300000004444444440444444344444444", "times": [0.01, 0.25, 0.49, 0.72, 1.12, 1.35, 1.67, 1.91, 2.19, 2.19, 2.7, 3.09, 3.32, 3.32, 3.88, 4.12, 4.36, 4.73, 4.96, 5.2, 5.45, 5.45, 6.31, 6.64, 6.87, 7.09, 7.42, 7.71, 7.94, 7.94, 8.62, 8.84, 9.06, 9.32, 9.58, 9.58, 10.09, 10.35, 10.67, 10.93, 10.93, 11.92, 12.16, 12.4, 12.63, 12.63, 13.46, 13.7, 13.94, 14.27, 14.63, 14.88, 15.12, 15.12]}, {"id": "G09", "s": "乘回去，一百六十八乘三得五百零四。", "who": "汤圆", "j": false, "board": "验　168×3＝504", "page": "25", "file": "录音/G09.mp3", "d": 4.53, "lip": "244444444011104444444444443344444410044440444344444444440", "times": [0.07, 0.28, 0.49, 0.49, 1.17, 1.44, 1.67, 1.93, 2.18, 2.41, 2.64, 3.11, 3.47, 3.74, 3.97, 4.21, 4.21]}, {"id": "M51", "s": "第一题的百位刚好分完，第二题还剩两个百。得先看看能换来几个十，才能决定十位写什么。", "who": "汤圆", "j": false, "board": "604÷2＝302　504÷3＝168", "page": "25", "file": "录音_新讲法/M51.mp3", "d": 11.69, "lip": "444443444444444104444443444444410000000444444344444044444444244442000012210444444444444104443444424424444444440000444444444440344444444404444444400", "times": [0.0, 0.23, 0.49, 0.74, 0.97, 1.2, 1.56, 1.79, 2.07, 2.3, 2.3, 3.12, 3.38, 3.64, 3.88, 4.25, 4.49, 4.72, 5.02, 5.02, 5.71, 6.11, 6.37, 6.64, 6.91, 7.36, 7.62, 7.95, 8.29, 8.55, 8.55, 9.12, 9.36, 9.61, 9.87, 10.26, 10.5, 10.75, 11.11, 11.36, 11.36]}, {"id": "G11", "s": "把四百一十六平均分成两份，四个百，每份两个百，百位写二。二乘二分掉四个百，正好分完。", "who": "汤圆", "j": false, "board": "2⟌416　百位商2　2×2＝4　4－4＝0（个百）", "page": "25", "file": "录音/G11.mp3", "d": 10.35, "lip": "4444444444444412344444444443444000000344444444400044434444334444200004434444344300000111244444444420014444444444440004444341444440", "times": [0.01, 0.2, 0.39, 0.58, 0.77, 0.96, 1.28, 1.46, 1.65, 1.84, 2.03, 2.28, 2.28, 3.01, 3.25, 3.52, 3.52, 4.0, 4.2, 4.45, 4.68, 4.96, 4.96, 5.56, 5.78, 5.96, 6.23, 6.23, 7.11, 7.32, 7.53, 7.78, 8.27, 8.48, 8.69, 8.9, 8.9, 9.37, 9.57, 9.78, 10.08, 10.08]}, {"id": "G12", "s": "一个十平分成两份，每份分不到一个十。十位写零，留下这个十。", "who": "汤圆", "j": false, "board": "1＜2　十位商0　留1个十", "page": "25", "file": "录音/G12.mp3", "d": 6.77, "lip": "4444444440244444444214400000344444424444444444440001244444444444444000044444444444410", "times": [0.0, 0.2, 0.4, 0.6, 0.95, 1.14, 1.34, 1.53, 1.53, 2.29, 2.48, 2.69, 2.87, 3.09, 3.28, 3.48, 3.67, 3.67, 4.22, 4.5, 4.79, 5.07, 5.07, 5.7, 5.89, 6.08, 6.27, 6.46, 6.46]}, {"id": "G13", "s": "一个十换成十个一，加上个位的六，合成十六个一，落下十六。每份八个一，个位写八。八乘二分掉十六个一，相减得零。商是二百零八。", "who": "汤圆", "j": false, "board": "落16　个位商8　8×2＝16　16－16＝0（个一）<br>416÷2＝208", "page": "25", "file": "录音/G13.mp3", "d": 17.7, "lip": "443444444104443444444444442000003444434444444300034444444444444444400000444444444444400000000444444420444444441100044444444434441000000004444334434440001344444444444444440000034444444444430000034444444000444444444444441000", "times": [0.0, 0.27, 0.5, 0.93, 1.18, 1.42, 1.66, 1.9, 1.9, 2.62, 2.79, 2.96, 3.14, 3.31, 3.48, 3.48, 3.93, 4.17, 4.41, 4.65, 4.89, 5.13, 5.13, 5.82, 6.07, 6.32, 6.57, 6.57, 7.45, 7.71, 7.94, 8.33, 8.59, 8.59, 9.24, 9.48, 9.72, 10.04, 10.04, 11.01, 11.25, 11.55, 11.86, 12.39, 12.65, 12.89, 13.13, 13.37, 13.37, 14.03, 14.26, 14.51, 14.8, 14.8, 15.48, 15.76, 16.04, 16.55, 16.86, 17.14, 17.14]}, {"id": "G14", "s": "二百零八乘二得四百一十六。", "who": "汤圆", "j": false, "board": "验　208×2＝416", "page": "25", "file": "录音/G14.mp3", "d": 3.16, "lip": "4444444444444444202444324444444144444440", "times": [0.0, 0.22, 0.46, 0.69, 0.92, 1.14, 1.57, 1.88, 2.11, 2.38, 2.67, 2.89, 2.89]}, {"id": "G15", "s": "八百三十六除以四，八个百，二乘四得八，每份两个百，百位写二。正好分完。", "who": "汤圆", "j": false, "board": "4⟌836　百位商2　2×4＝8　8－8＝0（个百）", "page": "25", "file": "录音/G15.mp3", "d": 8.32, "lip": "44444444444444444344410011003444444440044444443444444400044444444441444420004434444434410000244444444440", "times": [0.0, 0.23, 0.47, 0.68, 0.88, 1.11, 1.32, 1.52, 1.52, 2.31, 2.52, 2.75, 2.75, 3.18, 3.4, 3.63, 3.86, 4.11, 4.11, 4.61, 4.81, 5.07, 5.27, 5.6, 5.6, 6.14, 6.34, 6.54, 6.78, 6.78, 7.42, 7.62, 7.83, 8.03, 8.03]}, {"id": "G16", "s": "三个十分成四份，每份分不到一个十。十位写零，三个十都留下。", "who": "汤圆", "j": false, "board": "3＜4　十位商0　留3个十", "page": "25", "file": "录音/G16.mp3", "d": 7.06, "lip": "34444444444444444444444300014434434444444444434430000044444444444410023444444434444444400", "times": [0.0, 0.26, 0.52, 0.77, 1.09, 1.35, 1.6, 1.6, 2.23, 2.46, 2.69, 2.89, 3.11, 3.31, 3.5, 3.7, 3.7, 4.34, 4.58, 4.82, 5.06, 5.06, 5.57, 5.79, 6.01, 6.22, 6.51, 6.72, 6.72]}, {"id": "G17", "s": "三个十换成三十个一，加上个位的六，合成三十六个一，落下三十六。每份九个一，个位写九。九乘四分掉三十六个一，相减得零。商是二百零九。", "who": "汤圆", "j": false, "board": "落36　个位商9　9×4＝36　36－36＝0（个一）<br>836÷4＝209", "page": "25", "file": "录音/G17.mp3", "d": 17.04, "lip": "444444444432444444444444444444011034444444444444400034444440444444444444440001044444244444440000110044444444434444000444444443000000004444444444401244444444444444410014444440044444400103444444003444343244444410010", "times": [0.01, 0.26, 0.51, 0.77, 1.12, 1.37, 1.63, 1.88, 2.14, 2.14, 2.77, 2.96, 3.15, 3.36, 3.55, 3.74, 3.74, 4.19, 4.42, 4.66, 4.99, 5.23, 5.46, 5.7, 5.7, 6.37, 6.56, 6.83, 7.02, 7.22, 7.22, 8.01, 8.21, 8.42, 8.66, 8.89, 8.89, 9.4, 9.57, 9.74, 9.91, 9.91, 10.73, 10.94, 11.16, 11.37, 11.78, 11.99, 12.22, 12.43, 12.65, 12.86, 12.86, 13.35, 13.58, 13.84, 14.25, 14.25, 14.84, 15.07, 15.31, 15.76, 16.08, 16.4, 16.4]}, {"id": "G18", "s": "再查一遍，二百零九乘四得八百三十六。", "who": "汤圆", "j": false, "board": "验　209×4＝836", "page": "25", "file": "录音/G18.mp3", "d": 5.58, "lip": "4444444441000100444444444444444444444440004444400044442443244444444000", "times": [0.01, 0.21, 0.38, 0.59, 0.59, 1.33, 1.62, 1.89, 2.19, 2.48, 2.75, 3.02, 3.56, 4.13, 4.47, 4.79, 5.06, 5.06]}, {"id": "G19", "s": "某车次的火车票每张二百零六元。儿童票半价，每张多少钱？", "who": "汤圆", "j": false, "board": "每张206元　儿童票半价", "page": "25", "file": "录音/G19.mp3", "d": 6.43, "lip": "444444444444444410444444404444444444444400001004444444444444400044444441444444440", "times": [0.01, 0.21, 0.42, 0.62, 0.83, 1.06, 1.3, 1.64, 1.86, 2.18, 2.4, 2.61, 2.81, 3.01, 3.01, 3.81, 4.02, 4.21, 4.47, 4.66, 4.66, 5.16, 5.4, 5.63, 5.94, 6.16, 6.16]}, {"id": "G20", "s": "半价，就是把一张票的钱平均分成两份，取其中一份。", "who": "汤圆", "j": false, "board": "206÷2", "page": "25", "file": "录音/G20.mp3", "d": 4.99, "lip": "444444000444444444444444444033444444444443244100144444444443440", "times": [0.0, 0.23, 0.23, 0.74, 0.92, 1.13, 1.36, 1.55, 1.73, 1.92, 2.12, 2.42, 2.61, 2.79, 2.97, 3.16, 3.39, 3.39, 3.91, 4.11, 4.32, 4.52, 4.71, 4.71]}, {"id": "G21", "s": "二百零六除以二，两个百，每份一个百，百位写一。一乘二分掉两个百，正好分完。", "who": "汤圆", "j": false, "board": "2⟌206　百位商1　1×2＝2　2－2＝0（个百）", "page": "25", "file": "录音/G21.mp3", "d": 8.93, "lip": "4444444444444444440001004444444444000444444434444442000104444444444000010044444444424444444444310034444444444000", "times": [0.01, 0.2, 0.41, 0.6, 0.82, 1.01, 1.23, 1.23, 1.96, 2.19, 2.47, 2.47, 2.98, 3.19, 3.4, 3.69, 3.93, 3.93, 4.56, 4.77, 4.98, 5.19, 5.19, 5.94, 6.14, 6.35, 6.57, 6.8, 6.99, 7.19, 7.4, 7.4, 7.89, 8.09, 8.3, 8.5, 8.5]}, {"id": "G22", "s": "十位是零，零除以二得零，十位写零。", "who": "汤圆", "j": false, "board": "0÷2＝0　十位商0", "page": "25", "file": "录音/G22.mp3", "d": 4.34, "lip": "4444444444441000444444444440344444440034444444444444000", "times": [0.01, 0.25, 0.49, 0.74, 0.74, 1.31, 1.54, 1.76, 2.02, 2.4, 2.62, 2.62, 3.08, 3.34, 3.6, 3.87, 3.87]}, {"id": "G23", "s": "直接落下个位的六，六个一，三乘二得六，每份三个一，个位写三。相减得零。商是一百零三。", "who": "汤圆", "j": false, "board": "落6　个位商3　3×2＝6　6－6＝0（个一）<br>206÷2＝103（元）", "page": "25", "file": "录音/G23.mp3", "d": 10.93, "lip": "44444444443444444400000444444344410000003444444444444400000444244444444440000344444344344420000004444444444000000044444430444444344444400", "times": [0.01, 0.18, 0.36, 0.53, 0.7, 0.92, 1.09, 1.27, 1.27, 1.9, 2.14, 2.41, 2.41, 3.24, 3.45, 3.67, 3.88, 4.1, 4.1, 4.74, 4.97, 5.19, 5.4, 5.62, 5.62, 6.22, 6.47, 6.72, 7.0, 7.0, 7.76, 7.97, 8.17, 8.39, 8.39, 9.12, 9.36, 9.61, 9.98, 10.28, 10.53, 10.53]}, {"id": "G24", "s": "验一验，一百零三乘二得二百零六。", "who": "汤圆", "j": false, "board": "验　103×2＝206", "page": "25", "file": "录音/G24.mp3", "d": 4.46, "lip": "44444444001100144444444444444344430004444134444444444442", "times": [0.01, 0.23, 0.45, 0.45, 1.19, 1.46, 1.71, 1.95, 2.19, 2.52, 3.04, 3.3, 3.65, 3.93, 4.18, 4.18]}, {"id": "G25", "s": "所以，儿童票每张一百零三元。", "who": "汤圆", "j": false, "board": "答：每张103元。", "page": "25", "file": "录音/G25.mp3", "d": 3.89, "lip": "4444444400024434434440044444442444444444444444000", "times": [0.01, 0.33, 0.33, 0.95, 1.2, 1.43, 1.88, 2.13, 2.41, 2.69, 2.96, 3.2, 3.43, 3.43]}, {"id": "G26", "s": "一对藤椅共四百零四元，四把餐椅共四百二十四元，每把藤椅比每把餐椅贵多少钱？", "who": "汤圆", "j": false, "board": "一对藤椅共404元　4把餐椅共424元", "page": "25", "file": "录音/G26.mp3", "d": 9.7, "lip": "44444444444440344444444444444430000044444444444444104444444444444444444000000000444444444444410444444444444430444444444442", "times": [0.01, 0.26, 0.5, 0.72, 0.95, 1.33, 1.55, 1.79, 2.01, 2.23, 2.23, 2.91, 3.14, 3.4, 3.62, 3.85, 4.28, 4.5, 4.75, 5.03, 5.25, 5.48, 5.48, 6.44, 6.67, 6.93, 7.15, 7.36, 7.77, 7.98, 8.21, 8.43, 8.66, 9.0, 9.26, 9.47, 9.47]}, {"id": "G27", "s": "一对是两把，四百零四元要平分给两把藤椅。", "who": "汤圆", "j": false, "board": "404÷2", "page": "25", "file": "录音/G27.mp3", "d": 4.94, "lip": "44444444444444440001104444444444444442444334434444444444344443", "times": [0.0, 0.29, 0.54, 0.79, 1.04, 1.04, 1.78, 2.01, 2.23, 2.46, 2.69, 2.92, 3.25, 3.51, 3.74, 3.97, 4.2, 4.44, 4.69, 4.69]}, {"id": "G28", "s": "四百零四分成两份，四个百，每份两个百，百位写二。二乘二分掉四个百，正好分完。", "who": "汤圆", "j": false, "board": "2⟌404　百位商2　2×2＝4　4－4＝0（个百）", "page": "25", "file": "录音/G28.mp3", "d": 9.98, "lip": "24444444444444420244444432443000000444444444400444344014442444410000044444444400000004444444430124444444444442000144444344442", "times": [0.02, 0.28, 0.54, 0.8, 1.06, 1.5, 1.75, 2.03, 2.03, 2.81, 3.07, 3.35, 3.35, 3.78, 3.99, 4.39, 4.61, 4.86, 4.86, 5.53, 5.7, 5.87, 6.09, 6.09, 6.82, 7.04, 7.27, 7.48, 7.91, 8.12, 8.33, 8.55, 8.55, 9.11, 9.32, 9.53, 9.73, 9.73]}, {"id": "G29", "s": "再看十位，零除以二得零，商的十位写零。", "who": "汤圆", "j": false, "board": "0÷2＝0　十位商0", "page": "25", "file": "录音/G29.mp3", "d": 5.06, "lip": "4443444444420000004444414444444144444442000444444444424443444440", "times": [0.01, 0.26, 0.49, 0.71, 0.71, 1.46, 1.71, 2.03, 2.31, 2.67, 2.92, 2.92, 3.45, 3.7, 3.95, 4.2, 4.52, 4.77, 4.77]}, {"id": "G30", "s": "直接落下个位的四，四个一，每份两个一，个位写二。二乘二分掉四个一，相减得零。商是二百零二。", "who": "汤圆", "j": false, "board": "落4　个位商2　2×2＝4　4－4＝0（个一）<br>404÷2＝202（元）", "page": "25", "file": "录音/G30.mp3", "d": 11.18, "lip": "44444444443444444444421111444444444000443444443444430004444444414430001100444444444401444444444444200144444104444410000144444420444444444444", "times": [0.0, 0.2, 0.4, 0.61, 0.83, 1.11, 1.32, 1.53, 1.53, 2.07, 2.31, 2.58, 2.58, 3.04, 3.24, 3.46, 3.67, 3.91, 3.91, 4.43, 4.64, 4.84, 5.12, 5.12, 5.93, 6.15, 6.37, 6.61, 6.99, 7.21, 7.43, 7.66, 7.66, 8.15, 8.37, 8.7, 8.94, 8.94, 9.59, 9.82, 10.04, 10.43, 10.68, 10.91, 10.91]}, {"id": "G31", "s": "乘回去，二百零二乘二得四百零四。", "who": "汤圆", "j": false, "board": "验　202×2＝404", "page": "25", "file": "录音/G31.mp3", "d": 4.12, "lip": "4444444300000044444444444444444200444444444444444400", "times": [0.0, 0.2, 0.43, 0.43, 1.16, 1.39, 1.62, 1.85, 2.09, 2.32, 2.77, 3.02, 3.25, 3.51, 3.74, 3.74]}, {"id": "G32", "s": "再看四把餐椅，四百二十四元只算椅子的钱。", "who": "汤圆", "j": false, "board": "424÷4", "page": "25", "file": "录音/G32.mp3", "d": 4.78, "lip": "444442034444443444434400244444444444444444003444444434444444", "times": [0.01, 0.27, 0.68, 0.93, 1.23, 1.47, 1.47, 1.97, 2.18, 2.43, 2.64, 2.85, 3.06, 3.27, 3.71, 3.92, 4.13, 4.36, 4.56, 4.56]}, {"id": "G33", "s": "把四百二十四平均分成四份，四个百，一乘四得四，每份一个百，百位写一。正好分完。", "who": "汤圆", "j": false, "board": "4⟌424　百位商1　1×4＝4　4－4＝0（个百）", "page": "25", "file": "录音/G33.mp3", "d": 8.88, "lip": "444444444444444423444444444444243000000444444144440004444444444444400044424444444440003444444444000000344444444", "times": [0.0, 0.21, 0.41, 0.65, 0.89, 1.09, 1.39, 1.6, 1.81, 2.01, 2.22, 2.43, 2.43, 3.16, 3.41, 3.74, 3.74, 4.28, 4.52, 4.73, 4.93, 5.14, 5.14, 5.6, 5.8, 6.0, 6.22, 6.46, 6.46, 6.95, 7.13, 7.32, 7.53, 7.53, 8.2, 8.37, 8.54, 8.7, 8.7]}, {"id": "G34", "s": "两个十平均分成四份，每份分不到一个十。十位写零，留下两个十。", "who": "汤圆", "j": false, "board": "2＜4　十位商0　留2个十", "page": "25", "file": "录音/G34.mp3", "d": 7.32, "lip": "44444444440024444444444444444000000444444244444444444444000002444444444440000244444444444440", "times": [0.0, 0.23, 0.47, 0.7, 1.13, 1.36, 1.62, 1.85, 2.08, 2.08, 2.8, 3.0, 3.19, 3.47, 3.68, 3.87, 4.08, 4.27, 4.27, 4.94, 5.17, 5.4, 5.63, 5.63, 6.23, 6.43, 6.64, 6.85, 7.06, 7.06]}, {"id": "G35", "s": "两个十换成二十个一，加上个位的四，合成二十四个一，落下二十四。每份六个一，个位写六。六乘四分掉二十四个一，相减得零。商是一百零六。", "who": "汤圆", "j": false, "board": "落24　个位商6　6×4＝24　24－24＝0（个一）<br>424÷4＝106（元）", "page": "25", "file": "录音/G35.mp3", "d": 16.2, "lip": "44444444441144444444444444444000034444444444444000144444444444434444430000044444444444000000000044444444444444000144444444400000000444444444014444440444444444444300034444344444000002444444403444444444440", "times": [0.0, 0.23, 0.45, 0.68, 1.1, 1.33, 1.63, 1.86, 2.1, 2.1, 2.69, 2.87, 3.04, 3.25, 3.42, 3.6, 3.6, 4.08, 4.28, 4.48, 4.77, 4.97, 5.17, 5.39, 5.39, 6.01, 6.19, 6.38, 6.56, 6.73, 6.73, 7.71, 7.95, 8.18, 8.4, 8.59, 8.59, 9.11, 9.29, 9.48, 9.66, 9.66, 10.53, 10.74, 10.94, 11.15, 11.56, 11.77, 12.08, 12.29, 12.5, 12.72, 12.72, 13.25, 13.46, 13.66, 13.89, 13.89, 14.54, 14.77, 15.01, 15.39, 15.66, 15.9, 15.9]}, {"id": "G36", "s": "一百零六乘四得四百二十四。", "who": "汤圆", "j": false, "board": "验　106×4＝424", "page": "25", "file": "录音/G36.mp3", "d": 3.08, "lip": "444444444444444440104443444444444444440", "times": [0.01, 0.25, 0.47, 0.69, 0.92, 1.14, 1.59, 1.83, 2.06, 2.3, 2.6, 2.82, 2.82]}, {"id": "G37", "s": "一把对一把，二百零二减一百零六得九十六。一百零六加九十六正好二百零二，每把藤椅贵九十六元。", "who": "汤圆", "j": false, "board": "202－106＝96（元）　验 106＋96＝202", "page": "25", "file": "录音/G37.mp3", "d": 10.3, "lip": "444444344444444000001144444444444444444444004434344441000000004444444443444444443004444444444444400001104444444443144444344444420", "times": [0.03, 0.25, 0.5, 0.77, 0.99, 0.99, 1.75, 1.92, 2.11, 2.29, 2.48, 2.68, 2.86, 3.04, 3.21, 3.54, 3.77, 3.95, 4.13, 4.13, 4.98, 5.16, 5.33, 5.51, 5.68, 5.89, 6.07, 6.25, 6.55, 6.83, 7.0, 7.23, 7.42, 7.59, 7.59, 8.33, 8.51, 8.72, 8.9, 9.11, 9.4, 9.63, 9.82, 10.0, 10.0]}, {"id": "G38", "s": "列竖式计算并验算。先自己做，检查时，想一想哪些题还得加上余数。", "who": "汤圆", "j": false, "board": "480÷4　840÷6　501÷5　614÷3", "page": "25", "file": "录音/G38.mp3", "d": 7.45, "lip": "4444444444444214444444000011344444444200000244444444441224444444244444443444144444444444444200", "times": [0.0, 0.2, 0.41, 0.61, 0.82, 1.02, 1.35, 1.55, 1.55, 2.28, 2.47, 2.65, 2.84, 2.84, 3.49, 3.76, 4.03, 4.03, 4.54, 4.74, 4.95, 5.23, 5.46, 5.66, 5.89, 6.23, 6.45, 6.68, 6.88, 7.09, 7.09]}, {"id": "G39", "s": "四百八十除以四，四个百，每份一个百，百位写一。一乘四分掉四个百，正好分完。", "who": "汤圆", "j": false, "board": "4⟌480　百位商1　1×4＝4　4－4＝0（个百）", "page": "25", "file": "录音/G39.mp3", "d": 9.14, "lip": "3444444444444444434440000344444410002443244444443000044444444444400001110444444444440244444344443000444444424444400", "times": [0.02, 0.25, 0.47, 0.75, 0.97, 1.2, 1.43, 1.43, 2.03, 2.21, 2.41, 2.41, 2.95, 3.12, 3.38, 3.56, 3.74, 3.74, 4.3, 4.51, 4.77, 5.04, 5.04, 5.87, 6.08, 6.29, 6.5, 6.87, 7.09, 7.3, 7.52, 7.52, 8.02, 8.26, 8.5, 8.79, 8.79]}, {"id": "G40", "s": "把十位的八落下来，八个十，每份两个十，十位写二。二乘四分掉八个十，正好分完。", "who": "汤圆", "j": false, "board": "落8得8　十位商2　2×4＝8　8－8＝0（个十）", "page": "25", "file": "录音/G40.mp3", "d": 9.63, "lip": "4444444444444244444430000000444444442000044434440344324444400024444444440000000044444444440001444444444444000144444444440", "times": [0.0, 0.19, 0.39, 0.58, 0.81, 1.04, 1.32, 1.52, 1.52, 2.26, 2.5, 2.72, 2.72, 3.32, 3.54, 3.84, 4.18, 4.49, 4.49, 5.02, 5.2, 5.38, 5.63, 5.63, 6.42, 6.63, 6.85, 7.06, 7.58, 7.8, 8.08, 8.29, 8.29, 8.79, 8.98, 9.16, 9.38, 9.38]}, {"id": "G41", "s": "落下零，零除以四得零，个位写零，正好分完。商是一百二十。", "who": "汤圆", "j": false, "board": "落0　0÷4＝0　个位商0　差0<br>480÷4＝120", "page": "25", "file": "录音/G41.mp3", "d": 7.13, "lip": "004444444443000044444444444404444444400003444444444200444443444400002444444044442444444400", "times": [0.22, 0.46, 0.7, 0.7, 1.29, 1.54, 1.8, 2.05, 2.43, 2.68, 2.68, 3.32, 3.52, 3.72, 3.92, 3.92, 4.32, 4.53, 4.74, 4.94, 4.94, 5.49, 5.71, 5.93, 6.29, 6.56, 6.78, 6.78]}, {"id": "G42", "s": "验算一百二十乘四，个位零乘四得零，十位二乘四得八，百位一乘四得四，积是四百八十。", "who": "汤圆", "j": false, "board": "验　0×4＝0　2×4＝8　1×4＝4　<br>120×4＝480", "page": "25", "file": "录音/G42.mp3", "d": 12.58, "lip": "44444000010444444444344444400000003444430004444444444440044444420000034444430004441034444430044444000010244444100444313444443044444400000444444344444434444440", "times": [0.0, 0.21, 0.87, 1.1, 1.31, 1.52, 1.78, 1.99, 1.99, 2.77, 3.02, 3.59, 3.89, 4.14, 4.56, 4.84, 4.84, 5.55, 5.78, 6.01, 6.53, 6.94, 7.16, 7.62, 7.62, 8.39, 8.63, 9.1, 9.44, 9.69, 9.95, 10.33, 10.33, 11.01, 11.25, 11.51, 11.78, 12.04, 12.31, 12.31]}, {"id": "G43", "s": "八百四十除以六，八个百，每份一个百，百位写一。一乘六分掉六个百，八减六还剩两个百。", "who": "汤圆", "j": false, "board": "6⟌840　百位商1　1×6＝6　8－6＝2（个百）", "page": "25", "file": "录音/G43.mp3", "d": 10.78, "lip": "044444434444444444444400000004444444440044424444444430000444444424440000100044444444444001444444444444200000004444444444224444444424441", "times": [0.14, 0.37, 0.62, 0.85, 1.08, 1.33, 1.55, 1.55, 2.38, 2.58, 2.82, 2.82, 3.24, 3.42, 3.64, 3.81, 4.02, 4.02, 4.59, 4.8, 5.01, 5.28, 5.28, 6.12, 6.35, 6.6, 6.82, 7.29, 7.52, 7.74, 7.96, 7.96, 8.86, 9.06, 9.3, 9.49, 9.81, 10.0, 10.2, 10.46, 10.46]}, {"id": "G44", "s": "两个百换成二十个十，落下四，合成二十四个十，四乘六得二十四，每份四个十，十位写四。正好分完。", "who": "汤圆", "j": false, "board": "落4得24　十位商4　4×6＝24　24－24＝0（个十）", "page": "25", "file": "录音/F99.mp3", "d": 14.16, "lip": "444444443344002444444444444444444420000004444444440000024444444044444444444444400002211444444444444304443444444442000000444244444444444410014444444344444440000000004444443444444", "times": [0.01, 0.28, 0.61, 0.87, 1.38, 1.64, 1.99, 2.26, 2.52, 2.52, 3.29, 3.53, 3.76, 3.76, 4.4, 4.66, 4.92, 5.27, 5.53, 5.79, 6.04, 6.04, 6.69, 7.14, 7.44, 7.73, 8.12, 8.5, 8.8, 8.8, 9.61, 9.9, 10.17, 10.42, 10.67, 10.67, 11.19, 11.49, 11.82, 12.12, 12.12, 13.16, 13.4, 13.64, 13.88, 13.88]}, {"id": "G45", "s": "个位落下零，零除以六得零，个位写零，没有剩余。商是一百四十。", "who": "汤圆", "j": false, "board": "落0　0÷6＝0　个位商0　差0<br>840÷6＝140", "page": "25", "file": "录音/G45.mp3", "d": 7.79, "lip": "44444444444440000044443444444444444444000044444444444000344444444444200003444444002444442344444430", "times": [0.0, 0.21, 0.43, 0.64, 0.86, 0.86, 1.44, 1.69, 1.98, 2.24, 2.56, 2.82, 2.82, 3.43, 3.64, 3.85, 4.06, 4.06, 4.54, 4.78, 5.02, 5.26, 5.26, 5.88, 6.13, 6.4, 6.85, 7.2, 7.46, 7.46]}, {"id": "G46", "s": "验算一百四十乘六，个位零乘六得零，十位四乘六得二十四，写四进二，百位一乘六加二得八，积是八百四十。", "who": "汤圆", "j": false, "board": "验　0×6＝0　4×6＝24，写4进2　1×6＋2＝8　<br>140×6＝840", "page": "25", "file": "录音/G46.mp3", "d": 14.88, "lip": "444444200004444444444444444444001104444441144444344444204444444000002444444112444444444304444444444400024443444444444420011044444221444434444444444440024434440001103444444004444424444441", "times": [0.01, 0.25, 0.6, 1.15, 1.42, 1.66, 1.93, 2.17, 2.17, 2.82, 3.08, 3.57, 3.83, 4.11, 4.54, 4.8, 4.8, 5.49, 5.72, 5.97, 6.41, 6.64, 6.88, 7.27, 7.55, 7.78, 7.78, 8.29, 8.56, 8.82, 9.13, 9.13, 9.94, 10.17, 10.65, 10.92, 11.15, 11.38, 11.64, 11.9, 12.42, 12.42, 13.17, 13.4, 13.63, 14.07, 14.35, 14.58, 14.58]}, {"id": "G47", "s": "五百零一分成五份，五个百，一乘五得五，每份一个百，百位写一。正好分完。", "who": "汤圆", "j": false, "board": "5⟌501　百位商1　1×5＝5　5－5＝0（个百）", "page": "25", "file": "录音/G47.mp3", "d": 8.68, "lip": "4444444444414444343244400011100444444444000444444444443444444400004442443244444443000444444344000004444444440", "times": [0.0, 0.19, 0.4, 0.59, 0.78, 1.11, 1.31, 1.65, 1.65, 2.49, 2.72, 2.98, 2.98, 3.47, 3.77, 4.07, 4.38, 4.67, 4.67, 5.28, 5.49, 5.74, 6.06, 6.31, 6.31, 6.82, 7.0, 7.18, 7.37, 7.37, 7.95, 8.12, 8.29, 8.46, 8.46]}, {"id": "G48", "s": "十位上的零除以五得零，十位写零。", "who": "汤圆", "j": false, "board": "0÷5＝0　十位商0", "page": "25", "file": "录音/G48.mp3", "d": 3.74, "lip": "44444444444443344444434444440004444444134434443", "times": [0.01, 0.22, 0.44, 0.65, 0.87, 1.1, 1.32, 1.53, 1.79, 2.01, 2.01, 2.48, 2.77, 3.11, 3.41, 3.41]}, {"id": "G49", "s": "直接落下个位的一。一比五小，个位也写零。一减零还剩一。商是一百，余一。", "who": "汤圆", "j": false, "board": "落1　1＜5　个位商0　旁算 1－0＝1　余1<br>501÷5＝100……1", "page": "25", "file": "录音/G49.mp3", "d": 9.31, "lip": "444444444244444344000000002444444444444000444443044444444440000000044444444420344444440000000344444444444400044444440", "times": [0.01, 0.18, 0.35, 0.53, 0.71, 0.95, 1.13, 1.3, 1.3, 2.15, 2.5, 2.84, 3.47, 3.47, 3.96, 4.12, 4.28, 4.44, 4.6, 4.6, 5.41, 5.64, 5.86, 6.1, 6.46, 6.68, 6.68, 7.47, 7.72, 7.97, 8.24, 8.24, 8.76, 8.99, 8.99]}, {"id": "G50", "s": "验算一百乘五，个位零乘五得零，十位零乘五得零，百位一乘五得五，积是五百，加一得五百零一，余数一比五小。", "who": "汤圆", "j": false, "board": "验　0×5＝0　0×5＝0　1×5＝5　<br>100×5＝500　500＋1＝501　1＜5", "page": "25", "file": "录音/G50.mp3", "d": 15.79, "lip": "444444300000444444444444440000004444440444444444444044444400021444444440344444444444444441000044444420044444444444234444443001044444444443430102214444444004444444444444000004444444442244444444430000", "times": [0.03, 0.3, 0.91, 1.27, 1.55, 1.82, 1.82, 2.56, 2.83, 3.23, 3.51, 3.77, 4.03, 4.41, 4.41, 5.06, 5.34, 5.61, 6.03, 6.31, 6.58, 6.89, 6.89, 7.57, 7.84, 8.35, 8.64, 8.91, 9.3, 9.57, 9.57, 10.22, 10.45, 10.68, 10.94, 10.94, 11.48, 11.83, 12.08, 12.47, 12.72, 12.96, 13.21, 13.21, 13.9, 14.13, 14.4, 14.77, 14.99, 15.22, 15.22]}, {"id": "G51", "s": "把六百一十四平均分成三份，六个百，每份两个百，百位写二。二乘三分掉六个百，正好分完。", "who": "汤圆", "j": false, "board": "3⟌614　百位商2　2×3＝6　6－6＝0（个百）", "page": "25", "file": "录音/G51.mp3", "d": 10.25, "lip": "444444444444444442244444444444444444000000044444444410044444444444444000014444444400000000044444444444324444444444200044444444400", "times": [0.0, 0.23, 0.45, 0.73, 0.95, 1.18, 1.52, 1.74, 1.97, 2.2, 2.43, 2.65, 2.65, 3.44, 3.67, 3.93, 3.93, 4.41, 4.65, 4.86, 5.08, 5.31, 5.31, 5.91, 6.08, 6.25, 6.45, 6.45, 7.33, 7.55, 7.77, 7.98, 8.22, 8.5, 8.72, 8.94, 8.94, 9.44, 9.62, 9.8, 9.98, 9.98]}, {"id": "G52", "s": "十位上只有一个十，分三份，每份分不到一个十。十位写零，留下这个十。", "who": "汤圆", "j": false, "board": "1＜3　十位商0　留1个十", "page": "25", "file": "录音/G52.mp3", "d": 7.62, "lip": "444444444444444444444440001444444440001443443344444444444400000003444444444440004444444444444000", "times": [0.01, 0.23, 0.45, 0.66, 0.91, 1.13, 1.38, 1.6, 1.6, 2.17, 2.39, 2.6, 2.6, 3.12, 3.31, 3.49, 3.68, 3.87, 4.09, 4.29, 4.48, 4.48, 5.25, 5.48, 5.7, 5.93, 5.93, 6.44, 6.64, 6.83, 7.03, 7.22, 7.22]}, {"id": "G53", "s": "一个十换成十个一，和四个一合成十四个一，落下十四。每份四个一，个位写四。四乘三得十二，十四减十二剩二。商是二百零四，余二。", "who": "汤圆", "j": false, "board": "落14　个位商4　4×3＝12　14－12＝2（个一）<br>614÷3＝204……2", "page": "25", "file": "录音/G53.mp3", "d": 17.83, "lip": "4444444444403444444444444440000034444444442244444444444444444444000004444444444442000011101444344444444441000034444444444440000000004444444444434444444444420001344444444444412444244300000011013444444440444444444444000444442", "times": [0.0, 0.27, 0.52, 0.77, 1.16, 1.41, 1.66, 1.93, 1.93, 2.6, 2.84, 3.08, 3.32, 3.68, 3.92, 4.16, 4.4, 4.64, 4.88, 4.88, 5.56, 5.81, 6.06, 6.31, 6.31, 7.27, 7.5, 7.73, 7.96, 8.21, 8.21, 8.84, 9.1, 9.37, 9.63, 9.63, 10.57, 10.86, 11.15, 11.46, 11.79, 12.08, 12.08, 12.79, 13.02, 13.25, 13.47, 13.7, 14.03, 14.34, 14.34, 15.36, 15.64, 15.92, 16.28, 16.58, 16.86, 16.86, 17.38, 17.59, 17.59]}, {"id": "G54", "s": "验算二百零四乘三，个位四乘三得十二，写二进一，十位零乘三加一得一，百位二乘三得六，积是六百一十二，加二得六百一十四，余数二比三小。", "who": "汤圆", "j": false, "board": "验　4×3＝12，写2进1　0×3＋1＝1　2×3＝6　<br>204×3＝612　612＋2＝614　2＜3", "page": "25", "file": "录音/G54.mp3", "d": 19.88, "lip": "444440000000044444444444444444200011034444300144444444443044444444000244444441004443442000002444444000444444444444444444000444442000000444444300144444444400444444000000444444403444444444444000004444444101441444434444444000002444444444300444444444441", "times": [0.0, 0.23, 1.11, 1.34, 1.56, 1.79, 2.02, 2.25, 2.25, 3.01, 3.25, 3.73, 3.97, 4.2, 4.44, 4.8, 5.03, 5.03, 5.59, 5.84, 6.18, 6.66, 6.66, 7.41, 7.67, 8.14, 8.47, 8.73, 9.0, 9.26, 9.53, 10.05, 10.05, 10.86, 11.1, 11.58, 11.83, 12.07, 12.33, 12.72, 12.72, 13.46, 13.67, 13.89, 14.25, 14.48, 14.69, 14.91, 14.91, 15.58, 15.79, 16.02, 16.47, 16.72, 16.93, 17.13, 17.34, 17.34, 17.99, 18.25, 18.52, 19.04, 19.3, 19.57, 19.57]}, {"id": "G55", "s": "每小时步行五千米，汽车每小时行驶九十千米，飞机每小时飞行九百五十千米。", "who": "汤圆", "j": false, "board": "每小时步行5千米　每小时行驶90千米　每小时飞行950千米", "page": "25", "file": "录音/G55.mp3", "d": 8.8, "lip": "44444444444444444444444444300000444444411444444444444344444444444000000144444443444444444444044444444444444444", "times": [0.0, 0.25, 0.5, 0.83, 1.08, 1.33, 1.64, 1.9, 1.9, 2.57, 2.8, 3.02, 3.39, 3.62, 3.84, 4.06, 4.32, 4.57, 4.79, 5.01, 5.01, 5.78, 5.99, 6.19, 6.48, 6.68, 6.9, 7.13, 7.43, 7.66, 7.87, 8.14, 8.35, 8.55, 8.55]}, {"id": "G56", "s": "汽车每小时行驶的路程是人步行的多少倍？飞机每小时飞行的路程是人步行的多少倍？先自己做两问。", "who": "汤圆", "j": false, "board": "（1）汽车　（2）飞机", "page": "25", "file": "录音/G56.mp3", "d": 9.67, "lip": "4444444444444444444444444442444444444444444420000000124434440444444444444444444424444444444444440000002444014444244444400", "times": [0.01, 0.2, 0.39, 0.58, 0.77, 0.96, 1.16, 1.35, 1.54, 1.73, 1.93, 2.12, 2.36, 2.55, 2.75, 2.94, 3.18, 3.41, 3.41, 4.31, 4.49, 4.69, 5.02, 5.18, 5.35, 5.56, 5.73, 5.9, 6.07, 6.23, 6.45, 6.64, 6.8, 7.0, 7.16, 7.36, 7.54, 7.54, 8.21, 8.38, 8.75, 8.93, 9.15, 9.32, 9.32]}, {"id": "G57", "s": "把人走的五千米看成一份。汽车走的九十千米里，有多少个五千米，就是多少倍。", "who": "汤圆", "j": false, "board": "90÷5", "page": "25", "file": "录音/G57.mp3", "d": 8.43, "lip": "4444444444444444444442044444444442001100444444434444444444444444441134444444444444444444100014444444443440", "times": [0.0, 0.23, 0.45, 0.69, 0.91, 1.16, 1.38, 1.61, 1.97, 2.2, 2.43, 2.43, 3.21, 3.43, 3.66, 3.91, 4.15, 4.41, 4.64, 4.86, 5.08, 5.08, 5.51, 5.73, 6.0, 6.22, 6.43, 6.65, 6.86, 6.86, 7.44, 7.61, 7.78, 7.97, 8.13, 8.13]}, {"id": "G58", "s": "五捆是五十根，每五根一组，正好十组。九个十里先拿五个十，十位写一，一乘五得五，还剩四个十。", "who": "汤圆", "j": false, "board": "50÷5＝10　5⟌90　十位商1　1×5＝5　9－5＝4", "page": "25", "file": "录音/G58.mp3", "d": 11.53, "lip": "4443444444444444440000444444444444411044444444444444440000000344444444444024444444444444440002444444434430010044444444444444440013444444444444440", "times": [0.0, 0.24, 0.49, 0.72, 0.95, 1.19, 1.19, 1.82, 2.01, 2.22, 2.42, 2.62, 2.62, 2.94, 3.35, 3.67, 4.0, 4.0, 4.93, 5.16, 5.38, 5.61, 6.0, 6.23, 6.46, 6.69, 6.95, 6.95, 7.48, 7.69, 7.91, 8.15, 8.15, 8.83, 9.08, 9.32, 9.61, 9.85, 9.85, 10.31, 10.55, 10.79, 11.03, 11.26, 11.26]}, {"id": "G59", "s": "拆四捆，落下零，四十个一里有八个五，个位写八。八乘五得四十，减完是零。九十除以五得十八，是十八倍。", "who": "汤圆", "j": false, "board": "落0成40　个位商8　8×5＝40　40－40＝0　90÷5＝18", "page": "25", "file": "录音/G59.mp3", "d": 13.25, "lip": "2444444444100444444442000114444444444444404434444444430000444444244424440000011104444444444444444444440004444444444200011103444444444444420444444444000044444444444420", "times": [0.07, 0.31, 0.57, 0.57, 1.06, 1.28, 1.51, 1.51, 2.2, 2.4, 2.61, 2.84, 3.04, 3.25, 3.67, 3.87, 4.1, 4.1, 4.66, 4.9, 5.19, 5.52, 5.52, 6.5, 6.77, 7.04, 7.32, 7.61, 7.88, 7.88, 8.43, 8.64, 8.85, 9.06, 9.06, 9.89, 10.11, 10.33, 10.56, 10.78, 11.13, 11.37, 11.61, 11.61, 12.17, 12.39, 12.61, 12.86, 12.86]}, {"id": "G60", "s": "十八个五正好九十。飞机这边，还是用五千米去量。", "who": "汤圆", "j": false, "board": "验 18×5＝90　950÷5", "page": "25", "file": "录音/G60.mp3", "d": 5.74, "lip": "444444444444440024444444444410000000100444444444003444444244444444344442", "times": [0.0, 0.25, 0.56, 0.84, 1.13, 1.57, 1.83, 2.08, 2.08, 3.17, 3.34, 3.51, 3.68, 3.68, 4.03, 4.22, 4.41, 4.66, 4.88, 5.1, 5.29, 5.5, 5.5]}, {"id": "G61", "s": "五个百是五百千米，够一百个五千米。九个百里先取五个百，百位写一，一乘五得五，余四个百。", "who": "汤圆", "j": false, "board": "500÷5＝100　5⟌950　百位商1　1×5＝5　9－5＝4", "page": "25", "file": "录音/G61.mp3", "d": 11.64, "lip": "44444444442344434444444344444300104440444444344434444400011100444444444442044444444444444444400004444440443000004444444441444444300444444444444430", "times": [0.0, 0.27, 0.6, 0.95, 1.23, 1.55, 1.86, 2.13, 2.13, 2.73, 2.96, 3.27, 3.52, 3.75, 3.97, 4.17, 4.17, 5.01, 5.25, 5.53, 5.76, 6.14, 6.37, 6.61, 6.9, 7.19, 7.19, 7.76, 7.94, 8.12, 8.37, 8.37, 9.01, 9.25, 9.5, 9.8, 10.05, 10.05, 10.53, 10.77, 11.02, 11.27, 11.27]}, {"id": "G62", "s": "四个百换成四十个十，落下五，合成四十五个十。每五个十够十份，五九四十五，能圈九组，十位写九，四十五个十正好用完。", "who": "汤圆", "j": false, "board": "落5成45　十位商9　9×5＝45　45－45＝0", "page": "25", "file": "录音/G62.mp3", "d": 15.63, "lip": "3444444444422244444444444444444440000044444444444411134444441344444443444444000000000444444444444044444444441010003444444344444440004444444444441000344444444444440000444444444444420044444444444441", "times": [0.01, 0.28, 0.6, 0.87, 1.29, 1.58, 1.83, 2.1, 2.38, 2.38, 3.09, 3.4, 3.71, 3.71, 4.27, 4.5, 4.77, 5.09, 5.34, 5.6, 5.86, 5.86, 6.82, 7.07, 7.33, 7.57, 7.95, 8.19, 8.44, 8.44, 9.19, 9.41, 9.67, 9.88, 10.1, 10.1, 10.58, 10.82, 11.07, 11.32, 11.32, 11.88, 12.14, 12.41, 12.67, 12.67, 13.28, 13.51, 13.74, 14.0, 14.22, 14.68, 14.91, 15.14, 15.37, 15.37]}, {"id": "G63", "s": "落下零，零除以五得零，个位写零，没有剩余。九百五十除以五得一百九十，是一百九十倍。", "who": "汤圆", "j": false, "board": "落0　0÷5＝0　个位商0　差0　950÷5＝190", "page": "25", "file": "录音/G63.mp3", "d": 10.32, "lip": "444444444000000444444444444444444443000144444444444000044444444440000000004444444444434444444400444444444434444000044444444444444", "times": [0.03, 0.27, 0.52, 0.52, 1.27, 1.52, 1.79, 2.04, 2.35, 2.6, 2.6, 3.19, 3.42, 3.65, 3.88, 3.88, 4.42, 4.63, 4.83, 5.04, 5.04, 5.92, 6.14, 6.36, 6.58, 6.8, 7.04, 7.26, 7.48, 7.96, 8.23, 8.45, 8.67, 8.67, 9.2, 9.36, 9.59, 9.78, 9.97, 10.14, 10.14]}, {"id": "G64", "s": "一百九十乘五得九百五十。两问都在数有多少份，得数后面不用写千米。", "who": "汤圆", "j": false, "board": "验 190×5＝950　（1）18倍　（2）190倍", "page": "25", "file": "录音/G64.mp3", "d": 7.81, "lip": "00444444444443444444430444044444433444000001034444444444444434444344300003444444441144444444444420", "times": [0.16, 0.42, 0.67, 0.91, 1.16, 1.4, 1.64, 2.04, 2.38, 2.62, 2.85, 2.85, 3.66, 3.86, 4.06, 4.28, 4.48, 4.68, 4.9, 5.11, 5.31, 5.31, 5.9, 6.08, 6.26, 6.44, 6.77, 6.95, 7.13, 7.34, 7.52, 7.52]}, {"id": "G65", "s": "小明说，我三周写了六百零九个大字。小亮说，我四周写了九百六十四个大字。小亮平均每周比小明多写多少个大字？", "who": "汤圆", "j": false, "board": "小明　我3周写了609个大字。<br>小亮　我4周写了964个大字。", "page": "25", "file": "录音/G65.mp3", "d": 12.52, "lip": "3444444440000444444444444441444444444433444444000000003444444442110444444444114444444444444444444443440000000034444443444444444404444444443444443444444444300", "times": [0.01, 0.25, 0.49, 0.49, 1.04, 1.25, 1.45, 1.66, 1.86, 2.07, 2.38, 2.6, 2.81, 3.01, 3.27, 3.53, 3.53, 4.33, 4.58, 4.83, 4.83, 5.39, 5.59, 5.79, 5.98, 6.33, 6.53, 6.78, 7.02, 7.21, 7.4, 7.6, 7.81, 8.02, 8.02, 8.85, 9.05, 9.25, 9.44, 9.65, 9.85, 10.07, 10.39, 10.59, 10.79, 10.99, 11.28, 11.48, 11.72, 11.94, 12.14, 12.14]}, {"id": "G66", "s": "周数不一样，咱们都拿一周来比。先把小明写的字平分到三周里。", "who": "汤圆", "j": false, "board": "609÷3", "page": "25", "file": "录音/G66.mp3", "d": 5.85, "lip": "44444444444000244444444444444444300000034444444444444430344444444444444300", "times": [0.0, 0.18, 0.35, 0.53, 0.71, 0.71, 1.19, 1.36, 1.54, 1.71, 1.92, 2.09, 2.28, 2.45, 2.45, 3.15, 3.33, 3.52, 3.7, 3.88, 4.06, 4.25, 4.6, 4.78, 4.99, 5.17, 5.35, 5.54, 5.54]}, {"id": "G67", "s": "六百零九除以三，六个百，每份两个百，百位写二。二乘三分掉六个百，正好分完。", "who": "汤圆", "j": false, "board": "3⟌609　百位商2　2×3＝6　6－6＝0（个百）", "page": "25", "file": "录音/G67.mp3", "d": 9.48, "lip": "44444444444444444444440000004444444444044434444424444430004444444440000111044444444444224444444444444000444444444430000", "times": [0.0, 0.24, 0.51, 0.73, 0.98, 1.3, 1.55, 1.55, 2.27, 2.52, 2.77, 2.77, 3.13, 3.35, 3.62, 3.83, 4.16, 4.16, 4.65, 4.82, 5.0, 5.21, 5.21, 6.02, 6.26, 6.51, 6.75, 7.08, 7.33, 7.57, 7.86, 7.86, 8.36, 8.56, 8.76, 8.95, 8.95]}, {"id": "G68", "s": "十位上是零，零除以三得零，十位写零。", "who": "汤圆", "j": false, "board": "0÷3＝0　十位商0", "page": "25", "file": "录音/G68.mp3", "d": 5.57, "lip": "4444444444444444440000004444444444444004444444000004444444004444344440", "times": [0.01, 0.3, 0.58, 0.87, 1.15, 1.15, 1.96, 2.21, 2.47, 2.72, 3.19, 3.44, 3.44, 4.08, 4.39, 4.86, 5.17, 5.17]}, {"id": "G69", "s": "直接落下个位的九，九个一，每份三个一，个位写三。三乘三分掉九个一，相减得零。商是二百零三。", "who": "汤圆", "j": false, "board": "落9　个位商3　3×3＝9　9－9＝0（个一）<br>609÷3＝203（个）", "page": "25", "file": "录音/F61.mp3", "d": 12.32, "lip": "4444444444424444444344444000034444444400000444244444444440000444444344344400000000034444444443124444444444440000344444444444100111344444442004444444444440", "times": [0.01, 0.25, 0.48, 0.72, 1.04, 1.28, 1.53, 1.78, 1.78, 2.37, 2.59, 2.82, 2.82, 3.47, 3.69, 3.92, 4.14, 4.35, 4.35, 4.93, 5.17, 5.45, 5.71, 5.71, 6.68, 6.9, 7.14, 7.36, 7.72, 7.95, 8.17, 8.4, 8.4, 8.98, 9.22, 9.48, 9.72, 9.72, 10.44, 10.69, 10.94, 11.43, 11.71, 11.96, 11.96]}, {"id": "G70", "s": "再查一遍，二百零三乘三得六百零九。", "who": "汤圆", "j": false, "board": "验　203×3＝609", "page": "25", "file": "录音/G70.mp3", "d": 4.47, "lip": "44444444400000044444444444444444430044440444434434444444", "times": [0.01, 0.21, 0.39, 0.56, 0.56, 1.2, 1.48, 1.74, 1.99, 2.26, 2.51, 2.98, 3.39, 3.67, 3.95, 4.2, 4.2]}, {"id": "G71", "s": "小明平均每周写二百零三个。小亮的九百六十四个，要分到四周里。", "who": "汤圆", "j": false, "board": "964÷4", "page": "25", "file": "录音/G71.mp3", "d": 6.56, "lip": "4444444444444444444444444444444440000100444444444444444444444443004434444444444441", "times": [0.01, 0.22, 0.43, 0.65, 0.87, 1.08, 1.31, 1.52, 1.79, 2.03, 2.24, 2.45, 2.45, 3.21, 3.41, 3.61, 3.81, 4.06, 4.27, 4.47, 4.68, 4.88, 4.88, 5.29, 5.49, 5.69, 5.88, 6.08, 6.29, 6.29]}, {"id": "G72", "s": "九百六十四除以四，九个百，二乘四得八，每份两个百，百位写二。九减八还剩一个百。", "who": "汤圆", "j": false, "board": "4⟌964　百位商2　2×4＝8　9－8＝1（个百）", "page": "25", "file": "录音/G72.mp3", "d": 10.6, "lip": "4444444444444444444444430000000004444444444000044444444444404444441011444444443444200004444444444200000000003444444444401444444444300", "times": [0.01, 0.24, 0.47, 0.7, 0.93, 1.17, 1.46, 1.69, 1.69, 2.65, 2.9, 3.2, 3.2, 3.8, 3.98, 4.15, 4.33, 4.51, 4.51, 4.84, 5.17, 5.74, 6.04, 6.33, 6.33, 7.02, 7.22, 7.42, 7.66, 7.66, 8.69, 8.88, 9.07, 9.29, 9.49, 9.83, 10.02, 10.23, 10.23]}, {"id": "G73", "s": "一个百换成十个十，落下六，合成十六个十，每份四个十，十位写四。四乘四分掉十六个十，正好分完。", "who": "汤圆", "j": false, "board": "落6得16　十位商4　4×4＝16　16－16＝0（个十）", "page": "25", "file": "录音/G73.mp3", "d": 11.66, "lip": "44444444413444444444444444410000444444410024444444444444444400011244444444444444400044444444434442000004444444440014444444444444443000444444444442", "times": [0.0, 0.26, 0.55, 0.97, 1.21, 1.45, 1.71, 1.95, 1.95, 2.56, 2.75, 2.94, 2.94, 3.39, 3.62, 3.85, 4.09, 4.33, 4.56, 4.56, 5.27, 5.55, 5.78, 6.01, 6.25, 6.25, 6.74, 7.01, 7.28, 7.55, 7.55, 8.28, 8.49, 8.7, 8.92, 9.37, 9.59, 9.8, 10.01, 10.24, 10.24, 10.77, 10.97, 11.18, 11.42, 11.42]}, {"id": "G74", "s": "把个位的四落下来，四个一，每份一个一，个位写一。一乘四分掉四个一，相减得零。商是二百四十一。", "who": "汤圆", "j": false, "board": "落4得4　个位商1　1×4＝4　4－4＝0（个一）<br>964÷4＝241（个）", "page": "25", "file": "录音/G74.mp3", "d": 11.92, "lip": "44044444444444444444000004444444430000044314424444444400004444344414430000004444444400014444444444440000344444304444444000004444444004444434444444400", "times": [0.0, 0.28, 0.47, 0.67, 0.86, 1.05, 1.24, 1.43, 1.43, 2.0, 2.23, 2.48, 2.48, 3.13, 3.33, 3.62, 3.89, 4.12, 4.12, 4.68, 4.88, 5.12, 5.4, 5.4, 6.14, 6.33, 6.53, 6.73, 7.21, 7.4, 7.6, 7.8, 7.8, 8.36, 8.61, 8.99, 9.27, 9.27, 9.95, 10.17, 10.38, 10.79, 11.05, 11.32, 11.53, 11.53]}, {"id": "G75", "s": "验一验，二百四十一乘四得九百六十四。", "who": "汤圆", "j": false, "board": "验　241×4＝964", "page": "25", "file": "录音/G75.mp3", "d": 4.63, "lip": "4444443011100444444444444444444444300044440444444444444430", "times": [0.0, 0.19, 0.38, 0.38, 1.06, 1.3, 1.55, 1.78, 2.0, 2.24, 2.47, 2.7, 3.24, 3.56, 3.82, 4.05, 4.28, 4.28]}, {"id": "G76", "s": "小亮每周二百四十一个，减去小明的二百零三个，多写三十八个。二百零三加三十八，正好二百四十一。", "who": "汤圆", "j": false, "board": "241－203＝38（个）　验 203＋38＝241", "page": "25", "file": "录音/G76.mp3", "d": 11.69, "lip": "344444443344404444444444444444440011024444444444444044444444444444000044444323444444444440000100004444444444434444444443000044444420444444444444300", "times": [0.01, 0.24, 0.47, 0.76, 1.0, 1.33, 1.59, 1.82, 2.05, 2.29, 2.29, 3.02, 3.23, 3.44, 3.65, 3.87, 4.19, 4.4, 4.61, 4.82, 5.05, 5.05, 5.65, 5.87, 6.21, 6.43, 6.65, 6.91, 6.91, 7.84, 8.05, 8.27, 8.48, 8.7, 8.93, 9.14, 9.38, 9.38, 9.94, 10.15, 10.34, 10.73, 10.96, 11.16, 11.35, 11.35]}, {"id": "G77", "s": "在圆圈里填上大于号、小于号或等号。先试一试，哪几组看一眼就能比？", "who": "汤圆", "j": false, "board": "504÷6○504÷7　736÷8○816÷8　304÷8○342÷9<br>204÷4○204÷3　405÷5○315÷5　708÷6○891÷9", "page": "26", "file": "录音/G77.mp3", "d": 6.88, "lip": "44444444431444444444444440034444444401444424430001210344444444200144444441344444444444", "times": [0.02, 0.22, 0.43, 0.64, 0.92, 1.13, 1.34, 1.58, 1.79, 1.79, 2.18, 2.38, 2.59, 2.79, 3.21, 3.47, 3.47, 4.25, 4.44, 4.62, 4.81, 4.81, 5.27, 5.44, 5.6, 5.77, 6.01, 6.18, 6.35, 6.51, 6.68, 6.68]}, {"id": "G78", "s": "左上，同样多的五百零四，平均分成六份比七份时每份多，填大于号。", "who": "汤圆", "j": false, "board": "504÷6＞504÷7", "page": "26", "file": "录音/G78.mp3", "d": 7.33, "lip": "44444400011244444444444444444430133444444444444444300114444444444443444444430001344444444410", "times": [0.01, 0.26, 0.26, 0.95, 1.14, 1.32, 1.52, 1.7, 1.89, 2.08, 2.26, 2.26, 2.68, 2.9, 3.13, 3.35, 3.57, 3.79, 4.02, 4.62, 4.86, 5.08, 5.3, 5.61, 5.81, 5.81, 6.45, 6.63, 6.84, 7.03, 7.03]}, {"id": "G79", "s": "中间，都分八份，七百三十六比八百一十六少，每份也少，填小于号。", "who": "汤圆", "j": false, "board": "736÷8＜816÷8", "page": "26", "file": "录音/G79.mp3", "d": 8.02, "lip": "44444401100444344444444200000344444444444443104444444444444444410000444324444444400003444344432244430", "times": [0.0, 0.25, 0.25, 0.91, 1.14, 1.4, 1.66, 1.66, 2.35, 2.54, 2.79, 2.98, 3.18, 3.37, 3.77, 4.04, 4.27, 4.46, 4.66, 4.85, 4.85, 5.49, 5.74, 6.02, 6.25, 6.25, 6.82, 7.09, 7.35, 7.7, 7.7]}, {"id": "G80", "s": "右上这两道，分的份数不同，咱们算一算。四十是整十数，乘起来方便。先试试每份四十，四十乘八得三百二十。三百二十减三百零四，多了十六。十六除以八得二，每份要减二。四十减二得三十八。", "who": "汤圆", "j": false, "board": "304÷8　40×8＝320　320－304＝16<br>16÷8＝2　40－2＝38　304÷8＝38", "page": "26", "file": "录音/G80.mp3", "d": 22.96, "lip": "44444444444444440002444444442444440004444444420001112444444444444444444444003444444444441000110344444444430444344444444400001004444444444443004444444344444444200000024444444444444444444444444442002444444440000003444444444444420044344200004443144444444414440000014444444444440044414444443", "times": [0.03, 0.27, 0.51, 0.75, 0.99, 0.99, 1.59, 1.77, 1.99, 2.16, 2.39, 2.57, 2.57, 2.98, 3.12, 3.26, 3.39, 3.53, 3.53, 4.23, 4.5, 4.77, 5.04, 5.37, 5.65, 5.65, 6.09, 6.28, 6.46, 6.65, 6.89, 6.89, 7.65, 7.91, 8.16, 8.45, 8.82, 9.13, 9.39, 9.39, 10.17, 10.41, 10.65, 10.9, 11.17, 11.62, 11.88, 12.22, 12.46, 12.46, 13.26, 13.5, 13.75, 13.99, 14.23, 14.51, 14.75, 14.99, 15.23, 15.23, 15.75, 15.91, 16.08, 16.24, 16.24, 16.9, 17.11, 17.32, 17.55, 17.79, 18.11, 18.5, 18.5, 19.08, 19.31, 19.63, 19.89, 20.17, 20.17, 20.96, 21.16, 21.37, 21.57, 21.78, 22.19, 22.48, 22.68, 22.68]}, {"id": "G81", "s": "右边也试四十。四十乘九得三百六十，三百六十减三百四十二，多了十八。十八除以九得二，每份也要减二。四十减二得三十八。验一验，三十八乘八得三百零四，三十八乘九得三百四十二。两边都是三十八，填等号。", "who": "汤圆", "j": false, "board": "342÷9　40×9＝360　360－342＝18<br>18÷9＝2　40－2＝38　342÷9＝38<br>验 38×8＝304　38×9＝342<br>304÷8＝342÷9", "page": "26", "file": "录音/G81.mp3", "d": 24.97, "lip": "4444444444404444444400000044444444444444440444444444444400001103444444444443444444444444444000044444444200000024444444444444443442443001044434433444444444400000044444443444444204444444444000000000444444000000444444443444444004444444444440001044444444444444443044444444444420000100044444444444444444440002444444440", "times": [0.0, 0.25, 0.51, 0.76, 1.11, 1.37, 1.37, 2.09, 2.32, 2.55, 2.81, 3.05, 3.3, 3.63, 3.86, 4.09, 4.09, 4.32, 5.1, 5.33, 5.56, 5.79, 6.08, 6.31, 6.54, 6.79, 7.02, 7.02, 7.6, 7.77, 7.95, 8.14, 8.14, 8.87, 9.03, 9.23, 9.41, 9.61, 9.77, 9.96, 9.96, 10.18, 10.51, 11.17, 11.56, 11.83, 12.11, 12.11, 12.92, 13.05, 13.18, 13.31, 13.47, 13.62, 13.76, 13.9, 13.9, 14.2, 14.46, 14.72, 14.72, 15.7, 15.95, 16.63, 16.92, 17.19, 17.48, 17.78, 18.2, 18.45, 18.7, 18.7, 19.37, 19.57, 19.8, 20.04, 20.24, 20.47, 20.7, 21.02, 21.22, 21.43, 21.64, 21.64, 22.49, 22.69, 22.9, 23.17, 23.37, 23.57, 23.77, 23.77, 24.26, 24.46, 24.72, 24.72]}, {"id": "G82", "s": "再看下排。二百零四分四份比三份时每份少，填小于号。都分五份，四百零五比三百一十五多，填大于号。", "who": "汤圆", "j": false, "board": "204÷4＜204÷3　405÷5＞315÷5", "page": "26", "file": "录音/G82.mp3", "d": 13.38, "lip": "444444444444000000000244444444444244444434420000444444444444304442444444400024444443444440000000000044434444344200024444444444444444344444444443244420002444203444443440", "times": [0.02, 0.28, 0.51, 0.75, 0.75, 1.75, 2.03, 2.27, 2.51, 2.74, 3.0, 3.25, 3.91, 4.15, 4.4, 4.64, 5.07, 5.36, 5.6, 5.6, 6.14, 6.39, 6.65, 6.9, 6.9, 8.02, 8.25, 8.47, 8.69, 8.69, 9.27, 9.49, 9.71, 9.93, 10.14, 10.46, 10.67, 10.91, 11.13, 11.35, 11.66, 11.66, 12.19, 12.43, 12.87, 13.1, 13.1]}, {"id": "G83", "s": "右下，六个一百才六百，七百零八除以六比一百大。九个一百是九百，八百九十一除以九比一百小。左边大，填大于号。", "who": "汤圆", "j": false, "board": "6×100＝600＜708　9×100＝900＞891<br>708÷6＞100＞891÷9　708÷6＞891÷9", "page": "26", "file": "录音/G83.mp3", "d": 13.18, "lip": "444442000000244444444443244444443000010044444444444444443014434442443000000002444444444444444444000000444444444444444444424444444442440000034444444300002444044444444", "times": [0.0, 0.24, 0.24, 1.03, 1.25, 1.48, 1.7, 1.97, 2.23, 2.46, 2.46, 3.2, 3.38, 3.57, 3.76, 3.95, 4.16, 4.34, 4.68, 4.89, 5.13, 5.37, 5.37, 6.22, 6.42, 6.64, 6.84, 7.04, 7.27, 7.47, 7.47, 8.18, 8.38, 8.58, 8.78, 8.98, 9.18, 9.39, 9.59, 9.87, 10.11, 10.31, 10.5, 10.5, 11.15, 11.35, 11.59, 11.59, 12.22, 12.42, 12.75, 12.95, 12.95]}, {"id": "G84", "s": "下面计算正确吗？把错误的改正过来。", "who": "汤圆", "j": false, "board": "2⟌406　商2空3　积4　落6　积6　差0<br>4⟌760　商19空　积4　落6成36　积36　差0<br>3⟌250　商80　积24　差1", "page": "26", "file": "录音/G84.mp3", "d": 4.14, "lip": "0024444444344444444444440000044234444424423444442001", "times": [0.22, 0.46, 0.69, 0.99, 1.22, 1.47, 1.71, 1.71, 2.33, 2.53, 2.69, 2.86, 3.03, 3.29, 3.54, 3.71, 3.71]}, {"id": "M52", "s": "左边，百位和个位之间空了一格。对着分好的小棒看看，这一格该怎么写。", "who": "汤圆", "j": false, "board": "406÷2", "page": "26", "file": "录音_新讲法/M52.mp3", "d": 9.87, "lip": "4444244440000003444444440244434444444444443043444444434443000011000244444444444444424443444444001100444444442044444414444440", "times": [0.02, 0.41, 0.41, 1.27, 1.53, 1.8, 2.22, 2.57, 2.83, 3.11, 3.38, 3.82, 4.08, 4.38, 4.38, 5.43, 5.65, 5.87, 6.09, 6.31, 6.53, 6.82, 7.1, 7.31, 7.31, 8.01, 8.22, 8.47, 8.83, 9.13, 9.42, 9.62, 9.62]}, {"id": "G86", "s": "四百零六分成两份，四个百，每份两个百，百位写二。二乘二分掉四个百，正好分完。", "who": "汤圆", "j": false, "board": "2⟌406　百位商2　2×2＝4　4－4＝0（个百）", "page": "26", "file": "录音/G86.mp3", "d": 10.05, "lip": "444444444444444444444224400000024444444444003442444423444300000444444444444100000000444344424430002444444444443200044444344441", "times": [0.01, 0.24, 0.5, 0.73, 0.97, 1.25, 1.48, 1.72, 1.72, 2.53, 2.79, 3.09, 3.09, 3.59, 3.8, 3.99, 4.18, 4.45, 4.45, 5.1, 5.33, 5.55, 5.81, 5.81, 6.73, 6.95, 7.2, 7.48, 8.0, 8.24, 8.46, 8.69, 8.69, 9.24, 9.43, 9.61, 9.8, 9.8]}, {"id": "G87", "s": "空着的这一格怎么算？零除以二得零，商的十位要补上零。", "who": "汤圆", "j": false, "board": "0÷2＝0　十位商0", "page": "26", "file": "录音/G87.mp3", "d": 6.35, "lip": "44444444444444444444100000004444423444444304444444000024444444444404434434444440", "times": [0.01, 0.18, 0.37, 0.56, 0.74, 0.95, 1.14, 1.32, 1.49, 1.49, 2.3, 2.54, 2.84, 3.12, 3.53, 3.76, 3.76, 4.36, 4.57, 4.79, 5.0, 5.22, 5.59, 5.85, 6.07, 6.07]}, {"id": "G88", "s": "直接落下个位的六，六个一，三乘二得六，每份三个一，个位写三。相减得零。商是二百零三。", "who": "汤圆", "j": false, "board": "落6　个位商3　3×2＝6　6－6＝0（个一）<br>406÷2＝203", "page": "26", "file": "录音/G88.mp3", "d": 9.88, "lip": "4444444444444444440001444444440000014444444444444443000244444444444420024444444444300000344444444444400000344444204444444442", "times": [0.0, 0.17, 0.36, 0.53, 0.71, 0.91, 1.09, 1.26, 1.26, 1.77, 1.99, 2.22, 2.22, 2.87, 3.12, 3.37, 3.61, 3.89, 3.89, 4.47, 4.66, 4.89, 5.09, 5.28, 5.28, 5.73, 5.96, 6.19, 6.42, 6.42, 7.08, 7.33, 7.57, 7.85, 7.85, 8.49, 8.69, 8.89, 9.23, 9.46, 9.66, 9.66]}, {"id": "G89", "s": "乘回去，二百零三乘二得四百零六。", "who": "汤圆", "j": false, "board": "验　203×2＝406", "page": "26", "file": "录音/G89.mp3", "d": 4.49, "lip": "444344440000000444444444444244444441000444234444434444400", "times": [0.0, 0.23, 0.46, 0.46, 1.2, 1.44, 1.69, 1.93, 2.21, 2.46, 2.78, 3.36, 3.64, 3.9, 4.14, 4.14]}, {"id": "G90", "s": "左边漏了商中间的零。中间这题，九写在十位，个位还没算呢。", "who": "汤圆", "j": false, "board": "左式×　改203　760÷4", "page": "26", "file": "录音/G90.mp3", "d": 6.35, "lip": "44444444444444444444440000000044444443444100001444444444444400003444444444444430", "times": [0.01, 0.23, 0.43, 0.63, 0.82, 1.02, 1.21, 1.41, 1.6, 1.6, 2.41, 2.64, 2.86, 3.08, 3.08, 3.75, 3.96, 4.16, 4.38, 4.58, 4.58, 5.17, 5.35, 5.54, 5.72, 5.91, 6.1, 6.1]}, {"id": "G91", "s": "把七百六十平均分成四份，七个百，每份一个百，百位写一。一乘四分掉四个百，七减四还剩三个百。", "who": "汤圆", "j": false, "board": "4⟌760　百位商1　1×4＝4　7－4＝3（个百）", "page": "26", "file": "录音/G91.mp3", "d": 11.76, "lip": "444444444444444034444444444444424400000034444444441001443244444444420000444444434440000000004444444444101444444444440000004444444420344444444444420", "times": [0.0, 0.26, 0.48, 0.71, 0.94, 1.24, 1.52, 1.75, 2.02, 2.25, 2.48, 2.48, 3.25, 3.5, 3.79, 3.79, 4.32, 4.51, 4.77, 4.96, 5.2, 5.2, 5.83, 6.03, 6.23, 6.49, 6.49, 7.36, 7.58, 7.79, 8.0, 8.45, 8.66, 8.87, 9.08, 9.08, 9.77, 9.97, 10.17, 10.37, 10.73, 10.93, 11.17, 11.38, 11.38]}, {"id": "G92", "s": "三个百换成三十个十，落下六，合成三十六个十，九乘四得三十六，每份九个十，十位写九。正好分完。", "who": "汤圆", "j": false, "board": "落6得36　十位商9　9×4＝36　36－36＝0（个十）", "page": "26", "file": "录音/G92.mp3", "d": 12.69, "lip": "444444444410144444444444444444300000444444440001124444434444444444444443000000004444444444103443444444440000444344344434444430000444444444441000000000444444440", "times": [0.01, 0.25, 0.51, 0.76, 1.23, 1.47, 1.71, 1.98, 2.22, 2.22, 2.94, 3.14, 3.34, 3.34, 3.96, 4.2, 4.5, 4.78, 5.02, 5.27, 5.52, 5.52, 6.41, 6.65, 6.9, 7.13, 7.57, 7.84, 8.08, 8.08, 8.65, 8.9, 9.16, 9.44, 9.73, 9.73, 10.33, 10.56, 10.79, 11.03, 11.03, 12.02, 12.17, 12.33, 12.48, 12.48]}, {"id": "G93", "s": "还要落下个位的零。零除以四得零，个位补上零，正好分完。商是一百九十。", "who": "汤圆", "j": false, "board": "落0　0÷4＝0　个位商0　差0<br>760÷4＝190", "page": "26", "file": "录音/G93.mp3", "d": 9.04, "lip": "44444444444034444444410001100444444444444444444442000000444444144444444200001444344444444000003444444434444444444", "times": [0.01, 0.21, 0.41, 0.61, 0.82, 1.13, 1.33, 1.53, 1.53, 2.33, 2.59, 2.9, 3.17, 3.45, 3.73, 3.73, 4.54, 4.76, 5.02, 5.3, 5.52, 5.52, 6.15, 6.38, 6.61, 6.9, 6.9, 7.54, 7.76, 7.99, 8.31, 8.57, 8.8, 8.8]}, {"id": "G94", "s": "一百九十乘四得七百六十。", "who": "汤圆", "j": false, "board": "验　190×4＝760", "page": "26", "file": "录音/G94.mp3", "d": 3.94, "lip": "44444434444444404444444420002444104444444444444442", "times": [0.0, 0.35, 0.69, 0.98, 1.37, 1.66, 2.01, 2.58, 3.03, 3.35, 3.64, 3.64]}, {"id": "G95", "s": "中间漏了商末尾的零。右边那道，二十五减二十四剩下的一，在十位上，还得接着分。", "who": "汤圆", "j": false, "board": "中式×　改190　250÷3", "page": "26", "file": "录音/G95.mp3", "d": 8.3, "lip": "44444414444444444444444440000000044444444000104444444444344444442134444444440024444444444440024443444444", "times": [0.0, 0.21, 0.42, 0.73, 0.94, 1.16, 1.37, 1.57, 1.81, 1.81, 2.68, 2.83, 2.99, 3.15, 3.15, 3.7, 3.9, 4.09, 4.3, 4.48, 4.74, 4.93, 5.13, 5.45, 5.65, 5.85, 5.85, 6.3, 6.55, 6.8, 7.05, 7.05, 7.5, 7.64, 7.81, 7.97, 8.14, 8.14]}, {"id": "G96", "s": "二百五十除以三，两个百换成二十个十，加五个十，合成二十五个十。每份八个十，十位写八。八乘三得二十四，二十五减二十四还剩一个十。", "who": "汤圆", "j": false, "board": "3⟌250　2＜3　看25　十位商8　8×3＝24　25－24＝1（个十）", "page": "26", "file": "录音/G96.mp3", "d": 17.47, "lip": "444444444444444444400000044444444432444444044444444444200104444442444442103444444044444443444444000000000444244404444444410024444442343044420000000004444444444004441444444440000000244444444444444444441344444044434444440", "times": [0.0, 0.23, 0.45, 0.67, 0.89, 1.11, 1.33, 1.33, 2.04, 2.28, 2.51, 2.75, 3.09, 3.32, 3.66, 3.9, 4.14, 4.14, 4.75, 4.98, 5.23, 5.49, 5.49, 5.94, 6.17, 6.4, 6.74, 6.97, 7.26, 7.49, 7.49, 8.44, 8.66, 8.88, 9.23, 9.48, 9.48, 9.98, 10.24, 10.56, 10.94, 10.94, 11.94, 12.19, 12.42, 12.66, 13.06, 13.4, 13.64, 13.64, 14.47, 14.7, 14.91, 15.12, 15.35, 15.61, 15.82, 16.2, 16.41, 16.74, 16.98, 17.19, 17.19]}, {"id": "G97", "s": "剩的一个十换成十个一，落下零，写成十。每份三个一，个位写三。三乘三得九，十减九剩一。商是八十三，余一。", "who": "汤圆", "j": false, "board": "落0得10　个位商3　3×3＝9　10－9＝1（个一）<br>250÷3＝83……1", "page": "26", "file": "录音/G97.mp3", "d": 13.48, "lip": "3444444444444440244444444444440003444444444024434444444000001104444444444444400044444444444100000004444444444444444300144444444444044300000004444404444444444200044404440", "times": [0.02, 0.23, 0.5, 0.72, 0.93, 1.14, 1.49, 1.7, 1.91, 2.16, 2.16, 2.71, 2.95, 3.19, 3.19, 3.59, 3.88, 4.14, 4.14, 5.08, 5.31, 5.52, 5.74, 5.96, 5.96, 6.42, 6.65, 6.88, 7.11, 7.11, 7.94, 8.2, 8.44, 8.71, 8.99, 8.99, 9.51, 9.73, 9.95, 10.17, 10.48, 10.48, 11.29, 11.52, 11.85, 12.15, 12.38, 12.38, 12.92, 13.13, 13.13]}, {"id": "G98", "s": "再查一遍，八十三乘三得二百四十九，加一得二百五十，余数一比三小。", "who": "汤圆", "j": false, "board": "验　83×3＝249　249＋1＝250　1＜3", "page": "26", "file": "录音/G98.mp3", "d": 8.75, "lip": "44444444400011000444444444444443444404444344444344444444100121044444410444444444444000004444444444002344444400", "times": [0.0, 0.2, 0.38, 0.57, 0.57, 1.36, 1.63, 1.89, 2.16, 2.43, 2.69, 3.07, 3.4, 3.7, 3.97, 4.25, 4.25, 4.8, 5.22, 5.42, 5.79, 6.04, 6.24, 6.44, 6.44, 7.08, 7.3, 7.53, 7.75, 8.19, 8.42, 8.42]}, {"id": "G99", "s": "右边的八十要改成八十三。最后剩的一个一，和刚才剩的一个十，位置可不一样。", "who": "汤圆", "j": false, "board": "右式×　改83……1", "page": "26", "file": "录音/G99.mp3", "d": 7.14, "lip": "444444444444400444444424443444440000100244444444444444002444444444444444441004444444444442", "times": [0.0, 0.21, 0.42, 0.66, 0.87, 1.24, 1.48, 1.7, 1.96, 2.16, 2.38, 2.38, 3.19, 3.35, 3.51, 3.68, 3.84, 4.0, 4.16, 4.16, 4.51, 4.69, 4.89, 5.05, 5.22, 5.38, 5.57, 5.74, 5.74, 6.2, 6.35, 6.51, 6.66, 6.82, 6.98, 6.98]}, {"id": "G100", "s": "下面说法正确吗？正确的画对号，错误的画错号。先自己判断，给每句话找个例子。", "who": "汤圆", "j": false, "board": "（1）三位数除以一位数，商不一定是三位数。（　）<br>（2）被除数末尾有几个0，商的末尾就一定有几个0。（　）<br>（3）甲数÷乙数＝25……6，甲数最大是181。（　）", "page": "26", "file": "录音/G100.mp3", "d": 7.84, "lip": "44444444444444434443000004443444444444441003344444443444440000003444444444440003444444442343444443", "times": [0.01, 0.23, 0.44, 0.66, 0.93, 1.17, 1.38, 1.38, 2.04, 2.23, 2.44, 2.65, 2.84, 3.03, 3.03, 3.49, 3.67, 3.88, 4.07, 4.27, 4.47, 4.47, 5.15, 5.33, 5.51, 5.72, 5.9, 5.9, 6.4, 6.55, 6.71, 6.87, 7.02, 7.29, 7.47, 7.63, 7.63]}, {"id": "G101", "s": "第一句，刚算过，二百五十除以三得八十三余一。八十三只有两位，所以商不一定是三位数，画对号。", "who": "汤圆", "j": false, "board": "（1）250÷3＝83……1　√", "page": "26", "file": "录音/G101.mp3", "d": 9.96, "lip": "44444441000444444431000444444444444444344434444044444444444444400011144444444444344400013444303444404444444444444440001444444", "times": [0.0, 0.19, 0.37, 0.37, 0.89, 1.08, 1.3, 1.3, 1.84, 2.09, 2.33, 2.55, 2.79, 3.02, 3.24, 3.57, 3.92, 4.14, 4.37, 4.59, 4.84, 4.84, 5.57, 5.73, 5.89, 6.04, 6.23, 6.39, 6.57, 6.57, 7.03, 7.22, 7.53, 7.76, 8.03, 8.22, 8.42, 8.62, 8.81, 9.0, 9.0, 9.51, 9.68, 9.81, 9.81]}, {"id": "G102", "s": "第二句，还看这一题。二百五十末尾有一个零，八十三末尾一个零也没有。这个“一定”不成立，画错号。", "who": "汤圆", "j": false, "board": "（2）250÷3＝83……1　×", "page": "26", "file": "录音/G102.mp3", "d": 9.34, "lip": "444444400134444444344200011034444444444444444444444001104444444112444444444444444440000444404444440044444420001444442", "times": [0.0, 0.18, 0.38, 0.38, 0.8, 0.98, 1.18, 1.37, 1.56, 1.56, 2.3, 2.48, 2.65, 2.83, 3.0, 3.18, 3.36, 3.53, 3.74, 3.91, 3.91, 4.53, 4.7, 4.87, 5.05, 5.42, 5.59, 5.77, 5.94, 6.11, 6.28, 6.45, 6.45, 6.98, 7.11, 7.11, 7.36, 7.58, 7.58, 8.03, 8.2, 8.36, 8.36, 8.87, 9.02, 9.16, 9.16]}, {"id": "G103", "s": "第三句，余数六得比乙数小，乙数最小是七。二十五乘七加六，才得到一百八十一。", "who": "汤圆", "j": false, "board": "乙数＞6　25×7＝175　175＋6＝181", "page": "26", "file": "录音/G103.mp3", "d": 8.85, "lip": "344444440000003444444444001444444344444430000044444444443444442001111444444444444444444444003444443444444444000", "times": [0.06, 0.26, 0.46, 0.46, 1.19, 1.42, 1.64, 1.87, 2.36, 2.59, 2.82, 3.05, 3.05, 3.73, 3.93, 4.16, 4.36, 4.6, 4.82, 4.82, 5.56, 5.74, 5.92, 6.11, 6.32, 6.49, 6.68, 6.68, 6.86, 7.04, 7.43, 7.62, 7.8, 8.06, 8.25, 8.43, 8.43]}, {"id": "G104", "s": "乙数换成八行不行？二十五乘八得二百，加六是二百零六，六小于八。二百零六除以八也得二十五余六。", "who": "汤圆", "j": false, "board": "25×8＝200　200＋6＝206　6＜8　206÷8＝25……6", "page": "26", "file": "录音/G104.mp3", "d": 11.88, "lip": "44444444444444444444400000000044444444444444444444444341001204444440344444444444401000004440244444410000000024444444444344444410034442444444444444440", "times": [0.0, 0.21, 0.41, 0.62, 0.84, 1.09, 1.3, 1.5, 1.5, 2.42, 2.65, 2.88, 3.11, 3.34, 3.59, 3.92, 4.18, 4.18, 4.74, 5.08, 5.28, 5.61, 5.88, 6.1, 6.3, 6.3, 7.04, 7.24, 7.57, 7.76, 7.76, 8.71, 8.9, 9.11, 9.3, 9.5, 9.69, 9.91, 10.32, 10.56, 10.81, 11.04, 11.24, 11.43, 11.63, 11.63]}, {"id": "G105", "s": "二百零六比一百八十一大。原来一百八十一是最小的甲数，第三句画错号。", "who": "汤圆", "j": false, "board": "206＞181　（3）×", "page": "26", "file": "录音/G105.mp3", "d": 8.33, "lip": "044444444444104444443444444443000100444441124444444444444344444444444444344300100444444440024444444300000", "times": [0.12, 0.32, 0.49, 0.66, 0.83, 1.19, 1.47, 1.66, 1.84, 2.01, 2.22, 2.22, 2.89, 3.1, 3.51, 3.76, 4.01, 4.22, 4.43, 4.69, 4.9, 5.12, 5.33, 5.62, 5.85, 5.85, 6.51, 6.71, 6.9, 7.34, 7.54, 7.73, 7.73]}, {"id": "G106", "s": "一道除法算式中，商和余数都是三，除数正好是余数的三倍。被除数是多少？请你填一填。", "who": "汤圆", "j": false, "board": "□÷□＝3……3　被除数是（　）。", "page": "26", "file": "录音/G106.mp3", "d": 9.43, "lip": "4444444444344444441110344444444444432444444410011023444444244444444444444444444440111044443444444444420034444244444442", "times": [0.01, 0.22, 0.44, 0.64, 0.85, 1.06, 1.26, 1.26, 1.77, 2.01, 2.26, 2.5, 2.75, 3.09, 3.34, 3.34, 4.06, 4.31, 4.55, 4.83, 5.07, 5.31, 5.55, 5.79, 6.03, 6.27, 6.27, 6.94, 7.14, 7.33, 7.53, 7.73, 7.93, 7.93, 8.38, 8.57, 8.79, 8.98, 9.18, 9.18]}, {"id": "G107", "s": "余数是三，除数是三个三，三乘三等于九。", "who": "汤圆", "j": false, "board": "3×3＝9　□÷9＝3……3", "page": "26", "file": "录音/G107.mp3", "d": 5.33, "lip": "4444444444444000001444444444444444444444000003444444443004444444441", "times": [0.0, 0.26, 0.52, 0.78, 0.78, 1.5, 1.78, 2.05, 2.38, 2.65, 2.92, 2.92, 3.62, 3.86, 4.09, 4.33, 4.75, 5.04, 5.04]}, {"id": "G108", "s": "商是三，九份各三个，共二十七个，再加剩下的三个，一共三十个。三十除以九得三余三，三小于九，被除数是三十。", "who": "汤圆", "j": false, "board": "3×9＝27　27＋3＝30　验 30÷9＝3……3　3＜9　填30", "page": "26", "file": "录音/G108.mp3", "d": 14.36, "lip": "344444444400110444434443444444444000004430444444444420000104444444444444444000244444444444400000111044444444444444444310024444444203444440000001444444444444000014444444024444444440", "times": [0.01, 0.27, 0.54, 0.54, 1.25, 1.51, 1.77, 2.1, 2.36, 2.36, 3.05, 3.36, 3.59, 3.77, 4.01, 4.01, 4.74, 4.92, 5.09, 5.27, 5.44, 5.63, 5.8, 5.8, 6.31, 6.52, 6.72, 6.91, 7.11, 7.11, 8.01, 8.28, 8.56, 8.85, 9.13, 9.43, 9.99, 10.26, 10.71, 10.71, 11.52, 11.77, 12.01, 12.26, 12.26, 12.88, 13.1, 13.31, 13.68, 13.9, 14.11, 14.11]}, {"id": "G109", "s": "下面是快递员一周，也就是七天，运快递的记录单。甲比乙平均每天多送多少件快递？你还能提出其他数学问题并解答吗？", "who": "汤圆", "j": false, "board": "快递员　送货件数<br>甲　742<br>乙　637<br>丙　805", "page": "26", "file": "录音/G109.mp3", "d": 12.02, "lip": "3444444443444444444444110444444444444431144344444444444430001100444444444444234444444434442444444444444444400000034444434444444444444444434444444444400", "times": [0.01, 0.22, 0.44, 0.66, 0.92, 1.13, 1.34, 1.56, 1.56, 2.0, 2.22, 2.43, 2.67, 2.88, 2.88, 3.27, 3.45, 3.63, 3.8, 3.99, 4.2, 4.39, 4.39, 5.17, 5.39, 5.67, 5.89, 6.16, 6.38, 6.62, 6.85, 7.1, 7.4, 7.63, 7.88, 8.12, 8.34, 8.34, 9.08, 9.27, 9.45, 9.64, 9.81, 10.0, 10.2, 10.39, 10.57, 10.75, 10.93, 11.11, 11.35, 11.53, 11.71, 11.71]}, {"id": "G110", "s": "甲、乙都送了七天。先看一周多送多少件，七百四十二减六百三十七得一百零五。六百三十七加一百零五正好七百四十二。", "who": "汤圆", "j": false, "board": "742－637＝105（件）　验 637＋105＝742", "page": "26", "file": "录音/G110.mp3", "d": 13.64, "lip": "444444444444434443444001124444440044444444444444444000000024444444444444410444444444444444400000444004444344444440000110044444444444443344444444444420024444443444333444444", "times": [0.0, 0.0, 0.24, 0.48, 0.72, 0.96, 1.22, 1.46, 1.46, 2.06, 2.26, 2.45, 2.85, 3.07, 3.27, 3.49, 3.69, 3.89, 3.89, 4.69, 4.91, 5.16, 5.37, 5.59, 5.8, 6.21, 6.43, 6.65, 6.87, 7.08, 7.67, 7.9, 8.29, 8.54, 8.76, 8.76, 9.7, 9.91, 10.12, 10.32, 10.51, 10.71, 11.0, 11.19, 11.42, 11.62, 11.81, 12.27, 12.46, 12.72, 12.92, 13.22, 13.41, 13.41]}, {"id": "G111", "s": "把多送的一百零五件平分到七天里，就能知道平均每天多送多少件。", "who": "汤圆", "j": false, "board": "105÷7", "page": "26", "file": "录音/G111.mp3", "d": 7.19, "lip": "034424444444414444444444444300344444444444344440012134444444310344444444224440044444444444", "times": [0.15, 0.39, 0.62, 0.83, 1.04, 1.32, 1.56, 1.77, 1.99, 2.43, 2.65, 2.88, 3.1, 3.34, 3.57, 3.57, 4.06, 4.39, 4.6, 4.79, 5.2, 5.38, 5.57, 5.76, 6.04, 6.41, 6.6, 6.79, 6.99, 6.99]}, {"id": "G112", "s": "一百零五除以七，一个百分成七份，每份分不到一个百。换成十个十，十位上本来是零，一共十个十。每份一个十，十位写一。一乘七得七，十减七还剩三个十。", "who": "汤圆", "j": false, "board": "7⟌105　1＜7　看10　十位商1　1×7＝7　10－7＝3（个十）", "page": "26", "file": "录音/G112.mp3", "d": 17.56, "lip": "4444444444444444440001110444444442444444444420000244444424444444444440000024444444444444444400000344444444444444442011344444444444443000004444440444444440013444444344200001110444444444444444400010244444444304444444444441", "times": [0.0, 0.22, 0.43, 0.63, 0.83, 1.04, 1.24, 1.24, 2.02, 2.24, 2.49, 2.73, 2.95, 3.16, 3.36, 3.36, 3.92, 4.17, 4.35, 4.54, 4.73, 4.94, 5.14, 5.37, 5.37, 5.97, 6.25, 6.52, 6.78, 7.08, 7.08, 7.79, 7.98, 8.17, 8.36, 8.59, 8.78, 8.97, 8.97, 9.5, 9.72, 9.94, 10.15, 10.4, 10.4, 11.06, 11.28, 11.49, 11.81, 12.03, 12.03, 12.49, 12.7, 12.9, 13.15, 13.15, 14.02, 14.28, 14.53, 14.78, 15.06, 15.06, 15.73, 15.94, 16.14, 16.35, 16.69, 16.9, 17.11, 17.31, 17.31]}, {"id": "G113", "s": "三个十换成三十个一，落下五，合成三十五个一，五乘七得三十五，每份五个一，个位写五。相减得零。商是十五。", "who": "汤圆", "j": false, "board": "落5得35　个位商5　5×7＝35　35－35＝0（个一）<br>105÷7＝15（件）", "page": "26", "file": "录音/G113.mp3", "d": 13.46, "lip": "3444444444234444444444444430000044444444410024444434444444444440000000444444444344444444444000444444444444440000444444444444400000002444444444444000000244444444444444420", "times": [0.0, 0.23, 0.46, 0.69, 1.0, 1.23, 1.46, 1.69, 1.92, 1.92, 2.57, 2.81, 3.06, 3.06, 3.57, 3.78, 4.0, 4.23, 4.44, 4.65, 4.87, 4.87, 5.65, 5.9, 6.15, 6.47, 6.72, 6.97, 7.23, 7.23, 7.79, 7.95, 8.13, 8.31, 8.47, 8.47, 9.01, 9.26, 9.52, 9.76, 9.76, 10.62, 10.86, 11.13, 11.38, 11.38, 12.14, 12.45, 12.76, 13.07, 13.07]}, {"id": "G114", "s": "验一验，十五乘七得一百零五。", "who": "汤圆", "j": false, "board": "验　15×7＝105", "page": "26", "file": "录音/G114.mp3", "d": 3.71, "lip": "44444441000034444444344444440024444444444444420", "times": [0.0, 0.2, 0.41, 0.41, 1.01, 1.25, 1.5, 1.78, 2.03, 2.49, 2.83, 3.12, 3.36, 3.36]}, {"id": "G115", "s": "甲比乙平均每天多送十五件。第二问，你用到丙那一行了吗？我来问，丙平均每天送多少件快递？", "who": "汤圆", "j": false, "board": "（1）15件　（2）805÷7", "page": "26", "file": "录音/G115.mp3", "d": 10.86, "lip": "4444444443442144444444344444444444444412441000000000024444441104444444404444444444444000004444420121044443344444444443444444444444444301", "times": [0.01, 0.26, 0.57, 0.83, 1.25, 1.5, 1.78, 2.03, 2.31, 2.56, 2.81, 3.15, 3.15, 4.3, 4.47, 4.64, 4.64, 5.08, 5.26, 5.44, 5.63, 5.93, 6.11, 6.29, 6.47, 6.65, 6.65, 7.24, 7.38, 7.51, 7.51, 8.1, 8.31, 8.6, 8.81, 9.02, 9.24, 9.55, 9.81, 10.04, 10.25, 10.46, 10.46]}, {"id": "G116", "s": "八百零五分成七份，八个百，每份一个百，百位写一。一乘七分掉七个百，八减七还剩一个百。", "who": "汤圆", "j": false, "board": "7⟌805　百位商1　1×7＝7　8－7＝1（个百）", "page": "26", "file": "录音/G116.mp3", "d": 10.16, "lip": "4444444444434444444444400010044444443004444444444444400004444444440000000444444444400244444444444420000044444444402444444444442", "times": [0.0, 0.22, 0.47, 0.69, 0.92, 1.17, 1.41, 1.64, 1.64, 2.34, 2.53, 2.75, 2.75, 3.13, 3.33, 3.54, 3.81, 4.02, 4.02, 4.59, 4.77, 4.96, 5.14, 5.14, 5.87, 6.09, 6.31, 6.54, 6.99, 7.22, 7.46, 7.7, 7.7, 8.34, 8.53, 8.73, 8.92, 9.26, 9.45, 9.69, 9.88, 9.88]}, {"id": "G117", "s": "剩下的一个百换成十个十，落下零，写成十。十个十平分成七份，每份一个十，十位写一。一乘七得七，十减七剩三个十。", "who": "汤圆", "j": false, "board": "落0得10　十位商1　1×7＝7　10－7＝3（个十）", "page": "26", "file": "录音/G117.mp3", "d": 13.86, "lip": "444444444444444440244444444444444000444444444034444444440000111144444444442444444444434421144424424444444400044444444344000022114444444441444444000034444444444034444444444440", "times": [0.01, 0.23, 0.44, 0.65, 0.88, 1.16, 1.54, 1.76, 1.97, 2.18, 2.41, 2.41, 2.91, 3.14, 3.37, 3.37, 3.71, 3.98, 4.23, 4.23, 5.11, 5.33, 5.57, 5.8, 6.09, 6.34, 6.58, 6.79, 6.79, 7.29, 7.5, 7.8, 8.03, 8.25, 8.25, 8.72, 8.93, 9.13, 9.39, 9.39, 9.98, 10.43, 10.68, 10.93, 11.27, 11.27, 11.87, 12.12, 12.39, 12.64, 13.04, 13.29, 13.55, 13.55]}, {"id": "G118", "s": "三个十换成三十个一，落下五，合成三十五个一，每份五个一，个位写五。五乘七分掉三十五个一，相减得零。商是一百一十五。", "who": "汤圆", "j": false, "board": "落5得35　个位商5　5×7＝35　35－35＝0（个一）<br>805÷7＝115（件）", "page": "26", "file": "录音/G118.mp3", "d": 14.09, "lip": "244444444344444444444444300004444444441234444444444444444001112444444444444400003444444444444440000000034444444401444444444444444400004444442044444000004444444044444444444444000", "times": [0.01, 0.22, 0.43, 0.65, 0.91, 1.13, 1.33, 1.55, 1.76, 1.76, 2.36, 2.59, 2.83, 2.83, 3.16, 3.36, 3.55, 3.75, 3.95, 4.15, 4.35, 4.35, 5.03, 5.23, 5.48, 5.7, 5.91, 5.91, 6.46, 6.75, 7.05, 7.34, 7.34, 8.31, 8.5, 8.69, 8.89, 9.25, 9.45, 9.64, 9.83, 10.03, 10.22, 10.22, 10.73, 10.96, 11.2, 11.56, 11.56, 12.18, 12.4, 12.62, 12.94, 13.21, 13.45, 13.67, 13.67]}, {"id": "G119", "s": "乘回去，一百一十五乘七得八百零五。", "who": "汤圆", "j": false, "board": "验　115×7＝805", "page": "26", "file": "录音/G119.mp3", "d": 4.71, "lip": "24444444401210444444444444444444444004444004444444444444400", "times": [0.06, 0.27, 0.51, 0.51, 1.14, 1.42, 1.67, 1.91, 2.15, 2.42, 2.66, 3.11, 3.53, 3.82, 4.07, 4.31, 4.31]}, {"id": "G120", "s": "丙平均每天送一百一十五件。你也可以换两个人比一比。", "who": "汤圆", "j": false, "board": "答：丙平均每天送115件。", "page": "26", "file": "录音/G120.mp3", "d": 5.61, "lip": "44444024444444444444404444344444424430000001104444444413444444443444440", "times": [0.0, 0.21, 0.58, 0.78, 1.02, 1.25, 1.46, 1.76, 2.02, 2.28, 2.49, 2.77, 2.77, 3.71, 3.86, 4.03, 4.19, 4.46, 4.62, 4.77, 4.93, 5.08, 5.26, 5.43, 5.43]}, {"id": "M53", "s": "计算。这是带星号的选做题。百位左边再添一位，就是千位。一个千能换成十个百。试着从千位算起。", "who": "汤圆", "j": false, "board": "1个千＝10个百　4⟌8160　8⟌9200　9⟌9029　6⟌6543", "page": "26", "file": "录音_新讲法/M53.mp3", "d": 16.26, "lip": "344444442000000000004444444440444444443444444444441344433440000011110004444444444432444000344344444440001444444302444444442000011003444444441000444344444443024444444444430000034444442124444444444444444440", "times": [0.03, 0.39, 0.39, 1.61, 1.86, 2.12, 2.47, 2.73, 2.98, 3.24, 3.51, 3.77, 3.77, 4.13, 4.48, 5.7, 6.05, 6.43, 6.82, 7.39, 7.76, 7.76, 8.4, 8.72, 9.2, 9.52, 9.52, 10.54, 10.82, 11.12, 11.72, 12.0, 12.27, 12.7, 12.97, 13.31, 13.31, 14.05, 14.31, 14.83, 15.12, 15.41, 15.67, 15.94, 15.94]}, {"id": "G122", "s": "把八千一百六十平均分成四份，八个千，二乘四得八，每份两个千，千位写二。正好分完。", "who": "汤圆", "j": false, "board": "4⟌8160　千位商2　2×4＝8　8－8＝0（个千）", "page": "26", "file": "录音/G122.mp3", "d": 10.02, "lip": "001204444444444444444444034444444444444440000000044444444000100444344444244442000012444444424444300014444444444000044434344442", "times": [0.28, 0.62, 0.85, 1.06, 1.3, 1.5, 1.71, 2.01, 2.22, 2.43, 2.67, 2.89, 3.1, 3.1, 3.94, 4.15, 4.36, 4.36, 5.06, 5.3, 5.51, 5.73, 6.0, 6.0, 6.71, 6.9, 7.11, 7.3, 7.55, 7.55, 8.07, 8.26, 8.45, 8.65, 8.65, 9.24, 9.43, 9.62, 9.82, 9.82]}, {"id": "G123", "s": "百位上只有一个百，分成四份，每份分不到一个百。百位写零，留下这个百。", "who": "汤圆", "j": false, "board": "1＜4　百位商0　留1个百", "page": "26", "file": "录音/G123.mp3", "d": 7.11, "lip": "44444444444444444430001444444444440004444444244444444444200000044444444444200244444444443", "times": [0.0, 0.18, 0.37, 0.58, 0.75, 0.94, 1.12, 1.34, 1.34, 1.82, 2.09, 2.3, 2.52, 2.52, 3.0, 3.19, 3.37, 3.58, 3.77, 3.96, 4.15, 4.36, 4.36, 5.06, 5.29, 5.51, 5.74, 5.74, 6.23, 6.39, 6.56, 6.72, 6.89, 6.89]}, {"id": "G124", "s": "一个百换成十个十，加上十位的六，合成十六个十，落下十六。每份四个十，十位写四。四乘四分掉十六个十，正好分完。", "who": "汤圆", "j": false, "board": "落16　十位商4　4×4＝16　16－16＝0（个十）", "page": "26", "file": "录音/G124.mp3", "d": 13.25, "lip": "4444444422444444444444444400024444444444444200344444444444444440000044444444440000011004444444444444440003444444443444200000044444444410044444444444444100344444244443", "times": [0.01, 0.26, 0.52, 0.87, 1.1, 1.34, 1.59, 1.83, 1.83, 2.39, 2.57, 2.75, 2.93, 3.11, 3.29, 3.29, 3.71, 3.93, 4.17, 4.4, 4.62, 4.85, 4.85, 5.48, 5.68, 5.88, 6.07, 6.07, 6.98, 7.25, 7.48, 7.71, 7.93, 7.93, 8.42, 8.69, 8.95, 9.24, 9.24, 10.01, 10.21, 10.42, 10.62, 11.08, 11.29, 11.49, 11.69, 11.9, 11.9, 12.36, 12.56, 12.75, 13.01, 13.01]}, {"id": "G125", "s": "落下零，零除以四得零，个位写零，没有剩余。商是二千零四十。", "who": "汤圆", "j": false, "board": "落0　0÷4＝0　个位商0　差0<br>8160÷4＝2040", "page": "26", "file": "录音/G125.mp3", "d": 7.6, "lip": "44444444200000444444444444024444443000034444444444400014444444440000024444444004444444444444442", "times": [0.0, 0.23, 0.47, 0.47, 1.13, 1.37, 1.65, 1.89, 2.3, 2.54, 2.54, 3.19, 3.41, 3.63, 3.85, 3.85, 4.41, 4.59, 4.76, 4.94, 4.94, 5.59, 5.84, 6.09, 6.53, 6.78, 7.03, 7.28, 7.28]}, {"id": "G126", "s": "二千零四十乘四得八千一百六十。", "who": "汤圆", "j": false, "board": "验　2040×4＝8160", "page": "26", "file": "录音/G126.mp3", "d": 4.07, "lip": "104444444444344444444444400044442444444444444444400", "times": [0.23, 0.45, 0.72, 0.94, 1.17, 1.4, 1.65, 1.88, 2.42, 2.75, 2.97, 3.21, 3.46, 3.69, 3.69]}, {"id": "G127", "s": "九千二百除以八，九个千，每份一个千，千位写一。一乘八分掉八个千，九减八还剩一个千。", "who": "汤圆", "j": false, "board": "8⟌9200　千位商1　1×8＝8　9－8＝1（个千）", "page": "26", "file": "录音/G127.mp3", "d": 10.67, "lip": "44444444444444344444441000001444444400000444244444444430024444444344300000000444444444410144444444444400000004444444402444444443444440", "times": [0.01, 0.24, 0.48, 0.75, 1.0, 1.27, 1.53, 1.53, 2.31, 2.51, 2.7, 2.7, 3.29, 3.5, 3.72, 3.93, 4.18, 4.18, 4.62, 4.83, 5.05, 5.28, 5.28, 6.21, 6.42, 6.63, 6.85, 7.28, 7.5, 7.77, 7.99, 7.99, 8.75, 8.97, 9.18, 9.54, 9.75, 9.95, 10.16, 10.39, 10.39]}, {"id": "G128", "s": "一个千换成十个百，落下二，合成十二个百。每份一个百，百位写一。一乘八得八，十二减八还剩四个百。", "who": "汤圆", "j": false, "board": "落2得12　百位商1　1×8＝8　12－8＝4（个百）", "page": "26", "file": "录音/G128.mp3", "d": 12.05, "lip": "4444444440014444444444444430000044444444100034444434444444444400011004444444444444400004444444444000000004444444444444301102444444444444024444444444440", "times": [0.0, 0.23, 0.46, 0.7, 1.17, 1.4, 1.63, 1.92, 1.92, 2.56, 2.76, 3.03, 3.03, 3.56, 3.78, 4.08, 4.29, 4.51, 4.77, 4.77, 5.58, 5.79, 6.0, 6.21, 6.45, 6.45, 6.99, 7.19, 7.38, 7.6, 7.6, 8.42, 8.62, 8.82, 9.05, 9.27, 9.27, 9.87, 10.08, 10.29, 10.5, 10.74, 11.12, 11.33, 11.54, 11.77, 11.77]}, {"id": "G129", "s": "四个百换成四十个十，落下零，写成四十。每份五个十，十位写五。五乘八得四十，正好分完。", "who": "汤圆", "j": false, "board": "落0得40　十位商5　5×8＝40　40－40＝0（个十）", "page": "26", "file": "录音/G129.mp3", "d": 10.68, "lip": "34444444421444444444444444440000344444442034444444444443000111044444424444444400024444444424200011144444444400444444440003444343444440", "times": [0.03, 0.27, 0.55, 0.9, 1.13, 1.35, 1.57, 1.82, 2.04, 2.04, 2.63, 2.83, 3.03, 3.03, 3.39, 3.67, 3.94, 4.2, 4.2, 5.04, 5.26, 5.49, 5.81, 6.03, 6.03, 6.53, 6.74, 6.95, 7.16, 7.16, 7.98, 8.2, 8.42, 8.74, 9.02, 9.24, 9.24, 9.73, 9.95, 10.17, 10.4, 10.4]}, {"id": "G130", "s": "最后落下零，零除以八得零，个位写零，正好分完。商是一千一百五十。", "who": "汤圆", "j": false, "board": "落0　0÷8＝0　个位商0　差0<br>9200÷8＝1150", "page": "26", "file": "录音/G130.mp3", "d": 8.43, "lip": "4444444444444400004444424444444304444443011044444444444010444444444442000100444444430444444444444444444440", "times": [0.0, 0.22, 0.44, 0.67, 0.89, 0.89, 1.44, 1.69, 2.03, 2.33, 2.7, 2.95, 2.95, 3.57, 3.78, 4.0, 4.21, 4.21, 4.64, 4.87, 5.11, 5.34, 5.34, 6.08, 6.34, 6.6, 7.02, 7.28, 7.56, 7.84, 8.1, 8.1]}, {"id": "G131", "s": "再查一遍，一千一百五十乘八得九千二百。", "who": "汤圆", "j": false, "board": "验　1150×8＝9200", "page": "26", "file": "录音/G131.mp3", "d": 4.77, "lip": "444444441000000044444444444434444434444444002444344344444442", "times": [0.0, 0.18, 0.35, 0.53, 0.53, 1.32, 1.55, 1.78, 2.02, 2.25, 2.5, 2.75, 3.02, 3.24, 3.72, 3.97, 4.22, 4.48, 4.48]}, {"id": "G132", "s": "看第三题，商写到哪一位了？中间的数位可别漏掉。", "who": "汤圆", "j": false, "board": "9029÷9", "page": "26", "file": "录音/G132.mp3", "d": 4.56, "lip": "444444444420003444444444444444200004444443444423444444443", "times": [0.0, 0.21, 0.42, 0.63, 0.63, 1.14, 1.33, 1.51, 1.7, 1.88, 2.07, 2.26, 2.26, 2.82, 2.99, 3.17, 3.34, 3.51, 3.76, 3.95, 4.15, 4.33, 4.33]}, {"id": "G133", "s": "九千零二十九除以九，九个千，每份一个千，千位写一。一乘九分掉九个千，正好分完。", "who": "汤圆", "j": false, "board": "9⟌9029　千位商1　1×9＝9　9－9＝0（个千）", "page": "26", "file": "录音/G133.mp3", "d": 9.55, "lip": "444444444444444414444444000000014434444401104444444344444444000144444442440000010044444444444444444344440004444442444440", "times": [0.0, 0.2, 0.42, 0.63, 0.83, 1.03, 1.23, 1.52, 1.74, 1.74, 2.55, 2.75, 2.99, 2.99, 3.54, 3.79, 4.03, 4.27, 4.54, 4.54, 5.11, 5.31, 5.51, 5.77, 5.77, 6.57, 6.77, 6.99, 7.21, 7.41, 7.63, 7.87, 8.13, 8.13, 8.59, 8.8, 9.03, 9.3, 9.3]}, {"id": "G134", "s": "再看百位，一个百也没有。零除以九得零，商的百位写零。", "who": "汤圆", "j": false, "board": "0÷9＝0　百位商0", "page": "26", "file": "录音/G134.mp3", "d": 5.57, "lip": "4444443443011144444444444443001114444444444444444443000444444444444442", "times": [0.0, 0.2, 0.4, 0.6, 0.6, 1.14, 1.31, 1.53, 1.71, 1.88, 2.05, 2.05, 2.7, 2.92, 3.2, 3.42, 3.69, 3.91, 3.91, 4.41, 4.59, 4.8, 4.98, 5.16, 5.35, 5.35]}, {"id": "G135", "s": "轮到十位了。两个十分给九份，每份分不到一个十，十位也写零。两个十都留下。", "who": "汤圆", "j": false, "board": "2＜9　十位商0　留2个十", "page": "26", "file": "录音/G135.mp3", "d": 9.23, "lip": "44444444444400011004444444444424444344424430000344444432444444444444440001444444344444444440000104444444444044444444", "times": [0.0, 0.19, 0.38, 0.58, 0.77, 0.77, 1.54, 1.78, 2.03, 2.27, 2.6, 2.85, 3.18, 3.18, 3.83, 4.03, 4.24, 4.55, 4.76, 4.96, 5.18, 5.38, 5.38, 5.91, 6.18, 6.5, 6.79, 7.06, 7.06, 7.83, 8.04, 8.27, 8.48, 8.8, 9.02, 9.02]}, {"id": "G136", "s": "两个十换成二十个一，加九个一，合成二十九个一，落下二十九。每份三个一，个位写三。三乘九得二十七，二十九减二十七剩二。商是一千零三，余二。", "who": "汤圆", "j": false, "board": "落29　个位商3　3×9＝27　29－27＝2（个一）<br>9029÷9＝1003……2", "page": "26", "file": "录音/G136.mp3", "d": 16.79, "lip": "444444444244444444444444000044444344444000244444044443441444400000444444444442000000002444444444441000244444444440000000444444444444044444444420000024444444443444444403444410000003444444114444444444430034444300", "times": [0.0, 0.19, 0.39, 0.58, 0.86, 1.05, 1.33, 1.52, 1.73, 1.73, 2.27, 2.49, 2.72, 2.92, 2.92, 3.38, 3.56, 3.76, 4.03, 4.21, 4.43, 4.7, 4.7, 5.3, 5.48, 5.68, 5.88, 6.06, 6.06, 6.95, 7.15, 7.34, 7.52, 7.69, 7.69, 8.23, 8.44, 8.66, 8.87, 8.87, 9.63, 9.86, 10.1, 10.34, 10.7, 10.95, 11.18, 11.18, 11.91, 12.09, 12.28, 12.47, 12.71, 12.9, 13.09, 13.4, 13.6, 13.6, 14.34, 14.59, 14.84, 15.23, 15.47, 15.72, 15.72, 16.22, 16.41, 16.41]}, {"id": "G137", "s": "验一验，一千零三乘九得九千零二十七，加二得九千零二十九，余数二比九小。", "who": "汤圆", "j": false, "board": "验　1003×9＝9027　9027＋2＝9029　2＜9", "page": "26", "file": "录音/G137.mp3", "d": 9.97, "lip": "44444440011004444444444444444444443044424443444444444440000110444444200044403444444444444444444443000034444444430044444444400", "times": [0.0, 0.19, 0.38, 0.38, 1.09, 1.34, 1.57, 1.79, 2.02, 2.26, 2.51, 2.74, 3.21, 3.47, 3.73, 3.99, 4.22, 4.22, 4.99, 5.31, 5.85, 6.27, 6.53, 6.77, 7.01, 7.31, 7.58, 7.58, 8.21, 8.43, 8.65, 9.07, 9.34, 9.56, 9.56]}, {"id": "G138", "s": "六千五百四十三分成六份，六个千，一乘六得六，每份一个千，千位写一。正好分完。", "who": "汤圆", "j": false, "board": "6⟌6543　千位商1　1×6＝6　6－6＝0（个千）", "page": "26", "file": "录音/G138.mp3", "d": 9.89, "lip": "4444444444444444444444440024444444444344000000000444444300004444444444444311144444444444444000044444444444400000004444444440", "times": [0.0, 0.27, 0.55, 0.82, 1.13, 1.4, 1.67, 2.13, 2.42, 2.69, 2.96, 2.96, 3.92, 4.1, 4.28, 4.28, 4.84, 5.04, 5.25, 5.47, 5.69, 5.69, 6.2, 6.4, 6.65, 6.86, 7.09, 7.09, 7.62, 7.86, 8.1, 8.33, 8.33, 9.12, 9.3, 9.47, 9.65, 9.65]}, {"id": "G139", "s": "五个百分成六份，每份分不到一个百。百位写零，留下五个百。", "who": "汤圆", "j": false, "board": "5＜6　百位商0　留5个百", "page": "26", "file": "录音/G139.mp3", "d": 6.03, "lip": "4444444424444444444000004442444244444444444000004444444444400044444444443000", "times": [0.01, 0.23, 0.46, 0.71, 0.92, 1.13, 1.34, 1.34, 1.97, 2.15, 2.37, 2.55, 2.73, 2.92, 3.09, 3.3, 3.3, 3.9, 4.1, 4.31, 4.51, 4.51, 5.01, 5.17, 5.34, 5.5, 5.66, 5.66]}, {"id": "G140", "s": "五个百换成五十个十，加上十位的四，合成五十四个十，落下五十四。每份九个十，十位写九。九乘六分掉五十四个十，正好分完。", "who": "汤圆", "j": false, "board": "落54　十位商9　9×6＝54　54－54＝0（个十）", "page": "26", "file": "录音/G140.mp3", "d": 14.72, "lip": "4444444400244444244444444444400010344444444444430024444402443444444444400100444440423444440000100044424444444444402444444444442441000100244444444400244444444344444444400000444444344440", "times": [0.0, 0.23, 0.48, 0.91, 1.13, 1.42, 1.64, 1.89, 2.11, 2.11, 2.76, 2.93, 3.11, 3.28, 3.46, 3.63, 3.63, 4.01, 4.23, 4.47, 4.81, 5.03, 5.26, 5.48, 5.48, 6.09, 6.28, 6.48, 6.83, 7.02, 7.02, 7.84, 8.06, 8.31, 8.57, 8.8, 8.8, 9.17, 9.45, 9.74, 10.06, 10.06, 10.94, 11.16, 11.37, 11.59, 12.02, 12.24, 12.53, 12.75, 12.96, 13.18, 13.18, 13.79, 13.99, 14.19, 14.43, 14.43]}, {"id": "G141", "s": "个位落下三，三比六小，个位写零，三减零剩三。商是一千零九十，余三。", "who": "汤圆", "j": false, "board": "落3　3＜6　个位商0　旁算 3－0＝3　余3<br>6543÷6＝1090……3", "page": "26", "file": "录音/G141.mp3", "d": 9.67, "lip": "0344444444444440000002344444444444344000444444344444400111034444444444444440000001114444444440444444444444444442000444444", "times": [0.13, 0.34, 0.57, 0.79, 1.01, 1.01, 1.73, 2.03, 2.35, 2.65, 2.65, 3.24, 3.5, 3.75, 4.01, 4.01, 4.73, 4.99, 5.25, 5.5, 5.76, 5.76, 6.72, 7.01, 7.3, 7.73, 8.04, 8.34, 8.63, 8.63, 9.23, 9.45, 9.45]}, {"id": "G142", "s": "乘回去，一千零九十乘六得六千五百四十，加三得六千五百四十三，余数三比六小。", "who": "汤圆", "j": false, "board": "验　1090×6＝6540　6540＋3＝6543　3＜6", "page": "26", "file": "录音/G142.mp3", "d": 8.57, "lip": "344444444000044444444444444444440004444444444444444001034443444044444444444444444300001444444444024444444400", "times": [0.05, 0.27, 0.49, 0.49, 1.04, 1.24, 1.45, 1.66, 1.84, 2.04, 2.24, 2.44, 2.88, 3.08, 3.28, 3.48, 3.67, 3.87, 3.87, 4.44, 4.64, 4.84, 5.1, 5.34, 5.53, 5.74, 5.94, 6.14, 6.34, 6.34, 6.95, 7.18, 7.41, 7.65, 8.02, 8.25, 8.25]}, {"id": "G143", "s": "六百三十除以三，商是多少？", "who": "汤圆", "j": false, "board": "630÷3", "page": "25", "file": "录音/G143.mp3", "d": 3.0, "lip": "44444444444444344444444000044444444443", "times": [0.01, 0.28, 0.55, 0.8, 1.06, 1.36, 1.61, 1.61, 2.19, 2.39, 2.59, 2.78, 2.78]}, {"id": "M54", "s": "指着每一位想想，十位分完以后，个位还有要分的吗？", "who": "汤圆", "j": false, "board": "百　十　个", "page": "25", "file": "录音_新讲法/M54.mp3", "d": 6.64, "lip": "44444414444444444444440000001001444444444444444344400000004444444300344444444444443", "times": [0.0, 0.25, 0.54, 0.81, 1.06, 1.31, 1.56, 1.56, 2.56, 2.82, 3.07, 3.35, 3.6, 3.86, 3.86, 4.64, 4.86, 5.07, 5.5, 5.72, 5.94, 6.16, 6.37, 6.37]}, {"id": "G145", "s": "对！每份两个百、一个十、零个一，商是二百一十。二百一十乘三得六百三十。", "who": "汤圆", "j": false, "board": "630÷3＝210　验 210×3＝630", "page": "25", "file": "录音/G145.mp3", "d": 9.5, "lip": "44443011244424443443444444400344444444411444444444000044444424444444444444400122234444444444444444410443444444344444443", "times": [0.0, 0.0, 0.71, 0.97, 1.26, 1.58, 1.9, 1.9, 2.38, 2.63, 2.86, 2.86, 3.3, 3.53, 3.77, 3.77, 4.34, 4.6, 4.93, 5.21, 5.47, 5.74, 5.74, 6.3, 6.72, 6.97, 7.22, 7.47, 7.71, 8.13, 8.45, 8.72, 8.97, 9.22, 9.22]}, {"id": "G146", "s": "把六个百平分成三份，每份两个百。三个十每份一个十，个位空着，也要记上零。合起来是二百一十，三份正好六百三十。", "who": "汤圆", "j": false, "board": "200＋10＝210　验 210×3＝630", "page": "25", "file": "录音/G146.mp3", "d": 14.44, "lip": "4444444444423444444344444000034424400444324444000000104444444443000444244400444444443000010044444444400444444444443000000034444444344244444444444430001034444400444444440444444444440", "times": [0.0, 0.2, 0.41, 0.62, 0.85, 1.11, 1.34, 1.54, 1.74, 1.74, 2.39, 2.62, 3.05, 3.25, 3.51, 3.51, 4.33, 4.57, 4.81, 5.06, 5.58, 5.9, 6.32, 6.56, 6.56, 7.38, 7.54, 7.74, 7.91, 7.91, 8.25, 8.44, 8.63, 8.82, 9.0, 9.0, 9.77, 9.99, 10.24, 10.47, 10.79, 11.05, 11.28, 11.52, 11.52, 12.17, 12.42, 12.85, 13.09, 13.33, 13.68, 13.93, 14.16, 14.16]}, {"id": "G147", "s": "三百五十除以四，三十五减三十二，线下的三表示多少？", "who": "汤圆", "j": false, "board": "<code>&nbsp;&nbsp;&nbsp;8<br>&nbsp;&nbsp;───<br>4⟌350<br>&nbsp;&nbsp;32<br>&nbsp;&nbsp;───<br>&nbsp;&nbsp;&nbsp;3</code>", "page": "26", "file": "录音/G147.mp3", "d": 5.65, "lip": "44444444444442444444440000003444444444444444443000344444443000444444440", "times": [0.0, 0.24, 0.51, 0.76, 1.0, 1.3, 1.54, 1.54, 2.29, 2.49, 2.69, 2.89, 3.13, 3.32, 3.53, 3.53, 4.03, 4.19, 4.36, 4.52, 4.68, 5.08, 5.24, 5.41, 5.41]}, {"id": "G148", "s": "个位的零落下来了吗？顺着这个三往上看。", "who": "汤圆", "j": false, "board": "保留原式", "page": "26", "file": "录音/G148.mp3", "d": 4.35, "lip": "4444444444444444444444000000244444444444443444444344000", "times": [0.02, 0.21, 0.41, 0.61, 0.81, 1.01, 1.2, 1.4, 1.6, 1.6, 2.29, 2.51, 2.73, 2.95, 3.16, 3.46, 3.67, 3.89, 3.89]}, {"id": "G149", "s": "对！三十五个十用去三十二个十，剩三个十。", "who": "汤圆", "j": false, "board": "35－32＝3（个十）", "page": "26", "file": "录音/G149.mp3", "d": 4.96, "lip": "44440111134444444344444440044444444444444444400034424444444440", "times": [0.0, 0.0, 0.71, 0.93, 1.15, 1.37, 1.6, 1.82, 2.27, 2.49, 2.71, 2.93, 3.15, 3.37, 3.37, 3.87, 4.11, 4.38, 4.62, 4.62]}, {"id": "G150", "s": "三个百换成三十个十，和五个十合起来，四份各八个十。八乘四得三十二，三十五个十减去三十二个十，还剩三个十。", "who": "汤圆", "j": false, "board": "30＋5＝35　8×4＝32　35－32＝3（个十）", "page": "26", "file": "录音/G150.mp3", "d": 13.62, "lip": "444444444440244444434444444444444100011344444444444444443000444444420444344444444300000111044444444304444444400000002444444444444400444444444444444444400244444344444444440", "times": [0.01, 0.28, 0.58, 0.85, 1.3, 1.57, 1.87, 2.16, 2.42, 2.42, 3.16, 3.36, 3.55, 3.75, 3.95, 4.14, 4.34, 4.34, 4.82, 5.06, 5.31, 5.73, 6.08, 6.32, 6.32, 7.29, 7.47, 7.67, 7.86, 8.21, 8.39, 8.58, 8.58, 9.34, 9.55, 9.76, 9.96, 10.19, 10.56, 10.79, 11.0, 11.21, 11.43, 11.64, 11.85, 11.85, 12.28, 12.52, 12.81, 13.05, 13.31, 13.31]}];
+const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>clamp(x)**2*(3-2*clamp(x)),mix=(a,b,f)=>a+(b-a)*f;
+const blue='#1766d6',green='#087d59',ink='#1d1b19',red='#d84a2d',gold='#ffe98a';
+ const box=(x,y,w,h,fill,stroke='none',r=17,sw=3)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';
+ const text=(x,y,z,f=40,c=ink,w=600)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dy=".34em" font-size="'+f+'" fill="'+c+'" font-weight="'+w+'">'+z+'</text>';
+ const g=(body,opacity=1,tr='')=>opacity<=0?'':'<g opacity="'+opacity+'" transform="'+tr+'">'+body+'</g>';
+ const move=(x,y,k=1)=>'translate('+x+' '+y+') scale('+k+')';
+ const list=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('');
+ function label(x,y,z,size=40,c=ink,a=1,hi=0,w=0){
+   let width=w||size*([...String(z)].reduce((v,k)=>v+(/[0-9]/.test(k)?.65:k===' '?.33:1),0)+.55);
+   return g(g(box(-width/2,-size*.64,width,size*1.28,gold,'none',10),hi)+text(0,0,z,size,c),a,move(x,y+8*(1-a),1+.045*hi));
+ }
+const navy='#284465',sun='#efa525',sky='#eaf5ff',aqua='#11a599',paper='#fa766b',pi=Math.PI;
+const pathD=(d,f='none',c=navy,w=3,dash='')=>'<path d="'+d+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="'+(dash||'none')+'" fill-rule="evenodd"/>';
+const dot=(x,y,r,f,c='none',w=3)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const oval=(x,y,rx,ry,f,c=navy,w=3)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'" stroke="'+c+'" stroke-width="'+w+'"/>';
+const seg=(x,y,u,v,c=navy,w=4,d='')=>pathD('M'+x+' '+y+'L'+u+' '+v,'none',c,w,d);
+const put=(x,y,a,k=1,o=1)=>g(a,o,move(x,y,k));
+const rotate=(a,v,x=0,y=0)=>g(a,1,'rotate('+v+' '+x+' '+y+')');
+const scale=(a,x,y=1)=>g(a,1,'scale('+x+' '+y+')');
+const rad=d=>d*pi/180,point=(r,d)=>[Math.sin(rad(d))*r,-Math.cos(rad(d))*r];
+function arc(r,a,b,c=red,w=6,arrow=true){
+ if(Math.abs(b-a)<.01)return '';
+ let delta=Math.sign(b-a)*Math.min(359.99,Math.abs(b-a)),[x,y]=point(r,a),[u,v]=point(r,a+delta);
+ return pathD('M'+x+' '+y+'A'+r+' '+r+' 0 '+(Math.abs(delta)>180?1:0)+' '+(delta>0?1:0)+' '+u+' '+v,'none',c,w)+(arrow?put(u,v,rotate(pathD('M5 0L-14 -9V9Z',c,c,1),b+(delta<0?180:0)),Math.min(1,Math.abs(delta)/12)):'')
+}
+function arrow(x,y,u,v,c=blue,w=5){
+ return seg(x,y,u,v,c,w)+put(u,v,rotate(pathD('M3 0L-14 -9V9Z',c,c),Math.atan2(v-y,u-x)*180/pi))
+}
+const ring=(x,y,r=19,c=sun)=>dot(x,y,r,'none',c,6);
+function digits(mark=[],size=30,r=145){
+ return list(12,i=>{let n=i||12,[x,y]=point(r,30*i);return (mark.includes(n)?dot(x,y,size*.78,gold):'')+text(x,y,n,size,mark.includes(n)?red:ink)})
+}
+function scene(n,t){
+ const row=D[n],d=row.d;
+ function at(v){if(typeof v==='number')return v;let i=row.s.indexOf(v);return i<0?0:row.times[i]}
+ const p=(a=0,b=at(a)+.25)=>smooth((t-at(a))/Math.max(.03,at(b)-at(a)));
+ const on=a=>t>=at(a)?1:0;
+ const during=(a,b=d)=>on(a)*(1-on(b));
+ return {at,p,on,during,d,B:row.board}
+}
+function title(s,y=46,size=41,c=blue){
+ let z=String(s).replaceAll('｜','　'),len=[...z].reduce((v,x)=>v+(/[a-zA-Z0-9 .]/.test(x)?.62:1),0);
+ return text(450,y,z,Math.min(size,830/Math.max(1,len)),c)
+}
+function terms(arr,y=48,size=39){
+ const len=s=>[...s].reduce((v,x)=>v+(/[a-zA-Z0-9 .]/.test(x)?.62:1),0);
+ let total=arr.reduce((a,[s])=>a+len(s),0),z=Math.min(size,810/total),x=450-z*total/2;
+ // 先画读到的那块（带黄底），再画旁边的字，黄底不会盖住旁边的数
+ const A=arr.map(([s,v=1,c=blue,h=0])=>{let w=len(s)*z;x+=w;return [h,label(x-w/2,y,s,z,c,v,h)]});
+ return A.filter(q=>q[0]).concat(A.filter(q=>!q[0])).map(q=>q[1]).join('')
+}
+function svg(s,n){
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" width="900" height="500" role="img" aria-label="'+D[n].id+'">'+s+'</svg>'
+}
+const line=(y,s,z=40,c=ink,x=450,width=825)=>text(x,y,s,Math.min(z,width/Math.max(1,[...String(s)].reduce((a,b)=>a+(/[0-9a-zA-Z. ]/.test(b)?.64:1),0))),c);
+const tile=(x,y,w,h,active=false)=>box(x-w/2,y-h/2,w,h,active?'#fff5ca':'#f1f8ff',active?sun:'#a6cbea',13,2);
+const tag=(x,y,s,w=182,lit=false,z=34)=>tile(x,y,w,z+31,lit)+line(y,s,z,lit?red:navy,x,w-12);
+const frames=(count,y=287,h=112,w=840,lit=-1)=>list(count,i=>tile(450+w*((i+.5)/count-.5),y,w/count-11,h,i===lit));
+const bead=(x,y,c=aqua,r=9)=>dot(x,y,r,c)+dot(x-.27*r,y-.32*r,.28*r,'#ffffffaa');
+function cues(n,t){
+ const r=D[n],s=r.s,d=r.d;
+ function time(a){
+ if(typeof a==='number')return a;
+ if(!a)return 0;
+ let k=a[0]==='~'?s.lastIndexOf(a.slice(1)):s.indexOf(a);
+ return k<0?d*.82:r.times[k]
+ }
+ const yes=a=>t>=time(a);
+ const prog=(a,b=d)=>smooth((t-time(a))/Math.max(.08,time(b)-time(a)));
+ const show=(a,body)=>yes(a)?body:'';
+ const say=(a,b)=>yes(a)&&!yes(b);
+ const write=(y,parts,z=42)=>terms(parts.map(v=>typeof v==='string'?[v]:[v[1],+yes(v[0]),v[2]||red,+(yes(v[0])&&t<time(v[0])+.48)]),y,z);
+ return {s,d,time,yes,prog,show,say,write,B:r.board}
+}
+function share(count,groups,f,y=128,to=287,w=810,unit='格',lit=false){
+ return groupsOf(count,groups,f,'十',1,y,to)
+}
+function grid(rows,y=230,w=830,h=82,lit=()=>false,z=34,header=false){
+ return rows.map((row,j)=>row.map((s,i)=>{
+ let a=w/row.length,x=450+(i-(row.length-1)/2)*a,b=y+(j-(rows.length-1)/2)*h,on=lit(i,j);
+ return box(x-a/2,b-h/2,a,h,on?gold:!j&&header?sky:'white','#9bbbd1',0,2)+line(b,s,z,on?red:navy,x,a-9)
+ }).join('')).join('')
+}
+function promptGrid(n,y=242,z=37){
+ const rows=D[n].board.split('<br>').map(r=>r.split(/　+/));
+ return rows.map((row,j)=>row.map((s,i)=>tag(450+(i-(row.length-1)/2)*850/row.length,y+(j-(rows.length-1)/2)*119,s,850/row.length-13,false,z)).join('')).join('')
+}
+const stick=(bundle=true,c='#cd7a22')=>bundle?list(10,i=>seg((i-4.5)*2.4,-30+i%3,(i-4.5)*2.4,29+i%3,c,1.8))+box(-14,-6,28,12,paper,red,2,1):seg(0,-28,0,28,c,4);
+function rods(num,groups,f,ones=f,y=135,b=282,w=825){
+ let tens=num/10|0,lo=num%10,per=Math.floor(tens/groups),r=Math.floor(lo/groups),size=Math.min(1,w/groups/(per*30+r*12+18));
+ return frames(groups,b,96,w,f===1&&ones===1?0:-1)+list(tens+lo,i=>{
+ let single=i>=tens,k=single?i-tens:i,j=k%groups,v=smooth((single?ones:f)*((single?lo:tens)+1)-k);
+ let x=450-(tens*33+lo*16)/2+(single?tens*33+16*k+8:33*k+16);
+ let u=450+w*((j+.5)/groups-.5)+size*(-(per*30+r*12)/2+(single?per*30+12*(k/groups|0)+6:30*(k/groups|0)+15));
+ return put(mix(x,u,v),mix(y,b,v),stick(!single,v===1?green:'#bd7822'),mix(1,size,v))
+ })
+}
+function groupsOf(count,groups,f,unit='十',change=1,y=138,b=288,bars=false){
+ let per=count/groups,cols=Math.min(10,per),dist=Math.min(36,760/groups/cols),src=Math.min(20,count),old=Math.floor(count/10);
+ const piece=(v,higher=false)=>put(0,0,rodPiece('一十百千'.indexOf(unit)+Number(higher),v>0&&v<1),Math.min(.82,dist/42,count>20?.46:.88));
+ return frames(groups,b,94,830,f===1?0:-1)+g(list(old,i=>put(450+(i-(old-1)/2)*48,y,piece(0,true))),1-change)+list(count,i=>{
+ let j=i%groups,k=i/groups|0,v=smooth((count+4)*f-i<0?0:((count+4)*f-i)/5),q=change;
+ let x=450+(i%src-(src-1)/2)*Math.min(36,740/src),a=y+((i/src|0)-(Math.ceil(count/src)-1)/2)*34;
+ let end=450+830*((j+.5)/groups-.5)+dist*((k%cols)-(cols-1)/2);
+ return put(mix(mix(450+((i/10|0)-(old-1)/2)*48,x,q),end,v),mix(mix(y,a,q),b+((k/cols|0)-(Math.ceil(per/cols)-1)/2)*30,v),piece(v),mix(bars?.8:1,1,v),i<old*10?q:1)
+ })
+}
+const building=(name,c=blue)=>pathD('M-65 -30L0 -78L65 -30Z',c,navy)+box(-54,-30,108,86,sky,navy,3)+box(-16,18,32,38,c,navy,1)+text(0,-4,name,23,navy);
+const flower=seg(0,0,0,16,green,3)+list(5,i=>put(0,0,rotate(dot(0,-6,5,paper),72*i)))+dot(0,0,4,sun)+pathD('M-9 13H9L6 24H-6Z','#d49153',navy,1);
+
+// 单根、整捆、百根箱和十箱装。中心对齐，按可用宽度缩放。
+const roles=['#2f62d0','#d1482f','#3f9f8f'];
+function rodPiece(p,hot=false){
+ const c=hot?roles[1]:'#b8732c';
+ if(!p)return seg(0,-23,0,23,c,5);
+ if(p===1)return stick(true,c);
+ const crate=box(-22,-18,44,39,'#f7c788',c,4,2)+list(10,i=>seg(-18+i*4,-23-i%3,-18+i*4,-15,c,2.7))+box(-21,-11,42,26,'#fff0cb','none',2)+text(0,2,'100',18,c);
+ if(p===2)return crate;
+ return box(-28,-36,56,72,'#fff1d0',c,4,2)+list(10,i=>put(i%2?12:-12,-26+13*(i>>1),crate,.45))
+}
+function rodNumber(num,x,y,w=500,z=1){
+ const items=[...String(num)].flatMap((d,i,a)=>Array(+d).fill(a.length-i-1));
+ const space=p=>[15,36,51,64][p],width=items.reduce((a,p)=>a+space(p),0);
+ let u=-width/2;
+ return put(x,y,items.map(p=>{const x=u+space(p)/2;u+=space(p);return put(x,0,rodPiece(p))}).join(''),Math.min(z,w/Math.max(width,1)))
+}
+function factPair(left,right,y=45){
+ return [[left,250,0],[right,650,1]].map(([s,x,j])=>oval(x,y,183,35,'none',roles[j],4)+line(y,s,34,roles[j],x,320)).join('')
+}
+// 每个商位依次记录落数、写商、写积、写差的时刻。中间差为零时不写。
+function steps(num,div){
+ let rem=0,arr=[],ds=String(num);
+ for(let i=0;i<ds.length;i++){
+ let high=rem,part=high*10+Number(ds[i]),q=Math.floor(part/div);
+ rem=part%div;
+ if(q||arr.length||i===ds.length-1)arr.push({i,q,part,high,prod:div*q,r:rem,power:ds.length-i-1,digit:+ds[i]})
+ }
+ return arr
+}
+function vertical(num,div,progress=99,opts={}){
+ const ds=String(num),len=ds.length,arr=steps(num,div),x=i=>(i-(len-1)/2)*52+17,y=k=>k*50;
+ let out='',now=opts.hot||'',gridMode=opts.blanks;
+ function draw(i,j,v,key,visible=true,clr=navy){
+ let hot=now===key||now===key+':'+i||(j===0&&opts.flash===i),X=x(i),Y=y(j);
+ if(!visible&&gridMode)return box(X-19,Y-19,38,38,'white',blue,2,2);
+ return visible?(hot?oval(X,Y,22,23,gold,j===0?roles[2]:key==='div'?roles[1]:roles[0],3):'')+text(X,Y,v,42,j===0?roles[2]:key==='div'?roles[1]:key==='num'?roles[0]:clr):''
+ }
+ if(opts.guide)out+=list(len,i=>text(x(i),-49,'千百十个'[4-len+i],27,blue)+(i?seg(x(i)-26,-25,x(i)-26,y(arr.length*2+1)+24,'#bad6ed',2,'5 6'):''));
+ if(opts.bracket!==false)out+=pathD('M'+(x(0)-44)+' 77q17 -19 17 -52H'+(x(len-1)+31),'none',navy,3);
+ if(opts.divisor!==false)out+=draw(-1,1,div,'div');
+ for(let i=0;i<len;i++)if(i<(opts.digits??len))out+=draw(i,1,ds[i],'num');
+ arr.forEach(({i,q,prod,r},k)=>{
+ // 简写：商仍占位，省去减零的两行，下一位落到余数身旁。
+ let b=4*k,j=2*(opts.compact?arr.slice(0,k).filter(v=>v.q).length:k)+2;
+ if(k&&!(opts.compact&&!q&&!r&&progress>=b+4))out+=draw(i,j-1,ds[i],'drop'+k,progress>=b,blue);
+ out+=draw(i,0,q,'q'+k,progress>=b+1,green);
+ if(opts.compact&&!q&&progress>=b+4)return;
+ let str=String(prod);
+ for(let a=0;a<str.length;a++)out+=draw(i-str.length+1+a,j,str[a],'m'+k,progress>=b+2+a*.08);
+ if(progress>=b+2||gridMode)out+=seg(x(Math.min(i-String(arr[k].part).length+1,k?i:0))-26,y(j)+25,x(len-1)+27,y(j)+25,navy,3);
+ if(r||k===arr.length-1)out+=draw(i,j+1,r,'r'+k,progress>=b+3,r&&k===arr.length-1?red:navy)
+ });
+ return out
+}
+function divisionAt(x,y,num,div,p=99,opts={},z=1){
+ return put(x,y,vertical(num,div,p,opts),z)
+}
+function timesFor(n,t,events){
+ const c=cues(n,t),times=events.map(v=>v===null?Infinity:typeof v==='number'?v:c.time(v)),done=times.filter(v=>v<=t).length-1;
+ const part=k=>smooth((t-times[k])/.21);
+ let p=done<0?-1:done+Math.min(.99,Math.max(0,(t-times[done])*.87));
+ let hot=done>=0?['drop','q','m','r'][done%4]+(done>>2):'';
+ return {times,p,hot,part}
+}
+function mult(q,div,count=99,carry=[],blanks=false,extra=0,add=0){
+ let s=String(q),m=String(q*div),x=i=>53-50*i,prod=0,out='',shift=0;
+ out+=list(s.length,i=>text(x(i),0,s[s.length-1-i],42,green))+text(x(0),58,div,42)+text(x(s.length),58,'×',39)+seg(x(s.length)-24,96,82,96);
+ for(let i=0;i<m.length;i++){
+ let a=(+(s[s.length-1-i]||0))*div+prod;
+ prod=Math.floor(a/10);
+ if(count>=i+1)out+=text(x(i),133,a%10,43,blue);
+ else if(blanks)out+=box(x(i)-20,112,40,42,'none',blue,2,2);
+ if(prod&&i+1<s.length&&carry[i])out+=g(text(x(i+1)+8,74,prod,23,red),carry[i])
+ }
+ if(extra&&add>=1)out+=text(x(0),190,extra,42,red)+text(x(m.length-1),190,'＋',38)+seg(x(m.length-1)-31,218,82,218)+list(m.length,i=>add>=2+i?text(x(i),251,String(q*div+extra).split('').reverse()[i],42,green):'');
+ return out
+}
+const placeName=k=>['个','十','百','千'][k];
+// 只为要继续乘的数位记进位。按原声中“写…进…”的字时刻显示。
+function carryAt(n,t,markers){
+ const {time:T,prog:P}=cues(n,t);
+ return markers.slice(0,-1).map((mark,i)=>{
+   const start=T(mark),used=T(markers[i+1]);
+   const pos=D[n].s.indexOf('进',D[n].times.findIndex(v=>v>=start));
+   const show=D[n].times[pos];
+   return show>=start&&show<used&&t>=show?1-P(used,used+.55):0
+ })
+}
+// 高位留在各份中，剩下的小棒拆开再逐轮分。验算沿相反方向合回去。
+function splitPanel(num,div,k,f,split=1,unused=false,mark=false,merge=0,add=0){
+ const arr=steps(num,div),{part,high,power,q,digit}=arr[k],cols=div<=4?div:Math.ceil(div/2),w=536/cols;
+ const cy=j=>div<=4?268:218+92*Math.floor(j/cols),cx=j=>278+(j%cols-(cols-1)/2)*w;
+ const sizes=[13,34,50,63],span=l=>arr[l].q*sizes[arr[l].power];
+ const total=arr.slice(0,k+1).reduce((r,a,l)=>r+span(l),0),z=Math.min(1,(w-22)/Math.max(1,total));
+ const dest=(j,l,u)=>cx(j)+z*(-total/2+arr.slice(0,l).reduce((r,a,i)=>r+span(i),0)+(u+.5)*sizes[arr[l].power]);
+ const across=Math.min(14,Math.max(1,part)),rows=Math.ceil(part/across),step=Math.min(42,492/across),scale=Math.min(.89,step/sizes[power],97/rows/65);
+ const src=i=>[278+(i%across-(Math.min(across,part-across*Math.floor(i/across))-1)/2)*step,96+(Math.floor(i/across)-(rows-1)/2)*Math.min(56,97/rows)];
+ let out='',x0=i=>278+(i-(high+digit-1)/2)*Math.min(52,480/(high+digit));
+ const combined=(j,l,u,x,y,size)=>{
+   const p=arr[l].power,dx=Math.min(49,497/Math.max(1,arr[l].q*div)),dy=215+(k/2-l)*72;
+   return put(mix(x,278+(u*div+j-(arr[l].q*div-1)/2)*dx,merge),mix(y,dy,merge),rodPiece(p),mix(size,Math.min(1,dx/sizes[p]),merge))
+ };
+ for(let j=0;j<div;j++){
+   out+=g(tile(cx(j),cy(j),w-7,84,mark&&j===0),1-merge);
+   for(let l=0;l<k;l++)out+=list(arr[l].q,u=>combined(j,l,u,dest(j,l,u),cy(j),z))
+ }
+ if(power)out+=rodNumber(num%10**power,278,160,485,.42);
+ if(high)out+=g(list(high,i=>put(x0(i),95,rodPiece(power+1),Math.min(.78,9/(high+digit)))),1-split);
+ for(let i=0;i<part;i++){
+   let [x,y]=src(i),converted=i<high*10,j=i%div,u=Math.floor(i/div);
+   if(high){x=mix(x0(converted?Math.floor(i/10):i-high*10+high),x,split);y=mix(95,y,split)}
+   const m=i<q*div?smooth(((q*div+2)*f-i)/3):0;
+   if(i<q*div)out+=g(combined(j,k,u,mix(x,dest(j,k,u),m),mix(y,cy(j),m),mix(scale,z,m)),converted?split:1);
+   else out+=put(mix(x,278+(i-q*div-(part-q*div-1)/2)*22,add),mix(y,72,add),rodPiece(power,mark),mix(scale,.8,add),converted?split:1)
+ }
+ return out
+}
+// 当前位的落数、写商、写积和写差时刻控制教具、圈注和四步条。
+function drawDivision(n,t,num,div,events,answer,unit='',opts={}){
+ const {time:T,yes:Y,prog:P,d}=cues(n,t),arr=steps(num,div),len=String(num).length;
+ const clock=events.map(x=>x===null?Infinity:T(x));
+ let k=0;
+ for(let j=1;j<arr.length&&4*j<clock.length;j++)if(t>=(opts.start?.[j]??clock[j*4]))k=j;
+ const {i,part,q,prod,r,power,high,digit}=arr[k],base=4*k;
+ let [drop,write,mul,sub]=clock.slice(base,base+4);
+ const start=opts.start?.[k]??drop,until=Number.isFinite(write)?write:d;
+ const breakEnd=high&&!opts.opened?Math.min(until,start+Math.max(.3,(until-start)*.48)):start;
+ const shareAt=opts.share??(k?Math.max(breakEnd,Math.min(until,drop+(until-drop)*.48)):breakEnd);
+ const split=high&&!opts.opened?P(start,breakEnd):1,f=until<=0?1:P(shareAt,until);
+ const multAt=opts.mul??(Number.isFinite(mul)?Math.max(write,mul-Math.min(1.3,(mul-write)*.65)):Infinity);
+ const minusAt=opts.sub??(Number.isFinite(sub)?Math.max(mul,sub-Math.min(.92,(sub-mul)*.63)):Infinity);
+ const active=t>=minusAt?2:t>=multAt?1:k&&t<shareAt?3:0;
+ const p=base+(t>=sub?3:t>=mul?2.3:t>=write?1:t>=drop?0:-1);
+ const z=len===4?.83:len===3?.99:1.19,top=len===4?78:len===3?78:106,mid=697;
+ const x=j=>17+(j-(len-1)/2)*52,y=j=>50*j,row=(opts.compact?arr.slice(0,k).filter(v=>v.q).length:k)*2+1;
+ const [B,R,G]=roles;
+ let rings='',labelAt=(j,s,c)=>text((852-mid)/z,y(j),s,23/z,c);
+ function mark(j,end,val,c){
+  const half=(String(val).length-1)*26;
+  rings+=oval(x(end)-half,y(j),half+22,23,'none',c,3.5)
+ }
+ let u=['个一','个十','个百','个千'][power],note='';
+ if(active===3){
+  mark(1,i,digit,B);
+  if(t>=drop){
+   rings+=arrow(x(i)+24,74,x(i)+24,y(row)-23,B,3);
+   mark(row,i,part,B)
+  }else if(high)mark(row,i-1,high,G);
+  note=high?high+'个'+'一十百千'[power+1]+' 换成 '+high*10+u:'落下 '+digit;
+  if(t>=drop&&split>.85)note=(high?high*10+' ＋ '+digit+' ＝ ':'')+part+u
+ }else if(active===0){
+  if(t>=drop||!k)mark(row,i,part,B);
+  if(t>=write)mark(0,i,q,G);
+  note=part+u+' ÷ '+div+(t>=write?'，每份 '+q+u:'');
+  if(high&&split<.9)note=high+'个'+'一十百千'[power+1]+' 换成 '+high*10+u
+ }else if(active===1){
+  mark(0,i,q,G);mark(1,-1,div,R);
+  if(t>=mul)mark(row+1,i,prod,B);
+  note='商 '+q+' × 除数 '+div+(t>=mul?' ＝ '+prod:'')
+ }else{
+  mark(row,i,part,B);mark(row+1,i,prod,R);
+  rings+=labelAt(row,'要分的',B)+labelAt(row+1,'分掉的',R);
+  if(t>=sub&&(r||k===arr.length-1))mark(row+2,i,r,G);
+  note=part+' － '+prod+(t>=sub?' ＝ '+r+(k===arr.length-1&&r?'（余数）':''):'')
+ }
+ const reveal=answer!=null&&Y(answer),rem=num%div;
+ const board=num+'÷'+div+'＝'+(reveal?Math.floor(num/div)+(rem?'……'+rem:'')+unit:'____');
+ let art=opts.circles?circleGroups(num,div,k,split,f):splitPanel(num,div,k,f,split,false,t>=write);
+ let column=vertical(num,div,p,{guide:true,compact:opts.compact,flash:q===0&&t>=write&&t-write<1.25&&Math.sin((t-write)*13)>0?i:-1});
+ return art+put(mid,top,column+rings,z)+line(30,note,32,active===1?R:navy,278,520)
+  +stepStrip(active)+line(461,board,36,B,278,510)
+}
+function stepStrip(active){
+ return [...'商乘减落'].map((s,j)=>box(46+j*119,369,99,48,j===active?'#ffe27a':'white',j===active?roles[1]:'#c7d3ea',12,j===active?4:2)+text(95+j*119,392,s,31,j===active?roles[1]:'#788ba3')).join('')
+}
+function checkWork(n,t,num,div,markers,plus=[],end=null,options={}){
+ const {time:T,yes:Y,prog:P}=cues(n,t),q=Math.floor(num/div),r=num%div,places=String(q).length;
+ const times=markers.map(T),count=times.filter(Y).length,sum=plus.filter(Y).length;
+ const done=count>=times.length,finished=Y(end??markers.at(-1)),last=steps(num,div).length-1;
+ const merged=options.merge??P(0,Math.max(.25,Math.min(1.5,times[0]*.62)));
+ const back=plus.length?P(plus[0],end??plus.at(-1)):0;
+ const regroup=r?back:done?P(times.at(-1),times.at(-1)+.46):0;
+ let art=g(splitPanel(num,div,last,1,1,false,true,merged,back),1-regroup)+g(rodNumber(num,278,212,492,1.45),regroup);
+ const [B,R,G]=roles;
+ let who=Math.min(places-1,times.filter(a=>t>a+.65).length);
+ const carry=carryAt(n,t,markers);
+ const ix=53-50*who;
+ let marks='';
+ if(!done){
+   marks=oval(ix,0,23,25,'none',G,4)+oval(53,58,23,25,'none',R,4);
+   if(count>who)marks+=oval(ix,133,23,24,'none',B,4)
+ }else if(sum&&r){
+   marks=oval(53,190,23,23,'none',R,4)
+ }else{
+   const h=(String(q*div).length-1)*25;
+   marks=oval(53-h,133,24+h,24,'none',B,4)
+ }
+ let eq=merged<.95?'每份 '+q+'，共 '+div+' 份':'商 '+q+' × 除数 '+div+(done?' ＝ '+q*div:'');
+ let note=merged<1?'把 '+div+' 份合回去':r&&sum?q*div+' ＋ '+r+(finished?' ＝ '+num:''):done?(r?'还有 '+r+' 根':'正好是被除数 '+num):div+' × '+String(q).at(-who-1);
+ // 写全"几×几＋进位＝几，写几进几"（原来把进位小字的透明度当成了进几，会写错）
+ if(!done&&merged>=1){
+   const dg=+String(q).at(-who-1),cin=Math.floor((q%10**who)*div/10**who),v=div*dg+cin,last=who===places-1;
+   note=div+' × '+dg+(cin?' ＋ '+cin:'')+(count>who?' ＝ '+v+'，写 '+(last?v:v%10+(v>=10?' 进 '+Math.floor(v/10):'')):'')
+ }
+ return art+line(30,'验算',33,B,278)+line(397,eq,33,navy,278,528)+line(459,note,34,G,278,510)
+ +put(721,101,mult(q,div,count,carry,false,r,sum)+g(marks,merged>=.95?1:0),1.23)
+}
+function manyDiv(pairs,boxes=0,zoom=.92,y=110){
+ return pairs.map(([num,gp],i)=>divisionAt(450+(i-(pairs.length-1)/2)*850/pairs.length,y,num,gp,0,{blanks:i<boxes},zoom)).join('')
+}
+function perColumn(n,t,num,div,k,stepsText,answer=null){
+ let events=Array(4*k).fill(0).concat(stepsText);
+ return drawDivision(n,t,num,div,events,answer,'',{start:[0,0,0]})
+}
+function verify(n,t,num,div,markers,plus,done){
+ let {time:T,yes:Y,d}=cues(n,t),r=num%div,q=num/div|0;
+ if(!r)return checkWork(n,t,num,div,markers);
+ let add=T(plus),full=T(done),prod=markers||[add*.5,add*.65,add*.8];
+ let a=checkWork(n,t,num,div,prod,[add,full,full+.15,full+.3],full);
+ return a+Scheck();
+ function Scheck(){return Y('~比')?tag(403,47,r+'＜'+div,130,true,30):''}
+}
+// 按指定数量圈组（每班、每盏、每种商品），保留组外余数。
+function circleGroups(num,div,k,split,f,sticks=false){
+ const {part,high,q,power}=steps(num,div)[k],cols=q>5?Math.ceil(q/2):Math.max(1,q),rows=Math.ceil(q/cols),dx=524/cols,dy=90;
+ const x=j=>281+(j%cols-(cols-1)/2)*dx,y=j=>rows>1?220+dy*(j/cols|0):274;
+ const token=(x,y,large=false,lit=false)=>put(x,y,rodPiece(power+Number(large),lit),Math.min(power?.58:.43,part>20?.32:.58,dx/(div+1)/(power?44:13)));
+ let out=power?rodNumber(num%10**power,278,145,481,.4):'';
+ if(!q&&k)out+=rodNumber(num-part*10**power-num%10**power,278,252,450,.9)+line(329,'每份分不到 1 个'+('一十百千'[power]),27,navy,278,490);
+ out+=g(list(high,i=>token(280+(i-(high-1)/2)*48,89,true)),1-split);
+ for(let j=0;j<q;j++){
+ let m=smooth(f*(q+1)-j);
+ out+=g(tile(x(j),y(j),dx-9,89,j===0),m)
+ }
+ let srcCols=Math.min(20,part);
+ for(let i=0;i<part;i++){
+ let j=i/div|0,u=i%div,move=j<q?smooth(f*(q+1)-j):0,converted=i<high*10;
+ let X=281+((i%srcCols)-(srcCols-1)/2)*Math.min(25,482/srcCols),Y=68+(i/srcCols|0)*22;
+ let targetX=x(j)+(u-(div-1)/2)*Math.min(power?36:15,dx/(div+1)),targetY=y(j);
+ if(converted){X=mix(280+((i/10|0)-(high-1)/2)*48,X,split);Y=mix(89,Y,split)}
+ out+=g(token(mix(X,targetX,move),mix(Y,targetY,move),false,j>=q&&f===1),converted?split:1)
+ }
+ return out
+}
+// 课本第23页简式。商的0照写，中间不减0，末位不够分直接作余数。
+function simpleRows(num,div){
+ let width=String(num).length,align=(s,i)=>String(s).padStart(i+1).padEnd(width),steps1=steps(num,div);
+ let rows=[align(num/div|0,width-1),String(num)],keys=[steps1.map((e,i)=>4*i+1),[0]];
+ steps1.forEach(({q,prod,i,r},k)=>{
+  if(!q)return;
+  rows.push(align(prod,i));keys.push([k*4+2]);
+  let next=steps1.find((v,j)=>j>k&&v.q);
+  if(next){
+   rows.push(align(next.part,next.i));
+   keys.push([...String(next.part)].map((v,j)=>r&&j===0?4*k+3:4*steps1.indexOf(next)))
+  }else{
+   rows.push(align(num%div,width-1));keys.push([i===width-1?4*k+3:4*(steps1.length-1)])
+  }
+ });
+ return {div,rows,keys,given:rows.map((s,i)=>i===1?s:s.replace(/\d/g,'□'))}
+}
+function simple(num,div,p=99,blank=false,guide=true){
+ let {rows,keys}=simpleRows(num,div),width=rows[1].length,x=i=>(i-(width-1)/2)*52+17;
+ let body=vertical(num,div,-1,{guide:false});
+ if(guide)body+=list(width,i=>text(x(i),-51,'千百十个'[4-width+i],27,blue)+(i?seg(x(i)-26,-23,x(i)-26,rows.length*50-25,'#c3d8ee',2,'5 6'):''));
+ rows.forEach((s,j)=>{
+  if(j===1)return;
+  let k=0;
+  [...s].forEach((v,i)=>{
+   if(v===' ')return;
+   let a=keys[j][k++]??keys[j][0],hot=Math.floor(p)===a;
+   body+=p>=a?label(x(i),j*50,v,42,hot?red:j?navy:green,1,+hot,46):blank?box(x(i)-19,j*50-19,38,38,'white',blue,2,2):''
+  });
+  if(j&&j%2===0&&(blank||p>=keys[j][0]))body+=seg(x(Math.max(0,s.search(/\d/)-1))-25,j*50+25,x(width-1)+26,j*50+25,navy,3)
+ });
+ return body
+}
+function rowDiv(pairs,blanks=0,y=123,z=.92){
+ return pairs.map(([v,b],i)=>put(450+(i-(pairs.length-1)/2)*850/pairs.length,y,simple(v,b,0,i<blanks,false),z)).join('')
+}
+function trays(v,b,k,f=0,split=1,lit=false){
+ return splitPanel(v,b,k,f,split,false,lit)
+}
+function columnScene(n,t,v,b,k,unit=''){
+ const {s,time:T,yes:Y,prog:P,d}=cues(n,t),a=steps(v,b)[k],{q,part,prod,r,power,high}=a;
+ let find=(pattern,after,def)=>{
+  let i=D[n].times.findIndex(x=>x>=after),m=i<0?null:s.slice(i).match(pattern);
+  return m?D[n].times[i+m.index]:def
+ };
+ let drop=find(/落/,0,0),write=find(/补上零|写[一二三四五六七八九零]/,0,d*.55),mul=find(/乘|分掉|用掉|用去|减|正好|相减|分完|[一二三四五六七八九]{2}得/,write+.3,Math.min(d*.85,write+.55)),subtime=find(/剩|余|分完|没剩|相减得|减去|减完/,mul,Math.min(d*.94,mul+.6));
+ const ans=find(/商是|商为|商一百|商二百/,0,Infinity);
+ const m=Math.max(write+.15,find(/得|分掉|用掉|用去/,mul,Math.min(d*.9,mul+.38))),sub=Math.max(m+.18,subtime);
+ const ev=!q&& !/零乘|减零/.test(s)?[drop,write,null,null]:[drop,write,m,sub];
+ return drawDivision(n,t,v,b,Array(k*4).fill(0).concat(ev),ans,unit,{start:[0,0,0,0],compact:true})
+}
+function verifyScene(n,t,v,b){
+ const {s,time:T,d}=cues(n,t),r=v%b;
+ const add=r?T('加'):Infinity,answer=r?Math.max(add+.35,T('~得')):T(s.includes('得')?'~得':'~是');
+ const product=Math.min(answer,add,T('得')),times=Array(String(v-r).length).fill(product);
+ return checkWork(n,t,v,b,times,r?[add,answer,answer,answer,answer]:[],answer)
+}
+function timed(n,t,items,y=345,space=59,z=36){
+ const {yes:Y}=cues(n,t);
+ return items.map(([cue,s,c],i)=>Y(cue)?line(y+space*i,s,z,c||([blue,navy,green][i%3])):'').join('')
+}
+function pictureGrid(cols,count,draw,x=450,y=177,dx=80,dy=65){
+ return list(count,i=>put(x+(i%cols-(cols-1)/2)*dx,y+((i/cols|0)-(Math.ceil(count/cols)-1)/2)*dy,draw(i)))
+}
+function quizCard(s,art=''){return title(s,art?62:212,45)+art}
+function setQuiz(after,prompt,options,answer){
+ lesson.q[prompt]=[options,answer,prompt+2,prompt+1,prompt+3];
+ const seq=lesson.sequences['-1'];seq.splice(seq.indexOf(after)+1,0,prompt)
+}
+function textbook(end,ex,ch,key,title,pages){
+ return {key,title,pages,topic:'做一做',end,ch,sequences:{'-1':Array.from({length:end},(_,i)=>i+1)},ex,wait:Object.fromEntries(ex.map(([i])=>[i,'我做好了，看讲解'])),q:{}}
+}
+function practiceBook(name,key,pg,ranges,extra,readCount={}){
+ const ex=ranges.map(([a,b],i)=>[a,b,'第 '+(i+1)+' 题'+(key==='sx2-lx4'&&i===11?' ★ 选做':'')]);
+ return {title:name,key,pages:pg,topic:name,end:0,q:{},wait:{},extra,ex,readCount,readFrames:ex.flatMap(([a])=>Array.from({length:readCount[a]||1},(_,j)=>a+j))}
+}
+function dotted(x,y,k,c=blue){
+ return list(k,i=>put(x+(i-(k-1)/2)*20,y,rodPiece(c===aqua?1:0),.52))
+}
+function barParts(x,y,w,k,lit=0,z=42){
+ return list(k,i=>box(x+i*w/k,y-z/2,w/k-2,z,i<lit?gold:sky,blue,3,2))
+}
+// 线段图上下括线，标注固定在对应区间中点。
+function brace(x,y,w,s,up=false,c=blue,z=32){
+ let h=up?-1:1,m=x+w/2;
+ return pathD('M'+x+' '+y+'v'+h*6+'q0 '+h*9+' 12 '+h*9+'H'+(m-11)+'l11 '+h*9+'l11 '+(-h*9)+'H'+(x+w-12)+'q12 0 12 '+(-h*9)+'v'+(-h*6),'none',c,3)+text(m,y+h*49,s,z,c)
+}
+function pack(x,y,w,h,open=true){
+ return box(x-w/2,y-h/2,w,h,open?'#fff6df':'#efc18d','#a67346',7,3)+(open?'':box(x-w/10,y-h/2,w/5,h,'#ffe8b8','none',0)+seg(x-w/2,y,x+w/2,y,'#ac7642',2))
+}
+function shareMarks(k,per,x,y,w,f,cols=per,color=aqua){
+ return list(k,i=>tile(x+w*(i+.5)/k,y,w/k-10,97)+list(per,j=>{
+ let v=smooth((f*(k*per+2)-j*k-i)/3),col=i+j*k;
+ return put(mix(x+w*(col%(k*cols)+.5)/(k*cols),x+w*(i+.5)/k+(j%cols-(cols-1)/2)*Math.min(24,(w/k-16)/cols),v),mix(y-157+(col/(cols*k)|0)*21,y+((j/cols|0)-(Math.ceil(per/cols)-1)/2)*20,v),rodPiece(color===aqua?1:2),.46)
+ }))
+}
+const lesson=practiceBook('练习四','sx2-lx4','第 25～26 页',[[1,18],[19,25],[26,37],[38,54],[55,64],[65,76],[77,83],[84,99],[100,105],[106,108],[109,120],[121,142]],{3:143,7:147},{55:2});
+lesson.q={143:[['210','201','21'],'210',145,144,146],147:[['3个一','3个十','3个百'],'3个十',149,148,150]};
+lesson.cards={1:'先把4个竖式写完，再比一比，前2题被除数的十位都是0，商的十位一样吗？',19:'某车次的火车票每张206元。儿童票半价，每张多少钱？',26:'1对藤椅共404元，4把餐椅共424元，每把藤椅比每把餐椅贵多少钱？',55:'步行每小时5千米，汽车每小时行驶90千米，飞机每小时飞行950千米。汽车和飞机每小时行驶的路程分别是人步行的多少倍？',65:'小明3周写了609个大字，小亮4周写了964个大字。小亮平均每周比小明多写多少个大字？',77:'在圆圈里填上＞、＜或＝。先试一试，哪几组看1眼就能比？',106:'1道除法算式中，商和余数都是3，除数正好是余数的3倍。被除数是多少？',109:'下面是快递员1周（7天）运快递的记录单。甲比乙平均每天多送多少件快递？你还能提出其他数学问题并解答吗？',121:'计算。★ 选做题。1个千能换10个百，试着从千位算起。'};
+const sets={1:[[604,2],[504,3],[416,2],[836,4]],38:[[480,4],[840,6],[501,5],[614,3]],84:[[406,2],[760,4],[250,3]],121:[[8160,4],[9200,8],[9029,9],[6543,6]]};
+const comparisons=D[77].board.split(/　|<br>/),signs='＞＜＝＜＞＞';
+function tasks(n){
+ if(sets[n]){
+ let cols=sets[n].map(x=>simpleRows(...x));
+ if(n===1)cols.push(['前2题商的十位','不同',['相同','不同']]);
+ if(n===38)cols.push(...sets[n].flatMap(([v,b])=>[[v+'÷'+b+' 验算：商×除数＝',v-v%b],['再加余数（整除填0）',v%b]]));
+ if(n===84)cols.unshift(...['左','中','右'].map(x=>[x+'式','×',['√','×']]));
+ return cols
+ }
+ return {19:[['儿童票每张',103,'元']],26:[['每把藤椅',202,'元'],['每把餐椅',106,'元'],['贵',96,'元']],55:[['汽车',18,'倍'],['飞机',190,'倍']],65:[['小明每周',203,'个'],['小亮每周',241,'个'],['多写',38,'个']],77:comparisons.map((s,i)=>[s,signs[i],['＞','＜','＝']]),100:[...('√××')].map((v,i)=>['第'+(i+1)+'句',v,['√','×']]),106:[['除数',9],['被除数',30]],109:[['平均每天多送',15,'件'],['再提1个问题并解答',null,'丙平均每天送多少件？805÷7＝115（件）']]}[n]
+}
+function chair(w){
+ return list(2,i=>seg(-32+i*64,2,-40+i*80,56,navy,6))+(w?oval(0,-42,44,42,'#ffdcab','#a06e45',5):box(-33,-79,66,75,'#ffe7bc','#a06e45',6,5))+list(4,i=>seg(-20+i*13,-63,-20+i*13,-14,'#c28546',4))+box(-43,-13,86,23,w?sun:aqua,navy,8)
+}
+function bad(i){
+ let [v,b]=sets[84][i],base=vertical(v,b,-1),rows=[['2 3','4  ','  6','  6','  0'],['19 ','4  ','36 ','36 ','  0'],[' 80','24 ',' 1 ']][i];
+ return base+rows.map((s,j)=>[...s].map((ch,k)=>text(17+(k-1)*52,j?(j+1)*50:0,ch,42,navy)).join('')+(j%2?seg(-60,75+j*50,97,75+j*50):'')).join('')
+}
+function travel(){
+ return list(3,i=>put(167+i*282,218,[
+ dot(0,-75,23,'#ffdaac',navy)+pathD('M0 -50L-10 10L-48 67M-10 10L37 69M-54 -2L-3 -36L38 -6','none',blue,15),
+ pathD('M-106 14L-94 -22L-50 -35L-25 -68H31L64 -28L97 -15L106 14Z',aqua,navy)+box(-26,-58,54,28,sky)+dot(-62,16,23,navy)+dot(62,16,23,navy),
+ pathD('M-110 4L-72 2L-108 -55L-87 -55L-32 -5H5L-37 -88H-9L51 -6Q121 -6 117 14Q107 35 48 30L-19 92H-45L2 29L-85 27Z',sky,blue,5)
+ ][i]+text(0,149,['步行 5千米','汽车 90千米','飞机 950千米'][i],34,navy)))
+}
+function compareTitle(j,done){
+ const [l,r]=comparisons[j].split('○');
+ return text(313,43,l,40,blue)+text(587,43,r,40,blue)+dot(450,43,26,'white',blue,3)+(done?text(450,43,signs[j],33,green):'')
+}
+function frame(n,t,state){
+ const {yes:Y,time:T,show:S,prog:P,write:W,d,B}=cues(n,t),L=(...x)=>timed(n,t,...x);
+ let a='',table=[[2,604,2],[6,504,3],[11,416,2],[15,836,4],[21,206,2,'元'],[28,404,2,'元'],[33,424,4,'元'],[39,480,4],[43,840,6],[47,501,5],[51,614,3],[67,609,3,'个'],[72,964,4,'个'],[86,406,2],[91,760,4],[96,250,3],[112,105,7,'件'],[116,805,7,'件'],[122,8160,4],[127,9200,8],[133,9029,9],[138,6543,6]];
+ let hit=table.find(([j,v,b])=>n>=j&&n<=j+steps(v,b).length);
+ if(hit){
+ let [j,v,b,u]=hit,k=n-j;
+ if([42,46,50,54].includes(n)){
+ let marks={42:['得零','得八','得四'],46:['得零','写四','得八'],50:['得零','~得零','得五'],54:['写二','得一，','得六']}[n],q=v/b|0,r=v%b;
+ const m=T(n===50?'加一':'加二'),done=Math.max(m+.4,T('~得'));
+ a=checkWork(n,t,v,b,marks,r?[m,done,done,done]:[],r?done:null)
+ }else a=k===steps(v,b).length?verifyScene(n,t,v,b):columnScene(n,t,v,b,k,u)
+ }else if(n===1||n===121){
+ a=title(n===1?'第25页　练习四':'★　从千位算起')+rowDiv(sets[n],0,166,n===1?1:.67);
+ if(n===121){
+ let p=P('换','试着');
+ a+=g(put(450,313,rodPiece(3),1.2),1-p)+list(10,i=>put(450+(i-4.5)*62*p,313,rodPiece(2),1,p))+S('十个百',line(400,'1个千＝10个百',38,blue))
+ }
+ }else if(n===10)a=title('十位上的0',36,37)+put(241,126,simple(604,2),.78)+put(652,126,simple(504,3),.78)+text(241,460,'百位分完',31,blue)+S('还剩',text(652,460,'剩2个百 → 20个十',31,blue));
+ else if(n<=25){
+ a=title('火车票')+tile(450,190,665,160)+text(450,160,'全价　206元',40,blue)+text(450,227,'儿童票　半价',35,navy);
+ if(n===20)a+=barParts(155,329,590,Y('两份')?2:1,+Y('取其中'))+S('两份',line(424,'206÷2＝____（元）'));
+ if(n===25)a+=S('一百零三',line(379,'儿童票每张103元',48,green))
+ }else if(n<=37){
+ a=title('每把藤椅比每把餐椅贵多少钱？')+pictureGrid(2,2,()=>chair(true),215,191,110)+pictureGrid(4,4,()=>put(0,0,chair(false),.81),646,191,96)+text(215,294,'1对　404元',34)+text(646,294,'4把　424元',34);
+ if(n===27||n===32)a+=line(404,n===27?'404÷2＝____（元）':'424÷4＝____（元）',41,blue);
+ if(n===37)a+=W(379,['202－106',['九十六','＝96（元）']])+S('正好',line(452,'106＋96＝202',34,green))
+ }else if(n===38)a=title('列竖式计算并验算')+promptGrid(n);
+ else if(n===55||n===56||n===64)a=title('1小时的路程')+travel()+(n===64?S('得九百',line(451,'190×5＝950　　（1）18倍　（2）190倍',34,green)):'');
+ else if(n<=63){
+ let v=n<60?90:950;
+ if(n===57||n===60)a=title(n===57?'每5千米算1份':'18×5＝90')+barParts(54,145,792,18,Math.round(18*P(0,'~多少')))+line(230,n===57?'90÷5':'950÷5',40,blue)+(n===57?list(9,i=>put(174+i*69,357,stick())):rodNumber(950,450,352,590,1.1));
+ else{
+ const ev={58:[0,'写一','得五','剩四'],59:[0,0,0,0,'落下','写八','得四','减完'],61:[0,'写一','得五','余四'],62:[0,0,0,0,'落下','写九','正好','正好'],63:[0,0,0,0,0,0,0,0,'落下','写零']}[n];
+ a=drawDivision(n,t,v,5,ev,n===59?'得十八':n===63?'得一百':null,'',{start:[0,0,0],circles:true})
+ }
+ }else if(n<=76){
+ a=title('每周写了多少个大字？')+list(2,i=>text(180,155+i*129,i?'小亮':'小明',33)+barParts(290,156+i*129,i?468:351,i+3,n!==65?1:0)+text(485,106+i*129,i?'4周共964个':'3周共609个',32,blue));
+ if(n===66||n===71)a+=line(410,n===66?'609÷3＝____':'609÷3＝203　　964÷4＝____',40,blue);
+ if(n===76)a+=W(379,['241－203',['三十八','＝38（个）']])+S('正好',line(449,'203＋38＝241',34,green))
+ }else if(n<=83){
+ if(n===77)a=promptGrid(n,237,34);
+ else if(n===80||n===81){
+ let h=n===80,k=h?8:9,total=h?304:342,loss=k*2;
+ let cut=h?'每份要':'每份也',f=P(cut,'四十减'),result=Y('得三十八');
+ // 第一句只求左式，右式算完并验算后才填等号。
+ a=compareTitle(2,!h&&Y('填等号'));
+ if(!h)a+=box(182,81,494,19,'#c4efe2',green,4,2)+text(119,91,'左边',22,green)+text(429,91,'38',21,green);
+ a+=list(k,i=>{
+  let y=(h?101:116)+i*23;
+  return box(182,y-9,520-26*f,18,sky,blue,3,1.5)+
+   (Y(cut)?g(box(676,y-9,26,18,paper,'none',2),1-f):'')+
+   S(h?'每份四十':'试四十',text(137,y,'40',23,blue))+S(cut,text(745,y,'－2',23,red))+
+   (result?text(429,y,'38',21,green):'')
+ });
+ a+=S('得三百',text(235,344,'40×'+k+'＝'+40*k,30,blue))+S('多了',text(665,344,40*k+'－'+total+'＝'+loss,30,blue));
+ a+=S('得二',text(235,386,loss+'÷'+k+'＝2',30,navy))+S('得三十八',text(665,386,'40－2＝38',30,navy)+line(428,total+'÷'+k+'＝38',32,green));
+ if(!h)a+=S('验一验',line(472,'验　38×8'+(Y('得三百零四')?'＝304':'')+(Y('三十八乘九')?'　　38×9':'')+(Y('得三百四十二')?'＝342':''),28,green))
+ }else if(n===83){
+ a=compareTitle(5,Y('填大于'))+list(2,i=>{
+  let y=119+120*i,k=i?9:6;
+  return barParts(58,y,76*k,k,k)+list(k,j=>text(95+j*76,y,'100',26,navy))+
+   S(i?'八百九十一':'七百零八',text(58+76*k+71,y,i?'－9':'＋108',30,red))+
+   S(i?'是九百':'才六百',line(y+57,i?'9×100＝900＞891':'6×100＝600＜708',31,blue))
+ })+S('比一百小',line(369,'708÷6＞100＞891÷9',35,navy))+S('填大于',line(448,'708÷6＞891÷9',40,green))
+ }else{
+ let j=n===78?0:n===79?1:Y('都分五')?4:3,parts=[[6,7],[8,8],[],[4,3],[5,5]][j],done=Y(j===4?'填大于':'填');
+ a=(n===82?compareTitle(j,done):title(comparisons[j]))+list(2,i=>barParts(73,157+i*128,[[754,754],[625,693],[],[754,754],[754,586]][j][i],parts[i],1))+(done?line(408,comparisons[j].replace('○',signs[j]),46,green):'')
+ }
+ }else if(n<100){
+ if(n===99){
+ a=title('十位的1　和　个位的1',32,36)+put(450,134,vertical(250,3,7,{guide:true,hot:'r0'})+label(69,250,'1',42,red,1,1,44))+
+ S('八十三',line(456,'右式 ×　改为 250÷3＝83……1',34,blue))
+ }
+ else if(n===85)a=trays(406,2,2,1,1,true)+put(713,119,bad(0),1.12)+oval(732,119,25,27,'none',red,4)+line(439,'没有整捆，十位该写什么？',36,blue);
+ else a=(n===90||n===95?'':title('下面计算正确吗？'))+list(3,i=>put(165+i*287,121,bad(i),1.04))+
+ (n===90||n===95?list(n===90?1:2,i=>text(165+i*287,59,'×　改为'+(i?190:203),32,red)):'')+(n===84?'':line(451,n===85?'百位和个位之间呢？':n===90?'中间的竖式算完了吗？':'右边剩下的1在哪一位？',34,blue))
+ }else if(n<=105){
+ let j=n===101?0:n===102?1:2,statements=D[100].board.split('<br>');
+ if(n===100)a=statements.map((v,i)=>line(109+137*i,v,34,navy)).join('');
+ else{
+ a=title(statements[j].replace('　）',n===101&&Y('不一定是')?'√）':(n===102||n===105)&&Y('画错号')?'×）':'　）'),74,34);
+ if(j!==2)a+=put(450,170,simple(250,3,99,false,false),.89)+line(441,'250÷3＝83……1',37,blue);
+ else if(n===105)a+=L([[0,'206＞181'],['最小','181是最小的甲数']],196,116);
+ else{
+ let extra=n===104;
+ a+=S(extra?0:'余数',text(351,231,'余下',28,navy)+dotted(481,231,6,sun));
+ a+=S(extra?0:'最小',list(8,i=>{
+  if(i===7&&(!extra||!Y('换成八')))return '';
+  let x=86+104*i;
+  return oval(x,155,46,34,i===7?gold:sky,i===7?sun:blue)+text(x,155,'25',29,navy)
+ }));
+ a+=extra?L([['换成八','乙数＝8'],['得二百','25×8＝200'],['加六','200＋6＝206'+(Y('六小于')?'　6＜8':'')],['也得','206÷8＝25……6']],294,55,33):
+ L([['余数','乙数＞6'+(Y('最小')?'　乙数最小是7':'')],['乘七','25×7＝175'],['一百八十','175＋6＝181']],300,74,34)
+ }
+ }
+ }else if(n<=108){
+ a=title('□÷□＝3……3')+tag(450,137,'除数是余数的3倍',537);
+ if(n===107)a+=pictureGrid(3,3,()=>tile(0,0,146,77)+dotted(0,0,3),450,263,164)+W(394,['3×3',['等于九','＝9']]);
+ if(n===108)a+=pictureGrid(9,9,i=>g(tile(0,0,72,64)+dotted(0,0,3),clamp(P(0,'共二十')*9-i)),450,242,85)+S('加剩',dotted(450,307,3,sun))+W(376,['3×9',['二十七','＝27'],['三十个','　27＋3＝30']])+S('得三余',line(454,'30÷9＝3……3　　3＜9',33,green))
+ }else if(n<=120){
+ a=title('1周（7天）运快递的记录单')+grid([['快递员','送货件数'],['甲','742'],['乙','637'],['丙','805']],212,587,63,(i,j)=>j>0&&(n===110?j<=2:n>=115&&j===3),31,true);
+ if(n===110)a+=W(390,['742－637',['得一百','＝105（件）']])+S('正好',line(454,'637＋105＝742',32,green));
+ if(n===111)a+=line(402,'105÷7＝____（件）',37,blue);
+ if(n===115||n===120)a+=line(402,n===115?'甲比乙每天多送15件　　丙每天送？':'丙平均每天送115件',36,blue)
+ }else if(n===132)a=title('9029÷9')+rowDiv([[9029,9]],0,222,1.5);
+ else if(n<=146){
+ let k=n===144?+Y('十位'):n<145?0:+Y(n===145?'一个十':'三个十');
+ a=put(168,20,trays(630,3,k,n===143?0:P(k?(n===144?'十位':n===145?'一个十':'三个十'):0,k?(n===145?'零个一':'个位'):n===144?'个位':n===145?'一个十':'三个十')))+W(408,['630÷3＝',n<145?'？':['二百一十','210']]);
+ if(n>144)a+=S('六百三十',line(467,'验　210×3＝630',30,green))
+ }else if(n<149)a=title('线下的3表示多少？')+divisionAt(450,148,350,4,3,{hot:n===148?'r0':''},1.58);
+ else a=trays(350,4,0,P('三十五',n===149?'剩':'八乘'),n===149?1:P('换成','合起来'),Y('剩'))+divisionAt(710,145,350,4,3,{guide:true},1.11)+(n===150?S('合起来',line(394,'30＋5＝35'+(Y('得三十二')?'　8×4＝32':''),32,navy)):'')+S('剩',line(455,'35－32＝3（个十）',37,blue));
+ return svg(a,n)
+}
+const gaps={"2":1.2,"3":2.1,"5":0.7,"6":0.7,"7":0.6,"9":0.7,"11":1.1,"12":0.9,"14":0.5,"15":1.2,"16":0.6,"20":0.6,"21":1,"22":2.1,"24":0.7,"28":1.2,"29":2.1,"31":0.8,"33":1.3,"34":0.9,"36":0.6,"39":1,"40":1.2,"43":0.7,"44":1.1,"47":1.3,"48":2,"51":1.2,"52":0.9,"58":0.7,"61":0.5,"62":0.7,"67":0.9,"68":2.1,"70":0.6,"72":0.5,"73":1.2,"78":0.8,"79":0.5,"80":0.5,"81":0.9,"82":0.5,"83":0.7,"86":1.2,"87":2.1,"89":0.4,"91":0.6,"92":1.3,"96":0.6,"102":1.2,"103":0.4,"105":0.7,"107":1.1,"112":0.8,"114":0.4,"116":0.7,"117":0.4,"119":0.5,"122":1.2,"123":1.3,"124":1.1,"127":0.7,"128":0.7,"129":1.1,"131":0.6,"133":1.1,"134":2,"135":0.4,"138":1.2,"139":1.1,"140":1.1,"145":0.6,"146":0.5,"149":0.6,"150":0.5};
+
+function voicePath(n){
+ const row=D[n];
+ if(!row.silent)return row.file;
+ if(row.silenceURL)return row.silenceURL;
+ const len=Math.round(row.d*8000),buf=new Uint8Array(44+len),view=new DataView(buf.buffer);
+ const ascii=(pos,s)=>[...s].forEach((c,j)=>buf[pos+j]=c.charCodeAt(0));
+ ascii(0,'RIFF');ascii(8,'WAVEfmt ');ascii(36,'data');
+ for(const [i,x] of [[4,36+len],[16,16],[24,8000],[28,8000],[40,len]])view.setUint32(i,x,true);
+ for(const [i,x] of [[20,1],[22,1],[32,1],[34,8]])view.setUint16(i,x,true);
+ buf.fill(128,44);
+ return row.silenceURL=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))
+}
+const $=q=>document.querySelector(q),vp=$('#vp'),board=$('#vb'),stage=$('#vs'),cover=$('#vc'),sub=$('#vsub'),bar=$('#vpg'),menu=$('#vmenu'),girl=$('.girl'),teacher=$('.vty .ty');
+const aud=new Audio(),path=voicePath,keys='yuxi-pg-'+lesson.key;
+// 放在预习课里时：把看到哪里、看完了告诉外面；按“返回”由外面收起来
+const host=parent!==window&&parent,tell=(t,x)=>host&&host.postMessage({yx:1,t,...x},'*');let goName='返回目录';
+if(host)history.pushState=()=>{};
+addEventListener('message',e=>{if(host&&e.source===host&&e.data?.yx&&e.data.go){goName=e.data.go;const b=document.querySelector('.goout');if(b)b.textContent=goName}});
+['pointerdown','keydown'].forEach(k=>addEventListener(k,()=>tell('act'),true));
+let memo={last:1,seen:[],marks:{},done:false};
+try{Object.assign(memo,JSON.parse(localStorage.getItem(keys)||'{}'))}catch{}
+function save(){try{localStorage.setItem(keys,JSON.stringify(memo))}catch{}}
+// 每道题在切换题卡、看讲解时保留本次填写的内容。
+const drafts=new Map();
+function quotients(pairs,places=false){
+ return pairs.flatMap(([v,d])=>{
+  const s=v+'÷'+d,q=Math.floor(v/d),r=v%d;
+  return [...(places?[[s+' 的商',String(q).length+'位数',['2位数','3位数']]]:[]),
+   [s+'＝',q],...(r?[[s+' 的余数',r]]:[])]
+ })
+}
+function written(num,div){
+ const width=String(num).length,align=(v,pos)=>String(v).padStart(pos+1).padEnd(width);
+ const rows=[String(Math.floor(num/div)).padStart(width),String(num)];
+ const parts=steps(num,div);
+ parts.forEach(({i,prod,r},j)=>{
+  rows.push(align(prod,i),parts[j+1]?align(parts[j+1].part,i+1):align(r,i))
+ });
+ return {div,rows,given:rows.map((s,i)=>i===1?s:s.replace(/\d/g,'□'))}
+}
+function worksheet(n){
+ const area=$('#sheet'),data=tasks(n),checks=[],saved=drafts.get(n)||{};
+ drafts.set(n,saved);area.replaceChildren();
+ const make=(parent,tag,cls='',title='')=>{
+  const el=document.createElement(tag);el.className=cls;el.textContent=title;parent.append(el);return el
+ };
+ const list=make(area,'div','answers'),status=make(area,'div','result');
+ status.setAttribute('role','status');
+ function clear(){
+  status.replaceChildren();area.querySelectorAll('.correct,.incorrect').forEach(e=>e.classList.remove('correct','incorrect'));
+  area.querySelectorAll('.solution').forEach(e=>e.textContent='')
+ }
+ function mark(el,ok){
+  el.classList.toggle('correct',ok);el.classList.toggle('incorrect',!ok)
+ }
+ function field(parent,id,name,key,single=false){
+  const el=make(parent,'input');el.inputMode='numeric';el.autocomplete='off';
+  el.maxLength=single?1:5;el.setAttribute('aria-label',name);el.value=saved[id]||'';
+  el.oninput=()=>{
+   clear();saved[id]=el.value=el.value.normalize('NFKC').replace(/\D/g,'');
+   if(single&&el.value){
+    const boxes=[...parent.closest('.written').querySelectorAll('input')];
+    boxes[boxes.indexOf(el)+1]?.focus()
+   }
+  };
+  checks.push(()=>{const ok=el.value===String(key);mark(el,ok);return ok});
+  return el
+ }
+ function column({rows,div,given},i){
+  const wrap=make(list,'div','written'),name=(i?'右':'左')+'式';
+  rows.forEach((s,j)=>{
+   const row=make(wrap,'div',j===1?'dividend':j>1&&j%2===0?'product':'');
+   make(row,'span','',j===1?div:'');
+   [...s].forEach((v,k)=>{
+    const cell=make(row,'span');
+    if(given[j][k]==='□')field(cell,[i,j,k],name+'第'+(j+1)+'行第'+(k+1)+'格',v,true);
+    else cell.textContent=v
+   })
+  });
+  const ref=make(wrap,'small','solution');
+  checks.push(()=>{ref.textContent='从上到下填 '+rows.map((s,j)=>[...s].filter((v,k)=>given[j][k]==='□').join('')).filter(Boolean).join('、');return true})
+ }
+ data.forEach((item,i)=>{
+  if(item.rows)return column(item,i);
+  const [name,key,kind='',multi=false]=item,options=Array.isArray(kind);
+  const wrap=make(list,'div','response'+(multi||key===null?' wide':''));
+  if(key===null){
+   const label=make(wrap,'label','',name),el=make(label,'textarea');
+   el.rows=2;el.placeholder='写出你的想法，也可以说一说';el.value=saved[i]||'';
+   el.oninput=()=>{clear();saved[i]=el.value};
+   const ref=make(wrap,'small','solution');
+   checks.push(()=>{ref.textContent='示例　'+kind;return true});return
+  }
+  if(options){
+   make(wrap,'span','',name+(multi?'（可多选）':''));
+   const group=make(wrap,'div','choices');
+   function paintChoices(){
+    [...group.children].forEach((b,j)=>{
+     const picked=multi?(saved[i]||'').includes(kind[j]):saved[i]===kind[j];
+     b.setAttribute('aria-pressed',String(picked));
+     b.textContent=(multi&&picked?(key.includes(kind[j])?'✓':'×'):'')+kind[j]
+    })
+   }
+   for(const v of kind)group.append(btn(v,()=>{
+    clear();
+    if(multi){
+     const set=new Set(saved[i]);if(set.has(v))set.delete(v);else set.add(v);
+     saved[i]=[...set].sort().join('');
+     if(set.has(v))status.textContent=key.includes(v)?'✓ 这个数可以填。':'这个数不合适，再点一下取消。'
+    }else{
+     saved[i]=v;const ok=v===key;
+     mark(group,ok);status.textContent=ok?'✓ 答对了！':'再想一想，换一个试试。'
+    }
+    paintChoices()
+   }));
+   paintChoices();
+   checks.push(()=>{const ok=saved[i]===key;mark(group,ok);return ok})
+  }else{
+   const [before,after='']=name.split('□'),label=make(wrap,'label','',before);
+   field(label,i,name,key);label.append(after+kind)
+  }
+  const ref=make(wrap,'small','solution');
+  checks.push(()=>{ref.textContent=(wrap.querySelector('.correct')?'✓ ':'参考答案 ')+(multi?[...key].join('、'):key)+(options?'':kind);return true})
+ });
+ return ()=>{
+  clear();
+  const right=checks.map(check=>check()).every(Boolean);
+  status.textContent=right?(data.some(x=>x[1]===null)?'编题可以有不同的答案，和示例比一比。':'✓ 都答对了！'):'对照参考答案，看看哪些地方还能改。'
+ }
+}
+let series=false,exercise=false,seq=[],at={},chapters=[],total=0,lastPaint=-1,waiting=null,queue=[],hold=$('#hold'),feedback=null;
+const gap=n=>gaps[n]??lesson.gaps?.[n]??.38,chapter=i=>chapters.filter(([k])=>at[k]<=at[i]).pop()||chapters[0];
+function range(i=-1){
+ exercise=i>=0;
+ const [start,end,title]=exercise?lesson.ex[i]:[1,lesson.end,''];
+ // 练习在题卡听题，视频和所有导航只用讲解序列。
+ const first=exercise&&!lesson.end&&end>start?start+(lesson.readCount?.[start]||1):start;
+ seq=lesson.sequences?.[i]??Array.from({length:end-first+1},(_,j)=>first+j);
+ chapters=exercise?[[seq[0],title]]:lesson.ch;
+ total=0;at={};
+ for(let k of seq){at[k]=total;total+=D[k].d+gap(k)}
+ bar.querySelectorAll('s').forEach(e=>e.remove());
+ for(let [n] of chapters.slice(1))bar.insertAdjacentHTML('afterbegin','<s style="left:'+100*at[n]/total+'%"></s>');
+ shot=seq[0];
+}
+function resetHold(){
+ queue=[];waiting=null;feedback=null;hold.hidden=true;board.classList.remove('compact','ask');vp.classList.remove('quiz','feedback');
+}
+function prepare(n,off){
+ if(mode!=='video')return;
+ queue=(lesson.mid?.[n]||[]).filter(([s])=>s>off);
+}
+function checkHold(){
+ if(!queue.length||elapsed<queue[0][0]||phase==='voice'&&queue[0][0]>=D[shot].d)return;
+ const [when,title]=queue.shift();
+ if(phase==='voice'){aud.pause();aud.currentTime=when;elapsed=when}
+ else{rest+=elapsed-when;elapsed=when}
+ run=false;pauseFor(title,()=>{run=true;tick=performance.now();if(phase==='voice')aud.play().catch(()=>{run=false;controls(true);ui()});ui()});
+}
+function pauseFor(label,next){
+ waiting=next;board.classList.add('compact');vp.classList.add('quiz');
+ hold.hidden=false;hold.replaceChildren(btn(label,resumeHold,'pri'));
+ animate(shot,elapsed,false);controls(false);ui();
+}
+function resumeHold(){
+ if(!waiting)return;
+ const go=waiting;waiting=null;hold.hidden=true;board.classList.remove('compact');vp.classList.remove('quiz');controls(false);go()
+}
+function caption(n,t){
+ let {s,times}=D[n],j=0;
+ while(j<s.length&&times[j]<=t+.015)j++;
+ let a=Math.max(0,j-1);if(/[，。！？、]/.test(s[a]))a--;
+ while(a>0&&!/[，。！？、]/.test(s[a-1])&&j-a<13)a--;
+ a=Math.max(0,a);
+ const limit=matchMedia('(max-width:600px) and (orientation:portrait)').matches?35:32;
+ let start=Math.max(0,j-limit);
+ if(start>0){let k=s.slice(start,a).search(/[，。！？、]/);if(k>=0)start+=k+1}
+ return s.slice(start,a)+'<mark>'+s.slice(a,j)+'</mark>'
+}
+function paint(n,t,live=false){
+ if(mode==='work'){
+  $('#explain').innerHTML=caption(n,t);
+  if(lesson.readFrames?.includes(n))$('#expr').innerHTML=frame(n,t);
+  return
+ }
+ if(mode!=='video')return;
+ const drawing=frame(n,t,feedback);
+ if(board._frame!==drawing||!board.firstChild){if(quiz&&board.querySelector('.quizrow'))board.firstElementChild.outerHTML=drawing;else board.innerHTML=drawing;board._frame=drawing}
+ const html='<span>'+caption(n,t)+'</span>';if(sub.innerHTML!==html)sub.innerHTML=html;
+ animate(n,t,live);progress()
+}
+function play(n,offset=0){
+ if(!seq.includes(n))return;
+ enter('video');shot=n;if(!exercise)memo.last=n;save();tell('act');quiz=null;
+ board.innerHTML='';sub.textContent='';
+ speak(n,()=>{
+   if(lesson.q[n])return ask(n);
+   const next=()=>lesson.after?.[n]?showAfter(n):advance();
+   if(lesson.wait[n])pauseFor(lesson.wait[n],next);
+   else next()
+ },gap(n),offset)
+}
+function showAfter(n){
+ board.innerHTML=frame(n,elapsed,'after');let id=token;setTimeout(()=>{if(id===token)advance()},1600)
+}
+function advance(){
+ if(retry){if(retry.length)play(retry.shift());else home(true);return}
+ const next=seq.indexOf(shot)+1;
+ if(next<seq.length)return play(seq[next]);
+ if(exercise){
+   if(!memo.seen.includes(practice))memo.seen.push(practice);
+   if(!lesson.end&&memo.seen.length===lesson.ex.length){memo.done=true;tell('done')}
+   save();if(series&&practice+1<lesson.ex.length)return work(practice+1,true);series=false;work(practice,false,true)
+ }else{memo.done=true;save();home(true);tell('done')}
+}
+function ask(n){
+ const [opts,key,yes,hint,no]=lesson.q[n],wrong=new Set();
+ const q=quiz={done:false};
+ vp.classList.add('feedback','quiz');board.classList.add('ask');controls(false);ui();
+ const row=document.createElement('div');row.className='quizrow';
+ const options=(lesson.ordered?.includes(n)?opts:shuffled(opts)).map(x=>{
+   const b=btn(x,()=>answer(x));
+   b.value=x;return b
+ });
+ const help=btn('我还不会',()=>answer(null),'pri');
+ help.hidden=true;
+ row.append(...options,help);board.append(row);
+ function answer(choice){
+   if(q!==quiz||q.done||phase!=='idle'||(!choice&&!wrong.size))return;
+   const ok=choice===key;
+   if(!wrong.size&&(!(n in memo.marks)||retry)){memo.marks[n]=ok;save()}
+   // 二选一错过一次后只剩正确项。也可点“我还不会”直接听讲解。
+   q.done=ok||wrong.size>0;
+   if(choice&&!ok)wrong.add(choice);
+   feedback=q.done?'answer':'hint';
+   for(const b of options){
+     b.disabled=true;b.classList.remove('sel');
+     if(wrong.has(b.value)){b.classList.add('wrong');b.textContent='× '+b.value}
+     if(q.done&&b.value===key){b.classList.add('right');b.textContent='✓ '+b.value}
+   }
+   help.hidden=true;
+   controls(false);
+   speak(ok?yes:q.done?no:hint,()=>{
+     if(q.done){quiz=null;resetHold();return advance()}
+
+     for(const b of options)b.disabled=wrong.has(b.value);
+     help.hidden=false;ui()
+   })
+ }
+}
+function start(n=1,reset=false){
+ retry=null;range();
+ if(reset){memo.marks={};memo.last=1;memo.done=false;save()}
+ enterVideo(seq.includes(n)?n:1)
+}
+function enterVideo(n){
+ if(location.hash!=='#video')history.pushState(null,'','#video');
+ play(n)
+}
+function leave(){series=false;if(exercise)work(practice);else home()}
+function home(finished=false,push=true){
+ stop();quiz=null;retry=null;if(full())fs(true);
+ enter('home');if(push&&location.hash!=='#lesson')history.pushState(null,'','#lesson');
+ const area=$('#actions');area.replaceChildren();
+ $('#headline').textContent=lesson.title;
+ $('#score').innerHTML=finished?'<div class="grade">看完啦！</div>':'<small>'+lesson.pages+'</small>';
+ if(lesson.end){
+   range();
+   if(!finished)area.append(btn('继续播放',()=>start(memo.last),'pri'));
+   area.append(btn('重新播放',()=>start(1,true)));
+   let pending=Object.keys(lesson.q).map(Number).filter(k=>!memo.marks[k]);
+   if((finished||memo.done)&&pending.length)area.append(btn('再做小题',()=>{retry=pending;enterVideo(retry.shift())}))
+ }
+ if(host)area.append(btn(finished?goName:'返回目录',()=>tell('exit',{p:memo.done?0:lesson.end?Math.round(100*(at[memo.last]||0)/total):Math.round(memo.seen.length/lesson.ex.length*100),fin:finished}), 'goout'));
+ area.append(btn(lesson.end?'课本上的题 · '+lesson.topic:'选题',()=>work(0,true),'pri'));
+}
+function work(i,push=false,done=false){
+ stop();quiz=null;retry=null;if(full())fs(true);enter('work');practice=i;
+ if(push&&location.hash!=='#work')history.pushState(null,'','#work');
+ const tabs=$('#tabs');tabs.replaceChildren();
+ lesson.ex.forEach(([a,b,s,t],j)=>{let v=btn(t||j+1,()=>{series=false;work(j)},(memo.seen.includes(j)?'seen ':'')+(j===i?'on':''));v.setAttribute('aria-label',s);tabs.append(v)});
+ let [a,b,s]=lesson.ex[i];
+ if(!lesson.end){
+   let prev='';[...tabs.children].forEach((el,j)=>{
+    const page=D[lesson.ex[j][0]].page;
+    if(page!==prev){let name=document.createElement('small');name.textContent=page+'页';tabs.insertBefore(name,el);prev=page}
+   })
+ }
+ $('#work h2').textContent=lesson.topic;$('#page').textContent=s.includes('页')?s:'第 '+D[a].page+' 页 · '+s;
+ $('#expr').innerHTML=frame(done?b:a,done?D[b].d:0,done?'last':'preview');
+ let words=lesson.cards?.[a]??D.slice(a,a+(lesson.readCount?.[a]||1)).map(r=>r.s).join('');
+ $('#explain').textContent=done?'看完啦！':words;
+ function listen(k){
+   speak(k,()=>{if(k+1<a+(lesson.readCount?.[a]||1))return listen(k+1);$('#explain').textContent=words;$('#act').firstChild.textContent='听题'});
+   $('#act').firstChild.textContent='暂停听题'
+ }
+ const launch=(explain=true)=>{stop();range(i);if(series&&lesson.extra?.[i]){at[lesson.extra[i]]=total;seq.push(lesson.extra[i]);total+=D[lesson.extra[i]].d+gap(lesson.extra[i])}enterVideo(seq[lesson.end&&explain&&seq.length>1?1:0])};
+ $('#sheet').hidden=done;
+ const check=done?null:worksheet(a);
+ const buttons=done?[btn('再听一遍',()=>launch(),'pri'),btn('再做一次',()=>{drafts.delete(a);work(i)})]:
+ [btn('听题',()=>{if(lesson.end)return launch(false);if(phase==='voice')return toggle();stop();listen(a)}),
+ btn('对答案',check),btn('我做好了，看讲解',()=>launch(),'pri')];
+ if(!lesson.end&&!done)buttons.push(btn(series?'结束连看':'从本题连看',()=>{series=!series;if(series)launch();else work(i)}));
+ $('#act').replaceChildren(...buttons);
+ $('#count').textContent='已看讲解 '+memo.seen.length+' / '+lesson.ex.length;
+ $('#prev').disabled=i===0;$('#next').textContent=i===lesson.ex.length-1?'完成':'下一题';
+}
+function init(){
+ if(lesson.end)range();else range(0);
+ $('#next').onclick=()=>practice===lesson.ex.length-1?home(memo.done):work(practice+1);
+ $('#prev').onclick=()=>work(practice-1);$('#return').onclick=()=>home(memo.done);
+ $('#v0').onclick=()=>{if(!full())fs();start(memo.done?1:memo.last,memo.done)};
+ $('#vx').onclick=leave;$('#vrs').onclick=()=>exercise?play(seq[0]):start(1,true);
+ addEventListener('popstate',()=>{if(location.hash==='#work'||!lesson.end)work(practice);else if(location.hash==='#video'){stop();enter('cover')}else home(memo.done,false)});
+ addEventListener('pagehide',stop);
+ if(lesson.end){$('#vmin').textContent='约 '+Math.round(total/60)+' 分钟';ui();progress()}
+ else work(0)
+}
+function animate(n,t,speaking){
+ let j=D[n].j,amp=speaking?+D[n].lip[Math.floor(t/.08)]||0:0;
+ teacher.setAttribute('data-m',j||!amp?'rest':amp<3?'M':['E','A','H','O','I'][Math.floor(t*7)%5]);
+ let greet=n===1||n===lesson.end;
+ const face=greet?'happy':lesson.wait[n]||lesson.gaps?.[n]?'think':j?'wow':'smile';
+ teacher.setAttribute('class','ty f-'+face);
+ teacher.querySelector('.wave').style.transform='rotate('+(greet?12*Math.sin(7*t):0)+'deg)';
+ girl.classList.toggle('speak',j&&amp>1);
+ const show=j?smooth(t/.32)*smooth((D[n].d+.26-t)/.4):0;
+ girl.style.opacity=show;
+ girl.style.transform='translateX('+(60*(1-show))+'%) scaleX(-1) rotate('+(show*Math.sin(6*t)*4)+'deg)';
+ girl.querySelector('.brows').style.display='none';
+ girl.querySelector('.left-hand').style.transform='';
+ girl.querySelector('.point').style.transform='translate('+(show*6)+'px,'+(-show*22)+'px)';
+}
+function stop(keep=false){
+ if(!keep)resetHold();++token;aud.ontimeupdate=aud.onpause=aud.onended=aud.onerror=aud.onloadedmetadata=null;aud.pause();phase='idle';run=false;rest=0;
+ teacher.setAttribute('data-m','rest');girl.classList.remove('speak');$('#vtip').hidden=true;
+}
+function speak(n,end,delay=gap(n),offset=0){
+ stop(!!quiz);let id=token;clip=n;elapsed=offset;lastPaint=-1;phase='voice';run=true;
+ aud.src=path(n);aud.defaultPlaybackRate=mode==='work'?1:rate;aud.playbackRate=mode==='work'?1:rate;
+ const fail=()=>{
+   if(id!==token)return;
+   run=false;phase='failed';
+   if(mode==='video'){$('#vtip').hidden=false;$('#vtip').innerHTML='原音还没录好　<button id="again">重试声音</button>';$('#again').onclick=()=>speak(n,end,delay);controls(true);ui()}
+   else{$('#count').textContent='原音还没录好';$('#act').firstChild.textContent='重试声音'}
+ };
+ aud.onerror=fail;
+ aud.onpause=()=>{
+   if(id===token&&run&&phase==='voice'&&aud.paused&&!aud.ended&&aud.currentTime>0&&aud.duration-aud.currentTime>.05){
+     run=false;if(mode==='video'){animate(n,elapsed,false);controls(true);ui()}else if(mode==='work')$('#act').firstChild.textContent='继续听';
+   }
+ };
+ aud.onloadedmetadata=()=>{if(id===token&&offset)aud.currentTime=Math.min(offset,aud.duration-.03)};
+ aud.onended=()=>{
+   if(id!==token)return;
+   elapsed=D[n].d;paint(n,elapsed,false);
+   rest=delay;phase='gap';tick=performance.now();
+ };
+ prepare(n,offset);paint(n,elapsed);ui();
+ function loop(){
+   if(id!==token||phase==='failed')return;
+   const now=performance.now();
+   if(run&&phase==='voice'){
+     elapsed=offset&&aud.readyState<2?offset:aud.currentTime;checkHold();paint(n,elapsed,!aud.paused&&!aud.ended);
+   }else if(run&&phase==='gap'){
+     rest-=Math.max(0,now-tick)*rate/1000;elapsed=D[n].d+delay-Math.max(0,rest);
+     checkHold();paint(n,elapsed,false);
+     if(run&&rest<=0){phase='idle';run=false;end();return}
+   }
+   tick=now;
+   setTimeout(loop,38);
+ }
+ aud.play().catch(()=>{if(id===token&&run)fail()});loop();
+}
+function toggle(){
+ if(waiting)return resumeHold();
+ if(phase==='failed'){if(mode==='work')$('#act').firstChild.click();else $('#again').click();return}
+ if(phase==='idle'||phase==='feedback')return;
+ if(run){run=false;aud.pause();if(mode==='video')animate(clip,elapsed,false)}
+ else{run=true;tick=performance.now();if(phase==='voice')aud.play().catch(()=>{run=false;ui()})}
+ if(mode==='work')$('#act').firstChild.textContent=run?'暂停讲解':'继续听';
+ else {controls(!run);ui()}
+}
+function openMenu(m){
+ menu.innerHTML='<h4>'+({ch:'目录',sp:'播放速度',vx:'老师的声音'})[m]+'</h4>';
+ const add=(s,on,action)=>menu.append(btn(s,()=>{controls(false);action();ui()},on?'on':''));
+ if(m==='ch'&&!exercise)for(let [i,s] of chapters)add(s+'　'+clock(at[i]/rate),chapter(shot)[0]===i,()=>{retry=null;play(i)});
+ if(m==='ch')lesson.ex.forEach((e,i)=>add(e[2],exercise&&practice===i,()=>work(i,true)));
+ if(m==='sp')for(let v of RATES)add(v+' 倍',rate===v,()=>{aud.playbackRate=rate=v;progress()});
+ if(m==='vx'){add('1 号声音',!aud.muted,()=>aud.muted=false);add('静音',aud.muted,()=>aud.muted=true)}
+ menu.hidden=false;arm();
+}
+const clock=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const duration=()=>clock(total/rate);
+let mode='cover',shot=1,clip=0,rate=1,run=false,token=0,drag=false,ctlT,elapsed=0,rest=0,tick=0,phase='idle',quiz=null,practice=0,retry=null;
+$('#vmin').textContent='约 '+Math.round(total/60)+' 分钟';
+$('#face').innerHTML=$('.vcty').innerHTML.replaceAll('tyg-c','tyg-h');
+function btn(title,action,cls=''){
+ const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=title;b.onclick=action;return b;
+}
+function arm(){clearTimeout(ctlT);if(!drag&&menu.hidden&&mode==='video'&&(run||quiz&&phase==='idle'))ctlT=setTimeout(()=>controls(false),3000)}
+function controls(on){vp.classList.toggle('ctl',on&&mode==='video');if(!on)menu.hidden=true;arm()}
+function ui(){
+ $('#vpp').innerHTML=run?I.pause:I.play;$('#vpp').disabled=!!quiz&&phase==='idle';
+ $('#vsb').textContent=rate===1?'倍速':rate+' 倍';
+ $('#vchn').textContent=chapter(shot)[1];
+ $('#vnx').disabled=!!quiz&&!quiz.done;
+ $('#vpp').setAttribute('aria-label',run?'暂停':'播放');
+ $('#vfs').textContent=full()?'退出全屏':'全屏';
+ arm();
+}
+function progress(){
+ const now=Math.min(total,at[shot]+Math.min(D[shot].d+gap(shot),clip===shot?elapsed:D[shot].d));
+ let percent=100*now/total;
+ $('#vtm').textContent=clock(now/rate)+' / '+duration();
+ if(!drag)bar.style.setProperty('--p',percent+'%');
+ bar.setAttribute('aria-valuenow',Math.round(percent));
+}
+function enter(view){
+ mode=view;const video=view==='video'||view==='cover';
+ vp.hidden=!video;cover.hidden=view!=='cover';$('#main').hidden=video;
+ $('#home').hidden=view!=='home';$('#work').hidden=view!=='work';
+ $('#return').hidden=view==='home';controls(false);
+}
+function shuffled(a){
+ const b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b;
+}
+function full(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fs(leave=false){
+ const target=full()?document:vp,fn=full()?document.exitFullscreen||document.webkitExitFullscreen:vp.requestFullscreen||vp.webkitRequestFullscreen;
+ if(fn&&(!leave||full())){try{fn.call(target)?.catch(()=>{})}catch{}}
+}
+$('#vpp').onclick=toggle;
+function skip(d){if(waiting&&d>0)return resumeHold();retry=null;play(seq[Math.max(0,Math.min(seq.length-1,seq.indexOf(shot)+d))])}
+$('#vpv').onclick=()=>skip(-1);$('#vnx').onclick=()=>skip(1);
+$('#vcc').onclick=e=>e.currentTarget.classList.toggle('off',stage.classList.toggle('nocc'));
+$('#vfs').onclick=()=>{const want=!full();fs();if(want)setTimeout(()=>{if(full())return;const tip=$('#vtip'),m='这个小窗口不能全屏，用 Safari 或 Chrome 打开就可以';tip.textContent=m;tip.hidden=false;setTimeout(()=>{if(tip.textContent===m)tip.hidden=true},5000)},900)};
+for(let ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,ui);
+document.addEventListener('fullscreenerror',()=>{
+ if(mode!=='video'||phase==='failed')return;
+ const tip=$('#vtip');tip.textContent='浏览器未允许全屏，已铺满窗口';tip.hidden=false;
+ setTimeout(()=>{if(tip.textContent==='浏览器未允许全屏，已铺满窗口')tip.hidden=true},2200)
+});
+if(!vp.requestFullscreen&&!vp.webkitRequestFullscreen)$('#vfs').hidden=true;
+function spot(x){
+ const r=bar.getBoundingClientRect(),v=clamp((x-r.left)/r.width),time=total*v;
+ let n=seq.filter(i=>at[i]<=time).pop();
+ bar.style.setProperty('--p',v*100+'%');bar.querySelector('span').textContent=clock(time/rate)+'　'+chapter(n)[1];
+ return [n,Math.min(D[n].d-.1,time-at[n])];
+}
+bar.onpointerdown=e=>{e.preventDefault();drag=true;bar.classList.add('dr');try{bar.setPointerCapture(e.pointerId)}catch{}spot(e.clientX);arm()};
+bar.onpointermove=e=>{if(drag)spot(e.clientX)};
+bar.onpointerup=e=>{if(drag){drag=false;bar.classList.remove('dr');retry=null;play(...spot(e.clientX))}};
+bar.onpointercancel=()=>{drag=false;bar.classList.remove('dr');progress();arm()};
+for(let b of document.querySelectorAll('button[data-m]'))b.onclick=e=>{e.stopPropagation();openMenu(b.dataset.m)};
+vp.addEventListener('click',e=>{
+ if(mode!=='video'||e.composedPath().includes(menu))return;
+ if(!menu.hidden){controls(false);return}
+ if(e.composedPath().some(x=>x.matches?.('button,.v-q,.vscr,.vcover')))return;
+ controls(!vp.classList.contains('ctl'));
+});
+vp.onpointermove=e=>{
+ if(mode==='video'&&!waiting&&!quiz&&e.pointerType==='mouse'&&Math.abs(e.movementX)+Math.abs(e.movementY)>2&&(!quiz||e.clientY<95||e.clientY>innerHeight-95))controls(true)
+};
+addEventListener('keydown',e=>{
+ if(mode!=='video')return;
+ if(e.key==='Escape'){if(!menu.hidden)controls(false);else if(!full())leave();return}
+ if(e.key===' '&&!e.target.closest('button')){e.preventDefault();$('#vpp').click()}
+ if(e.key==='ArrowLeft')$('#vpv').click();
+ if(e.key==='ArrowRight')$('#vnx').click();
+});
+
+init();
+</script></body></html>
