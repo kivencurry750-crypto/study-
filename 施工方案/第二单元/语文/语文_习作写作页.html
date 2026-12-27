@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>放风筝 · 写作页</title>
+<style>
+:root{--green:#19634e;--ink:#302b24;--muted:#655f54;--edge:#dfd3ba;--rule:#e5ebde}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fdf4eb;color:var(--ink);font:19px/1.65 "PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(790px,94%);margin:auto;padding:14px 0 54px}
+nav,.tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+button,a{color:var(--green);line-height:1.4;font-family:inherit;font-size:18px;font-weight:600;cursor:pointer}
+button{border-radius:14px;border:1px solid #b3c9b7;background:#fffefa;padding:10px 16px;min-height:46px}
+button:hover,button[aria-pressed=true]{background:#e5f2e3}
+button:disabled{opacity:.55;cursor:default}
+a{display:inline-block;padding:7px 0;text-underline-offset:5px}
+:focus-visible{outline:3px solid #d88b21;outline-offset:3px}
+#save,#count{color:var(--muted);font-size:16px}
+#save.warn{color:#9b3823}
+header{position:relative;margin:16px 0 20px;padding-right:116px}
+header svg{position:absolute;right:0;top:0;width:108px}
+h1,h2{font-family:"Songti SC","STSong",serif;color:var(--green);line-height:1.35}
+h1{margin:0 0 9px;font-size:clamp(30px,5vw,40px)}
+p{margin:0}
+#questions,article{background:#fffefa;border:1px solid var(--edge);border-radius:20px;padding:0 clamp(14px,3vw,28px);box-shadow:0 5px 16px #78541a08}
+.tools{margin:18px 0}
+section{padding:20px 0}
+section+section{border-top:1px solid var(--edge)}
+label{display:flex;align-items:baseline;gap:11px;margin-bottom:11px;font-size:21px;font-weight:600;line-height:1.45}
+label span{color:white;background:var(--green);font-size:18px;min-width:30px;line-height:30px;border-radius:50%;text-align:center}
+textarea{display:block;width:100%;border:1px solid #c7d6c8;border-radius:10px;resize:vertical;padding:8px 12px 10px;color:var(--ink);font:inherit;font-size:21px;line-height:1.9;background:repeating-linear-gradient(transparent 0 calc(1.9em - 1px),var(--rule) calc(1.9em - 1px) 1.9em) 0 8px #fcfef9}
+.example{border-left:4px solid #edc771;background:#fff6da;color:#5c4d31;margin:11px 0 0;padding:9px 13px;border-radius:0 10px 10px 0}
+#copy{color:white;background:var(--green);border-color:var(--green)}
+article{padding-block:24px;scroll-margin-top:10px}
+h2{text-align:center;font-size:29px;margin:0 0 14px}
+#text{font-size:22px;line-height:1.95;overflow-wrap:anywhere}
+#text p{text-indent:2em}
+#empty{text-align:center;color:var(--muted)}
+.copying #edit,.copying #save{display:none}
+.copying article{margin-top:14px}
+.copying h2{font-size:clamp(32px,6vw,43px)}
+.copying #text{font-size:clamp(26px,4.6vw,34px);line-height:1.85}
+@media(max-width:520px){
+ main{padding-top:8px}
+ header{padding-right:0}
+ header svg{width:62px;top:-12px}
+ h1{margin-bottom:20px}
+ label,textarea{font-size:20px}
+ .tools{margin:14px 0}
+ #save{font-size:14px}
+ button{padding:9px 12px}
+}
+header{padding-right:0}
+.picture{position:sticky;top:0;background:#fdf4eb;padding:6px 0;z-index:1}
+#enlarge{position:relative;display:block;margin:auto;padding:0;overflow:hidden}
+#enlarge img{display:block;max-width:100%;max-height:32vh;max-height:32dvh}
+#enlarge span{position:absolute;bottom:5px;right:6px;background:#fffefa;padding:2px 9px;font-size:15px;border-radius:12px}
+dialog{padding:6px;border:0;border-radius:14px;text-align:right}
+dialog::backdrop{background:#172720b5}
+dialog img{display:block;max-width:92vw;max-height:80vh;object-fit:contain}
+section,article,textarea{scroll-margin-top:36vh}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="语文_习作.html">← 回到视频</a><span id="save" role="status">只保存在本机浏览器</span><button id="back" hidden>返回修改</button></nav>
+<div id="edit">
+<div class="picture"><button id="enlarge" aria-label="放大看图"><img src="配图/习作_放风筝2.jpg" alt="草地上放风筝的小朋友"><span>放大看图</span></button></div>
+<dialog><button id="closePic">收起大图</button><img alt="放风筝大图"></dialog>
+<header>
+<h1>放风筝</h1>
+<p>每个问题写一两句，下面就会连成一篇。<br>不会写的字，可以先写拼音。</p>
+</header>
+<div class="tools"><button id="example" aria-pressed="false">看例子</button><a href="#article">看成篇 ↓</a></div>
+<div id="questions"></div>
+<div class="tools"><span id="count" aria-live="polite"></span><button id="copy" disabled>照着抄到本子上</button></div>
+</div>
+<article id="article">
+<h2>放风筝</h2>
+<div id="text"></div>
+<p id="empty">上面回答一句，这里就多一句。</p>
+</article>
+</main>
+<script>
+const Q=[["在哪儿？天气怎么样？","天上飘着大朵大朵的白云，草地绿油油的。小朋友们来到草地上放风筝。",0],["近处有谁？","近处有三个小朋友。左边是穿粉裙子的女孩，中间是穿绿衣服的男孩，右边是穿紫衣服的男孩。",0],["他们在做什么？怎么做的？","穿紫衣服的男孩用双手把燕子风筝举过头顶。他咧开嘴笑着，高兴极了。穿绿衣服的男孩一只手拿着线轴，一只手牵着线。他一边往前跑，一边回头看。穿粉裙子的女孩把一只蝴蝶风筝捧在胸前，翅膀上的花纹五颜六色，真好看。",1],["他们可能在说什么、想什么？","穿紫衣服的男孩大声问：“现在可以放手吗？”穿绿衣服的男孩回答：“再等等，等线拉直了我就叫你！”她笑眯眯地看着他们，心里想：我的蝴蝶风筝，一定也能飞得高高的。",2],["远处有什么？","远处有个孩子正牵着线，他的风筝已经飞上了天。旁边站着两个大人，有一个伸手指着天空。",3],["你有什么感受？","他们玩得多开心啊！我也想去草地上放风筝了。",3]];
+const model=["天上飘着大朵大朵的白云，草地绿油油的。小朋友们来到草地上放风筝。近处有三个小朋友。左边是穿粉裙子的女孩，中间是穿绿衣服的男孩，右边是穿紫衣服的男孩。","穿紫衣服的男孩用双手把燕子风筝举过头顶。他咧开嘴笑着，高兴极了。穿绿衣服的男孩一只手拿着线轴，一只手牵着线。他一边往前跑，一边回头看。穿紫衣服的男孩大声问：“现在可以放手吗？”穿绿衣服的男孩回答：“再等等，等线拉直了我就叫你！”","穿粉裙子的女孩把一只蝴蝶风筝捧在胸前，翅膀上的花纹五颜六色，真好看。她笑眯眯地看着他们，心里想：我的蝴蝶风筝，一定也能飞得高高的。","远处有个孩子正牵着线，他的风筝已经飞上了天。旁边站着两个大人，有一个伸手指着天空。他们玩得多开心啊！我也想去草地上放风筝了。"];
+const big=document.querySelector('dialog');
+document.querySelector('#enlarge').onclick=()=>{
+ big.querySelector('img').src=document.querySelector('#enlarge img').src;
+ big.showModal()
+};
+document.querySelector('#closePic').onclick=()=>big.close();
+const get=id=>document.getElementById(id);
+const key='preview.codex.yw2.X.writing.v1',example=get('example'),copy=get('copy'),back=get('back');
+function warn(){
+ get('save').textContent='保存失败，请先把写好的话抄下来';
+ get('save').className='warn'
+}
+let saved=[];
+try{
+ const data=JSON.parse(localStorage.getItem(key)||'[]');
+ if(Array.isArray(data))saved=data
+}catch{warn()}
+const fields=Q.map(([question,answer],i)=>{
+ const item=document.createElement('section');
+ item.innerHTML='<label for="a'+i+'"><span>'+(i+1)+'</span>'+question+'</label>'+
+  '<textarea rows="2" id="a'+i+'" placeholder="用平时说话的样子写一两句"></textarea>'+
+  '<p class="example" hidden>例如：'+answer+'</p>';
+ get('questions').append(item);
+ const field=item.querySelector('textarea');
+ field.value=saved[i]||'';
+ field.addEventListener('input',()=>{
+  draw();
+  try{
+   localStorage.setItem(key,JSON.stringify(fields.map(f=>f.value)));
+   get('save').textContent='已保存在本机浏览器';
+   get('save').className=''
+  }catch{warn()}
+ });
+ return field
+});
+function draw(){
+ const values=fields.map(f=>f.value.trim()),count=values.filter(Boolean).length;
+ const preview=!count&&example.getAttribute('aria-pressed')==='true';
+ const parts=['','','',''];
+ Q.forEach(([,sample,k],i)=>{
+  const s=preview?sample:values[i];
+  if(s)parts[k]+=s+(/[。！？!?…][”’」』）]*$/.test(s)?'':'。')
+ });
+ get('text').replaceChildren();
+ for(const s of (preview?model:parts))if(s){
+  const p=document.createElement('p');
+  p.textContent=s;
+  get('text').append(p)
+ }
+ get('empty').hidden=!!count||preview;
+ get('count').textContent=count===6?'写好了！读一读，改一改。':preview?'放风筝的例文':'回答了 '+count+' 个，还有 '+(6-count)+' 个';
+ copy.disabled=!count
+}
+example.onclick=()=>{
+ const on=example.getAttribute('aria-pressed')!=='true';
+ example.setAttribute('aria-pressed',String(on));
+ example.textContent=on?'收起例子':'看例子';
+ document.querySelectorAll('.example').forEach(e=>e.hidden=!on);
+ draw()
+};
+let position=0;
+copy.onclick=()=>{
+ position=window.scrollY;
+ document.body.classList.add('copying');
+ back.hidden=false;
+ back.focus({preventScroll:true});
+ window.scrollTo(0,0)
+};
+back.onclick=()=>{
+ document.body.classList.remove('copying');
+ back.hidden=true;
+ copy.focus({preventScroll:true});
+ window.scrollTo(0,position)
+};
+draw()
+</script>
+</body>
+</html>
