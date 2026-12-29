@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>笔算除法 1：总结和新例题样图</title>
+<style>body{margin:0;background:#eef3fc;font-family:"Kaiti SC","STKaiti",KaiTi,serif;color:#1f3557;text-align:center}main{max-width:1000px;margin:0 auto;padding:14px}
+svg{width:100%;background:#fff;border:4px solid #2f62d0;border-radius:20px;display:block;box-sizing:border-box}
+#say{font-size:clamp(20px,3vw,29px);line-height:1.5;min-height:3em;margin:12px 0;background:#26231f;color:#fff;border-radius:14px;padding:10px 18px;display:flex;align-items:center;justify-content:center}
+button{font:600 20px "PingFang SC",sans-serif;padding:10px 26px;border-radius:24px;border:2px solid #2f62d0;background:#fff;color:#2f62d0;margin:0 6px}button.p{background:#2f62d0;color:#fff}#n{font:18px "PingFang SC",sans-serif}</style>
+<main><svg viewBox="0 0 1000 560" id="v"></svg><div id="say"></div><button id="b">上一步</button><span id="n"></span><button id="f" class="p">下一步</button></main>
+<script>
+const N='#1f3557',R='#d0452e',G='#1f8a63',B='#2f62d0',Y='#ffe88a';
+const T=(x,y,s,z=36,c=N,a='middle',o=1)=>`<text x="${x}" y="${y}" font-size="${z}" fill="${c}" text-anchor="${a}" dominant-baseline="central" opacity="${o}">${s}</text>`;
+const L=(a,b,c,d,w=4,k=N,e='')=>`<path d="M${a} ${b}L${c} ${d}" stroke="${k}" stroke-width="${w}" stroke-linecap="round" ${e}/>`;
+const one=(x,y,c='#c47b32')=>`<rect x="${x-3}" y="${y-32}" width="6" height="64" rx="3" fill="${c}"/>`;
+const ten=(x,y,o=1)=>`<g opacity="${o}">`+[0,1,2,3,4,5,6,7,8,9].map(i=>`<rect x="${x-15+i*3.1}" y="${y-32}" width="2.3" height="64" fill="#c47b32"/>`).join('')+`<rect x="${x-18}" y="${y-7}" width="36" height="14" rx="4" fill="#ec7a69"/></g>`;
+const box=(x,y,w,h,on)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${on?'#fff7d6':'#f1f8ff'}" stroke="${on?'#f0b429':'#a6cbea'}" stroke-width="3"/>`;
+// k：竖式写到哪一步。0 只有题 1 商的十位 2 分掉几个十 3 剩几个十 4 落下个位 5 商的个位 6 再分掉 7 剩 0
+function shu(p,k,hot){const X=[640,705],Yy=[128,184,240,302,358,424],h=(n,x,y,w=46)=>hot===n?`<rect x="${x-w/2}" y="${y-25}" width="${w}" height="50" rx="12" fill="${Y}"/>`:'';
+ let s=T(X[0],72,'十',28,R)+T(X[1],72,'个',28,R)+L(672,56,672,450,2.5,R,'stroke-dasharray="2 8"')+`<path d="M606 157H745M606 157Q606 195 588 212" fill="none" stroke="${N}" stroke-width="4" stroke-linecap="round"/>`;
+ s+=T(568,Yy[1],p.d,46,R)+T(X[0],Yy[1],p.n[0],46,B)+T(X[1],Yy[1],p.n[1],46,B);
+ if(k>=1)s+=h(1,X[0],Yy[0])+T(X[0],Yy[0],p.q[0],46,G);
+ if(k>=2)s+=h(2,X[0],Yy[2])+T(X[0],Yy[2],p.m,46)+L(606,271,745,271);
+ if(k>=3)s+=h(3,X[0],Yy[3])+(k>=4?h(4,672,Yy[3],116):'')+T(X[0],Yy[3],p.r,46);
+ if(k>=4)s+=T(X[1],Yy[3],p.n[1],46,B);
+ if(k>=5)s+=h(5,X[1],Yy[0])+T(X[1],Yy[0],p.q[1],46,G);
+ if(k>=6)s+=h(6,672,Yy[4],116)+T(X[0],Yy[4],p.r,46)+T(X[1],Yy[4],p.n[1],46)+L(606,390,745,390);
+ if(k>=7)s+=h(7,X[1],Yy[5])+T(X[1],Yy[5],'0',46);
+ const w=[,[Yy[0],`每份 ${p.q[0]} 个十`],[Yy[2],`一共分掉 ${p.m} 个十`],[Yy[3],`剩下 ${p.r} 个十`],[Yy[3],`合起来 ${p.r}${p.n[1]} 个一`],[Yy[0],`每份 ${p.q[1]} 个一`],[Yy[4],`又分掉 ${p.r}${p.n[1]} 个一`],[Yy[5],'全分完了']][hot];
+ return s+(w?T(764,w[0],'… '+w[1],27,R,'start'):'')}
+function pic(p,k){const t=+p.n[0],o=+p.n[1],q=+p.q[0],e=+p.q[1],g=k>=1?p.r:t;let s=T(270,40,p.w[k>=4?1:0],36,R);
+ if(k<4){const gone=k>=1?q*2:0;for(let i=0;i<t;i++)s+=ten(90+i*48,120,i<gone?.13:1);for(let i=0;i<o;i++)s+=one(360+i*20,120,B)}
+ else if(k<5){for(let i=0;i<10;i++)s+=one(80+i*20,120);for(let i=0;i<o;i++)s+=one(300+i*20,120,B);s+=T(270,190,`10 根 ＋ ${o} 根 ＝ ${10+o} 根`,30,B)}
+ for(const j of [0,1]){s+=box(25+j*250,230,238,150,k===1||k===5);if(k>=1)for(let i=0;i<q;i++)s+=ten(58+j*250+i*42,305);if(k>=5)for(let i=0;i<e;i++)s+=one(70+q*42+j*250+i*16,305,i>=e-o/2?B:undefined)}
+ if(k===2)s+=T(270,420,`2 份，每份 ${q} 捆，分掉 ${p.m} 捆`,30);if(k===3)s+=T(270,420,`${t} 捆 － ${p.m} 捆 ＝ ${p.r} 捆`,30);if(k===6)s+=T(270,420,`2 份，每份 ${e} 根，分掉 ${10+o} 根`,30);
+ if(k>=7)s+=T(270,420,`每份 ${q} 捆 ${e} 根，就是 ${p.q}`,32,G);return s}
+const A={d:2,n:'36',q:'18',m:2,r:1,w:['先分 3 个十','再分 16 个一']},C={d:2,n:'52',q:'26',m:4,r:1,w:['先分 5 个十','再分 12 个一']};
+const S=[[A,0,0,'竖式有点长。咱们从头看一遍，每写一个数，就说说它是什么意思。'],
+[A,1,1,'先分三个十。三捆分两份，每份一捆。十位上写一，就是每份分到一个十。'],
+[A,2,2,'每份一捆，两份就分掉两捆。下面写二，就是分掉了两个十。'],
+[A,3,3,'三减二，剩一。这个一，就是剩下的一捆，是一个十。'],
+[A,4,4,'剩下的一捆拆开，是十根。加上旁边的六根，合起来是十六根。'],
+[A,5,5,'再分十六个一。每份八根，个位上写八，就是每份分到八个一。'],
+[A,6,6,'每份八根，两份就分掉十六根。所以下面写十六。'],
+[A,7,7,'十六减十六，等于零，全分完了。每份一捆八根，就是十八。'],
+[C,0,0,'再来一道，你跟我一起说。五十二根小棒，平均分成两份，每份多少根？'],
+[C,1,1,'先分五捆。每份两捆，十位上写二，就是两个十。'],
+[C,2,2,'每份两捆，两份分掉四捆。下面写四，就是四个十。'],
+[C,3,3,'五减四，剩一。还剩一捆，不够每份再分一捆了。'],
+[C,4,4,'那就拆开它。十根加两根，合起来是十二根。'],
+[C,5,5,'十二根分两份，每份六根。个位上写六。'],
+[C,6,6,'每份六根，两份分掉十二根。下面写十二。'],
+[C,7,7,'全分完了。每份两捆六根，五十二除以二，等于二十六。'],
+[0,0,0,'记住这四步。先分几个十，写在十位。看看剩几捆。拆开，和个位合起来。再分几个一，写在个位。']];
+let i=Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1));
+function show(){const [p,k,h,w]=S[i];v.innerHTML=p?pic(p,k)+L(545,40,545,470,2,'#cfdcf2')+shu(p,k,h)+T(270,505,`${p.n}÷2${k>=7?'＝'+p.q:''}`,40,B):T(500,60,'两位数除以一位数，四步',40,B)+[['1','先分几个十','写在十位'],['2','看看剩几捆','减一减'],['3','拆开剩下的','和个位合起来'],['4','再分几个一','写在个位']].map(([a,b,c],j)=>box(40+j*235,150,215,250,1)+`<circle cx="${147+j*235}" cy="200" r="27" fill="${R}"/>`+T(147+j*235,200,a,34,'#fff')+T(147+j*235,275,b,32)+T(147+j*235,335,c,28,R)).join('');
+ say.textContent=w;n.textContent=` ${i+1} / ${S.length} `;history.replaceState(0,'','#'+(i+1))}
+b.onclick=()=>{if(i)i--;show()};f.onclick=()=>{if(i<S.length-1)i++;show()};show()
+</script></html>

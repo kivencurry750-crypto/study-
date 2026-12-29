@@ -1,0 +1,32 @@
+完成：录音清单_统一补讲.txt（共 26 个 MP3 文件）
+音色：草莓老师（Zephyr，zh-CN）
+规格：24000 Hz 单声道 64 kbps CBR MP3，目标平均响度约 -16.6 dB（对齐 U1_09.mp3）
+审核：26 条已全部试听核对（其中 U1_148、U3_138 已重录并复核无多余字词/语气词）
+
+文件明细：
+- U1_145.mp3 | dur=00:00:06.84 | mean=-16.0 dB | max=-0.7 dB | 54957 bytes
+- U1_148.mp3 | dur=00:00:21.98 | mean=-16.0 dB | max=-2.0 dB | 176109 bytes
+- U2_161.mp3 | dur=00:00:13.27 | mean=-16.0 dB | max=-2.9 dB | 106413 bytes
+- U2_153.mp3 | dur=00:00:26.83 | mean=-16.0 dB | max=-0.1 dB | 214893 bytes
+- U2_154.mp3 | dur=00:00:29.28 | mean=-16.1 dB | max=-2.2 dB | 234477 bytes
+- U2_149.mp3 | dur=00:00:10.22 | mean=-16.0 dB | max=-0.2 dB | 82029 bytes
+- U2_162.mp3 | dur=00:00:18.79 | mean=-16.1 dB | max=-1.1 dB | 150573 bytes
+- U2_147.mp3 | dur=00:00:08.74 | mean=-16.0 dB | max=-0.4 dB | 70125 bytes
+- U2_156.mp3 | dur=00:00:18.19 | mean=-16.0 dB | max=-1.6 dB | 145773 bytes
+- U2_163.mp3 | dur=00:00:06.24 | mean=-16.1 dB | max=-2.5 dB | 50157 bytes
+- U2_164.mp3 | dur=00:00:25.80 | mean=-16.1 dB | max=-2.0 dB | 206637 bytes
+- U2_165.mp3 | dur=00:00:28.51 | mean=-16.0 dB | max=0.0 dB | 228333 bytes
+- U2_166.mp3 | dur=00:00:23.93 | mean=-16.1 dB | max=-1.2 dB | 191661 bytes
+- U2_167.mp3 | dur=00:00:09.60 | mean=-16.0 dB | max=-1.7 dB | 77037 bytes
+- U2_168.mp3 | dur=00:00:15.98 | mean=-16.0 dB | max=-1.3 dB | 128109 bytes
+- U3_140.mp3 | dur=00:00:15.24 | mean=-16.1 dB | max=-0.3 dB | 122157 bytes
+- U3_141.mp3 | dur=00:00:16.01 | mean=-16.1 dB | max=-0.8 dB | 128301 bytes
+- U3_126.mp3 | dur=00:00:13.44 | mean=-16.0 dB | max=-2.5 dB | 107757 bytes
+- U3_127.mp3 | dur=00:00:31.01 | mean=-16.1 dB | max=-1.9 dB | 248301 bytes
+- U3_132.mp3 | dur=00:00:26.38 | mean=-16.1 dB | max=-0.6 dB | 211245 bytes
+- U3_136.mp3 | dur=00:00:14.16 | mean=-16.0 dB | max=-2.5 dB | 113517 bytes
+- U3_138.mp3 | dur=00:00:25.58 | mean=-16.1 dB | max=-1.4 dB | 204909 bytes
+- U3_139.mp3 | dur=00:00:25.73 | mean=-16.0 dB | max=-0.2 dB | 206061 bytes
+- UL_105.mp3 | dur=00:00:48.96 | mean=-16.0 dB | max=0.0 dB | 391917 bytes
+- UL_107.mp3 | dur=00:00:19.80 | mean=-16.0 dB | max=0.0 dB | 158637 bytes
+- UL_112.mp3 | dur=00:00:26.62 | mean=-16.1 dB | max=-2.4 dB | 213165 bytes

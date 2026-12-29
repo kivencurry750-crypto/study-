@@ -1,0 +1,35 @@
+清单：/Users/yulan/协作/三下预习/施工方案/第二单元/数学/录音清单_补录2.txt
+声音：Zephyr（zh-CN，24000 Hz 单声道 MP3，64 kbps）
+共完成：30 条（总时长 420.70 秒，总大小 3,372,870 字节）
+响度核对：全部 30 条平均响度均在 -17.7 到 -16.9 dBFS 之间（符合 -18 到 -14 dBFS 要求；M16、C48 已整段轻限幅调至 -17.2 dBFS）。
+
+M11.mp3	21.55s	mean=-17.0 dBFS	max=-2.9 dBFS	172653 B
+M13.mp3	11.71s	mean=-16.9 dBFS	max=-1.9 dBFS	93933 B
+M14.mp3	9.29s	mean=-16.9 dBFS	max=-3.1 dBFS	74541 B
+M15.mp3	15.79s	mean=-16.9 dBFS	max=-2.7 dBFS	126573 B
+M16.mp3	15.05s	mean=-17.2 dBFS	max=-1.1 dBFS	120621 B
+M17.mp3	13.85s	mean=-17.0 dBFS	max=-2.9 dBFS	111021 B
+T03.mp3	11.30s	mean=-17.0 dBFS	max=-2.1 dBFS	90669 B
+T07.mp3	10.82s	mean=-16.9 dBFS	max=-1.4 dBFS	86829 B
+T11.mp3	11.47s	mean=-17.7 dBFS	max=-1.2 dBFS	92013 B
+T15.mp3	9.65s	mean=-16.9 dBFS	max=-2.6 dBFS	77421 B
+C24.mp3	12.53s	mean=-17.0 dBFS	max=-2.0 dBFS	100461 B
+C25.mp3	16.15s	mean=-17.1 dBFS	max=-1.1 dBFS	129453 B
+C27.mp3	15.53s	mean=-17.0 dBFS	max=0.0 dBFS	124461 B
+C28.mp3	17.88s	mean=-17.0 dBFS	max=-2.9 dBFS	143277 B
+C30.mp3	11.66s	mean=-17.0 dBFS	max=-1.3 dBFS	93549 B
+C31.mp3	17.47s	mean=-16.9 dBFS	max=-2.2 dBFS	140013 B
+C32.mp3	10.46s	mean=-17.0 dBFS	max=-1.7 dBFS	83949 B
+C33.mp3	17.69s	mean=-16.9 dBFS	max=-2.7 dBFS	141741 B
+C35.mp3	12.26s	mean=-17.0 dBFS	max=-2.8 dBFS	98349 B
+C36.mp3	16.92s	mean=-17.4 dBFS	max=-1.3 dBFS	135597 B
+C38.mp3	11.62s	mean=-17.0 dBFS	max=-1.6 dBFS	93165 B
+C39.mp3	15.19s	mean=-17.2 dBFS	max=-1.1 dBFS	121773 B
+C41.mp3	11.90s	mean=-16.9 dBFS	max=-2.5 dBFS	95469 B
+C42.mp3	18.50s	mean=-16.9 dBFS	max=-1.5 dBFS	148269 B
+C44.mp3	11.98s	mean=-16.9 dBFS	max=-1.3 dBFS	96045 B
+C45.mp3	15.12s	mean=-17.0 dBFS	max=-2.1 dBFS	121197 B
+C48.mp3	12.60s	mean=-17.2 dBFS	max=-1.2 dBFS	101037 B
+C49.mp3	17.16s	mean=-17.0 dBFS	max=-1.8 dBFS	137517 B
+C50.mp3	10.97s	mean=-16.9 dBFS	max=-2.9 dBFS	87981 B
+C51.mp3	16.63s	mean=-16.9 dBFS	max=-2.4 dBFS	133293 B

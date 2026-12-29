@@ -1,0 +1,482 @@
+{
+ "G": {
+  "1Aw": {
+   "u": "1A",
+   "n": "单词 10 个",
+   "k": "词",
+   "d": 1,
+   "it": [
+    "where",
+    "from",
+    "about",
+    "UK",
+    "China",
+    "Canada",
+    "USA",
+    "today",
+    "teacher",
+    "student"
+   ]
+  },
+  "1At": {
+   "u": "1A",
+   "n": "Let's talk",
+   "k": "背",
+   "d": 1,
+   "it": [
+    "Hi! I'm Zhang Peng. What's your name?",
+    "My name's Amy Green. I'm new here.",
+    "Me too!",
+    "Where are you from?",
+    "I'm from the UK. What about you?",
+    "I'm from Shandong, China."
+   ]
+  },
+  "1Ac": {
+   "u": "1A",
+   "n": "两首歌谣",
+   "k": "句",
+   "d": 1,
+   "it": [
+    "Say \"Hello!\" and be nice.",
+    "A new friend is here.",
+    "Give it a try!",
+    "Wave your hand and be nice.",
+    "A new friend is here.",
+    "Don't be shy!",
+    "We are friends. We like to play.",
+    "A boy from China, a girl from the UK.",
+    "Students from Canada and the USA.",
+    "We are friends. We like to play."
+   ]
+  },
+  "1Al": {
+   "u": "1A",
+   "n": "Let's learn、小调查",
+   "k": "句",
+   "d": 1,
+   "it": [
+    "We have two new friends today.",
+    "Hi! I'm Amy. I'm from the UK.",
+    "What's your name?",
+    "Where are you from?",
+    "How old are you?"
+   ]
+  },
+  "1Ls": {
+   "u": "1A",
+   "n": "Let's spell",
+   "k": "拼",
+   "d": 2,
+   "it": [
+    "My name is Jake.",
+    "I like my name.",
+    "I can make a cake.",
+    "Hello, Jake.",
+    "My name is Dave.",
+    "Let's play a game."
+   ]
+  },
+  "1Bw": {
+   "u": "1B",
+   "n": "单词 13 个",
+   "k": "词",
+   "d": 3,
+   "it": [
+    "after",
+    "neighbour",
+    "girl",
+    "who",
+    "boy",
+    "man",
+    "woman",
+    "Mr",
+    "classmate",
+    "he",
+    "English",
+    "she",
+    "very"
+   ]
+  },
+  "1Bt": {
+   "u": "1B",
+   "n": "Let's talk",
+   "k": "背",
+   "d": 3,
+   "it": [
+    "Let me help. After you!",
+    "Thank you.",
+    "You're welcome.",
+    "Who's that girl?",
+    "That's our new neighbour, Amy."
+   ]
+  },
+  "1Bl": {
+   "u": "1B",
+   "n": "Let's learn、Listen and do",
+   "k": "句",
+   "d": 4,
+   "it": [
+    "Hi, Zhang Peng!",
+    "Who's that man?",
+    "That's my new neighbour, Mr Lin.",
+    "The man is my neighbour.",
+    "Nice to see you.",
+    "The boy is my neighbour.",
+    "Nice to see you too.",
+    "The woman is my neighbour.",
+    "How are you today?",
+    "The girl is my neighbour.",
+    "Let's go out and play!"
+   ]
+  },
+  "1Br": {
+   "u": "1B",
+   "n": "日记短文",
+   "k": "句",
+   "d": 4,
+   "it": [
+    "Mike is my classmate.",
+    "He is from Canada.",
+    "Zhang Peng is my classmate.",
+    "He is my neighbour too.",
+    "Miss White is my English teacher.",
+    "She is very nice.",
+    "Mum, I like my new school."
+   ]
+  },
+  "1C甲": {
+   "u": "1C",
+   "n": "第一组 10 句",
+   "k": "句",
+   "d": 6,
+   "it": [
+    "Hi! I'm John. Where are you from?",
+    "I'm from Henan, China. My name is Linlin.",
+    "Do you like pineapple rice?",
+    "After you.",
+    "Welcome to China!",
+    "What's this girl's name?",
+    "She's from the USA.",
+    "Nice to meet you too.",
+    "That's my neighbour, Beaver.",
+    "East or west, home is best!"
+   ]
+  },
+  "1C乙": {
+   "u": "1C",
+   "n": "第二组 11 句（海报、介绍朋友）",
+   "k": "句",
+   "d": 6,
+   "it": [
+    "Hello! I'm from Thailand.",
+    "Thank you.",
+    "Hi! I'm Mary. I'm from the USA.",
+    "Nihao! I'm Linlin.",
+    "I'm Malee. I'm from Thailand.",
+    "Hello! I'm Amy. I'm from the UK.",
+    "Hi! I'm Mike. I'm from Canada.",
+    "What's this boy's name?",
+    "Where is he from?",
+    "He's from Canada.",
+    "Where is she from?"
+   ]
+  },
+  "1C丙": {
+   "u": "1C",
+   "n": "第三组 10 句（环球旅行故事）",
+   "k": "句",
+   "d": 6,
+   "it": [
+    "Zoom, look! This book is so cool!",
+    "Welcome to Russia! Where are you from?",
+    "We're from China.",
+    "Hello! I'm Zip. What's your name?",
+    "Hi! I'm Ra. Nice to meet you.",
+    "Bear, who's that?",
+    "Look! Pandas! We're back in China!",
+    "What a trip!",
+    "What fun!",
+    "She's Mary."
+   ]
+  },
+  "2Aw": {
+   "u": "2A",
+   "n": "单词 11 个",
+   "k": "词",
+   "d": 8,
+   "it": [
+    "has",
+    "long",
+    "body",
+    "short",
+    "leg",
+    "right",
+    "fat",
+    "thin",
+    "slow",
+    "love",
+    "tail"
+   ]
+  },
+  "2At": {
+   "u": "2A",
+   "n": "Let's talk",
+   "k": "背",
+   "d": 8,
+   "it": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "2Ac": {
+   "u": "2A",
+   "n": "歌谣",
+   "k": "句",
+   "d": 8,
+   "it": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "2Ls": {
+   "u": "2A",
+   "n": "Let's spell",
+   "k": "拼",
+   "d": 9,
+   "it": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "2Bw": {
+   "u": "2B",
+   "n": "单词 13 个",
+   "k": "词",
+   "d": 10,
+   "it": [
+    "gift",
+    "picture",
+    "her",
+    "card",
+    "sing",
+    "dance",
+    "face",
+    "all",
+    "so",
+    "talk",
+    "song",
+    "or",
+    "much"
+   ]
+  },
+  "2Bt": {
+   "u": "2B",
+   "n": "Let's talk",
+   "k": "背",
+   "d": 10,
+   "it": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "2Bs": {
+   "u": "2B",
+   "n": "歌谣",
+   "k": "句",
+   "d": 11,
+   "it": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "2Br": {
+   "u": "2B",
+   "n": "短文",
+   "k": "句",
+   "d": 11,
+   "it": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "2Cm": {
+   "u": "2C",
+   "n": "说宠物和朋友",
+   "k": "句",
+   "d": 13,
+   "it": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  },
+  "2Cr": {
+   "u": "2C",
+   "n": "水果短文",
+   "k": "句",
+   "d": 13,
+   "it": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ },
+ "P": {
+  "1": [
+   "+1Aw 新词",
+   "+1At 读",
+   "+1Ac 读",
+   "+1Al 读"
+  ],
+  "2": [
+   "1Aw 听",
+   "1At 读",
+   "1Ac 读",
+   "+1Ls 拼读"
+  ],
+  "3": [
+   "1Aw 音拼",
+   "1At 中",
+   "1Ls 拼读",
+   "1Al 读",
+   "+1Bw 新词",
+   "+1Bt 读"
+  ],
+  "4": [
+   "1Bw 听",
+   "1Bt 读",
+   "+1Bl 读",
+   "+1Br 读"
+  ],
+  "5": [
+   "1Aw 音拼",
+   "1At 图",
+   "1Ls 拼读",
+   "1Bw 音拼",
+   "1Bt 中",
+   "1Bl 读"
+  ],
+  "6": [
+   "1Ac 读",
+   "1Br 读",
+   "+1C甲 读",
+   "+1C乙 读",
+   "+1C丙 读"
+  ],
+  "7": [
+   "1Aw 字拼",
+   "1At 整",
+   "1Ls 拼读",
+   "1Bw 音拼",
+   "1Bt 图",
+   "1C乙 读"
+  ],
+  "8": [
+   "1C甲 读",
+   "+2Aw 新词",
+   "+2At 读",
+   "+2Ac 读"
+  ],
+  "9": [
+   "2Aw 听",
+   "1Bw 字拼",
+   "1Bt 整",
+   "1Bl 读",
+   "2At 读",
+   "+2Ls 拼读"
+  ],
+  "10": [
+   "2Aw 音拼",
+   "2At 中",
+   "2Ls 拼读",
+   "1C乙 读",
+   "+2Bw 新词",
+   "+2Bt 读"
+  ],
+  "11": [
+   "1Aw 只听",
+   "1At 整",
+   "1Ls 拼读",
+   "2Bw 听",
+   "2Bt 读",
+   "+2Bs 读",
+   "+2Br 读"
+  ],
+  "12": [
+   "2Aw 音拼",
+   "2At 图",
+   "2Ls 拼读",
+   "2Bw 音拼",
+   "2Bt 中",
+   "1C丙 读"
+  ],
+  "13": [
+   "1Aw 字拼",
+   "1Br 读",
+   "2Ac 读",
+   "2Bs 读",
+   "2Br 读",
+   "+2Cm 读",
+   "+2Cr 读"
+  ],
+  "14": [
+   "2Aw 字拼",
+   "2At 整",
+   "2Ls 拼读",
+   "2Bw 音拼",
+   "2Bt 图",
+   "2Cm 读",
+   "2Cr 半"
+  ]
+ }
+}
