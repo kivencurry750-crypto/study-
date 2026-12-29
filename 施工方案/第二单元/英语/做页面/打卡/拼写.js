@@ -5,7 +5,7 @@ const U2_WORDS = [
     w: 'has', cn: '具有', full: '具有', pos: 'v.',
     pre: '<small>（have 的第三人称单数形式）</small>',
     note: '<small>（某种外表、特性或特征）</small>',
-    py: 'hæz', snd: '录音_连读定稿/剪开/has.wav', part: 'A',
+    py: 'hæz', snd: '录音_草莓单词/has.wav', part: 'A',
     vb: '400 290 400 260',
     sp: [
       ['h', 'h', '录音_连读定稿/剪开/has_0.wav'],
@@ -16,7 +16,7 @@ const U2_WORDS = [
   {
     w: 'long', cn: '长的', full: '长的', pos: 'adj.',
     pre: '<small>（长度或距离）</small>', note: '',
-    py: 'lɒŋ', snd: '录音_连读定稿/剪开/long.wav', part: 'A',
+    py: 'lɒŋ', snd: '录音_草莓单词/long.wav', part: 'A',
     vb: '400 290 400 260',
     sp: [
       ['l', 'l', '录音_连读定稿/剪开/l_统一.wav'],
@@ -27,7 +27,7 @@ const U2_WORDS = [
   {
     w: 'body', cn: '身体', full: '身体', pos: 'n.',
     pre: '', note: '',
-    py: 'ˈbɒdi', snd: '录音_连读定稿/剪开/body.wav', part: 'A',
+    py: 'ˈbɒdi', snd: '录音_草莓单词/body.wav', part: 'A',
     vb: '400 290 400 260',
     sp: [
       ['b', 'ˈb', '录音_连读定稿/剪开/body_0.wav'],
@@ -39,7 +39,7 @@ const U2_WORDS = [
   {
     w: 'short', cn: '短的；个子矮的', full: '短的；个子矮的', pos: 'adj.',
     pre: '', note: '',
-    py: 'ʃɔːt', snd: '录音_连读定稿/剪开/short.wav', part: 'A',
+    py: 'ʃɔːt', snd: '录音_草莓单词/short.wav', part: 'A',
     vb: '400 290 400 260',
     sp: [
       ['sh', 'ʃ', '录音_连读定稿/剪开/short_0.wav'],
@@ -50,7 +50,7 @@ const U2_WORDS = [
   {
     w: 'leg', cn: '腿', full: '腿', pos: 'n.',
     pre: '', note: '',
-    py: 'leg', snd: '录音_连读定稿/剪开/leg.wav', part: 'A',
+    py: 'leg', snd: '录音_草莓单词/leg.wav', part: 'A',
     vb: '400 290 400 260',
     sp: [
       ['l', 'l', '录音_连读定稿/剪开/l_统一.wav'],
@@ -61,7 +61,7 @@ const U2_WORDS = [
   {
     w: 'right', cn: '准确，确切，恰当', full: '准确，确切，恰当', pos: 'adj.',
     pre: '<small>（意见或判断）</small>', note: '',
-    py: 'raɪt', snd: '录音_连读定稿/剪开/right.wav', part: 'A',
+    py: 'raɪt', snd: '录音_草莓单词/right.wav', part: 'A',
     vb: '690 120 300 230',
     sp: [
       ['r', 'r', '录音_连读定稿/剪开/r_统一.wav'],
@@ -72,7 +72,7 @@ const U2_WORDS = [
   {
     w: 'fat', cn: '肥的；肥胖的', full: '肥的；肥胖的', pos: 'adj.',
     pre: '', note: '',
-    py: 'fæt', snd: '录音_连读定稿/剪开/fat.wav', part: 'A',
+    py: 'fæt', snd: '录音_草莓单词/fat.wav', part: 'A',
     vb: '0 0 300 380',
     sp: [
       ['f', 'f', '录音_连读定稿/剪开/fat_0.wav'],
@@ -83,7 +83,7 @@ const U2_WORDS = [
   {
     w: 'thin', cn: '瘦的', full: '瘦的', pos: 'adj.',
     pre: '', note: '',
-    py: 'θɪn', snd: '录音_连读定稿/剪开/thin.wav', part: 'A',
+    py: 'θɪn', snd: '录音_草莓单词/thin.wav', part: 'A',
     vb: '0 0 300 380',
     sp: [
       ['th', 'θ', '录音_连读定稿/剪开/thin_0.wav'],
@@ -94,7 +94,7 @@ const U2_WORDS = [
   {
     w: 'slow', cn: '缓慢的；慢的', full: '缓慢的；慢的', pos: 'adj.',
     pre: '', note: '',
-    py: 'sləʊ', snd: '录音_连读定稿/剪开/slow.wav', part: 'A',
+    py: 'sləʊ', snd: '录音_草莓单词/slow.wav', part: 'A',
     vb: '0 0 300 380',
     sp: [
       ['s', 's', '录音_连读定稿/剪开/slow_0.wav'],
@@ -105,7 +105,7 @@ const U2_WORDS = [
   {
     w: 'love', cn: '喜爱；爱', full: '喜爱；爱', pos: 'v.',
     pre: '', note: '',
-    py: 'lʌv', snd: '录音_连读定稿/剪开/love.wav', part: 'A',
+    py: 'lʌv', snd: '录音_草莓单词/love.wav', part: 'A',
     vb: '240 40 640 500',
     sp: [
       ['l', 'l', '录音_连读定稿/剪开/l_统一.wav'],
@@ -116,7 +116,7 @@ const U2_WORDS = [
   {
     w: 'tail', cn: '尾；尾巴', full: '尾；尾巴', pos: 'n.',
     pre: '', note: '',
-    py: 'teɪl', snd: '录音_连读定稿/剪开/tail.wav', part: 'A',
+    py: 'teɪl', snd: '录音_草莓单词/tail.wav', part: 'A',
     vb: '0 0 300 380',
     sp: [
       ['t', 't', '录音_连读定稿/剪开/tail_0.wav'],
@@ -127,7 +127,7 @@ const U2_WORDS = [
   {
     w: 'her', cn: '她；她的', full: '她；她的', pos: 'pron.',
     pre: '', note: '',
-    py: 'hɜː(r)', snd: '录音_连读定稿/剪开/her.wav', part: 'B',
+    py: 'hɜː(r)', snd: '录音_草莓单词/her.wav', part: 'B',
     vb: '0 0 1040 560',
     sp: [
       ['h', 'h', '录音_连读定稿/剪开/her_0.wav'],
@@ -137,7 +137,7 @@ const U2_WORDS = [
   {
     w: 'gift', cn: '礼物', full: '礼物', pos: 'n.',
     pre: '', note: '',
-    py: 'gɪft', snd: '录音_连读定稿/剪开/gift.wav', part: 'B',
+    py: 'gɪft', snd: '录音_草莓单词/gift.wav', part: 'B',
     vb: '0 0 1040 560',
     sp: [
       ['g', 'g', '录音_连读定稿/剪开/gift_0.wav'],
@@ -149,7 +149,7 @@ const U2_WORDS = [
   {
     w: 'picture', cn: '图画；绘画', full: '图画；绘画', pos: 'n.',
     pre: '', note: '',
-    py: 'ˈpɪktʃə(r)', snd: '录音_连读定稿/剪开/picture.wav', part: 'B',
+    py: 'ˈpɪktʃə(r)', snd: '录音_草莓单词/picture.wav', part: 'B',
     vb: '300 60 440 500',
     sp: [
       ['p', 'ˈp', '录音_连读定稿/剪开/picture_0.wav'],
@@ -161,7 +161,7 @@ const U2_WORDS = [
   {
     w: 'card', cn: '贺卡；慰问卡；卡片', full: '贺卡；慰问卡；卡片', pos: 'n.',
     pre: '', note: '',
-    py: 'kɑːd', snd: '录音_连读定稿/剪开/card.wav', part: 'B',
+    py: 'kɑːd', snd: '录音_草莓单词/card.wav', part: 'B',
     vb: '230 372 560 188',
     sp: [
       ['c', 'k', '录音_连读定稿/剪开/card_0.wav'],
@@ -172,7 +172,7 @@ const U2_WORDS = [
   {
     w: 'sing', cn: '唱（歌）；演唱', full: '唱（歌）；演唱', pos: 'v.',
     pre: '', note: '',
-    py: 'sɪŋ', snd: '录音_连读定稿/剪开/sing.wav', part: 'B',
+    py: 'sɪŋ', snd: '录音_草莓单词/sing.wav', part: 'B',
     vb: '560 0 420 330',
     sp: [
       ['s', 's', '录音_连读定稿/剪开/sing_0.wav'],
@@ -183,7 +183,7 @@ const U2_WORDS = [
   {
     w: 'dance', cn: '跳舞', full: '跳舞', pos: 'v.',
     pre: '', note: '',
-    py: 'dɑːns', snd: '录音_连读定稿/剪开/dance.wav', part: 'B',
+    py: 'dɑːns', snd: '录音_草莓单词/dance.wav', part: 'B',
     vb: '410 200 210 360',
     sp: [
       ['d', 'd', '录音_连读定稿/剪开/dance_0.wav'],
@@ -195,7 +195,7 @@ const U2_WORDS = [
   {
     w: 'face', cn: '脸；面孔', full: '脸；面孔', pos: 'n.',
     pre: '', note: '',
-    py: 'feɪs', snd: '录音_连读定稿/剪开/face.wav', part: 'B',
+    py: 'feɪs', snd: '录音_草莓单词/face.wav', part: 'B',
     vb: '250 0 540 480',
     sp: [
       ['f', 'f', '录音_连读定稿/剪开/face_0.wav'],
@@ -206,7 +206,7 @@ const U2_WORDS = [
   {
     w: 'all', cn: '所有；全部', full: '所有；全部', pos: 'pron.',
     pre: '', note: '',
-    py: 'ɔːl', snd: '录音_连读定稿/剪开/all.wav', part: 'B',
+    py: 'ɔːl', snd: '录音_草莓单词/all.wav', part: 'B',
     vb: '340 40 360 500',
     sp: [
       ['a', 'ɔː', '录音_连读定稿/剪开/all_0.wav'],
@@ -216,7 +216,7 @@ const U2_WORDS = [
   {
     w: 'so', cn: '这么，那么', full: '这么，那么', pos: 'adv.',
     pre: '<small>（表示大小或数量）</small>', note: '',
-    py: 'səʊ', snd: '录音_连读定稿/剪开/so.wav', part: 'B',
+    py: 'səʊ', snd: '录音_草莓单词/so.wav', part: 'B',
     vb: '90 70 860 430',
     sp: [
       ['s', 's', '录音_连读定稿/剪开/so_0.wav'],
@@ -226,7 +226,7 @@ const U2_WORDS = [
   {
     w: 'talk', cn: '讲，说；说话', full: '讲，说；说话', pos: 'v.',
     pre: '<small>（用某种语言）</small>', note: '',
-    py: 'tɔːk', snd: '录音_连读定稿/剪开/talk.wav', part: 'B',
+    py: 'tɔːk', snd: '录音_草莓单词/talk.wav', part: 'B',
     vb: '0 0 1040 560',
     sp: [
       ['t', 't', '录音_连读定稿/剪开/talk_0.wav'],
@@ -237,7 +237,7 @@ const U2_WORDS = [
   {
     w: 'song', cn: '歌；歌曲', full: '歌；歌曲', pos: 'n.',
     pre: '', note: '',
-    py: 'sɒŋ', snd: '录音_连读定稿/剪开/song.wav', part: 'B',
+    py: 'sɒŋ', snd: '录音_草莓单词/song.wav', part: 'B',
     vb: '0 0 400 300',
     sp: [
       ['s', 's', '录音_连读定稿/剪开/song_0.wav'],
@@ -248,7 +248,7 @@ const U2_WORDS = [
   {
     w: 'or', cn: '或；或者；还是', full: '或；或者；还是', pos: 'conj.',
     pre: '', note: '',
-    py: 'ɔː(r)', snd: '录音_连读定稿/剪开/or.wav', part: 'B',
+    py: 'ɔː(r)', snd: '录音_草莓单词/or.wav', part: 'B',
     vb: '0 60 1040 440',
     sp: [
       ['or', 'ɔː(r)', '录音_连读定稿/剪开/or_0.wav']
@@ -257,7 +257,7 @@ const U2_WORDS = [
   {
     w: 'much', cn: '许多；大量', full: '许多；大量', pos: 'pron.',
     pre: '', note: '',
-    py: 'mʌtʃ', snd: '录音_连读定稿/剪开/much.wav', part: 'B',
+    py: 'mʌtʃ', snd: '录音_草莓单词/much.wav', part: 'B',
     vb: '340 80 360 440',
     sp: [
       ['m', 'm', '录音_连读定稿/剪开/much_0.wav'],
@@ -285,23 +285,23 @@ function spellChunkHTML(w, i) {
 
 // 补充 Part B 与拼读常用词的点词注释及近音表（不改动原有文件）
 Object.assign(GLOSS, {
-  her: ['她；她的', 'hɜː(r)', '录音_连读定稿/剪开/her.wav'],
-  gift: ['礼物', 'ɡɪft', '录音_连读定稿/剪开/gift.wav'],
-  gifts: ['礼物（复数）', 'ɡɪfts', '录音_连读定稿/剪开/gift.wav'],
-  picture: ['图画；绘画', 'ˈpɪktʃə(r)', '录音_连读定稿/剪开/picture.wav'],
-  pictures: ['图画（复数）', 'ˈpɪktʃəz', '录音_连读定稿/剪开/picture.wav'],
-  card: ['贺卡；卡片', 'kɑːd', '录音_连读定稿/剪开/card.wav'],
-  cards: ['贺卡（复数）', 'kɑːdz', '录音_连读定稿/剪开/card.wav'],
-  sing: ['唱（歌）；演唱', 'sɪŋ', '录音_连读定稿/剪开/sing.wav'],
-  dance: ['跳舞', 'dɑːns', '录音_连读定稿/剪开/dance.wav'],
-  face: ['脸；面孔', 'feɪs', '录音_连读定稿/剪开/face.wav'],
-  all: ['所有；全部', 'ɔːl', '录音_连读定稿/剪开/all.wav'],
-  so: ['这么，那么', 'səʊ', '录音_连读定稿/剪开/so.wav'],
-  talk: ['讲，说；说话', 'tɔːk', '录音_连读定稿/剪开/talk.wav'],
-  song: ['歌；歌曲', 'sɒŋ', '录音_连读定稿/剪开/song.wav'],
-  songs: ['歌曲（复数）', 'sɒŋz', '录音_连读定稿/剪开/song.wav'],
-  or: ['或；或者；还是', 'ɔː(r)', '录音_连读定稿/剪开/or.wav'],
-  much: ['许多；大量', 'mʌtʃ', '录音_连读定稿/剪开/much.wav'],
+  her: ['她；她的', 'hɜː(r)', '录音_草莓单词/her.wav'],
+  gift: ['礼物', 'ɡɪft', '录音_草莓单词/gift.wav'],
+  gifts: ['礼物（复数）', 'ɡɪfts', '录音_草莓单词/gift.wav'],
+  picture: ['图画；绘画', 'ˈpɪktʃə(r)', '录音_草莓单词/picture.wav'],
+  pictures: ['图画（复数）', 'ˈpɪktʃəz', '录音_草莓单词/picture.wav'],
+  card: ['贺卡；卡片', 'kɑːd', '录音_草莓单词/card.wav'],
+  cards: ['贺卡（复数）', 'kɑːdz', '录音_草莓单词/card.wav'],
+  sing: ['唱（歌）；演唱', 'sɪŋ', '录音_草莓单词/sing.wav'],
+  dance: ['跳舞', 'dɑːns', '录音_草莓单词/dance.wav'],
+  face: ['脸；面孔', 'feɪs', '录音_草莓单词/face.wav'],
+  all: ['所有；全部', 'ɔːl', '录音_草莓单词/all.wav'],
+  so: ['这么，那么', 'səʊ', '录音_草莓单词/so.wav'],
+  talk: ['讲，说；说话', 'tɔːk', '录音_草莓单词/talk.wav'],
+  song: ['歌；歌曲', 'sɒŋ', '录音_草莓单词/song.wav'],
+  songs: ['歌曲（复数）', 'sɒŋz', '录音_草莓单词/song.wav'],
+  or: ['或；或者；还是', 'ɔː(r)', '录音_草莓单词/or.wav'],
+  much: ['许多；大量', 'mʌtʃ', '录音_草莓单词/much.wav'],
   he: ['他', 'hiː', '录音_打卡2到7/w_he.mp3'],
   she: ['她', 'ʃiː', '录音_打卡2到7/w_she.mp3'],
   we: ['我们', 'wiː', '录音_打卡2到7/w_we.mp3'],

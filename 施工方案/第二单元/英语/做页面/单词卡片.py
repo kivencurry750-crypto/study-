@@ -1,4 +1,4 @@
-# 单词卡：Part A、Part B、单词本在同一页。图和草莓从 ../英语_PartX单词.html 里取，单音和整词用 录音_连读定稿/剪开/（同一口气读的标准英式，做页面/剪连读音.py 剪），句子用 录音_单词卡句子/。python3 -B 做页面/单词卡片.py   写 ../英语_单词.html（入口、单词卡、听力测试、拼写测试；测试在 单词测试.js，记录在 单词记录.js）
+# 单词卡：Part A、Part B、单词本在同一页。图和草莓从 ../英语_PartX单词.html 里取，整词用 录音_草莓单词/（草莓定稿声音），单音用 录音_连读定稿/剪开/（同一口气读的标准英式，做页面/剪连读音.py 剪），句子用 录音_单词卡句子/。python3 -B 做页面/单词卡片.py   写 ../英语_单词.html（入口、单词卡、听力测试、拼写测试；测试在 单词测试.js，记录在 单词记录.js）
 import sys,os,re,json,urllib.parse
 H=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'; sys.path.insert(0,H+'../../检查工具')
 from chrome import Page
@@ -46,7 +46,7 @@ for w in W:
     assert ''.join(x[0] for x in o)==w['w'] and ''.join(x[1] for x in o)==g(w['py']) and ''.join(x[3] for x in o)==g(w['pyus']),(w['w'],w['py'],w['pyus'],o)
     # 单音和整词同一次录，口音一致（家长 2026-12-28 选“新的 1”）。34 个旧单音留着，不在这里用
     N='录音_连读定稿/剪开/'+w['w']; w['sp']=[[x[0],x[1],('录音_连读定稿/剪开/all.wav' if w['w']=='tail' else '录音_词尾l/甲.wav') if x[1]=='l' and i and i==len(o)-1 else f'录音_连读定稿/剪开/{x[1]}_统一.wav' if x[1] in ('l','r') else N+'_3衣.wav' if w['w']=='body' and i==3 else f'{N}_{i}.wav'] for i,x in enumerate(o)]   # 词头的 l 用 love 里那条；词尾的 l（tail、all）tail 的 l 用整词 all 的录音，all 的 l 用甲（家长 12-28 选），不发“乐”；r 用定稿那条（家长 12-28 定：单音要和整词里的一样）
-    w['snd']=N+'.wav'; w.pop('sndus',0)
+    w['snd']='录音_草莓单词/'+w['w']+'.wav'; w.pop('sndus',0)
     assert all(os.path.exists(H+x) for x in [w['snd']]+[y[2] for y in w['sp']]),w['w']
 t=open(H+'做页面/单词卡片.html',encoding='utf-8').read()
 t=t.replace('@REC@',open(H+'做页面/单词记录.js',encoding='utf-8').read()).replace('@TEST@',open(H+'做页面/单词测试.js',encoding='utf-8').read()).replace('@CM@',cm).replace('@DEFS@',''.join(defs.values())).replace('@WORDS@',json.dumps(W,ensure_ascii=False).replace('</','<\\/'))

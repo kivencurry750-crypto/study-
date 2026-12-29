@@ -9,67 +9,67 @@ const WORDS = [
     w: 'has', cn: '具有', full: '具有', pos: 'v.',
     pre: '<small>（have 的第三人称单数形式）</small>',
     note: '<small>（某种外表、特性或特征）</small>',
-    py: 'hæz', snd: '录音_连读定稿/剪开/has.wav', part: 'A',
+    py: 'hæz', snd: '录音_草莓单词/has.wav', part: 'A',
     vb: '400 290 400 260', art: 'art-d1'
   },
   {
     w: 'long', cn: '长的', full: '长的', pos: 'adj.',
     pre: '<small>（长度或距离）</small>', note: '',
-    py: 'lɒŋ', snd: '录音_连读定稿/剪开/long.wav', part: 'A',
+    py: 'lɒŋ', snd: '录音_草莓单词/long.wav', part: 'A',
     vb: '400 290 400 260', art: 'art-d1'
   },
   {
     w: 'body', cn: '身体', full: '身体', pos: 'n.',
     pre: '', note: '',
-    py: 'ˈbɒdi', snd: '录音_连读定稿/剪开/body.wav', part: 'A',
+    py: 'ˈbɒdi', snd: '录音_草莓单词/body.wav', part: 'A',
     vb: '400 290 400 260', art: 'art-d1b'
   },
   {
     w: 'short', cn: '短的；个子矮的', full: '短的；个子矮的', pos: 'adj.',
     pre: '', note: '',
-    py: 'ʃɔːt', snd: '录音_连读定稿/剪开/short.wav', part: 'A',
+    py: 'ʃɔːt', snd: '录音_草莓单词/short.wav', part: 'A',
     vb: '400 290 400 260', art: 'art-d1l'
   },
   {
     w: 'leg', cn: '腿', full: '腿', pos: 'n.',
     pre: '', note: '',
-    py: 'leg', snd: '录音_连读定稿/剪开/leg.wav', part: 'A',
+    py: 'leg', snd: '录音_草莓单词/leg.wav', part: 'A',
     vb: '400 290 400 260', art: 'art-d1l'
   },
   {
     w: 'right', cn: '准确，确切，恰当', full: '准确，确切，恰当', pos: 'adj.',
     pre: '<small>（意见或判断）</small>', note: '',
-    py: 'raɪt', snd: '录音_连读定稿/剪开/right.wav', part: 'A',
+    py: 'raɪt', snd: '录音_草莓单词/right.wav', part: 'A',
     vb: '690 120 300 230', art: 'art-d1ok'
   },
   {
     w: 'fat', cn: '肥的；肥胖的', full: '肥的；肥胖的', pos: 'adj.',
     pre: '', note: '',
-    py: 'fæt', snd: '录音_连读定稿/剪开/fat.wav', part: 'A',
+    py: 'fæt', snd: '录音_草莓单词/fat.wav', part: 'A',
     vb: '0 0 300 380', art: 'art-pf'
   },
   {
     w: 'thin', cn: '瘦的', full: '瘦的', pos: 'adj.',
     pre: '', note: '',
-    py: 'θɪn', snd: '录音_连读定稿/剪开/thin.wav', part: 'A',
+    py: 'θɪn', snd: '录音_草莓单词/thin.wav', part: 'A',
     vb: '0 0 300 380', art: 'art-pt'
   },
   {
     w: 'slow', cn: '缓慢的；慢的', full: '缓慢的；慢的', pos: 'adj.',
     pre: '', note: '',
-    py: 'sləʊ', snd: '录音_连读定稿/剪开/slow.wav', part: 'A',
+    py: 'sləʊ', snd: '录音_草莓单词/slow.wav', part: 'A',
     vb: '0 0 300 380', art: 'art-pu'
   },
   {
     w: 'love', cn: '喜爱；爱', full: '喜爱；爱', pos: 'v.',
     pre: '', note: '',
-    py: 'lʌv', snd: '录音_连读定稿/剪开/love.wav', part: 'A',
+    py: 'lʌv', snd: '录音_草莓单词/love.wav', part: 'A',
     vb: '240 40 640 500', art: 'art-girlH'
   },
   {
     w: 'tail', cn: '尾；尾巴', full: '尾；尾巴', pos: 'n.',
     pre: '', note: '',
-    py: 'teɪl', snd: '录音_连读定稿/剪开/tail.wav', part: 'A',
+    py: 'teɪl', snd: '录音_草莓单词/tail.wav', part: 'A',
     vb: '0 0 300 380', art: 'art-pr'
   }
 ];
