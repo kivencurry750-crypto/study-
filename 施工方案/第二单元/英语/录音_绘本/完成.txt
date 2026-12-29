@@ -1,0 +1,12 @@
+背诵和绘本配图录音全部完成（共 13 张配图 + 8 句绘本录音）
+配图：对话图 5 张（1b1~2b3.jpg）、绘本图 8 张（bk1~bk8.jpg），均为 1040×578 像素 jpg，已逐张检查无文字/字母/气泡。
+录音：草莓老师（Zephyr），标准英式英语（en-GB），24000 Hz 单声道 64 kbps mp3，音量对齐 at1_05.mp3（-17.0 dBFS），均在 -18 到 -14 dBFS 范围内，已逐句试听核对。
+
+bk1.mp3 | dur=00:00:03.98 | mean=-16.3 dB | max=0.0 dB | 32109 bytes
+bk2.mp3 | dur=00:00:01.78 | mean=-16.4 dB | max=-0.1 dB | 14445 bytes
+bk3.mp3 | dur=00:00:01.68 | mean=-16.2 dB | max=-2.6 dB | 13677 bytes
+bk4.mp3 | dur=00:00:01.90 | mean=-16.2 dB | max=-1.6 dB | 15405 bytes
+bk5.mp3 | dur=00:00:02.09 | mean=-16.1 dB | max=-1.2 dB | 16941 bytes
+bk6.mp3 | dur=00:00:01.94 | mean=-16.2 dB | max=-3.6 dB | 15789 bytes
+bk7.mp3 | dur=00:00:02.64 | mean=-16.2 dB | max=-2.6 dB | 21357 bytes
+bk8.mp3 | dur=00:00:02.83 | mean=-16.2 dB | max=-1.0 dB | 22893 bytes

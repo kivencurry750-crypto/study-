@@ -1,0 +1,32 @@
+完成
+清单：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音清单_单词卡句子.txt
+输出目录：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_单词卡句子/
+音色：草莓老师（Zephyr，en-GB 标准英式发音，自然连读，稍慢清晰）
+格式：24000 Hz 单声道 MP3（64 kbps CBR，libmp3lame）
+响度：目标 -16.5 dBFS（清单要求 -18 到 -14 dBFS，对齐 录音_标准单词/love_1.mp3）
+总计：22 个 MP3 文件 + 本 完成.txt
+核验说明：22 条均逐条试听核对，严格逐词朗读，无增漏词、无编号、无中文。
+
+明细（文件名 | 时长 | mean_volume | max_volume | 字节 | 句子）：
+has.mp3 | 3.888s | -16.5 dB | -1.6 dB | 31341 B | It has a long tail and big ears.
+long.mp3 | 2.184s | -16.5 dB | -1.4 dB | 17709 B | His tail is long.
+body.mp3 | 2.040s | -16.6 dB | -2.4 dB | 16557 B | It has a long body.
+short.mp3 | 2.160s | -16.5 dB | -1.9 dB | 17517 B | His legs are short.
+leg.mp3 | 1.848s | -16.7 dB | -2.6 dB | 15021 B | It has short legs.
+right.mp3 | 1.920s | -16.5 dB | -1.4 dB | 15597 B | Yes, that's right.
+fat.mp3 | 2.208s | -16.6 dB | -1.3 dB | 17901 B | He's old and fat.
+thin.mp3 | 1.152s | -16.5 dB | -2.4 dB | 9453 B | It's thin.
+slow.mp3 | 1.536s | -16.5 dB | -4.2 dB | 12525 B | It's slow.
+love.mp3 | 2.016s | -16.5 dB | -3.4 dB | 16365 B | I love my rabbit.
+tail.mp3 | 3.840s | -16.4 dB | -1.5 dB | 30957 B | It has long ears and a short tail.
+her.mp3 | 2.232s | -16.5 dB | -3.0 dB | 18093 B | I often make her gifts.
+picture.mp3 | 1.608s | -16.5 dB | -2.1 dB | 13101 B | Let's draw a picture.
+card.mp3 | 2.016s | -16.5 dB | -1.2 dB | 16365 B | Let's make a card.
+sing.mp3 | 2.136s | -16.6 dB | -3.4 dB | 17325 B | Let's sing and dance.
+dance.mp3 | 1.680s | -16.5 dB | -2.3 dB | 13677 B | Dance together.
+face.mp3 | 4.872s | -16.6 dB | -1.2 dB | 39213 B | Our mouth, face and body can all talk.
+all.mp3 | 1.992s | -16.5 dB | -3.3 dB | 16173 B | We all like to smile.
+so.mp3 | 2.688s | -16.6 dB | -2.7 dB | 21741 B | A smile can say so much!
+talk.mp3 | 0.888s | -16.5 dB | -4.1 dB | 7341 B | We talk.
+song.mp3 | 1.368s | -16.6 dB | -3.2 dB | 11181 B | Sing a song.
+or.mp3 | 2.520s | -16.5 dB | -1.6 dB | 20397 B | We sing songs or dance.

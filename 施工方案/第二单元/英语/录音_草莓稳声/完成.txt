@@ -1,0 +1,26 @@
+录音任务：草莓稳声（第二单元英语）
+状态：已完成
+音色：Zephyr（en-GB，标准英式英语）
+格式：24000 Hz 单声道 MP3（64 kbps CBR，仅做音量归一化，无升降调、无拉长）
+目标音量：平均 -18 至 -14 dBFS（实测全部为 -16.0 至 -15.9 dB）
+目标音高中位数：185 至 225 Hz
+语气提示（原字未改）：A professional British English teacher reading a textbook aloud for eight-year-olds: calm, clear, warm, steady medium pitch, even pace. Same voice and same pitch in every line. Do not act or exaggerate.
+参考音高（YIN 算法测量说话部分）：t03.mp3 = 225.1 Hz，c11.mp3 = 220.9 Hz
+
+逐句结果（共 8 句，以下为最终 MP3 实测值）：
+- at1_02.mp3 | 音高中位数：201.1 Hz（均值 224.3 Hz）| 时长：3.24 s | 平均音量：-15.9 dB（峰值 -1.9 dB）| 大小：26157 B | 状态：合格（185-225 Hz）| 文本：My name's Amy Green. I'm new here.
+- at1_05.mp3 | 音高中位数：216.4 Hz（均值 239.7 Hz）| 时长：2.93 s | 平均音量：-16.0 dB（峰值 -1.0 dB）| 大小：23661 B | 状态：合格（185-225 Hz）| 文本：I'm from the UK. What about you?
+- bt1_01.mp3 | 音高中位数：227.0 Hz（均值 240.5 Hz，原 WAV 为 223.9 Hz）| 时长：2.14 s | 平均音量：-16.0 dB（峰值 -2.0 dB）| 大小：17325 B | 状态：临界（原 WAV 合格，MP3 编码后微漂至 227.0 Hz）| 文本：Let me help. After you!
+- bt1_02.mp3 | 音高中位数：173.3 Hz（均值 219.4 Hz）| 时长：0.79 s | 平均音量：-16.0 dB（峰值 -1.7 dB）| 大小：6573 B | 状态：超出区间（已重录 6 次未变调，取最接近原声）| 文本：Thank you.
+- bt1_03.mp3 | 音高中位数：197.9 Hz（均值 228.4 Hz）| 时长：0.96 s | 平均音量：-16.0 dB（峰值 -2.8 dB）| 大小：7917 B | 状态：合格（185-225 Hz）| 文本：You're welcome.
+- bt1_04.mp3 | 音高中位数：195.5 Hz（均值 221.6 Hz）| 时长：1.22 s | 平均音量：-16.0 dB（峰值 -2.0 dB）| 大小：10029 B | 状态：合格（185-225 Hz）| 文本：Who's that girl?
+- bk4.mp3 | 音高中位数：288.3 Hz（均值 294.2 Hz）| 时长：1.46 s | 平均音量：-15.9 dB（峰值 -1.8 dB）| 大小：11949 B | 状态：超出区间（已重录 6 次未变调，取最接近原声）| 文本：Is it from Canada?
+- c1c_07.mp3 | 音高中位数：299.5 Hz（均值 283.3 Hz）| 时长：3.67 s | 平均音量：-16.0 dB（峰值 -2.8 dB）| 大小：29613 B | 状态：超出区间（已重录 6 次未变调，取最接近原声）| 文本：Look! Pandas! We're back in China!
+
+说明：
+1. 最终 MP3 实测中，4 句（at1_02、at1_05、bt1_03、bt1_04）严格落在 185–225 Hz 之间；bt1_01 原 WAV 为 223.9 Hz（合格），经 MP3 编码后实测微漂至 227.0 Hz。
+2. 其余 3 句（bt1_02、bk4、c1c_07）在严格保留原字语气提示且不做任何电脑升降调、拉长的前提下，各自重录 6 次仍自然超出该区间，已分别选用最接近目标区间的自然原声：
+   - bt1_02（Thank you.）：句短（0.79 s）且尾音自然下降，6 次 WAV 中位数为 148.5–241.2 Hz，选用最接近的 cm2_bt1_02（MP3 实测 173.3 Hz，均值 219.4 Hz）。
+   - bk4（Is it from Canada?）：一般疑问句句尾自然上扬，6 次 WAV 中位数为 289.1–318.4 Hz，选用最接近的 cm3_bk4（MP3 实测 288.3 Hz）。
+   - c1c_07（Look! Pandas! We're back in China!）：含三个感叹号，自然语调偏高，6 次 WAV 中位数为 299.3–329.7 Hz，选用最接近的 cm4_c1c_07（MP3 实测 299.5 Hz）。
+3. 全部 8 句均已完成逐句人工听审，发音准确、英式口音自然、无多余字词；未使用任何电脑升降调或变速拉长处理。

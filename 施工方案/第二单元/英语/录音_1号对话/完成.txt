@@ -1,0 +1,22 @@
+完成：录音清单_1号对话.txt（共 16 个 MP3 文件）
+音色：15 条 Puck（同 b1.mp3 八九岁英式男孩语气）；bt1_05 为 Charon（亲切自然的年轻爸爸）
+规格：en-GB 标准英式英语，24000 Hz 单声道 64 kbps CBR MP3，平均响度 -18 至 -14 dBFS，不变声、不拉长。
+审核：16 条已全部试听核对，句首 Bye 清晰不吞音，bt2_05 的 her 和 gifts 的 s 均清晰可辨，Yes 未读成 Yeah。
+
+文件明细：
+- at1_03.mp3 (Puck) | dur=00:00:00.84 | mean=-16.0 dB | max=-5.5 dB | 6957 bytes | Me too!
+- at1_04.mp3 (Puck) | dur=00:00:01.37 | mean=-16.0 dB | max=-1.7 dB | 11181 bytes | Where are you from?
+- bt1_05.mp3 (Charon) | dur=00:00:01.73 | mean=-16.0 dB | max=-3.4 dB | 14061 bytes | That's our new neighbour, Amy.
+- at2_01.mp3 (Puck) | dur=00:00:01.80 | mean=-15.9 dB | max=-0.0 dB | 14637 bytes | Your dog is cute.
+- at2_02.mp3 (Puck) | dur=00:00:02.93 | mean=-15.9 dB | max=-1.0 dB | 23661 bytes | It has a long body and short legs.
+- at2_03.mp3 (Puck) | dur=00:00:01.75 | mean=-16.3 dB | max=0.0 dB | 14253 bytes | Yes, that's right.
+- at2_04.mp3 (Puck) | dur=00:00:01.37 | mean=-16.0 dB | max=-1.8 dB | 11181 bytes | Do you like dogs?
+- at2_05.mp3 (Puck) | dur=00:00:01.20 | mean=-15.9 dB | max=-2.5 dB | 9837 bytes | Yes, I do.
+- at2_06.mp3 (Puck) | dur=00:00:01.20 | mean=-16.0 dB | max=-1.6 dB | 9837 bytes | Dogs are friendly.
+- at2_07.mp3 (Puck) | dur=00:00:01.70 | mean=-15.9 dB | max=-1.8 dB | 13869 bytes | They can help us too.
+- bt2_01.mp3 (Puck) | dur=00:00:01.78 | mean=-15.9 dB | max=-3.8 dB | 14445 bytes | Bye, Mum. Love you!
+- bt2_02.mp3 (Puck) | dur=00:00:00.82 | mean=-16.0 dB | max=-2.1 dB | 6765 bytes | Bye, Dad.
+- bt2_03.mp3 (Puck) | dur=00:00:01.85 | mean=-15.9 dB | max=-2.9 dB | 15021 bytes | Do you often say that to your mum?
+- bt2_04.mp3 (Puck) | dur=00:00:01.97 | mean=-15.9 dB | max=-2.4 dB | 15981 bytes | Yes, I do. What about you?
+- bt2_05.mp3 (Puck) | dur=00:00:02.81 | mean=-16.0 dB | max=-1.6 dB | 22701 bytes | No, I don't. I often make her gifts.
+- bt2_06.mp3 (Puck) | dur=00:00:01.13 | mean=-15.9 dB | max=-1.3 dB | 9261 bytes | That's nice.

@@ -1,0 +1,37 @@
+英语单词 29 个，草莓老师（Zephyr），和 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_新讲法/y009.mp3 同一个声音、一样响（平均 -18 到 -14 dBFS）。24000 Hz 单声道 mp3。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_标准单词/ 。别的文件一个都不动。
+每个词录两遍，分开生成，存成两个文件：词_1.mp3、词_2.mp3（例如 leg_1.mp3、leg_2.mp3），一共 58 个文件。
+全部用标准英式发音（British RP），按斜线里的音标念，像英语词典里点喇叭听到的那样：一个文件只念一次这个词，完整、自然、清楚，语调往下落，时长约 0.5～0.9 秒。不要拖长，不要拆开，不要念音标、字母名和中文，不要加别的词。
+给语音模型的语气提示可以用：Say this single English word once in a clear, natural standard British RP accent, like a dictionary headword recording, falling intonation.
+
+has：has.　/hæz/　（末尾是 z）
+long：long.　/lɒŋ/　（元音是圆唇的短音 ɒ，不要念成美音 lawng）
+body：body.　/ˈbɒdi/　（ɒ 是圆唇短音，不要念成美音 bah-dy）
+short：short.　/ʃɔːt/　（不卷舌）
+leg：leg.　/leg/　（短短的 e，和 egg 一样）
+right：right.　/raɪt/
+fat：fat.　/fæt/　（清楚的 æ，末尾 t 要听得到）
+thin：thin.　/θɪn/　（舌尖放在牙齿中间，不要念成 fin 或 sin）
+slow：slow.　/sləʊ/　（英式 əʊ）
+love：love.　/lʌv/
+tail：tail.　/teɪl/
+her：her.　/hɜː/　（不卷舌）
+gift：gift.　/gɪft/
+picture：picture.　/ˈpɪktʃə/　（词尾不卷舌）
+card：card.　/kɑːd/　（长音 ɑː，不卷舌）
+sing：sing.　/sɪŋ/
+dance：dance.　/dɑːns/　（长音 ɑː，和 father 里的一样，不要念成美音 æ）
+face：face.　/feɪs/
+all：all.　/ɔːl/　（圆唇长音 ɔː）
+so：so.　/səʊ/　（英式 əʊ）
+talk：talk.　/tɔːk/　（圆唇长音 ɔː，l 不发音）
+song：song.　/sɒŋ/　（圆唇短音 ɒ）
+or：or.　/ɔː/　（圆唇长音 ɔː，不卷舌）
+much：much.　/mʌtʃ/
+be：be.　/biː/
+he：he.　/hiː/
+me：me.　/miː/
+she：she.　/ʃiː/
+we：we.　/wiː/
+
+录完自己听一遍核对，再在 录音_标准单词/ 里写 完成.txt。

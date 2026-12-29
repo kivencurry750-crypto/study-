@@ -1,0 +1,38 @@
+<div id="yg"><svg viewBox="0 0 1248 832" id="ygs"></svg><div id="ygc"></div><button id="ygb">▶ 播放动画</button></div>
+<style>#yg{background:#fffdf8;border:4px solid #c44a34;border-radius:20px;overflow:hidden;position:relative;margin:10px 0 20px}#ygs{display:block;width:100%}#ygc{background:#33332f;color:#ffe9a8;font-size:26px;text-align:center;padding:12px;min-height:1.6em}#ygb{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font:600 26px sans-serif;border:0;border-radius:40px;padding:18px 34px;background:#c44a34;color:#fff;cursor:pointer}#yg.on #ygb{display:none}</style>
+<script>
+// 叶公好龙动画：ygDraw(t) 画第 t 秒，全长 ygEnd 秒。分层图在 配图/叶公动画/
+const ygEnd=27,ygP='配图/叶公动画/透明_',ygS=document.getElementById('ygs');
+const C=x=>Math.max(0,Math.min(1,x)),E=x=>(x=C(x),x*x*(3-2*x)),R=(t,a,b)=>E((t-a)/(b-a));
+const I=(f,x,y,w,h,tr='',o=1)=>o<=0?'':`<image href="${f}" x="${x}" y="${y}" width="${w}" height="${h}" transform="${tr}" opacity="${o}"/>`;
+const cloud=(x,y,s,o,c)=>`<g transform="translate(${x} ${y}) scale(${s})" opacity="${o}" fill="${c}"><ellipse cx="0" cy="0" rx="150" ry="58"/><ellipse cx="-80" cy="-34" rx="80" ry="56"/><ellipse cx="20" cy="-58" rx="98" ry="70"/><ellipse cx="104" cy="-24" rx="78" ry="50"/></g>`;
+const bolt=(x,y,s,o)=>o?`<path transform="translate(${x} ${y}) scale(${s})" d="M0 0L-46 120L-8 112L-62 262L58 86L14 96L52 0Z" fill="#fff3a6" stroke="#f0b93a" stroke-width="5"/>`:'';
+const flashAt=(t,...a)=>a.some(k=>t>k&&t<k+.13||t>k+.22&&t<k+.32);
+const ring=(x,y,rx,ry,t,a)=>t<a?'':`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#ffe27a" fill-opacity="${t<a+1.5?.2+.14*Math.sin((t-a)*9):0}" stroke="#d63a2a" stroke-width="${t<a+1.5?9:5}"/>`;
+function storm(t,k){let s=`<rect width="1248" height="832" fill="#51606f" opacity="${.82*k}"/><g filter="url(#ygblur)">`;for(let i=0;i<9;i++)s+=cloud((i*211+t*(34+i%3*16))%1560-160,70+i%3*92+Math.sin(t+i)*9,1.05+.25*(i%3),.88*k,['#3e4a58','#56636f','#77838c'][i%3]);return s+'</g>'}
+function out(t){let s='<rect width="1248" height="832" fill="#5d6c7a"/><g filter="url(#ygblur)">';for(let i=0;i<16;i++)s+=cloud((i*173+t*(26+i%4*13))%1560-160,140+i%5*92,.62+.2*(i%3),.9,['#3c4856','#7d8a95','#566370','#95a1a9'][i%4]);return s+'</g>'}
+const rain=(t,k)=>{let s='';for(let i=0;i<46;i++){const x=i*137%1300,y=(i*89+t*760)%900-30;s+=`M${x} ${y}l-9 34`}return `<path d="${s}" stroke="#dfeaf0" stroke-width="3" opacity="${.55*k}" fill="none"/>`};
+const words=[[0,'叶公家里，到处都是龙'],[1.2,'衣服上，绣着龙'],[2.8,'帽子上，镶着龙'],[4.4,'墙壁上，画着龙'],[6,'柱子上，雕着龙'],[8,'天上的真龙听说了，要去看看他'],[10,'一下子，乌云滚滚，又打雷又闪电'],[13.6,'龙头伸进了南窗'],[16.4,'龙尾巴绕到了北窗'],[19,'叶公一回头，脸都白了'],[21.4,'他浑身发抖'],[23,'赶紧跑走了！'],[25.4,'原来，他喜欢的不是真龙']];
+function ygDraw(t){
+ let s='<defs><filter id="ygblur"><feGaussianBlur stdDeviation="9"/></filter><filter id="pale"><feColorMatrix type="matrix" values=".8 .1 .1 0 .1 .08 .84 .08 0 .1 .08 .1 .82 0 .12 0 0 0 1 0"/></filter><clipPath id="wl"><path d="M160 108L472 168V552L160 577Z"/></clipPath><clipPath id="wr"><path d="M1070 285L1193 262V515L1070 508Z"/></clipPath><clipPath id="hd"><path d="M160 108L472 168L900 100V640H345V563L160 577Z"/></clipPath><linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="1140" x2="1198" y1="0" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="tl" maskUnits="userSpaceOnUse" x="0" y="0" width="1248" height="832"><rect width="1200" height="832" fill="url(#tg)"/></mask></defs>';
+ if(t<8){const z=1+.03*t/8;s+=`<g transform="translate(${624*(1-z)} ${416*(1-z)}) scale(${z})">`+I('配图/叶公_1爱龙.jpg',0,0,1248,832)+ring(578,545,62,74,t,1.2)+ring(498,285,62,60,t,2.8)+ring(262,335,205,200,t,4.4)+ring(848,425,76,226,t,6)+'</g>';return s+`<rect width="1248" height="832" fill="#51606f" opacity="${R(t,7.5,8)}"/>`}
+ if(t<13){const k=R(t,9.3,10.8),p=(t-8)/5,f=flashAt(t,10.6,11.8);
+  s+=`<rect width="1248" height="832" fill="#cfe4ee"/>`+cloud(230,240,1,.9,'#fff')+cloud(960,170,.8,.9,'#fff')+storm(t,k)+bolt(300,130,1.5,flashAt(t,10.6))+bolt(930,90,1.7,flashAt(t,11.8));
+  const x=-760+p*1560,y=-60+p*330+Math.sin(t*3)*20;
+  s+=`<g transform="translate(${x} ${y}) rotate(${Math.sin(t*3-.8)*4} 430 240)">`+I(ygP+'飞龙.png',0,0,950,605)+'</g>'+rain(t,k)+(f?'<rect width="1248" height="832" fill="#fff" opacity=".45"/>':'');
+  return s+`<rect width="1248" height="832" fill="#51606f" opacity="${1-R(t,8,8.4)}"/>`}
+ const f=flashAt(t,13.3,15.6,18.6,22.4),h=R(t,13.5,15.6),q=R(t,16.2,18.2),scare=t>19,sh=scare&&t<23?Math.sin(t*46)*5:0,run=C((t-23)/2.1);
+ s+=I('配图/叶公动画/空屋.png',0,0,1248,832);
+ for(const w of ['wl','wr'])s+=`<g clip-path="url(#${w})">${out(t)}${bolt(w==='wl'?390:1140,w==='wl'?150:280,w==='wl'?1.1:.7,f)}${rain(t,1)}</g>`;
+ s+='<rect width="1248" height="832" fill="#2d3c50" opacity=".13" style="mix-blend-mode:multiply"/>';
+ const nod=Math.sin(t*1.8)*2*h,hx=-330+h*470;
+ s+=`<g clip-path="url(#hd)"><g transform="translate(${hx} ${122+nod*3}) rotate(${nod} 90 440)">`+I(ygP+'龙头.png',0,0,HD[0],HD[1])+'</g></g>';
+ s+=`<g mask="url(#tl)"><g transform="translate(${1560-q*300} ${262}) scale(-1 1) rotate(${Math.sin(t*2.2)*4*q} 20 40)">`+I(ygP+'龙尾.png',0,0,TL[0],TL[1])+'</g></g>';
+ if(!scare)s+=`<ellipse cx="700" cy="792" rx="100" ry="13" fill="#45382b" opacity=".25"/><g transform="translate(0 ${Math.sin(t*2)*2})">`+I(ygP+'叶公_开心.png',700-HP[0]/2,792-HP[1],HP[0],HP[1],'translate(1400 0) scale(-1 1)')+'</g>';
+ else{const x=700+run*run*620,b=run>0?Math.abs(Math.sin((t-23)*9))*22:0,o=1-R(t,24.6,25.1);s+=`<g opacity="${o}"><ellipse cx="${x}" cy="792" rx="110" ry="13" fill="#45382b" opacity=".25"/><g transform="translate(${sh} ${-b})">`+I(ygP+'叶公_吓跑.png',x-RN[0]/2,790-RN[1],RN[0],RN[1])+'</g></g>'+(t<20.2?`<text x="${900}" y="330" font-size="96" font-weight="800" fill="#d63a2a">！</text>`:'')}
+ return s+(f?'<rect width="1248" height="832" fill="#fff" opacity=".3"/>':'')+`<rect width="1248" height="832" fill="#51606f" opacity="${1-R(t,13,13.4)}"/>`}
+const HD=[376,493],TL=[450,420],HP=[263,520],RN=[484,500];
+function ygShow(t){ygS.innerHTML=ygDraw(t);document.getElementById('ygc').textContent=words.findLast(w=>w[0]<=t)[1]}
+let ygT;document.getElementById('ygb').onclick=()=>{document.getElementById('yg').classList.add('on');const a=performance.now();(function g(){const t=(performance.now()-a)/1000;if(t>=ygEnd){document.getElementById('yg').classList.remove('on');document.getElementById('ygb').textContent='↻ 再看一遍';return}ygShow(t);requestAnimationFrame(g)})()};
+ygShow(15.9);
+</script>

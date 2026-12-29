@@ -1,0 +1,10 @@
+完成：录音清单_1号试听.txt（共 4 个 MP3 文件）
+音色：Puck（同 b1.mp3，八九岁小男孩轻快自然语气，不变声、不拉长）
+规格：24000 Hz 单声道 64 kbps CBR MP3，平均响度 -18 至 -14 dBFS
+说明：z1、z2 采用 zh-CN 语种提示确保“张鹏”（zhāng péng）、“山东”（shān dōng）读标准普通话，其余英文词读英式英语；c1、c2 为标准普通话。4 条均已逐个试听核对。
+
+文件明细：
+- z1.mp3 | dur=00:00:02.83 | mean=-16.0 dB | max=-0.8 dB | 22893 bytes | Hi! I'm 张鹏. What's your name?
+- z2.mp3 | dur=00:00:01.90 | mean=-15.9 dB | max=-0.9 dB | 15405 bytes | I'm from 山东, China.
+- c1.mp3 | dur=00:00:04.32 | mean=-16.4 dB | max=-0.1 dB | 34797 bytes | 我演池子！我最爱躺着，一动也不想动。
+- c2.mp3 | dur=00:00:05.42 | mean=-16.1 dB | max=0.0 dB | 43629 bytes | 电钻一振动，就发出声音。声音在空气里传，最后进了耳朵！

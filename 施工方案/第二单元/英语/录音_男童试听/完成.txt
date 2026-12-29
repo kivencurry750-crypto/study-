@@ -1,0 +1,23 @@
+完成：录音清单_男童试听.txt（共 6 个 MP3 文件）
+文本：Hi! I'm Zhang Peng. What's your name? I'm from Shandong, China.
+语气提示：an eight-year-old British schoolboy, light, bright, slightly higher pitch, playful and natural, chatting with a new friend.
+规格：en-GB，24000 Hz 单声道 64 kbps CBR MP3，平均响度 -18 至 -14 dBFS，无变声、不升调、不拉长。
+
+音色对应：
+- b1.mp3：Puck
+- b2.mp3：Leda
+- b3.mp3：Sadachbia
+- b4.mp3：Achird
+- b5.mp3：Zephyr
+- b6.mp3：Fenrir（额外挑选的明亮活力男声）
+
+选声建议：
+综合八九岁小男孩的自然度、清晰度和活泼感，推荐首选 b1（Puck），发音自然友好、英式口音稳；其次可对比 b6（Fenrir，更明亮有活力）和 b4（Achird，更轻快柔和）。最终请家长以实际试听为准。
+
+文件明细：
+- b1.mp3 (Puck) | dur=00:00:05.33 | mean=-15.9 dB | max=-0.3 dB | 42861 bytes
+- b2.mp3 (Leda) | dur=00:00:05.06 | mean=-15.9 dB | max=0.0 dB | 40749 bytes
+- b3.mp3 (Sadachbia) | dur=00:00:05.40 | mean=-16.0 dB | max=-0.2 dB | 43437 bytes
+- b4.mp3 (Achird) | dur=00:00:05.02 | mean=-15.9 dB | max=-1.1 dB | 40365 bytes
+- b5.mp3 (Zephyr) | dur=00:00:04.99 | mean=-15.9 dB | max=-0.6 dB | 40173 bytes
+- b6.mp3 (Fenrir) | dur=00:00:04.92 | mean=-15.9 dB | max=-0.0 dB | 39597 bytes

@@ -1,0 +1,55 @@
+清单：/Users/yulan/协作/三下预习/施工方案/第二单元/语文/录音清单_三课改.txt
+声音：草莓 = Zephyr，年糕 / 年糕·池子 = Leda（zh-CN，24000 Hz 单声道 MP3，64 kbps）
+共完成：49 条（总时长 504.73 秒，总大小 4,049,181 字节）+ 叶公三段原文.txt
+响度核对：全部 49 条平均响度均在 -17.0 至 -16.9 dBFS 之间（符合 -18 到 -14 dBFS 要求，无异常）。
+试听抽检：L02、L08、L13 三段《叶公好龙》朗读及 L17（叶公好龙 hào）已逐字试听核对，一字不差，读音准确。
+
+G00.mp3	13.54s	mean=-17.0 dBFS	max=-1.4 dBFS	108525 B
+G01.mp3	5.95s	mean=-17.0 dBFS	max=-1.2 dBFS	47853 B
+G02.mp3	13.20s	mean=-16.9 dBFS	max=-2.3 dBFS	105837 B
+G03.mp3	13.01s	mean=-16.9 dBFS	max=-1.8 dBFS	104301 B
+G04.mp3	16.01s	mean=-17.0 dBFS	max=-1.8 dBFS	128301 B
+G05.mp3	16.80s	mean=-17.0 dBFS	max=-1.3 dBFS	134637 B
+G06.mp3	11.30s	mean=-17.0 dBFS	max=-1.2 dBFS	90669 B
+G07.mp3	9.77s	mean=-16.9 dBFS	max=-3.6 dBFS	78381 B
+G08.mp3	7.06s	mean=-17.0 dBFS	max=-2.0 dBFS	56685 B
+G09.mp3	10.20s	mean=-17.0 dBFS	max=-2.8 dBFS	81837 B
+G10.mp3	10.06s	mean=-16.9 dBFS	max=-2.8 dBFS	80685 B
+H01.mp3	15.31s	mean=-17.0 dBFS	max=-2.1 dBFS	122733 B
+H02.mp3	7.63s	mean=-17.0 dBFS	max=-3.3 dBFS	61293 B
+H03.mp3	6.58s	mean=-17.0 dBFS	max=-2.8 dBFS	52845 B
+H04.mp3	4.66s	mean=-17.0 dBFS	max=-1.3 dBFS	37485 B
+H05.mp3	6.77s	mean=-16.9 dBFS	max=-2.3 dBFS	54381 B
+H06.mp3	6.84s	mean=-16.9 dBFS	max=-1.7 dBFS	54957 B
+H07.mp3	17.88s	mean=-17.0 dBFS	max=-1.5 dBFS	143277 B
+H08.mp3	4.56s	mean=-17.0 dBFS	max=-3.0 dBFS	36717 B
+H09.mp3	4.13s	mean=-16.9 dBFS	max=-4.3 dBFS	33261 B
+H10.mp3	8.93s	mean=-16.9 dBFS	max=-2.4 dBFS	71661 B
+H11.mp3	6.58s	mean=-16.9 dBFS	max=-1.8 dBFS	52845 B
+C06a.mp3	3.02s	mean=-16.9 dBFS	max=-1.7 dBFS	24429 B
+C06b.mp3	3.55s	mean=-17.0 dBFS	max=-2.2 dBFS	28653 B
+C06c.mp3	10.13s	mean=-16.9 dBFS	max=-2.4 dBFS	81261 B
+C09n.mp3	12.60s	mean=-17.0 dBFS	max=-3.0 dBFS	101037 B
+C12n.mp3	14.76s	mean=-16.9 dBFS	max=-2.6 dBFS	118317 B
+C18n.mp3	14.38s	mean=-16.9 dBFS	max=-2.5 dBFS	115245 B
+C21n.mp3	25.06s	mean=-17.0 dBFS	max=-1.5 dBFS	200685 B
+C24n.mp3	13.32s	mean=-16.9 dBFS	max=-3.5 dBFS	106797 B
+R01.mp3	8.21s	mean=-17.0 dBFS	max=-1.2 dBFS	65901 B
+L01.mp3	9.72s	mean=-16.9 dBFS	max=-1.7 dBFS	77997 B
+L02.mp3	24.65s	mean=-16.9 dBFS	max=-1.5 dBFS	197421 B
+L03.mp3	15.96s	mean=-17.0 dBFS	max=-4.1 dBFS	127917 B
+L04.mp3	11.40s	mean=-16.9 dBFS	max=-2.2 dBFS	91437 B
+L05.mp3	10.73s	mean=-16.9 dBFS	max=-2.7 dBFS	86061 B
+L06.mp3	4.92s	mean=-17.0 dBFS	max=-2.4 dBFS	39597 B
+L07.mp3	5.11s	mean=-16.9 dBFS	max=-3.1 dBFS	41133 B
+L08.mp3	16.80s	mean=-17.0 dBFS	max=-2.6 dBFS	134637 B
+L09.mp3	3.41s	mean=-16.9 dBFS	max=-2.1 dBFS	27501 B
+L10.mp3	13.97s	mean=-16.9 dBFS	max=-1.6 dBFS	111981 B
+L11.mp3	8.21s	mean=-17.0 dBFS	max=-2.8 dBFS	65901 B
+L12.mp3	7.99s	mean=-16.9 dBFS	max=-1.3 dBFS	64173 B
+L13.mp3	11.47s	mean=-17.0 dBFS	max=0.0 dBFS	92013 B
+L14.mp3	9.84s	mean=-16.9 dBFS	max=-1.0 dBFS	78957 B
+L15.mp3	5.57s	mean=-17.0 dBFS	max=-4.3 dBFS	44781 B
+L16.mp3	7.58s	mean=-17.0 dBFS	max=-3.6 dBFS	60909 B
+L17.mp3	9.02s	mean=-17.0 dBFS	max=-2.9 dBFS	72429 B
+L18.mp3	6.58s	mean=-16.9 dBFS	max=-1.3 dBFS	52845 B

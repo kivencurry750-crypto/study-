@@ -1,0 +1,17 @@
+草莓老师读英文的声音，家长已选定：就是下面这 5 个单词的声音。Zephyr，标准英式英语（en-GB）。先反复听，再录：
+/Users/yulan/协作/三下预习/英语打卡新录/d39.mp3 （Canada）
+/Users/yulan/协作/三下预习/英语打卡新录/d42.mp3 （teacher）
+/Users/yulan/协作/三下预习/英语打卡新录/d45.mp3 （make）
+/Users/yulan/协作/三下预习/英语打卡新录/d60.mp3 （boy）
+/Users/yulan/协作/三下预习/英语打卡新录/d63.mp3 （students）
+现在用同一个人、同样高低、同样语气读句子：亲切、清楚、平稳，像老师领读，不演角色，不压低嗓子，不忽高忽低。
+8 句一次录完，用同一段语气提示。量每句说话部分的音高中位数，都要在 215 到 270 Hz 之间，超出的重录；不许用电脑升降调、拉长。平均 -18 到 -14 dBFS，24000 Hz 单声道 mp3。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_草莓定音句子/ ，文件名是冒号前的编号。只读冒号后面的英文。最后写 完成.txt，写上每句音高。已有文件都不动，不删任何文件。
+s1：Jump and dance.
+s2：We like fruit.
+s3：Who's that girl?
+s4：It has a long body and short legs.
+s5：Hello, boys and girls! Let's read together.
+s6：Welcome to China!
+s7：The boy is my neighbour.
+s8：Do you love your mum and dad?

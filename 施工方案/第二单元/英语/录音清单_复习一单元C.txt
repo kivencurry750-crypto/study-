@@ -1,0 +1,14 @@
+草莓老师（Zephyr），和 录音_英式/a08.mp3 同一个声音、一样响（平均 -18 到 -14 dBFS），标准英式发音，24000 Hz 单声道 mp3。给三年级孩子跟读用，自然、清楚、稍慢，问句要有问的语气，不夸张。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_复习一单元C/ ，每行一个文件，文件名就是冒号前的编号（例如 c01.mp3）。只读冒号后面的英文，一个词不多、一个词不少。Linlin 念中文“林林”，Henan 念中文“河南”。
+录完逐个听一遍核对，再在同一文件夹写 完成.txt。已有文件都不动，不删任何文件。只做这件事。
+
+c01：Hi! I'm John. Where are you from?
+c02：I'm from Henan, China. My name is Linlin.
+c03：Do you like pineapple rice?
+c04：After you.
+c05：Welcome to China!
+c06：What's this girl's name?
+c07：She's from the USA.
+c08：Nice to meet you too.
+c09：That's my neighbour, Beaver.
+c10：East or west, home is best!

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>英语 每日打卡 全部日子</title>
+<style>
+:root{
+  --ink:#2a2620;
+  --text:#2a2620;
+  --mute:#6b645c;
+  --or:#7440c4;
+  --or-dark:#6b3fb8;
+  --or-bg:#efe8fb;
+  --paper:#fff;
+  --bg:#fbf9f4;
+  --line:#e3ddd2;
+  --en:"Avenir Next","Helvetica Neue",Arial,sans-serif;
+  --zh:"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --big:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{
+  margin:0;
+  padding:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--zh);
+  -webkit-tap-highlight-color:transparent;
+}
+a{color:inherit;text-decoration:none}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:10;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 16px;
+  min-height:64px;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.icon-btn{
+  width:48px;
+  height:48px;
+  border-radius:50%;
+  background:#f3efe7;
+  color:var(--ink);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.icon-btn svg{
+  width:24px;
+  height:24px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.icon-btn:active{transform:translateY(1px)}
+.stage-pill{
+  font:900 22px/1.4 var(--big);
+  color:var(--ink);
+  white-space:nowrap;
+}
+.stage-pill span{
+  margin-left:.75em;
+}
+.top-right{
+  margin-left:auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.count-pill{
+  height:40px;
+  display:inline-flex;
+  align-items:center;
+  padding:0 16px;
+  border-radius:20px;
+  background:var(--or-bg);
+  color:var(--or-dark);
+  font-size:15px;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.wrap{
+  width:min(1160px,calc(100% - 40px));
+  margin:18px auto 36px;
+}
+.page-head{
+  margin:0 0 14px;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.page-head h1{
+  margin:0;
+  font:900 32px/1.2 var(--big);
+  color:var(--ink);
+}
+.page-head p{
+  margin:0;
+  font-size:15px;
+  color:var(--mute);
+}
+
+.tbl-head{
+  display:grid;
+  grid-template-columns:156px minmax(180px,1fr) minmax(300px,2fr) 24px;
+  gap:16px;
+  padding:10px 20px;
+  font-size:14px;
+  font-weight:700;
+  color:var(--mute);
+}
+
+.day-list{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.day-row{
+  display:grid;
+  grid-template-columns:156px minmax(180px,1fr) minmax(300px,2fr) 24px;
+  gap:16px;
+  align-items:center;
+  background:var(--paper);
+  border:2px solid transparent;
+  border-radius:18px;
+  padding:14px 20px;
+  box-shadow:0 4px 16px rgba(82,40,150,.08);
+  transition:border-color .15s,background .15s,transform .1s;
+}
+.day-row:hover{
+  border-color:#cdb8ee;
+  background:#fcfaff;
+}
+.day-row:active{
+  transform:translateY(1px);
+}
+.day-row:focus-visible{
+  outline:3px solid var(--or);
+  outline-offset:2px;
+}
+
+.col-day{
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+.day-num{
+  font:900 20px/1.2 var(--big);
+  color:var(--or-dark);
+}
+.day-sub{
+  font-size:13px;
+  color:var(--mute);
+}
+
+.col-new,.col-rev{
+  min-width:0;
+}
+.cell-label{
+  display:none;
+  font-size:12px;
+  font-weight:700;
+  color:var(--mute);
+  margin-bottom:4px;
+}
+
+.new-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.new-chip{
+  display:inline-block;
+  padding:3px 10px;
+  border-radius:99px;
+  background:var(--or-bg);
+  color:var(--or-dark);
+  font-size:14px;
+  font-weight:600;
+  line-height:1.4;
+}
+.new-chip.opt{
+  background:#e8f4ef;
+  color:#1f6a5d;
+}
+
+.rev-list{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.rev-grp{
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  line-height:1.5;
+  flex-wrap:wrap;
+}
+.rev-badge{
+  flex:none;
+  display:inline-block;
+  padding:2px 9px;
+  border-radius:99px;
+  background:#f3efe7;
+  color:var(--ink);
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.rev-items{
+  font-size:15px;
+  color:var(--text);
+}
+
+.empty-dash{
+  color:#b5aca0;
+  font-size:15px;
+}
+
+.col-arr{
+  display:grid;
+  place-items:center;
+  color:var(--or);
+}
+.col-arr svg{
+  width:20px;
+  height:20px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+@media (max-width:760px){
+  .topbar{padding:8px 12px;min-height:58px;gap:8px}
+  .icon-btn{width:42px;height:42px}
+  .stage-pill{font-size:18px}
+  .count-pill{height:34px;padding:0 12px;font-size:13px}
+  .wrap{width:calc(100% - 24px);margin:14px auto 28px}
+  .page-head h1{font-size:24px}
+  .page-head p{font-size:13px}
+  .tbl-head{display:none}
+  .day-row{
+    grid-template-columns:1fr 22px;
+    gap:10px 8px;
+    padding:14px 14px;
+    border-radius:16px;
+    align-items:start;
+  }
+  .col-day{
+    grid-column:1;
+    flex-direction:row;
+    align-items:baseline;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .day-num{font-size:18px}
+  .col-arr{grid-column:2;grid-row:1;align-self:center}
+  .col-new,.col-rev{grid-column:1 / -1}
+  .cell-label{display:block}
+  .rev-items{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="icon-btn" href="../../../新界面预览/主页_全部课程.html#en" aria-label="回到主界面">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M18 4L8 14L18 24"/></svg>
+  </a>
+  <div class="stage-pill">英语<span>全部日子</span></div>
+  <div class="top-right">
+    <div class="count-pill" id="day-count"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="page-head">
+    <h1>每日打卡安排总表</h1>
+    <p>点任意一天直接打开打卡</p>
+  </div>
+  <div class="tbl-head" aria-hidden="true">
+    <div>第几天</div>
+    <div>今天新学</div>
+    <div>今天复习</div>
+    <div></div>
+  </div>
+  <div class="day-list" id="day-list"></div>
+</main>
+
+<script src="做页面/打卡/素材和图.js"></script>
+<script src="做页面/打卡/一单元内容.js"></script>
+<script src="做页面/打卡/每日内容.js"></script>
+<script src="做页面/打卡/每日内容_一单元.js"></script>
+<script src="做页面/打卡/每天安排.js"></script>
+<script>
+(() => {
+  const esc = s => String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
+  const arrowSVG = '<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M10 4L20 14L10 24"/></svg>';
+  const rows = [];
+
+  for (let day = 1; day <= 末日; day++) {
+    let cfg, href, sub;
+    if (day <= 7) {
+      cfg = typeof U1_DAYS !== 'undefined' ? U1_DAYS[String(day)] : null;
+      href = `打卡_一单元第${day}天.html`;
+      sub = `一单元 第 ${day} 天`;
+    } else if (day <= 14) {
+      const u2 = day - 7;
+      cfg = typeof DAYS !== 'undefined' ? DAYS[String(u2)] : null;
+      href = `打卡_第${u2}天.html`;
+      sub = `二单元 第 ${u2} 天`;
+    } else {
+      const d = day - 7;
+      cfg = typeof DAYS !== 'undefined' ? DAYS[String(d)] : null;
+      href = `打卡_复习.html?day=${day}`;
+      sub = '只复习';
+    }
+
+    if (!cfg || !Array.isArray(cfg.steps) || !cfg.steps.length) continue;
+
+    const newSteps = cfg.steps.filter(s => s.tag !== '复习');
+    const revSteps = cfg.steps.filter(s => s.tag === '复习');
+
+    const newHTML = newSteps.length
+      ? `<div class="new-list">${newSteps.map(s =>
+          `<span class="new-chip${s.optional ? ' opt' : ''}">${esc(s.title)}${s.optional ? '（选做）' : ''}</span>`
+        ).join('')}</div>`
+      : '<span class="empty-dash">—</span>';
+
+    let revHTML = '<span class="empty-dash">—</span>';
+    if (revSteps.length) {
+      const byN = new Map();
+      for (const s of revSteps) {
+        const n = s.第 || 0;
+        if (!byN.has(n)) byN.set(n, []);
+        byN.get(n).push(s.title);
+      }
+      const groups = [...byN.entries()].sort((a, b) => a[0] - b[0]);
+      revHTML = `<div class="rev-list">${groups.map(([n, titles]) =>
+        `<div class="rev-grp"><span class="rev-badge">第 ${n} 天复习</span><span class="rev-items">${titles.map(esc).join('、')}</span></div>`
+      ).join('')}</div>`;
+    }
+
+    rows.push(`<a class="day-row" href="${href}">
+      <div class="col-day">
+        <span class="day-num">第 ${day} 天</span>
+        <span class="day-sub">${sub}</span>
+      </div>
+      <div class="col-new">
+        <div class="cell-label">今天新学</div>
+        ${newHTML}
+      </div>
+      <div class="col-rev">
+        <div class="cell-label">今天复习</div>
+        ${revHTML}
+      </div>
+      <div class="col-arr" aria-hidden="true">${arrowSVG}</div>
+    </a>`);
+  }
+
+  document.getElementById('day-list').innerHTML = rows.join('');
+  document.getElementById('day-count').textContent = `共 ${rows.length} 天`;
+})();
+</script>
+</body>
+</html>

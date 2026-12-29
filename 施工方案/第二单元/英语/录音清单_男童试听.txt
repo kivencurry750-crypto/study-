@@ -1,0 +1,9 @@
+挑一个像八九岁小男孩说英语的声音，录 6 种给家长听。读同一段：Hi! I'm Zhang Peng. What's your name? I'm from Shandong, China.
+语气提示都用：an eight-year-old British schoolboy, light, bright, slightly higher pitch, playful and natural, chatting with a new friend. 标准英式英语，不要像大人装小孩，不要像女孩。只靠声音和语气提示，不用电脑变声、不升调、不拉长。
+b1：Puck
+b2：Leda
+b3：Sadachbia
+b4：Achird
+b5：Zephyr
+b6：再从你能用的声音里挑一个最像小男孩的，用了哪个写进 完成.txt
+音量平均 -18 到 -14 dBFS，24000 Hz 单声道 mp3。放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_男童试听/ ，文件名 b1.mp3～b6.mp3。录完逐个听，在同一文件夹写 完成.txt，写明每个用的声音、哪个最像小男孩。已有文件都不动，不删任何文件。

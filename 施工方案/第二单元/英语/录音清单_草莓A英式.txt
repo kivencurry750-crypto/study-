@@ -1,0 +1,21 @@
+草莓老师读英文的声音，家长已经选定，就是她最早录的这 6 句。先反复听，再录：
+/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_汤圆最早/a1.mp3 （Where are you from?）
+/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_汤圆最早/a2.mp3 （I'm from Shandong, China.）
+/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_汤圆最早/a3.mp3 （I'm from the UK.）
+/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_汤圆最早/a4.mp3 （Say "Hello!" and be nice.）
+/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_汤圆最早/a5.mp3 （A new friend is here.）
+/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_汤圆最早/a6.mp3 （Give it a try!）
+Zephyr。声音、高低、语气、快慢都照这 6 句，一听就是同一个人；只把读音改成标准英式（en-GB，RP）：from 读 /frɒm/，where 读 /weə/，here 读 /hɪə/，词尾的 r 不卷舌，dance 读 /dɑːns/，body 读 /ˈbɒdi/，picture 读 /ˈpɪktʃə/，short 读 /ʃɔːt/。Shandong 用普通话读“山东”。
+g1 到 g6 要和对应的 a1 到 a6 一样的感觉。g7 语速也照它们，不拖长，不赶。w1 到 w3 每条只读一个单词、一遍，陈述语气。
+10 条一次录完，用同一段语气提示，不忽高忽低。先量 a1 到 a6 的音高，再量新录的，差太多的重录。不许用电脑升降调、变速、拉长，不许剪拼。平均 -18 到 -14 dBFS，24000 Hz 单声道 mp3，前后空白各不超过 0.15 秒，词头词尾不切掉。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_草莓A英式/ ，文件名是冒号前的编号。只读冒号后面的英文。最后写 完成.txt，写上时长、音高和用的语气提示原文。已有文件都不动，不删任何文件。
+g1：Where are you from?
+g2：I'm from Shandong, China.
+g3：I'm from the UK.
+g4：Say "Hello!" and be nice.
+g5：A new friend is here.
+g6：Give it a try!
+g7：It has a long body and short legs.
+w1：picture
+w2：body
+w3：dance

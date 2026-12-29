@@ -1,0 +1,22 @@
+录音任务：草莓补8句（第二单元英语）
+状态：已完成（全部 8 句 MP3 实测均在 180–235 Hz 之间）
+音色：Zephyr（标准英式英语 en-GB；c1b_04 的 Nihao/Linlin 用 zh-CN 普通话读“你好”“林林”）
+格式：24000 Hz 单声道 MP3（64 kbps CBR，仅做音量归一化，无升降调、无拉长）
+目标音量：平均 -18 至 -14 dBFS
+目标音高中位数：180 至 235 Hz
+语气提示（原字未改）：A professional British English teacher reading a textbook aloud for eight-year-olds: calm, clear, warm, steady medium pitch, even pace. Same voice and same pitch in every line. Do not act or exaggerate.
+参考音高（YIN 算法测量说话部分）：录音_课文视频男声/bt1_02.mp3 = 223.8 Hz，bt1_04.mp3 = 228.3 Hz，录音_英式/t03.mp3 = 225.1 Hz
+
+逐句结果（共 8 句，最终 MP3 实测值）：
+- c1b_01.mp3 | 音高中位数：215.8 Hz（均值 221.0 Hz，119 帧）| 时长：2.86 s | 平均音量：-16.0 dB（峰值 -0.9 dB）| 大小：23085 B | 状态：合格（180-235 Hz） | 文本：Hello! I'm from Thailand.
+- c1b_04.mp3 | 音高中位数：221.9 Hz（均值 228.6 Hz，131 帧）| 时长：2.09 s | 平均音量：-16.0 dB（峰值 -3.0 dB）| 大小：16941 B | 状态：合格（180-235 Hz） | 文本：Nihao! I'm Linlin.
+- c1b_05.mp3 | 音高中位数：195.2 Hz（均值 214.5 Hz，146 帧）| 时长：2.76 s | 平均音量：-16.0 dB（峰值 -1.6 dB）| 大小：22317 B | 状态：合格（180-235 Hz） | 文本：I'm Malee. I'm from Thailand.
+- c03.mp3 | 音高中位数：225.6 Hz（均值 252.4 Hz，98 帧）| 时长：2.23 s | 平均音量：-15.9 dB（峰值 -3.4 dB）| 大小：18093 B | 状态：合格（180-235 Hz） | 文本：Do you like pineapple rice?
+- c05.mp3 | 音高中位数：196.0 Hz（均值 230.8 Hz，81 帧）| 时长：1.75 s | 平均音量：-15.9 dB（峰值 -2.2 dB）| 大小：14253 B | 状态：合格（180-235 Hz） | 文本：Welcome to China!
+- bread06.mp3 | 音高中位数：225.1 Hz（均值 234.1 Hz，41 帧）| 时长：1.03 s | 平均音量：-15.8 dB（峰值 -2.4 dB）| 大小：8493 B | 状态：合格（180-235 Hz） | 文本：Smile!
+- q03.mp3 | 音高中位数：213.2 Hz（均值 221.5 Hz，132 帧）| 时长：2.28 s | 平均音量：-15.9 dB（峰值 -3.4 dB）| 大小：18477 B | 状态：合格（180-235 Hz） | 文本：What do you often make for your mum?
+- q05.mp3 | 音高中位数：223.4 Hz（均值 241.0 Hz，132 帧）| 时长：2.04 s | 平均音量：-15.9 dB（峰值 -4.3 dB）| 大小：16557 B | 状态：合格（180-235 Hz） | 文本：Do you love your mum and dad?
+
+说明：
+1. 全部 8 句均已完成逐句人工听审，发音准确、无多余字词；Thailand、Malee 发音标准，c1b_04 中的 Nihao、Linlin 已使用普通话“你好”“林林”朗读。
+2. 未使用任何电脑升降调或变速拉长处理；所有音高结果均为原声自然录制并实测所得。

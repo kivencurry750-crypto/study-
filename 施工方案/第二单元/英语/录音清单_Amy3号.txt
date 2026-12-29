@@ -1,0 +1,16 @@
+Amy 的声音：Leda，三年级小女孩，年轻、活泼、清亮。要和 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_课文视频男声/at1_02.mp3 、at1_05.mp3 （同一文件夹）听起来是同一个人、同样高低、同样语气。先反复听这两句再录。标准英式英语（en-GB），清楚自然，不要太快，给三年级孩子跟读。
+12 句要一次录完，语气一致，不要忽高忽低。量每句说话部分的音高中位数，要在 245 到 310 Hz 之间，超出的重录；不许用电脑升降调、拉长。平均 -18 到 -14 dBFS，24000 Hz 单声道 mp3。
+Zhang Peng 用普通话读“张鹏”（zhāng péng）。UK 读两个字母。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_Amy3号/ ，文件名是冒号前的编号。只读冒号后面的英文。最后写 完成.txt，写上每句音高。已有文件都不动，不删任何文件。
+bt1_01：Let me help. After you!
+bt1_03：You're welcome.
+bl1_02：Who's that man?
+br1_01：Mike is my classmate.
+br1_02：He is from Canada.
+br1_03：Zhang Peng is my classmate.
+br1_04：He is my neighbour too.
+br1_05：Miss White is my English teacher.
+br1_06：She is very nice.
+br1_07：Mum, I like my new school.
+c1b_06：Hello! I'm Amy. I'm from the UK.
+al1_02：Hi! I'm Amy. I'm from the UK.

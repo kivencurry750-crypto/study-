@@ -1,0 +1,27 @@
+完成
+清单：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音清单_单音最后2个.txt
+输出目录：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_单音最后2个/
+音色：草莓老师（Zephyr，zh-CN）
+格式：24000 Hz 单声道 MP3（64 kbps CBR，libmp3lame）
+响度参考：录音_a中文写法/h7.mp3（实测 mean_volume -17.3 dB，max_volume -7.0 dB，时长 0.528s）
+处理说明：仅做音量增益（必要时轻限幅防削波），未使用任何软件变速、变调或拉长。
+总计：16 个 MP3 文件（o_1.mp3～o_8.mp3，ture_1.mp3～ture_8.mp3）+ 本 完成.txt
+重录说明：初版中 o_4（带轻 w 滑音/上扬）、o_5（偏 ou/上扬）、o_6（r1 上扬、r2 过短 0.23s 上扬）、o_8（r1 首段跳音偏长）、ture_4（r1 略降）、ture_8（r1 略降）已重录并逐条试听及 F0 曲线核验；ture_1 比较 r1（0.51s，std 7.7Hz）与 r2（1.63s，std 7.8Hz）后保留更贴近 0.35s 的 r1。
+
+明细（文件名 | 源WAV | 时长 | mean_volume | max_volume | 字节 | 音高F0 | 提示摘要）：
+o_1.mp3 | last2_o_1.wav | 1.104s | -17.3 dB | -8.0 dB | 9069 B | F0 226-238Hz (std 2.5Hz) | en: single Mandarin pinyin vowel ō, perfectly flat steady high first tone (55), zero dip/rise, lips rounded, ~0.3s
+o_2.mp3 | last2_o_2.wav | 0.840s | -17.3 dB | -7.4 dB | 6957 B | F0 224-238Hz (std 2.8Hz) | zh: 汉语拼音单韵母 o 第一声阴平 ō，音高完全平直，圆唇固定，约 0.3-0.35s
+o_3.mp3 | last2_o_3.wav | 0.792s | -17.3 dB | -9.3 dB | 6573 B | F0 242-253Hz (std 2.7Hz) | en: bare pinyin monophthong o, sustained level first tone like one steady high note, ~0.32s
+o_4.mp3 | last2_o_4_r2.wav | 0.912s | -17.3 dB | -6.6 dB | 7533 B | F0 250-255Hz (std 1.8Hz) | en (r2): pure Mandarin final o Tone 1 locked constant pitch, no w-glide/dip/rise, ~0.35s
+o_5.mp3 | last2_o_5_r2.wav | 0.960s | -17.3 dB | -10.1 dB | 7917 B | F0 242-261Hz (std 3.9Hz) | zh (r2): 播音员单元音示范，平直第一声 ō，不滑成 ou 不拐弯，约 0.3-0.35s
+o_6.mp3 | last2_o_6_r3.wav | 1.440s | -17.3 dB | -6.9 dB | 11757 B | F0 220-231Hz (std 2.6Hz) | en (r3): single pinyin vowel ō high flat Tone 1 like tuning note, zero rise/dip, ~0.35s
+o_7.mp3 | last2_o_7.wav | 0.888s | -17.3 dB | -6.2 dB | 7341 B | F0 218-229Hz (std 2.4Hz) | en: single syllable ō dead-flat high pitch contour, no glide/w-onset, crisp ~0.3s
+o_8.mp3 | last2_o_8_r2.wav | 0.504s | -17.3 dB | -7.5 dB | 4269 B | F0 233-242Hz (std 2.2Hz) | zh (r2): 单个拼音单韵母 ō，高平调第一声起中收平稳，音高纹丝不动，约 0.35s
+ture_1.mp3 | last2_ture_1.wav | 0.576s | -17.3 dB | -7.7 dB | 4845 B | F0 258-289Hz (std 7.7Hz) | en: single Mandarin character 车 (chē) flat high first tone (55), retroflex ch- + e like 鹅, ~0.35s
+ture_2.mp3 | last2_ture_2.wav | 0.672s | -17.3 dB | -5.3 dB | 5613 B | F0 258-270Hz (std 4.2Hz) | zh: 汽车的“车”标准第一声 chē，翘舌接“鹅”韵母，干脆响亮约 0.35s
+ture_3.mp3 | last2_ture_3.wav | 0.768s | -17.3 dB | -6.2 dB | 6381 B | F0 235-258Hz (std 6.2Hz) | en: bare syllable chē (汽车) dead-flat high Tone 1, clear retroflex ch-, pure e, ~0.35s
+ture_4.mp3 | last2_ture_4_r2.wav | 0.384s | -17.3 dB | -6.2 dB | 3309 B | F0 242-250Hz (std 2.2Hz) | zh (r2): 只念“车”chē，第一声高平调元音 e 全程平直不掉不扬，约 0.35s
+ture_5.mp3 | last2_ture_5.wav | 1.080s | -17.3 dB | -6.4 dB | 8877 B | F0 279-300Hz (std 4.5Hz) | en: model syllable chē (车) for child, level high Tone 1, curled ch, open e, ~0.35s
+ture_6.mp3 | last2_ture_6.wav | 0.720s | -17.3 dB | -8.3 dB | 5997 B | F0 258-273Hz (std 3.9Hz) | zh: 老师领读单音节“车”第一声阴平 chē，平发平收翘舌到位，约 0.35s
+ture_7.mp3 | last2_ture_7.wav | 0.408s | -17.3 dB | -6.1 dB | 3501 B | F0 258-273Hz (std 4.1Hz) | en: speak only syllable chē once, flat level high pitch, crisp retroflex ch-, ~0.35s
+ture_8.mp3 | last2_ture_8_r2.wav | 1.008s | -17.3 dB | -7.5 dB | 8301 B | F0 242-267Hz (std 6.4Hz) | en (r2): single character 车 (chē) locked level Tone 1 across e vowel, zero drift, ~0.35-0.45s

@@ -1,0 +1,21 @@
+男声 Puck，和 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音/t09.mp3 是同一个人的声音，自然、清楚、友好，不要压低、不要夸张。口音改用标准英式英语（和 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_一单元/at1_05.mp3 的口音一样）。
+像小朋友在聊天，不要太快。一样响（平均 -18 到 -14 dBFS），24000 Hz 单声道 mp3。不变声、不拉长。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_男孩英文/ ，文件名是冒号前的编号。只读冒号后面的英文。录完逐个听一遍，确认是同一个人，再在同一文件夹写 完成.txt。已有文件都不动，不删任何文件。
+at1_01：Hi! I'm Zhang Peng. What's your name?
+at1_03：Me too!
+at1_04：Where are you from?
+at1_06：I'm from Shandong, China.
+bt1_05：That's our new neighbour, Amy.
+at2_01：Your dog is cute.
+at2_02：It has a long body and short legs.
+at2_03：Yes, that's right.
+at2_04：Do you like dogs?
+at2_05：Yes, I do.
+at2_06：Dogs are friendly.
+at2_07：They can help us too.
+bt2_01：Bye, Mum. Love you!
+bt2_02：Bye, Dad.
+bt2_03：Do you often say that to your mum?
+bt2_04：Yes, I do. What about you?
+bt2_05：No, I don't. I often make her gifts.
+bt2_06：That's nice.

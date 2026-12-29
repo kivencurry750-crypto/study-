@@ -1,0 +1,19 @@
+男声 Puck，和 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_男童试听/b1.mp3 是同一个人、同一种小男孩的语气（轻快自然，像和朋友聊天）。标准英式英语。只有 bt1_05 例外：是一位年轻爸爸说的，换成年男声 Charon，亲切自然。
+每个词都读清楚，句子开头不要吞音：Bye 要听得出是 Bye，her gifts 的 her 和 gifts 的 s 都要听得到。不要太快。不变声、不拉长。平均 -18 到 -14 dBFS，24000 Hz 单声道 mp3。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_1号对话/ ，文件名是冒号前的编号。只读冒号后面的英文。录完逐个听，再写 完成.txt。已有文件都不动，不删任何文件。
+at1_03：Me too!
+at1_04：Where are you from?
+bt1_05：That's our new neighbour, Amy.
+at2_01：Your dog is cute.
+at2_02：It has a long body and short legs.
+at2_03：Yes, that's right.
+at2_04：Do you like dogs?
+at2_05：Yes, I do.
+at2_06：Dogs are friendly.
+at2_07：They can help us too.
+bt2_01：Bye, Mum. Love you!
+bt2_02：Bye, Dad.
+bt2_03：Do you often say that to your mum?
+bt2_04：Yes, I do. What about you?
+bt2_05：No, I don't. I often make her gifts.
+bt2_06：That's nice.

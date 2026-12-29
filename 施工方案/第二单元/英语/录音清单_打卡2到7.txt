@@ -1,0 +1,74 @@
+草莓老师（Zephyr），和 录音_英式/a08.mp3 同一个声音、一样响（平均 -18 到 -14 dBFS），标准英式发音，24000 Hz 单声道 mp3。给三年级孩子跟读用，自然、清楚、稍慢，问句要有问的语气，不夸张。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_打卡2到7/ ，每行一个文件，文件名就是冒号前的编号（例如 u1b01.mp3）。只读冒号后面的英文，一个词不多、一个词不少。单词只读一遍，照后面括号里的英式音标，括号不念。引号不念。
+录完逐个听一遍核对，再在同一文件夹写 完成.txt。已有文件都不动，不删任何文件。只做这件事。
+
+u1b01：Let me help. After you!
+u1b02：You're welcome.
+u1b03：Who's that girl?
+u1b04：That's our new neighbour, Amy.
+u1b05：That's my new neighbour, Mr Lin.
+u1b06：Nice to see you.
+u1b07：The boy is my neighbour.
+u1b08：Let's go out and play!
+btalk01：Bye, Mum. Love you!
+btalk02：Bye, Dad.
+btalk03：Do you often say that to your mum?
+btalk04：Yes, I do. What about you?
+btalk05：No, I don't. I often make her gifts.
+btalk06：That's nice.
+bsong01：Make a card.
+bsong02：Draw a picture.
+bsong03：Make your mum smile.
+bsong04：Sing a song.
+bsong05：Dance together.
+bsong06：We all like to smile.
+bread01：We express ourselves in many ways.
+bread02：We talk.
+bread03：Our mouth, face and body can all "talk".
+bread04：We draw pictures or make cards.
+bread05：We sing songs or dance.
+bread06：Smile!
+bread07：A smile can say so much!
+spell01：He likes to run.
+spell02：She likes to jump.
+spell03：We sing and dance.
+spell04：Be happy and have fun!
+cmap01：Do you have a pet?
+cmap02：Yes, I have a dog.
+cmap03：It's thin.
+cmap04：It has a long body.
+cmap05：I like it.
+cmap06：Do you listen to your friend with care?
+cmap07：Yes, I do.
+cmap08：Do you often play together?
+cread01：We like fruit.
+cread02：We can have fun with fruit.
+cread03：We can make animals with fruit.
+cread05：It has a big mouth.
+cread06：It has short legs.
+cread07：We have friends.
+cread08：We can make fruit friends too.
+cread09：We dance.
+cread10：We sing.
+cread12：We can act as fruit.
+cread13：We can be tall or short.
+cread14：We can be fat or thin.
+cread15：We can also "write" with fruit.
+cread16：We can express our ideas in different ways!
+cread17：It is fun!
+w_after：after（/ˈɑːftə/）
+w_neighbour：neighbour（/ˈneɪbə/）
+w_girl：girl（/ɡɜːl/）
+w_who：who（/huː/）
+w_boy：boy（/bɔɪ/）
+w_man：man（/mæn/）
+w_woman：woman（/ˈwʊmən/）
+w_Mr：Mr（/ˈmɪstə/）
+w_classmate：classmate（/ˈklɑːsmeɪt/）
+w_he：he（/hiː/）
+w_English：English（/ˈɪŋɡlɪʃ/）
+w_she：she（/ʃiː/）
+w_very：very（/ˈveri/）
+w_we：we（/wiː/）
+q03：What do you often make for your mum?
+q05：Do you love your mum and dad?

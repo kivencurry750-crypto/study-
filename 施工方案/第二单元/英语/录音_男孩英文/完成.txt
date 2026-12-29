@@ -1,0 +1,24 @@
+完成：录音清单_男孩英文.txt（共 18 个 MP3 文件）
+音色：Puck（en-GB 标准英式口音，自然友好小朋友聊天语气，不变声、不拉长）
+规格：24000 Hz 单声道 64 kbps CBR MP3，目标平均响度约 -17.0 dB（对齐 at1_05.mp3，范围 -18 至 -14 dBFS）
+审核：18 条已全部试听核对为同一男声且逐词准确（其中 at2_03 初录读成 Yeah，已重录为 Yes 并复核）
+
+文件明细：
+- at1_01.mp3 | dur=00:00:02.88 | mean=-16.5 dB | max=-2.7 dB | 23277 bytes
+- at1_03.mp3 | dur=00:00:00.98 | mean=-16.5 dB | max=-5.9 dB | 8109 bytes
+- at1_04.mp3 | dur=00:00:01.08 | mean=-16.4 dB | max=-1.6 dB | 8877 bytes
+- at1_06.mp3 | dur=00:00:01.87 | mean=-16.4 dB | max=-2.2 dB | 15213 bytes
+- bt1_05.mp3 | dur=00:00:02.04 | mean=-16.5 dB | max=-1.9 dB | 16557 bytes
+- at2_01.mp3 | dur=00:00:02.02 | mean=-16.4 dB | max=-2.1 dB | 16365 bytes
+- at2_02.mp3 | dur=00:00:02.88 | mean=-16.4 dB | max=-2.4 dB | 23277 bytes
+- at2_03.mp3 | dur=00:00:01.39 | mean=-16.4 dB | max=-0.9 dB | 11373 bytes
+- at2_04.mp3 | dur=00:00:01.03 | mean=-16.4 dB | max=-4.8 dB | 8493 bytes
+- at2_05.mp3 | dur=00:00:00.98 | mean=-16.3 dB | max=-2.0 dB | 8109 bytes
+- at2_06.mp3 | dur=00:00:01.49 | mean=-16.4 dB | max=-0.9 dB | 12141 bytes
+- at2_07.mp3 | dur=00:00:01.46 | mean=-16.4 dB | max=-2.3 dB | 11949 bytes
+- bt2_01.mp3 | dur=00:00:01.39 | mean=-16.5 dB | max=-5.2 dB | 11373 bytes
+- bt2_02.mp3 | dur=00:00:00.65 | mean=-16.4 dB | max=-5.7 dB | 5421 bytes
+- bt2_03.mp3 | dur=00:00:01.68 | mean=-16.4 dB | max=-2.9 dB | 13677 bytes
+- bt2_04.mp3 | dur=00:00:02.42 | mean=-16.5 dB | max=-1.4 dB | 19629 bytes
+- bt2_05.mp3 | dur=00:00:03.07 | mean=-16.5 dB | max=-3.2 dB | 24813 bytes
+- bt2_06.mp3 | dur=00:00:00.89 | mean=-16.4 dB | max=-1.5 dB | 7341 bytes

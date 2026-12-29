@@ -1,0 +1,14 @@
+草莓老师讲课时读英文的声音：Zephyr，标准英式英语（en-GB）。要和 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_课文视频男声/bt1_02.mp3 、bt1_04.mp3 （同一文件夹）以及 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_英式/t03.mp3 听起来是同一个人、同样高低。先听这三句再录。
+专业、清楚、温和、平稳，像英语老师领读课文，不演角色，感叹句也不要突然变高。问句只在句尾轻轻上扬。每句都用同一段语气提示：
+A professional British English teacher reading a textbook aloud for eight-year-olds: calm, clear, warm, steady medium pitch, even pace. Same voice and same pitch in every line. Do not act or exaggerate.
+录完量每句说话部分的音高中位数，都要在 180 到 235 Hz 之间，超出的重录；不许用电脑升降调、拉长。平均 -18 到 -14 dBFS，24000 Hz 单声道 mp3。
+Thailand 读 /ˈtaɪlænd/。Nihao、Linlin 用普通话读“你好”“林林”。Malee 读 /ˈmɑːliː/。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_草莓补8句/ ，文件名是冒号前的编号。只读冒号后面的英文。最后写 完成.txt，写上每句音高。已有文件都不动，不删任何文件。
+c1b_01：Hello! I'm from Thailand.
+c1b_04：Nihao! I'm Linlin.
+c1b_05：I'm Malee. I'm from Thailand.
+c03：Do you like pineapple rice?
+c05：Welcome to China!
+bread06：Smile!
+q03：What do you often make for your mum?
+q05：Do you love your mum and dad?

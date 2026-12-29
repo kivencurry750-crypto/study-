@@ -1,0 +1,8 @@
+年糕试听录音完成（共 4 句）
+音色：Leda（张鹏，八九岁活泼小男孩，压低音调、标准英式英语 en-GB，未做变声/拉长）。
+规格：24000 Hz 单声道 64 kbps mp3，音量对齐 at1_01.mp3（-16.9 dBFS），均在 -18 到 -14 dBFS 范围内，已逐句试听核对。
+
+n1.mp3 | dur=00:00:02.86 | mean=-16.4 dB | max=-4.1 dB | 23085 bytes
+n2.mp3 | dur=00:00:01.15 | mean=-16.3 dB | max=-3.7 dB | 9453 bytes
+n3.mp3 | dur=00:00:01.66 | mean=-16.3 dB | max=-1.8 dB | 13485 bytes
+n4.mp3 | dur=00:00:02.04 | mean=-16.3 dB | max=-5.7 dB | 16557 bytes

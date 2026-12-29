@@ -1,0 +1,15 @@
+草莓老师读英文的声音，家长已经选定，以后一直用它：就是最早录的这 6 句。先反复听，再录：
+/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_汤圆最早/a1.mp3 到 a6.mp3
+（a1 Where are you from?　a2 I'm from Shandong, China.　a3 I'm from the UK.　a4 Say "Hello!" and be nice.　a5 A new friend is here.　a6 Give it a try!）
+Zephyr。声音、口音、高低、语气、快慢全部照这 6 句，一听就是同一个人在同一天录的。上次照英式录，家长说不好听，这次**不要英式**，口音照这 6 句原来的读法（标准美音）。
+9 条一次录完，用同一段语气提示。先量 a1 到 a6 的音高，句子每句的音高中位数都要落在它们的范围里，彼此接近；单词三个高低一致。差太多的重录。不许用电脑升降调、变速、拉长，不许剪拼。平均 -18 到 -14 dBFS，24000 Hz 单声道 mp3，前后空白各不超过 0.15 秒，词头词尾不切掉。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_草莓A原声/ ，文件名是冒号前的编号。只读冒号后面的英文。最后写 完成.txt，写上时长、音高和语气提示原文。已有文件都不动，不删任何文件。
+h1：Where are you from?
+h2：A new friend is here.
+h3：Give it a try!
+h4：It has a long body and short legs.
+h5：Do you love your mum and dad?
+h6：Welcome to China!
+w1：picture
+w2：body
+w3：dance

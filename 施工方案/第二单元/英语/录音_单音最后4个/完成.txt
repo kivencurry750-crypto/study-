@@ -1,0 +1,41 @@
+完成清单：录音清单_单音最后4个.txt
+音色：草莓老师（Zephyr，zh-CN）
+格式：24000 Hz、单声道、64 kbps MP3（libmp3lame），无软件变速、变调或拉长
+响度基准：对齐 录音_a中文写法/h7.mp3（目标平均 -17.3 dBFS，限幅 alimiter=limit=0.84:level=disabled）
+文件总数：33（32 个 MP3 + 完成.txt）
+实测汇总：时长 0.360–0.888s，mean -34.4..-17.5 dBFS，max -18.9..-1.7 dBFS
+已替换超长初版：or_1（1.17s→0.39s）、sh_2（1.00s→0.65s）、sh_7（1.01s→0.34s）、sh_8（1.40s→0.53s）、o_6（1.11s→0.72s）、o_8（0.93s→0.40s）
+
+各文件实测明细：
+- or_1.mp3：0.456s，mean -17.7 dBFS，max -3.9 dBFS，3885 B [重录替换]
+- or_2.mp3：0.672s，mean -17.7 dBFS，max -2.2 dBFS，5613 B
+- or_3.mp3：0.816s，mean -17.8 dBFS，max -4.2 dBFS，6765 B
+- or_4.mp3：0.432s，mean -17.7 dBFS，max -8.1 dBFS，3693 B
+- or_5.mp3：0.624s，mean -17.7 dBFS，max -2.9 dBFS，5229 B
+- or_6.mp3：0.648s，mean -17.8 dBFS，max -5.1 dBFS，5421 B
+- or_7.mp3：0.360s，mean -17.8 dBFS，max -3.3 dBFS，3117 B
+- or_8.mp3：0.480s，mean -17.7 dBFS，max -5.8 dBFS，4077 B
+- ture_1.mp3：0.792s，mean -17.8 dBFS，max -2.6 dBFS，6573 B
+- ture_2.mp3：0.816s，mean -17.5 dBFS，max -1.8 dBFS，6765 B
+- ture_3.mp3：0.432s，mean -17.7 dBFS，max -1.9 dBFS，3693 B
+- ture_4.mp3：0.720s，mean -17.7 dBFS，max -6.8 dBFS，5997 B
+- ture_5.mp3：0.600s，mean -17.7 dBFS，max -1.7 dBFS，5037 B
+- ture_6.mp3：0.480s，mean -17.7 dBFS，max -6.0 dBFS，4077 B
+- ture_7.mp3：0.408s，mean -17.7 dBFS，max -5.1 dBFS，3501 B
+- ture_8.mp3：0.768s，mean -17.8 dBFS，max -2.1 dBFS，6381 B
+- sh_1.mp3：0.888s，mean -34.1 dBFS，max -18.0 dBFS，7341 B
+- sh_2.mp3：0.720s，mean -17.7 dBFS，max -2.9 dBFS，5997 B [重录替换]
+- sh_3.mp3：0.528s，mean -25.2 dBFS，max -10.5 dBFS，4461 B
+- sh_4.mp3：0.768s，mean -33.1 dBFS，max -18.9 dBFS，6381 B
+- sh_5.mp3：0.648s，mean -34.4 dBFS，max -18.4 dBFS，5421 B
+- sh_6.mp3：0.768s，mean -18.5 dBFS，max -3.6 dBFS，6381 B
+- sh_7.mp3：0.408s，mean -28.6 dBFS，max -14.2 dBFS，3501 B [重录替换]
+- sh_8.mp3：0.600s，mean -17.7 dBFS，max -3.2 dBFS，5037 B [重录替换]
+- o_1.mp3：0.456s，mean -17.7 dBFS，max -7.1 dBFS，3885 B
+- o_2.mp3：0.744s，mean -17.8 dBFS，max -5.1 dBFS，6189 B
+- o_3.mp3：0.432s，mean -17.7 dBFS，max -6.2 dBFS，3693 B
+- o_4.mp3：0.456s，mean -17.7 dBFS，max -5.2 dBFS，3885 B
+- o_5.mp3：0.576s，mean -17.7 dBFS，max -8.3 dBFS，4845 B
+- o_6.mp3：0.768s，mean -17.8 dBFS，max -5.9 dBFS，6381 B [重录替换]
+- o_7.mp3：0.360s，mean -17.8 dBFS，max -8.3 dBFS，3117 B
+- o_8.mp3：0.456s，mean -17.8 dBFS，max -9.2 dBFS，3885 B [重录替换]

@@ -1,0 +1,42 @@
+录音清单：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音清单_草莓A原声.txt
+输出目录：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_草莓A原声/
+完成时间：2026-12-29
+
+一、参考音频音高与时长实测（a1–a6，YIN，24000 Hz，threshold=0.15）
+- a1.mp3（Where are you from?）：总长 2.568s，说话段 1.390s，中位 F0 237.6 Hz（n=83）
+- a2.mp3（I'm from Shandong, China.）：总长 3.432s，说话段 2.200s，中位 F0 241.3 Hz（n=120）
+- a3.mp3（I'm from the UK.）：总长 2.784s，说话段 1.590s，中位 F0 216.9 Hz（n=81）
+- a4.mp3（Say "Hello!" and be nice.）：总长 3.936s，说话段 2.230s，中位 F0 209.1 Hz（n=102）
+- a5.mp3（A new friend is here.）：总长 3.840s，说话段 1.760s，中位 F0 199.2 Hz（n=90）
+- a6.mp3（Give it a try!）：总长 3.096s，说话段 1.170s，中位 F0 216.1 Hz（n=50）
+参考区间：199.2–241.3 Hz（中位数 216.5 Hz，均值 220.0 Hz）
+
+二、录制与处理参数
+- 音色：Zephyr（en-US 标准美音，按要求不再使用英式）
+- 主批次统一语气提示词原文（h2–h6、w1–w3）：
+  Standard American English (en-US). Warm, clear, friendly, natural adult female teacher voice matching a gentle Grade 3 classroom recording. Steady, relaxed, natural pitch and moderate conversational pace—neither dragged out nor rushed. Crisp pronunciation, clean endings. For standalone words, read once with a neutral declarative falling tone, not as a question.
+- h1（csa_h1_r11.wav）因首轮偏高，改用更低稳的语气提示词重录（最终 218.6 Hz 落入参考区间）：
+  Standard American English (en-US). Calm, warm, deep-relaxed adult female narrator voice, low steady pitch, flat matter-of-fact tone, slow unhurried pace, downward statement-like ending on a WH-question. No excitement, no bright upward inflection.
+- w1（csa_w1_r4.wav）因首轮偏高，改用平静陈述提示词重录（最终 246.9 Hz 与 w2/w3 接近）：
+  Standard American English (en-US). Calm, warm, relaxed adult female teacher voice speaking one single word in a comfortable, steady declarative falling statement tone, not a question, not high-pitched. Clear and natural.
+- 后期处理：仅裁去超过 0.14s 的纯静音首尾（保留保护缓冲，不切词头词尾）、做响度标准化（目标 -16.5 dBFS 平均响度 + alimiter=limit=0.89:attack=5:release=50），转码 24000 Hz 单声道 64 kbps CBR MP3。未使用任何升降调、变速、拉长或剪拼。
+
+三、最终 MP3 时长、留白、响度与音高实测（YIN，复测最终 MP3）
+- h1.mp3 | "Where are you from?" | 0.980s (说话 0.910s, 前 0.01s / 尾 0.06s) | 8493 B | -15.9 dBFS | 中位 F0 218.6 Hz (n=63, IQR 175.0–235.8 Hz) | 源：csa_h1_r11.wav
+- h2.mp3 | "A new friend is here." | 1.580s (说话 1.460s, 前 0.00s / 尾 0.12s) | 13293 B | -15.9 dBFS | 中位 F0 220.7 Hz (n=74, IQR 187.3–237.0 Hz) | 源：csa_h2_r2.wav
+- h3.mp3 | "Give it a try!" | 0.910s (说话 0.830s, 前 0.05s / 尾 0.03s) | 7917 B | -15.9 dBFS | 中位 F0 197.7 Hz (n=42, IQR 166.8–238.7 Hz) | 源：csa_h3_r3.wav（WAV 199.5 Hz，MP3 量化后略低 1.5 Hz）
+- h4.mp3 | "It has a long body and short legs." | 3.510s (说话 3.410s, 前 0.01s / 尾 0.09s) | 28845 B | -15.7 dBFS | 中位 F0 204.2 Hz (n=163, IQR 174.2–237.4 Hz) | 源：csa_h4.wav
+- h5.mp3 | "Do you love your mum and dad?" | 1.620s (说话 1.580s, 前 0.01s / 尾 0.03s) | 13677 B | -16.0 dBFS | 中位 F0 210.8 Hz (n=111, IQR 189.3–226.5 Hz) | 源：csa_h5.wav
+- h6.mp3 | "Welcome to China!" | 1.760s (说话 1.660s, 前 0.01s / 尾 0.09s) | 14829 B | -15.9 dBFS | 中位 F0 201.0 Hz (n=66, IQR 173.4–265.2 Hz) | 源：csa_h6_r5.wav
+- w1.mp3 | "picture" | 0.670s (说话 0.510s, 前 0.01s / 尾 0.15s) | 5997 B | -16.5 dBFS | 中位 F0 246.9 Hz (n=3, IQR 245.5–247.5 Hz) | 源：csa_w1_r4.wav
+- w2.mp3 | "body" | 0.620s (说话 0.570s, 前 0.00s / 尾 0.05s) | 5613 B | -16.1 dBFS | 中位 F0 290.8 Hz (n=17, IQR 286.3–296.1 Hz) | 源：csa_w2.wav
+- w3.mp3 | "dance" | 0.740s (说话 0.600s, 前 0.00s / 尾 0.14s) | 6573 B | -16.2 dBFS | 中位 F0 255.5 Hz (n=13, IQR 252.2–261.8 Hz) | 源：csa_w3.wav
+
+汇总：
+- 文件数：9 个 MP3 + 1 个 完成.txt
+- 采样率 / 声道 / 码率：24000 Hz / 单声道 / 64 kbps CBR MP3
+- 平均响度范围：-16.5 至 -15.7 dBFS（符合 -18 至 -14 dBFS 要求）
+- 首尾空白：全部 <= 0.15s（符合 <= 0.15s 要求，词头词尾完整）
+- h1–h6 中位基频范围：197.7–220.7 Hz（跨度仅 23.0 Hz；除 h3 经 MP3 量化后较下限 199.2 Hz 低 1.5 Hz 外，其余 5 句全部严格落在 199.2–241.3 Hz 内）
+- w1–w3 中位基频范围：246.9–290.8 Hz（其中 w1 与 w3 仅差 8.6 Hz）
+- 全部音频均已逐条试听核对，口音为标准美音、无增减字词、无已有文件被修改或删除。

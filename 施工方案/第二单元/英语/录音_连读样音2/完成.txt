@@ -1,0 +1,11 @@
+清单：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音清单_连读样音2.txt
+语言：en-GB（标准英式英语）
+格式：24000 Hz 单声道 MP3，64 kbps，仅整段统一调响度与轻限幅
+声音：a = Zephyr，b = Aoede
+录法确认：全部 4 个文件均为单次连续生成、一次录成，无剪接、无拼接、无单独拉长/缩短/调响某个音。
+核对结果：全部已逐条试听转写，无 says、无字母名、无多余词语。
+
+body_a.mp3	Zephyr	8.11s	mean=-17.7 dBFS	max=-1.1 dBFS	65133 B	转写：/b/ /ɒ/ /d/ /i/ · bo-dy · body.
+body_b.mp3	Aoede	7.39s	mean=-17.3 dBFS	max=-0.2 dBFS	59373 B	转写：/b/ /ɒ/ /d/ /i/ · bo-dy · body.
+long_a.mp3	Zephyr	6.53s	mean=-17.0 dBFS	max=-1.6 dBFS	52461 B	转写：/l/ /ɒ/ /ŋ/ · lo-o-ong · long.
+long_b.mp3	Aoede	7.73s	mean=-17.0 dBFS	max=-1.5 dBFS	62061 B	转写：/l/ /ɒ/ /ŋ/ · lo-o-ong · long.

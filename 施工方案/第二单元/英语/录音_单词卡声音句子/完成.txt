@@ -1,0 +1,38 @@
+录音清单：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音清单_单词卡声音句子.txt
+输出目录：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_单词卡声音句子/
+完成时间：2026-12-29
+
+一、录制设置
+- 参考原清单：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音清单_连读定稿.txt
+- 音色：Zephyr（en-GB，标准英式口音 RP）
+- 统一 style 提示词（全部 8 句完全一致，未使用任何数字频率引导）：
+  Standard British English (RP). Calm, clear, neutral adult female teacher voice reading ordinary sentences naturally, matching the same steady, relaxed tone and pace as the single word recordings. Flat, grounded pitch, not raised, no exaggerated intonation, no lively children's-show tone, no acting.
+- 后期处理：仅做响度标准化（目标 -16.5 dBFS 平均响度 + alimiter=limit=0.89:attack=5:release=50），转码 24000 Hz 单声道 64 kbps CBR MP3。未使用任何升降调、变速或拉长处理。
+
+二、参考单词音高实测（YIN，24000 Hz，threshold=0.15，说话段中位基频）
+1. picture.wav（时长 0.730s，音量 -16.6 dBFS / 峰值 -2.7 dBFS）：
+   - 总体中位 F0：99.6 Hz（n=7 帧，IQR 98.9–169.4 Hz）
+   - 逐帧说明：单读降调，重读音节 /pɪk/ 约 237–250 Hz，尾音节 /tʃə/ 落至 98–100 Hz。
+2. body.wav（时长 0.600s，音量 -13.7 dBFS / 峰值 -2.7 dBFS）：
+   - 总体中位 F0：158.9 Hz（n=17 帧，IQR 123.9–324.9 Hz）
+   - 逐帧说明：单读降调，重读音节 /bɒ/ 约 324–343 Hz，尾音节 /di/ 落至 117–159 Hz。
+3. dance.wav（时长 0.850s，音量 -17.1 dBFS / 峰值 -2.7 dBFS）：
+   - 总体中位 F0：147.8 Hz（n=12 帧，IQR 147.3–150.4 Hz）
+   - 逐帧说明：单读降调，前段 /dɑː/ 约 228–238 Hz，后段 /ns/ 落至 147–150 Hz。
+
+三、最终 MP3 音高与音频参数实测（YIN，复测最终 MP3）
+- s1.mp3 | "Jump and dance." | 1.520s | 12909 B | -16.0 dBFS (峰值 -1.6 dBFS) | 中位 F0 219.0 Hz (n=37, IQR 174.9–285.1 Hz) | 源：首轮 wc_s1.wav
+- s2.mp3 | "We like fruit." | 1.050s | 9069 B | -15.9 dBFS (峰值 -2.5 dBFS) | 中位 F0 202.9 Hz (n=41, IQR 167.0–265.0 Hz) | 源：首轮 wc_s2.wav
+- s3.mp3 | "Who's that girl?" | 0.940s | 8301 B | -15.9 dBFS (峰值 -4.9 dBFS) | 中位 F0 239.8 Hz (n=45, IQR 138.1–344.3 Hz) | 源：首轮 wc_s3.wav（疑问句）
+- s4.mp3 | "It has a long body and short legs." | 2.570s | 21357 B | -16.0 dBFS (峰值 -1.8 dBFS) | 中位 F0 189.7 Hz (n=100, IQR 179.3–250.3 Hz) | 源：首轮 wc_s4.wav
+- s5.mp3 | "Hello, boys and girls! Let's read together." | 2.440s | 20205 B | -15.9 dBFS (峰值 -2.0 dBFS) | 中位 F0 200.7 Hz (n=96, IQR 156.0–267.6 Hz) | 源：首轮 wc_s5.wav
+- s6.mp3 | "Welcome to China!" | 1.280s | 10989 B | -16.0 dBFS (峰值 -3.0 dBFS) | 中位 F0 184.5 Hz (n=66, IQR 168.6–270.2 Hz) | 源：重录 wc_s6_r3.wav（首轮 296.6 Hz 偏高，已重录）
+- s7.mp3 | "The boy is my neighbour." | 1.330s | 11373 B | -15.9 dBFS (峰值 -2.4 dBFS) | 中位 F0 184.0 Hz (n=89, IQR 166.5–204.7 Hz) | 源：首轮 wc_s7.wav
+- s8.mp3 | "Do you love your mum and dad?" | 1.730s | 14637 B | -15.9 dBFS (峰值 -3.0 dBFS) | 中位 F0 235.4 Hz (n=95, IQR 208.3–267.3 Hz) | 源：首轮 wc_s8.wav（疑问句）
+
+汇总：
+- 文件数：8 个 MP3 + 1 个 完成.txt
+- 采样率 / 声道 / 码率：24000 Hz / 单声道 / 64 kbps CBR MP3
+- 平均响度范围：-16.0 至 -15.9 dBFS（符合 -18 至 -14 dBFS 要求）
+- 最终 MP3 中位基频范围：184.0 – 239.8 Hz（跨度 55.7 Hz，整体中位数 201.8 Hz）
+- 全部音频均已逐条人工试听核对，发音清晰、语气平稳自然、未增减字词、无已有文件被修改或删除。

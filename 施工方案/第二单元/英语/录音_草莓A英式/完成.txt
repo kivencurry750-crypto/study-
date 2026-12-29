@@ -1,0 +1,40 @@
+录音清单：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音清单_草莓A英式.txt
+输出目录：/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_草莓A英式/
+完成时间：2026-12-29
+
+一、参考音频音高与时长实测（YIN，24000 Hz，threshold=0.15，说话段中位基频）
+- a1.mp3（Where are you from?）：总长 2.568s，说话段 1.390s，中位 F0 237.6 Hz（n=83，IQR 196.8–301.9 Hz）
+- a2.mp3（I'm from Shandong, China.）：总长 3.432s，说话段 2.200s，中位 F0 241.3 Hz（n=120，IQR 200.8–301.3 Hz）
+- a3.mp3（I'm from the UK.）：总长 2.784s，说话段 1.590s，中位 F0 216.9 Hz（n=81，IQR 182.6–254.9 Hz）
+- a4.mp3（Say "Hello!" and be nice.）：总长 3.936s，说话段 2.230s，中位 F0 209.1 Hz（n=102，IQR 190.1–298.5 Hz）
+- a5.mp3（A new friend is here.）：总长 3.840s，说话段 1.760s，中位 F0 199.2 Hz（n=90，IQR 167.6–322.2 Hz）
+- a6.mp3（Give it a try!）：总长 3.096s，说话段 1.170s，中位 F0 216.1 Hz（n=50，IQR 199.4–270.1 Hz）
+参考区间：199.2–241.3 Hz（中位数 216.5 Hz，均值 220.0 Hz）
+
+二、录制与处理参数
+- 音色：Zephyr（en-GB 标准英式 RP，不卷舌）
+- 全部 10 条完全一致的语气提示词原文（style）：
+  Standard British English (RP), non-rhotic (do not roll trailing r in where, here, picture, short). Warm, clear, friendly, natural adult female teacher voice matching a gentle Grade 3 classroom recording. Steady, relaxed, natural pitch and moderate conversational pace—neither dragged out nor rushed. Crisp pronunciation, clean endings. For standalone words, read once with a neutral declarative falling tone, not as a question. For Shandong, pronounce it naturally in Mandarin Chinese.
+- 备注：g2 脚本传入为 "I'm from 山东, China." 以确保“山东”按标准普通话读出。
+- 后期处理：仅裁去超过 0.14s 的纯静音首尾（保留 >=0.06–0.09s 保护缓冲，不切词头词尾）、做响度标准化（目标 -16.5 dBFS 平均响度 + alimiter=limit=0.89:attack=5:release=50），转码 24000 Hz 单声道 64 kbps CBR MP3。未使用任何升降调、变速、拉长或剪拼。
+
+三、最终 MP3 时长、留白、响度与音高实测（YIN，复测最终 MP3）
+- g1.mp3 | "Where are you from?" | 1.090s (说话 1.000s, 前 0.00s / 尾 0.09s) | 9453 B | -16.0 dBFS | 中位 F0 223.5 Hz (n=65, IQR 173.6–249.3 Hz) | 源：ca_g1_r2.wav（首轮 279.6 Hz 偏高已重录）
+- g2.mp3 | "I'm from Shandong, China." | 2.230s (说话 2.140s, 前 0.01s / 尾 0.08s) | 18477 B | -15.9 dBFS | 中位 F0 223.6 Hz (n=126, IQR 148.6–251.4 Hz) | 源：ca_g2_r2.wav（首轮 185.5 Hz 偏低已重录）
+- g3.mp3 | "I'm from the UK." | 1.420s (说话 1.200s, 前 0.13s / 尾 0.09s) | 12141 B | -15.4 dBFS | 中位 F0 217.9 Hz (n=71, IQR 187.5–267.7 Hz) | 源：ca_g3.wav
+- g4.mp3 | "Say \"Hello!\" and be nice." | 2.460s (说话 2.400s, 前 0.02s / 尾 0.04s) | 20397 B | -15.9 dBFS | 中位 F0 225.0 Hz (n=114, IQR 172.3–340.2 Hz) | 源：ca_g4.wav
+- g5.mp3 | "A new friend is here." | 1.600s (说话 1.450s, 前 0.01s / 尾 0.14s) | 13485 B | -15.9 dBFS | 中位 F0 219.6 Hz (n=81, IQR 194.8–321.3 Hz) | 源：ca_g5_r2.wav（首轮 174.1 Hz 偏低已重录）
+- g6.mp3 | "Give it a try!" | 0.970s (说话 0.820s, 前 0.07s / 尾 0.08s) | 8493 B | -16.0 dBFS | 中位 F0 200.0 Hz (n=44, IQR 141.1–323.9 Hz) | 源：ca_g6_r3.wav（首轮 372.9 Hz、二轮 166.0 Hz 已重录）
+- g7.mp3 | "It has a long body and short legs." | 3.580s (说话 3.510s, 前 0.02s / 尾 0.05s) | 29421 B | -15.9 dBFS | 中位 F0 201.8 Hz (n=160, IQR 177.6–233.3 Hz) | 源：ca_g7_r2.wav（首轮 170.0 Hz 偏低已重录）
+- w1.mp3 | "picture" | 0.660s (说话 0.580s, 前 0.00s / 尾 0.08s) | 5997 B | -15.5 dBFS | 中位 F0 149.3 Hz (n=8, IQR 148.5–153.8 Hz) | 源：ca_w1.wav（单读陈述降调）
+- w2.mp3 | "body" | 0.550s (说话 0.450s, 前 0.00s / 尾 0.10s) | 5037 B | -15.9 dBFS | 中位 F0 125.5 Hz (n=24, IQR 117.0–285.4 Hz) | 源：ca_w2.wav（单读陈述降调）
+- w3.mp3 | "dance" | 0.720s (说话 0.660s, 前 0.01s / 尾 0.05s) | 6381 B | -15.9 dBFS | 中位 F0 141.9 Hz (n=24, IQR 137.5–156.7 Hz) | 源：ca_w3.wav（单读陈述降调）
+
+汇总：
+- 文件数：10 个 MP3 + 1 个 完成.txt
+- 采样率 / 声道 / 码率：24000 Hz / 单声道 / 64 kbps CBR MP3
+- 平均响度范围：-16.0 至 -15.4 dBFS（符合 -18 至 -14 dBFS 要求）
+- 首尾空白：全部 <= 0.14s（符合 <= 0.15s 要求，词头词尾完整）
+- g1–g7 中位基频范围：200.0–225.0 Hz（跨度仅 25.0 Hz，全部严格落在参考 a1–a6 区间 199.2–241.3 Hz 内）
+- w1–w3 中位基频范围：125.5–149.3 Hz（跨度 23.8 Hz，单读单词自然陈述降调）
+- 全部音频均已逐条试听核对，发音为标准英式不卷舌（g2 中“山东”为普通话）、语气亲切自然、未修改或删除任何已有文件。

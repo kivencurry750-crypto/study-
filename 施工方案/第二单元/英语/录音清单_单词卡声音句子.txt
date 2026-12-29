@@ -1,0 +1,15 @@
+家长想听：单词卡里草莓老师的声音，读句子是什么样。先反复听这三个单词，再录：
+/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_连读定稿/剪开/picture.wav
+/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_连读定稿/剪开/body.wav
+/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_连读定稿/剪开/dance.wav
+Zephyr，标准英式英语（British RP，en-GB），和当初录这三个单词时用同样的设置、同样平常自然的语气（原要求在同一文件夹的 录音清单_连读定稿.txt）。要让人一听就是读这三个单词的同一个人。沉稳、清楚、自然，不要提高嗓子，不要读成活泼的儿童节目语气，不演角色。
+8 句一次录完，用同一段语气提示，彼此高低一致，不忽高忽低。先量这三个单词的音高写进 完成.txt，再量每句说话部分的音高中位数；8 句之间相差太大的重录。不许用电脑升降调、拉长。平均 -18 到 -14 dBFS，24000 Hz 单声道 mp3。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_单词卡声音句子/ ，文件名是冒号前的编号。只读冒号后面的英文。最后写 完成.txt。已有文件都不动，不删任何文件。
+s1：Jump and dance.
+s2：We like fruit.
+s3：Who's that girl?
+s4：It has a long body and short legs.
+s5：Hello, boys and girls! Let's read together.
+s6：Welcome to China!
+s7：The boy is my neighbour.
+s8：Do you love your mum and dad?

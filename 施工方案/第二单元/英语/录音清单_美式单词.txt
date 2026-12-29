@@ -1,0 +1,34 @@
+草莓老师（Zephyr），和 录音_标准单词/ 里的声音是同一个人、一样响、一样的语气，只是换成**标准美式发音**（General American）。24000 Hz 单声道 mp3。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_美式单词/ ，文件名是 单词_1.mp3 和 单词_2.mp3，每个词单独录两遍。
+每条只读这一个词，不多不少。清楚自然，约 0.6～0.9 秒，不要读得太短。带 r 的词要卷舌（short、her、picture、card、or），dance 读 /dæns/，body、long、song 不读英式的短 o。
+录完逐个听一遍，和下面的音标核对，读错、太短、听着像英式的重录。写 完成.txt。已有文件都不动，不删任何文件。只做这件事。
+
+has：has   /hæz/
+long：long   /lɔːŋ/
+body：body   /ˈbɑːdi/
+short：short   /ʃɔːrt/
+leg：leg   /leɡ/
+right：right   /raɪt/
+fat：fat   /fæt/
+thin：thin   /θɪn/
+slow：slow   /sloʊ/
+love：love   /lʌv/
+tail：tail   /teɪl/
+her：her   /hɜːr/
+gift：gift   /ɡɪft/
+picture：picture   /ˈpɪktʃər/
+card：card   /kɑːrd/
+sing：sing   /sɪŋ/
+dance：dance   /dæns/
+face：face   /feɪs/
+all：all   /ɔːl/
+so：so   /soʊ/
+talk：talk   /tɔːk/
+song：song   /sɔːŋ/
+or：or   /ɔːr/
+much：much   /mʌtʃ/
+be：be   /biː/
+he：he   /hiː/
+me：me   /miː/
+she：she   /ʃiː/
+we：we   /wiː/

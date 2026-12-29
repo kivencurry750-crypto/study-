@@ -1,0 +1,71 @@
+英语第二单元 29 个标准英式发音单词（每个 2 遍，共 58 个 MP3）完成记录
+音色：草莓老师（Zephyr，en-GB British RP 词典领读风格）
+规格：24000 Hz 单声道 64 kbps MP3
+参考响度：录音_新讲法/y009.mp3（平均 -16.9 dB，峰值 -2.4 dB）
+总计：58 个音频，总时长 41.856 s，总大小 348,594 字节，平均响度 -17.4 dB ～ -16.8 dB
+
+试听抽检结果（共抽检 15 个关键难词及短时长词，含复录后的 thin_1）：
+- thin_1（复录第 2 版）、thin_2：自动转写均准确识别为 Thin（清齿擦音 /θ/ 清晰）。
+- long_1、body_1、dance_1、or_1、or_2、her_1、card_1、picture_1、song_1、talk_1、all_1、be_2、fat_1：全部准确清晰、无多读漏读、无截断，均符合 British RP 不卷舌/圆唇短元音要求。
+
+文件明细：
+has_1.mp3 | 0.552s | 4653 B | mean=-16.9 dB | max=-2.0 dB
+has_2.mp3 | 0.576s | 4845 B | mean=-16.9 dB | max=-2.5 dB
+long_1.mp3 | 0.672s | 5613 B | mean=-16.9 dB | max=-5.9 dB
+long_2.mp3 | 0.792s | 6573 B | mean=-16.9 dB | max=-3.4 dB
+body_1.mp3 | 0.768s | 6381 B | mean=-17.0 dB | max=-1.4 dB
+body_2.mp3 | 0.720s | 5997 B | mean=-16.8 dB | max=-3.0 dB
+short_1.mp3 | 0.840s | 6957 B | mean=-16.9 dB | max=-2.4 dB
+short_2.mp3 | 0.936s | 7725 B | mean=-16.9 dB | max=-4.3 dB
+leg_1.mp3 | 0.600s | 5037 B | mean=-16.9 dB | max=-3.2 dB
+leg_2.mp3 | 0.816s | 6765 B | mean=-16.8 dB | max=-3.1 dB
+right_1.mp3 | 0.672s | 5613 B | mean=-17.0 dB | max=-2.8 dB
+right_2.mp3 | 0.672s | 5613 B | mean=-17.4 dB | max=-1.3 dB
+fat_1.mp3 | 0.528s | 4461 B | mean=-16.9 dB | max=-1.7 dB
+fat_2.mp3 | 0.720s | 5997 B | mean=-16.9 dB | max=-2.1 dB
+thin_1.mp3 | 0.672s | 5613 B | mean=-16.9 dB | max=-3.6 dB
+thin_2.mp3 | 0.672s | 5613 B | mean=-16.9 dB | max=-3.5 dB
+slow_1.mp3 | 0.840s | 6957 B | mean=-16.9 dB | max=-1.9 dB
+slow_2.mp3 | 0.888s | 7341 B | mean=-16.9 dB | max=-4.9 dB
+love_1.mp3 | 0.696s | 5805 B | mean=-17.0 dB | max=-4.4 dB
+love_2.mp3 | 0.696s | 5805 B | mean=-17.0 dB | max=-5.2 dB
+tail_1.mp3 | 0.672s | 5613 B | mean=-16.8 dB | max=-5.5 dB
+tail_2.mp3 | 0.816s | 6765 B | mean=-16.9 dB | max=-3.5 dB
+her_1.mp3 | 1.008s | 8301 B | mean=-16.9 dB | max=-3.2 dB
+her_2.mp3 | 0.648s | 5421 B | mean=-16.9 dB | max=-3.2 dB
+gift_1.mp3 | 0.720s | 5997 B | mean=-17.1 dB | max=-1.4 dB
+gift_2.mp3 | 0.648s | 5421 B | mean=-17.0 dB | max=-2.4 dB
+picture_1.mp3 | 0.768s | 6381 B | mean=-17.1 dB | max=-1.5 dB
+picture_2.mp3 | 0.768s | 6381 B | mean=-16.9 dB | max=-2.3 dB
+card_1.mp3 | 0.648s | 5421 B | mean=-16.8 dB | max=-1.8 dB
+card_2.mp3 | 0.648s | 5421 B | mean=-16.9 dB | max=-5.8 dB
+sing_1.mp3 | 0.720s | 5997 B | mean=-16.9 dB | max=-2.6 dB
+sing_2.mp3 | 0.768s | 6381 B | mean=-16.9 dB | max=-2.3 dB
+dance_1.mp3 | 0.792s | 6573 B | mean=-16.9 dB | max=-2.6 dB
+dance_2.mp3 | 0.960s | 7917 B | mean=-17.0 dB | max=-2.7 dB
+face_1.mp3 | 0.864s | 7149 B | mean=-17.1 dB | max=-1.6 dB
+face_2.mp3 | 0.888s | 7341 B | mean=-17.3 dB | max=-1.2 dB
+all_1.mp3 | 0.624s | 5229 B | mean=-16.9 dB | max=-7.3 dB
+all_2.mp3 | 0.840s | 6957 B | mean=-16.9 dB | max=-3.9 dB
+so_1.mp3 | 0.744s | 6189 B | mean=-16.9 dB | max=-3.7 dB
+so_2.mp3 | 0.696s | 5805 B | mean=-16.9 dB | max=-3.7 dB
+talk_1.mp3 | 0.768s | 6381 B | mean=-16.9 dB | max=-3.8 dB
+talk_2.mp3 | 0.792s | 6573 B | mean=-16.9 dB | max=-4.4 dB
+song_1.mp3 | 0.672s | 5613 B | mean=-16.9 dB | max=-2.0 dB
+song_2.mp3 | 0.840s | 6957 B | mean=-17.3 dB | max=-1.4 dB
+or_1.mp3 | 0.600s | 5037 B | mean=-16.9 dB | max=-5.8 dB
+or_2.mp3 | 0.600s | 5037 B | mean=-16.9 dB | max=-4.0 dB
+much_1.mp3 | 0.696s | 5805 B | mean=-16.9 dB | max=-5.4 dB
+much_2.mp3 | 0.768s | 6381 B | mean=-17.0 dB | max=-1.3 dB
+be_1.mp3 | 0.768s | 6381 B | mean=-16.9 dB | max=-4.0 dB
+be_2.mp3 | 0.456s | 3885 B | mean=-16.9 dB | max=-6.1 dB
+he_1.mp3 | 0.768s | 6381 B | mean=-16.9 dB | max=-4.0 dB
+he_2.mp3 | 0.840s | 6957 B | mean=-16.9 dB | max=-3.2 dB
+me_1.mp3 | 0.528s | 4461 B | mean=-16.9 dB | max=-6.0 dB
+me_2.mp3 | 0.768s | 6381 B | mean=-16.9 dB | max=-7.5 dB
+she_1.mp3 | 0.552s | 4653 B | mean=-16.9 dB | max=-4.6 dB
+she_2.mp3 | 0.600s | 5037 B | mean=-16.9 dB | max=-6.1 dB
+we_1.mp3 | 0.600s | 5037 B | mean=-16.9 dB | max=-5.9 dB
+we_2.mp3 | 0.672s | 5613 B | mean=-16.9 dB | max=-6.7 dB
+
+边界确认：仅在 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_标准单词/ 新建上述 58 个 MP3 和本 完成.txt，已有文件全部未动、未删，未调用其他无关工具。

@@ -1,0 +1,13 @@
+草莓老师讲课时读英文的声音：Zephyr，标准英式英语（en-GB）。和 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_英式/t03.mp3 、/Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_英式/c11.mp3 是同一个人、同样的高低、同样的语气。先听这两句再录。
+【最要紧】8 句听起来要像同一个人在同一分钟里读的：专业、清楚、温和、稳稳的，像英语老师领读课文。不演小孩、不演妈妈，不要激动，不要一句高一句低。问句只在句尾轻轻上扬。每句都用下面这段语气提示，一个字不改：
+A professional British English teacher reading a textbook aloud for eight-year-olds: calm, clear, warm, steady medium pitch, even pace. Same voice and same pitch in every line. Do not act or exaggerate.
+录完量一下每句说话部分的音高中位数，8 句都要在 185 到 225 Hz 之间，超出的重录；不许用电脑升降调、拉长。平均 -18 到 -14 dBFS，24000 Hz 单声道 mp3。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_草莓稳声/ ，文件名是冒号前的编号。只读冒号后面的英文。最后写 完成.txt，写上每句的音高。已有文件都不动，不删任何文件。
+at1_02：My name's Amy Green. I'm new here.
+at1_05：I'm from the UK. What about you?
+bt1_01：Let me help. After you!
+bt1_02：Thank you.
+bt1_03：You're welcome.
+bt1_04：Who's that girl?
+bk4：Is it from Canada?
+c1c_07：Look! Pandas! We're back in China!

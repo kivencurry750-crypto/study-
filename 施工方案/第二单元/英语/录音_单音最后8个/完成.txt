@@ -1,0 +1,57 @@
+完成清单：录音清单_单音最后8个.txt
+音色：草莓老师（Zephyr，zh-CN）
+格式：24000 Hz、单声道、64 kbps MP3（libmp3lame），无软件变速、变调或拉长
+响度基准：对齐 录音_a中文写法/h7.mp3（目标平均 -17.3 dBFS，限幅 alimiter=limit=0.84:level=disabled）
+文件总数：49（48 个 MP3 + 完成.txt）
+实测汇总：时长 0.168–0.864s，mean -29.9..-17.4 dBFS，max -11.3..-0.9 dBFS
+已替换超长初版：s_4（1.46s→0.17s）、sh_5（0.92s→0.32s）、n_4（1.01s→0.16s）
+
+各文件实测明细：
+- u_1.mp3：0.720s，mean -17.7 dBFS，max -3.8 dBFS，5997 B
+- u_2.mp3：0.552s，mean -17.8 dBFS，max -8.1 dBFS，4653 B
+- u_3.mp3：0.504s，mean -17.7 dBFS，max -8.1 dBFS，4269 B
+- u_4.mp3：0.408s，mean -17.8 dBFS，max -6.6 dBFS，3501 B
+- u_5.mp3：0.360s，mean -17.8 dBFS，max -6.4 dBFS，3117 B
+- u_6.mp3：0.456s，mean -17.8 dBFS，max -4.0 dBFS，3885 B
+- ai_1.mp3：0.624s，mean -17.8 dBFS，max -5.0 dBFS，5229 B
+- ai_2.mp3：0.744s，mean -17.8 dBFS，max -2.8 dBFS，6189 B
+- ai_3.mp3：0.432s，mean -17.7 dBFS，max -6.2 dBFS，3693 B
+- ai_4.mp3：0.336s，mean -17.7 dBFS，max -4.5 dBFS，2925 B
+- ai_5.mp3：0.336s，mean -17.7 dBFS，max -4.3 dBFS，2925 B
+- ai_6.mp3：0.672s，mean -17.8 dBFS，max -4.7 dBFS，5613 B
+- or_1.mp3：0.528s，mean -17.7 dBFS，max -3.1 dBFS，4461 B
+- or_2.mp3：0.408s，mean -17.7 dBFS，max -6.5 dBFS，3501 B
+- or_3.mp3：0.408s，mean -17.8 dBFS，max -5.2 dBFS，3501 B
+- or_4.mp3：0.672s，mean -17.7 dBFS，max -4.3 dBFS，5613 B
+- or_5.mp3：0.504s，mean -17.7 dBFS，max -6.8 dBFS，4269 B
+- or_6.mp3：0.432s，mean -17.5 dBFS，max -1.8 dBFS，3693 B
+- ture_1.mp3：0.576s，mean -17.7 dBFS，max -3.0 dBFS，4845 B
+- ture_2.mp3：0.816s，mean -17.7 dBFS，max -3.6 dBFS，6765 B
+- ture_3.mp3：0.456s，mean -17.7 dBFS，max -4.5 dBFS，3885 B
+- ture_4.mp3：0.576s，mean -17.8 dBFS，max -4.4 dBFS，4845 B
+- ture_5.mp3：0.672s，mean -17.7 dBFS，max -3.4 dBFS，5613 B
+- ture_6.mp3：0.360s，mean -17.8 dBFS，max -5.8 dBFS，3117 B
+- s_1.mp3：0.864s，mean -17.7 dBFS，max -2.0 dBFS，7149 B
+- s_2.mp3：0.840s，mean -23.4 dBFS，max -5.0 dBFS，6957 B
+- s_3.mp3：0.720s，mean -23.1 dBFS，max -7.7 dBFS，5997 B
+- s_4.mp3：0.240s，mean -25.4 dBFS，max -11.3 dBFS，2157 B [重录替换]
+- s_5.mp3：0.672s，mean -17.4 dBFS，max -0.9 dBFS，5613 B
+- s_6.mp3：0.528s，mean -17.7 dBFS，max -6.2 dBFS，4461 B
+- sh_1.mp3：0.720s，mean -17.7 dBFS，max -1.9 dBFS，5997 B
+- sh_2.mp3：0.576s，mean -23.8 dBFS，max -8.5 dBFS，4845 B
+- sh_3.mp3：0.576s，mean -17.7 dBFS，max -3.9 dBFS，4845 B
+- sh_4.mp3：0.432s，mean -17.7 dBFS，max -2.9 dBFS，3693 B
+- sh_5.mp3：0.384s，mean -18.1 dBFS，max -1.9 dBFS，3309 B [重录替换]
+- sh_6.mp3：0.576s，mean -17.8 dBFS，max -6.6 dBFS，4845 B
+- p_1.mp3：0.240s，mean -17.7 dBFS，max -2.0 dBFS，2157 B
+- p_2.mp3：0.168s，mean -17.8 dBFS，max -4.5 dBFS，1581 B
+- p_3.mp3：0.216s，mean -29.4 dBFS，max -8.8 dBFS，1965 B
+- p_4.mp3：0.192s，mean -17.7 dBFS，max -4.4 dBFS，1773 B
+- p_5.mp3：0.336s，mean -17.7 dBFS，max -3.1 dBFS，2925 B
+- p_6.mp3：0.456s，mean -29.9 dBFS，max -9.6 dBFS，3885 B
+- n_1.mp3：0.408s，mean -17.7 dBFS，max -8.0 dBFS，3501 B
+- n_2.mp3：0.288s，mean -17.7 dBFS，max -8.4 dBFS，2541 B
+- n_3.mp3：0.480s，mean -17.7 dBFS，max -7.0 dBFS，4077 B
+- n_4.mp3：0.216s，mean -17.7 dBFS，max -7.9 dBFS，1965 B [重录替换]
+- n_5.mp3：0.408s，mean -17.8 dBFS，max -6.0 dBFS，3501 B
+- n_6.mp3：0.480s，mean -17.8 dBFS，max -8.9 dBFS，4077 B

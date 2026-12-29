@@ -1,0 +1,83 @@
+草莓老师（Zephyr），和 录音_英式/a08.mp3 同一个声音、一样响（平均 -18 到 -14 dBFS），标准英式发音，24000 Hz 单声道 mp3。给三年级孩子跟读用，自然、清楚、稍慢，问句要有问的语气，不夸张。
+放进 /Users/yulan/协作/三下预习/施工方案/第二单元/英语/录音_一单元/ ，每行一个文件，文件名就是冒号前的编号（例如 at1_01.mp3）。只读冒号后面的英文，一个词不多、一个词不少。单词只读一遍，照后面括号里的英式音标，括号不念。引号不念。
+录完逐个听一遍核对，再在同一文件夹写 完成.txt。已有文件都不动，不删任何文件。只做这件事。
+UK 读两个字母，USA 读三个字母。where、teacher 末尾的 r 不卷舌。
+
+at1_01：Hi! I'm Zhang Peng. What's your name?
+at1_02：My name's Amy Green. I'm new here.
+at1_03：Me too!
+at1_04：Where are you from?
+at1_05：I'm from the UK. What about you?
+at1_06：I'm from Shandong, China.
+ac1_01：Say "Hello!" and be nice.
+ac1_02：A new friend is here.
+ac1_03：Give it a try!
+ac1_04：Wave your hand and be nice.
+ac1_06：Don't be shy!
+ac1_07：We are friends. We like to play.
+ac1_08：A boy from China, a girl from the UK.
+ac1_09：Students from Canada and the USA.
+al1_01：We have two new friends today.
+al1_02：Hi! I'm Amy. I'm from the UK.
+al1_03：What's your name?
+al1_05：How old are you?
+ls1_01：My name is Jake.
+ls1_02：I like my name.
+ls1_03：I can make a cake.
+ls1_04：Hello, Jake.
+ls1_05：My name is Dave.
+ls1_06：Let's play a game.
+bt1_02：Thank you.
+bl1_01：Hi, Zhang Peng!
+bl1_02：Who's that man?
+bl1_04：The man is my neighbour.
+bl1_07：Nice to see you too.
+bl1_08：The woman is my neighbour.
+bl1_09：How are you today?
+bl1_10：The girl is my neighbour.
+br1_01：Mike is my classmate.
+br1_02：He is from Canada.
+br1_03：Zhang Peng is my classmate.
+br1_04：He is my neighbour too.
+br1_05：Miss White is my English teacher.
+br1_06：She is very nice.
+br1_07：Mum, I like my new school.
+c1b_01：Hello! I'm from Thailand.
+c1b_03：Hi! I'm Mary. I'm from the USA.
+c1b_04：Nihao! I'm Linlin.
+c1b_05：I'm Malee. I'm from Thailand.
+c1b_06：Hello! I'm Amy. I'm from the UK.
+c1b_07：Hi! I'm Mike. I'm from Canada.
+c1b_08：What's this boy's name?
+c1b_09：Where is he from?
+c1b_10：He's from Canada.
+c1b_11：Where is she from?
+c1c_01：Zoom, look! This book is so cool!
+c1c_02：Welcome to Russia! Where are you from?
+c1c_03：We're from China.
+c1c_04：Hello! I'm Zip. What's your name?
+c1c_05：Hi! I'm Ra. Nice to meet you.
+c1c_06：Bear, who's that?
+c1c_07：Look! Pandas! We're back in China!
+c1c_08：What a trip!
+c1c_09：What fun!
+c1c_10：She's Mary.
+w_where：where（/weə(r)/）
+w_from：from（/frɒm/）
+w_about：about（/əˈbaʊt/）
+w_UK：UK（/ˌjuː ˈkeɪ/）
+w_China：China（/ˈtʃaɪnə/）
+w_Canada：Canada（/ˈkænədə/）
+w_USA：USA（/ˌjuː es ˈeɪ/）
+w_today：today（/təˈdeɪ/）
+w_teacher：teacher（/ˈtiːtʃə(r)/）
+w_student：student（/ˈstjuːdnt/）
+w_cake：cake（/keɪk/）
+w_name：name（/neɪm/）
+w_make：make（/meɪk/）
+w_game：game（/ɡeɪm/）
+w_date：date（/deɪt/）
+w_hate：hate（/heɪt/）
+w_cat：cat（/kæt/）
+w_dad：dad（/dæd/）
+w_hat：hat（/hæt/）
