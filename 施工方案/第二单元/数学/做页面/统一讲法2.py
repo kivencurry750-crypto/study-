@@ -114,14 +114,26 @@ def pauses(words,amp):
 
 
 def measure(key,words,group):
-    file = f'录音_统一验算/{key}.mp3' if group=='验算' else f'录音_统一{key[1]}{group}/{key}.mp3'
+    if group in ('除法讲清','零的道理'):
+        file = f'录音_{group}/{key}.mp3'
+    elif group in ('验算','补讲'):
+        file = f'录音_统一{group}/{key}.mp3'
+    else:
+        file = f'录音_统一{key[1]}{group}/{key}.mp3'
     path = root/file
     raw = 本地解码.read(path)
     d = round(len(raw)/48000,3)
     def envelope(size):
         return [audioop.rms(raw[i:i+size],2) for i in range(0,len(raw),size)]
     amp = envelope(480)
-    times = align(words,pauses(words,amp) if group in ('四步','验算') else SPANS[int(key[3:])])
+    spans = SPANS[int(key[3:])] if group in ('开头','例三') else pauses(words,amp)
+    if key=='U2_173':
+        # “乘”后有连读，自动对齐会把独念的“减”提前一段。按本句波形逐段校正。
+        spans=[(0,.83),(1.21,2.39),(2.55,3.35),(3.91,5.32),(6.08,6.44),
+               (7.36,8.70),(9.07,10.17),(10.56,12.10),(13.13,13.68),
+               (14.42,16.32),(16.67,17.39),(17.62,18.43),(19.34,19.95),
+               (21.20,22.67),(23.03,24.36),(24.45,25.54),(25.67,26.77),(26.98,28)]
+    times = align(words,spans)
     lip = ''.join(str(sum(x>v for v in (60,160,460,1100))) for x in envelope(3840))
     m = mouth(words,times,amp,d)
     assert len(times)==len(words) and times==sorted(times) and times[-1]<=d
@@ -165,6 +177,41 @@ def unified(page, course, slots):
         page = once(page,'function steps(num,div){',common+'function steps(num,div){')
     print('统一验算',course,len(items),'段',round(sum(rows[n]['d'] for n in slots.values()),3),'秒')
     return page
+
+
+def supplement(page,course,slots):
+    """固定旧句号和音轨。仅为新增的补讲使用空位置。"""
+    rows,source=readrows(page)
+    name='整理和复习' if course=='L' else '笔算除法'+course
+    baseline=root.parents[2]/'备份/20261228_统一补讲改前'/f'数学_{name}.html'
+    old=readrows(baseline.read_text())[0]
+    assert rows==old
+    items=re.findall(rf'^U{course}_(\d+)：(.+)$',(root/'录音清单_统一补讲.txt').read_text(),re.M)
+    assert set(slots)=={int(i) for i,_ in items} and len(set(slots.values()))==len(items)
+    for i,words in items:
+        n=slots[int(i)]
+        ref=old[n] or old[{23:2,24:16,25:38}[n]]
+        rows[n]=dict(page=ref['page'],**measure(f'U{course}_{i}',words,'补讲'))
+    page=once(page,source,json.dumps(rows,ensure_ascii=False))
+    for n,r in enumerate(rows):
+        if n not in slots.values():
+            assert r==old[n]
+        else:
+            assert page.count(r['file'])==1 and (not old[n] or old[n]['file'] not in page)
+    print('统一补讲',course,len(items),'段',round(sum(rows[n]['d'] for n in slots.values()),3),'秒')
+    return page
+
+
+def explain(page, course, changes):
+    # 按原下标和旧编号同时校验，先走完历次生成检查，再接入这次的两批录音。
+    rows, source = readrows(page)
+    for n,(old,num) in changes.items():
+        key = f'U{course}_{num}'
+        assert rows[n]['id']==old,(n,old)
+        group = '零的道理' if key in ('U2_173','U2_174','U3_169','U3_170') else '除法讲清'
+        words, = re.findall(rf'^{key}：(.+)$',(root/f'录音清单_{group}.txt').read_text(),re.M)
+        rows[n] = dict(page=rows[n]['page'], **measure(key,words,group))
+    return once(page,source,json.dumps(rows,ensure_ascii=False))
 
 
 def build():
@@ -231,10 +278,35 @@ def build():
     page=once(page,'if(n>=17&&n<=20||','if([10,11,21,22,29,30,31,32,33].includes(n)||n>=17&&n<=20||')
     page=once(page,'a=manyDiv([[327,4],[325,5]],0,1.4,185)',"""a=[[327,4],[325,5]].map(([v,b],j)=>
   divisionAt(237.5+j*425,185,v,b,0,{hot:divisorBeat(n,t)&&j===+Y('也比五')?'div':''},1.4)).join('')""")
+    page=supplement(page,'2',{161:23,162:24,153:11,154:21,149:12,147:19,156:30,
+                             163:34,164:35,165:36,166:37,167:25,168:38})
+    page=once(page,'i===3?[3,8,9]:','i===2?[2,23]:i===16?[16,24]:i===37?[37,25]:i===3?[3,8,9]:')
+    page=once(page,"[3,'一箱是一百']", "[23,'为什么用除法'],[3,'一箱是一百']")
+    page=once(page,"[17,'分、乘、减、落']", "[24,'148÷6 怎么列式'],[17,'分、乘、减、落']")
+    page=once(page,"[34,'小结']", "[34,'小结 · 三件事'],[38,'记住三句话']")
+    page=once(page,'if([10,11,21,22,29,30,31,32,33].includes(n)',
+              'if([10,11,21,22,23,24,25,29,30,31,32,33,34,35,36,37,38].includes(n)')
+    a=page.index(' else if(n<=36){',page.index('function frame0('))
+    page=page[:a]+page[page.index(' else if([39,58,72]',a):]
+    page=explain(page,'2',{23:('U2_161',169),24:('U2_162',170),10:('U2_152',173),21:('U2_154',174)})
+    from 统一讲法3 import colloquial, flashcards
+    page=colloquial(page,'2',{
+        4:('U2_04',175),5:('U2_05',176),6:('U2_06',177),34:('U2_163',178),
+        72:('E72',179),73:('E73',180),80:('E80',181),85:('E85',182),38:('U2_168',184)})
+    page=flashcards(page,'divisionFilm')
+    # 听题时在题卡上也能看到这句提示。题卡之后直接从第 73 句开始讲解。
+    page=once(page,'lesson.cards={',"""lesson.cards={
+ 72:'商＝得数。先看得数是几位数，写在每道题旁边。再动笔算，算完要验算。',""")
+    page=once(page,"$('#explain').innerHTML=caption(n,t);",
+              "$('#explain').innerHTML=n===72&&!cues(n,t).yes('先看')?'商＝得数':caption(n,t);")
+    page=once(page,'if([10,11,21,22,23','if([73,80,85,10,11,21,22,23')
+    page=page.replace(",'商是几位数？'],{}]",",'得数是几位数？'],{}]")
+    from 去口诀 import plain
+    page=plain(page,'2','divisionFilm')
     assert PAGE.read_text()==current,'预览页已被其他人改动，未写入'
     if current!=page:
         PAGE.write_text(page)
-    print('全课90句，练习录音',round(sum(rows[n]['d'] for n in changed),3),
+    print('全课93句，练习录音',round(sum(rows[n]['d'] for n in changed),3),
           '秒',hashlib.sha256(page.encode()).hexdigest())
 
 

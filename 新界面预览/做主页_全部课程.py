@@ -15,7 +15,9 @@ for k,n,m in(('l5','守株待兔',10),('l6','会摇尾巴的狼',13),('l7','鹿�
 for k,n,m in(('l3','旋转',6),('l4','剪纸',6),('lx','练习一',0)): add('sx1-'+k,'一','数学',n,m)
 for k,n,m in(('ks2','口算除法2',5),('lx2','练习二',0),('bs1','笔算除法1',7),('lx3','练习三',0),('bs2','笔算除法2',6),('lx4','练习四',0),('bs3','笔算除法3',10),('lx5','练习五',0),('jj1','解决问题1',6),('lx6','练习六',0),('jj2','解决问题2',5),('lx7','练习七',0),('zl','整理和复习',6)): add('sx2-'+k,'二','数学',n,m)
 for k,n,m in(('bw','PartB单词',7),('bt','PartB课文',8),('ch','PartC海报',5),('cg','PartC故事',4)): add('en1-'+k,'一','英语',n,m)
-for k,n,m in(('aw','PartA单词',2),('at','PartA课文',6),('as','PartA拼读',1),('bw','PartB单词',2),('bt','PartB课文',7),('cm','PartC导图',7),('cr','PartC短文',6)): add('en2-'+k,'二','英语',n,m)
+for k,n,m in(('aw','PartA单词',2),('at','PartA课文',6),('as','PartA拼读',5),('bw','PartB单词',2),('bt','PartB课文',8),('cm','PartC导图',7),('cr','PartC短文',6)): add('en2-'+k,'二','英语',n,m)
+add('en2-dw','二','英语','单词',0); P['en2-dw']['tag']='单词表、单词卡、听力和拼写测试'
+P['en2-dk']=dict(f='施工方案/第二单元/英语/打卡_全部日子.html',min=0,im='en2-dk.jpg',tag='点哪一天，就打哪一天的卡')
 for k,v in P.items(): assert os.path.exists(H+'../'+v['f']) and os.path.exists(H+'封面/'+v['im']),k
 V=lambda k,n:dict(id=k.split('-')[1],type='video',title=n,name=n,src=k)
 L=lambda i,t,kind,b,*v:dict(id=i,title=t,kind=kind,fig='book',brief=b,steps=[V(*x) for x in v])
@@ -24,11 +26,12 @@ YW2=dict(id='yw2',subj='yw',name='语文',title='第二单元',theme='寓言故�
  L('l5','5 守株待兔','第 16～17 页','',('yw2-l5','守株待兔')),L('l6','6 会摇尾巴的狼','第 18～20 页','',('yw2-l6','会摇尾巴的狼')),L('l7','7 鹿角和鹿腿','第 21～22 页','',('yw2-l7','鹿角和鹿腿')),L('l8','8 池子与河流','第 23～26 页','',('yw2-l8','池子与河流')),
  L('k','口语交际 · 习作','','',('yw2-k','口语交际'),('yw2-x','习作')),L('yd','语文园地二','','',('yw2-yd','语文园地二')),L('ds','快乐读书吧','','',('yw2-ds','快乐读书吧'))])
 SX2=[L('l1','1 口算除法','第 10～14 页','',('sx2-l1','口算除法 1'),('sx2-ks2','口算除法 2'),('sx2-lx2','练习二')),
- L('l2','2 笔算除法','第 15～30 页','',('sx2-bs1','笔算除法 1'+w),('sx2-lx3','练习三'),('sx2-bs2','笔算除法 2'+w),('sx2-lx4','练习四'),('sx2-bs3','笔算除法 3'+w),('sx2-lx5','练习五')),
- L('l3','3 解决问题','第 31～38 页','',('sx2-jj1','解决问题 1'),('sx2-lx6','练习六'),('sx2-jj2','解决问题 2'),('sx2-lx7','练习七')),L('zl','整理和复习'+w,'','',('sx2-zl','整理和复习'))]
+ L('l2','2 笔算除法','第 15～30 页','',('sx2-bs1','笔算除法 1'),('sx2-lx3','练习三'),('sx2-bs2','笔算除法 2'),('sx2-lx4','练习四'),('sx2-bs3','笔算除法 3'+e),('sx2-lx5','练习五')),
+ L('l3','3 解决问题','第 31～38 页','',('sx2-jj1','解决问题 1'),('sx2-lx6','练习六'),('sx2-jj2','解决问题 2'),('sx2-lx7','练习七')),L('zl','整理和复习'+e,'','',('sx2-zl','整理和复习'))]
 SX2[0]['steps'][0]['id']='talk'   # 口算除法 1 原来的学习记录接着用
 EN2=dict(id='en2',subj='en',name='英语',title='Unit 2',theme='Expressing yourself',fig='book',intro=[''],lessons=[
- L('l1','Part A','第 14～18 页','',('en2-aw','单词打卡'+e),('en2-at',"Let's talk & Let's learn"),('en2-as',"Let's spell 打卡"+e)),L('l2','Part B','第 19～21 页','',('en2-bw','单词打卡'+e),('en2-bt',"Let's talk & Let's learn")),L('l3','Part C','第 22～25 页','',('en2-cm','思维导图'),('en2-cr','Reading time'))])
+ L('l1','Part A','第 14～18 页','',('en2-dw','单词'),('en2-at',"Let's talk & Let's learn"),('en2-as',"Let's spell")),L('l2','Part B','第 19～21 页','',('en2-dw','单词'),('en2-bt',"Let's talk & Let's learn")),L('l3','Part C','第 22～25 页','',('en2-cm','思维导图'),('en2-cr','Reading time')),
+ L('dk','每日打卡','第一、二单元','',('en2-dk','每日打卡'))])
 # ---- 物理 4～9：各课预览页比 index.html 多出来的那一整块，原样拿来 ----
 B=s.split('\n');kx=''
 anchor=next(l for l in B if l.startswith("(() => { const L = UNITS.find(u => u.id === 'kx1').lessons; [['l1', 'PH1']")); tail=B[B.index(anchor)+1:][:4]   # 紧接着的几行，用来认出这一块到哪里结束
@@ -75,19 +78,23 @@ function pgHelp(f, on) {
 }
 """,1)
 rep("f.title = '汤圆老师讲'; f.allow = 'autoplay; fullscreen'","f.title = '视频课'; f.allow = 'autoplay; fullscreen; microphone'")
-rep("f.onload = () => f.contentWindow?.focus(); box.replaceChildren(f);","f.onload = () => { f.contentWindow?.focus(); pgHelp(f, on); }; box.replaceChildren(f);")
+rep("f.onload = () => f.contentWindow?.focus(); box.replaceChildren(f);","f.onload = () => { try { if (/主页_全部课程/.test(decodeURIComponent(f.contentWindow.location.pathname))) { f.style.visibility = 'hidden'; on({ source: f.contentWindow, data: { yx: 1, t: 'exit', p: 0 } }); return; } } catch (e) {} f.contentWindow?.focus(); pgHelp(f, on); }; box.replaceChildren(f);")
 rep("function poster(u, l, st) {\n","function poster(u, l, st) {\n  if (PGS[st?.src]?.im) return `<span class=\"ps\">${pgIm(st.src)}</span>`;\n")
 for n,f in((4,'4课_草莓年糕'),*((i,f'{i}课_Claude') for i in range(5,10))):   # 物理封面，照各课预览页原样
     x=next(l for l in open(H+f'物理第{f}.html',encoding='utf-8').read().split('\n') if f"l.id === 'l{n}' && window.PH{n}?.fx" in l)
     k=s.index("  if (u.id === 'kx1' && l.id === 'l3' && window.PH3?.fx)"); s=s[:k]+x+'\n'+s[k:]
 # 一课有几段：每段一张卡片
 rep("(p.pre.length ? vidTile(u, l, p.pre.find(x => !isDone(u, l, x)) || p.pre[0], '课前', p.pre) : '')","(p.pre.length > 1 && p.pre.some(x => PGS[x.src]) ? p.pre.map(x => vidTile(u, l, x, x.name || x.title, [x])).join('') : p.pre.length ? vidTile(u, l, p.pre.find(x => !isDone(u, l, x)) || p.pre[0], '课前', p.pre) : '')")
-rep("`视频　约 ${all.reduce((a, y) => a + vidMin(y.src), 0)} 分钟`","PGS[x.src]?.min === 0 ? '课本上的题' : `视频　约 ${all.reduce((a, y) => a + vidMin(y.src), 0)} 分钟`")
+rep("`视频　约 ${all.reduce((a, y) => a + vidMin(y.src), 0)} 分钟`","PGS[x.src]?.tag ? PGS[x.src].tag : PGS[x.src]?.min === 0 ? '课本上的题' : `视频　约 ${all.reduce((a, y) => a + vidMin(y.src), 0)} 分钟`")
 rep("${u.id === 'en1' ? 'Unit 1　' : ''}${esc(u.theme)}","${u.id === 'en1' ? 'Unit 1　' : u.id === 'en2' ? 'Unit 2　' : ''}${esc(u.theme)}")
 rep('/^kx1-l[123]$/','/^kx1-l[1-9]$/',2); rep('/^l[13]$/','/^l[13-9]$/',2)
 rep("'My words and actions'","'Expressing yourself'")
 rep("已上线 3 / 32 课","已上线 9 / 32 课"); rep('style="--p:6%"','style="--p:28%"')
-rep('</head>','<style>.v-q .o button:not(.right):not(.gone){border-color:#cdb996!important}</style></head>')
+rep('</head>','<style>.v-q .o button:not(.right):not(.gone){border-color:#cdb996!important}'
+ '/* 英语：每个 Part 里按 1、2、3 排好，打卡不编号 */.toc.en .ls{counter-reset:k}.toc.en .ptl .pt,.toc.en .ls:not([data-les=dk]) .tls .tl{counter-increment:k}.toc.en .ptl .pt b::before,.toc.en .ls:not([data-les=dk]) .tls .tl b::before{content:counter(k)"　"}'
+ '.toc.en [data-les] .lt b::after{font-size:.68em;font-weight:500;color:#6b5f55;margin-left:12px}.toc.en [data-les=l1] .lt b::after{content:"Page 14–18"}.toc.en [data-les=l2] .lt b::after{content:"Page 19–21"}.toc.en [data-les=l3] .lt b::after{content:"Page 22–25"}.toc.en [data-les=dk] .lt b::after{content:"第一、二单元一起打"}'
+ '/* 目录页跟着窗口放大，全屏时字和图都变大 */main#app:has(>.toc){max-width:calc(1240px*var(--pz,1))}.toc{zoom:var(--pz,1)}@media(max-width:900px){.toc .tls{grid-template-columns:minmax(0,1fr)!important}}#fsno{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:99;background:#2b2622;color:#fff;font:600 18px/1.5 system-ui;padding:12px 20px;border-radius:14px;width:max-content;max-width:86vw}</style>'
+ '<script>(()=>{const f=()=>document.documentElement.style.setProperty("--pz",Math.max(1,Math.min(innerWidth/1280,1.8)).toFixed(3));f();addEventListener("resize",f);addEventListener("click",e=>{if(!e.target.closest?.("#topFs")||document.fullscreenElement||document.webkitFullscreenElement)return;setTimeout(()=>{if(document.fullscreenElement||document.webkitFullscreenElement||document.getElementById("fsno"))return;const d=document.createElement("div");d.id="fsno";d.textContent="这个窗口不能全屏，请用 Chrome 打开，再点全屏";document.body.append(d);setTimeout(()=>d.remove(),4000)},1000)},true)})()</script></head>')
 # 学习记录和正式版分开
 s=s.replace('<head>',"<head><script>(()=>{const P='zy-',o=Storage.prototype,g=o.getItem,s=o.setItem,r=o.removeItem;o.getItem=function(k){return g.call(this,P+k)};o.setItem=function(k,v){return s.call(this,P+k,v)};o.removeItem=function(k){return r.call(this,P+k)}})();</script>",1)
 open(H+'主页_全部课程.html','w',encoding='utf-8').write(s);print('写好',len(s)//1000000,'M',len(P),'页')

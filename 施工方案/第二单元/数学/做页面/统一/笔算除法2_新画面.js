@@ -24,19 +24,22 @@ function columnCue(n){
   const k=s.indexOf(word,start);
   return k<0?Infinity:times[k+shift]
  };
- const minus=s.indexOf('减。'),zero=s.includes('占住位置');
+ const minus=s.indexOf('减。'),zero=s.includes('每份分到零，就写零');
  const arithmetic=s.lastIndexOf('。',s.indexOf('除以'))+1;
  const p={
   n,first:at('先看百位'),join:at('就看前两位'),
   drop:at('落下来'),land:at('落下来',3),
   split:zero?at('落下来',4):at('分。'),
-  write:zero?at('上面写零',3):at('写在',-1),
+  write:zero?at('就写零'):at('写在',-1),share:at('每份分到零'),
+  clear:at('百位正好分完'),fade:at('这个零就不用写'),nextDigit:at('直接落下一位'),
+  lastZero:at('最后写上零'),complete:at('全分完了'),
   mul:at('乘。'),factor:at('乘。',4),product:at('写在',0,s.indexOf('乘。')),
   minus:at('减。'),sub:at('减',1,minus+1),diff:at('等于',2,minus+1),
   compare:at('比',1),again:Math.min(at('不够再分'),at('不能再分')),
   hold:at('没有分掉',-1),rem:at('就是余数'),
   finish:s.includes('除以')?times[arithmetic]:Infinity
  };
+ if(p.lastZero<Infinity)p.diff=p.lastZero;
  if(zero)p.mul=p.product=p.minus=p.diff=Infinity;
  if(!(p.split<p.write&&p.write<p.mul&&(zero||p.mul<p.factor&&p.factor<p.product&&p.product<p.minus&&p.minus<p.sub&&p.sub<p.diff)))
   throw Error('四步提示词 '+n);
@@ -49,7 +52,7 @@ function addColumns(map,num,div,ids){
  ids.forEach((n,k)=>{
   const p=columnCue(n);
   if(k&&!(p.drop<p.land&&p.land<p.split))throw Error('落位 '+n);
-  map.set(n,{...task,...p,k})
+  map.set(n,{...task,...p,k,skipHigh:k>0&&map.get(ids[k-1]).fade<Infinity})
  });
  return task
 }
@@ -72,6 +75,7 @@ function largeColumn(p,t){
  }else if(!k&&cur.i&&t<p.join&&!p.ready)hot='source';
  const beat=divisorBeat(p.n,t);
  if(beat&&!end)hot='outside';
+ if(t>=p.nextDigit){active=3;hot='nextDigit'}
  const short=st.length===2,fs=short?58:43,dy=short?64:46;
  const len=String(num).length,x=i=>450+80*(i-(len-1)/2),y=j=>short?[85,161,229,304,372,448][j]:64+58*j;
  let out='';
@@ -80,22 +84,20 @@ function largeColumn(p,t){
   const item=(on?lit1(x(i)-w/2,y(row),w+fs+1,dy):'')+list(str.length,j=>text(x(i)-w+80*j,y(row),str[j],fs,c));
   out+=i<0?zoomAt(x(i),y(row),item,beat):item
  };
- const note=(j,w,c=navy)=>{out+=text(706,y(j),w,short?36:32,c)};
+ const rowNow=hot==='product'?2*k+2:hot==='rest'?2*k+3:hot==='fall'||hot==='source'?1:
+  t>=p.minus&&t>=p.diff?2*k+3:t>=p.mul&&t<p.minus&&t>=p.product?2*k+2:2*k+1;
+ const note=(j,w,c=navy)=>{out+=g(text(730,y(j),w,short?38:35,c),end||j===rowNow?1:.48)};
+ note(1,'要分的',blue);
  const formula=end?answer:num+'÷'+div;
  if(end)out+=lit1(450,-25,Math.max(270,lenOf(formula)*43+40),55);
  out+=text(450,-25,formula,end?42:47,navy);
- for(let j=0;j<4;j++){
-  const on=active===j,v=59+j*113,say=on&&chant;
-  out+=g(box(113,v-45,100,90,say?'#ffe58a':on?blue:'#edf4fd',say?sun:on?blue:'#aac6eb',19,3)
-    +text(163,v,'分乘减落'[j],on?62:55,on&&!say?'white':navy,700),on||active<0?1:.46)
- }
  const mid=(y(0)+y(1))/2;
  out+=list(len,i=>text(x(i),short?28:18,'百十个'[3-len+i],short?29:26,blue))
   +list(len-1,i=>seg(x(i)+40,short?49:38,x(i)+40,487,'#c5d8ec',2,'5 8'))
   +pathD('M'+(x(0)-67)+' '+(y(1)+fs*.58)+'Q'+(x(0)-40)+' '+(y(1)+10)+' '+(x(0)-42)+' '+mid+'H'+(x(len-1)+44),'none',navy,5);
  putNumber(-1.2,1,div,red,hot==='outside');
  if(!k&&hot==='part')out+=lit1(x(st[0].i/2),y(1),80*st[0].i+fs+1,dy);
- for(let i=0;i<len;i++)putNumber(i,1,String(num)[i],blue,hot==='source'&&i===(k?cur.i:0));
+ for(let i=0;i<len;i++)putNumber(i,1,String(num)[i],blue,hot==='nextDigit'?i===cur.i+1:hot==='source'&&i===(k?cur.i:0));
  for(let j=0;j<=k;j++){
   const {i,q,prod,r,part,high,digit}=st[j],row=2*j+2,now=j===k;
   const on=key=>now&&hot===key;
@@ -106,11 +108,13 @@ function largeColumn(p,t){
     if(on('part'))out+=lit1(x(i)-(high?40:0),y(row-1),fs+1+(high?80:0),dy);
     if(high)putNumber(i-1,row-1,high,navy,false);
     putNumber(i,row-1,digit,blue,false);
-    if(!q&&now&&t>=p.hold)note(row-1,t>=p.rem?'余数':'还剩的',green)
+    const held=!q&&now&&(t>=p.hold||end);
+    note(row-1,held?(cur.power?'还剩的':digit||high?(!end&&p.rem<Infinity&&t<p.rem?'还剩的':'余数'):'分完了'):'要分的',held?green:blue)
    }else{
-    if(high||st[j-1].q){
+    // 百位正好分完的 0 已淡去，落十位时不补回。
+    if(high||st[j-1].q&&!p.skipHigh){
      putNumber(i-1,row-1,high,green,false);
-     if(high)note(row-1,'还剩的',green)
+     note(row-1,'还剩的',green)
     }
     if(a>0){
      out+=dropAround(x(i),y(1),y(row-1),x(len-1)+44,a,dy,digit)
@@ -123,11 +127,20 @@ function largeColumn(p,t){
   const rule=(y(row)+y(row+1))/2;
   out+=seg(x(0)-42,rule,x(len-1)+44,rule,navy,4);
   if(now&&t>=p.diff){
-   putNumber(i,row+1,r,green,on('rest'));
-   if(r)note(row+1,t>=p.rem?'余数':'还剩的',green)
+   if(p.fade<Infinity){
+    const opacity=1-smooth((t-p.fade)/.52);
+    out+=g(lit1(x(i),y(row+1),fs+1,dy)+text(x(i),y(row+1),0,fs,green),opacity);
+    if(t>=p.clear&&t<p.nextDigit)
+     out+=line(y(row+1),'分完了，没有剩的',35,green,710,339)
+   }else{
+    putNumber(i,row+1,r,green,on('rest'));
+    if(p.lastZero<Infinity){
+     if(t>=p.complete)note(row+1,'全分完了',green)
+    }else note(row+1,st[j].power?'还剩的':r?'余数':'分完了',green)
+   }
   }
  }
- return out
+ return put(-80,0,out)
 }
 // 沿用笔算除法 1 的分区、颜色和逐词提示。只用本句时间还原任意一帧。
 const divisionFilm=(()=>{
@@ -166,12 +179,14 @@ const divisionFilm=(()=>{
    const mul=s.indexOf('乘'),minus=s.indexOf('减'),split=s.indexOf('分',s.lastIndexOf('。',s.indexOf('每份'))+1);
    Object.assign(p,{
     give:T(split),write:T('写'),roof:T('屋顶'),outside:T('屋外'),
-    mul:T(mul-1),factor:T(mul+1),equal:T('等于',2),product:T('写在'),explain:T('~这个'),
+    mul:T(mul-1),factor:T(mul+1),equal:T('等于',2),product:T('写在'),explain:T(n===4?'这个二':'~这个'),
     minus:T(s.lastIndexOf('。',minus)+1),sub:T(minus+1),diff:T(s.indexOf('等于',minus)+2),
     finish:p.last?T(s.lastIndexOf('。',s.indexOf('除以'))+1):Infinity,
-    drop:k?T('落下'):Infinity,open:s.includes('拆成')?T('拆成'):Infinity,
+    drop:k?T(k===1?'把十位的五':'把个位的六'):Infinity,open:s.includes('拆成')?T('拆成'):Infinity,
     merge:s.includes('合起来')?T('合起来'):s.includes('是要分的')?T('是要分的'):0
    });
+   if(n===4)p.fade=T('这个零不用写');
+   if(n===6)p.diff=T('最后写上零');
    p.stop=p.write-.88;
  
    if(![p.give,p.stop,p.write,p.roof,p.outside,p.mul,p.factor,p.equal,p.product,p.explain,
@@ -188,7 +203,7 @@ const divisionFilm=(()=>{
    open:Infinity,merge:Infinity};
   plans.set(n,p)
  }
- for(const n of [7,89,90,91,92,37,38])plans.set(n,{...plans.get(n===7?6:29),n,done:true});
+ for(const n of [7,89,90,91,92])plans.set(n,{...plans.get(n===7?6:29),n,done:true});
 
  function focus(p,t){
   const {n,k,high}=p,T=clockFor(n);
@@ -199,9 +214,7 @@ const divisionFilm=(()=>{
     return t>=T(cue)?pair('rest','rest'):n===91?pair('','all'):pair(n===29?'answer':'roof',n===29?'portion':'share')
    }
    if(n===90)return pair('','given');
-   if(n===37)return t>=T('最后')?pair('rest','rest'):t>=T('剩两个十')?pair('previous','opened'):pair('first','bundles');
-   return t>=T('最后')?pair('rest','rest'):t>=T('写在')?pair('roof','share'):
-     t>=T('拆开')?pair('previous','opened'):pair('first','bundles')
+   return pair('','all')
   }
   if(p.intro)return pair('','all');
   if(t>=p.finish)return pair('','all');
@@ -223,7 +236,7 @@ const divisionFilm=(()=>{
   if(k&&t<p.merge){
    if(t>=p.drop)return pair('fall','fresh','');
    if(t>=p.open)return pair('previous','opened');
-   return pair('previous','left')
+   return high?pair('previous','left'):pair('tens','tens')
   }
   return pair('part','part')
  }
@@ -268,6 +281,7 @@ const divisionFilm=(()=>{
   const {n,div,st,k,power:l,part,prod,share,high,digit,num,r}=p;
   const {before,after}=source(p),show=f.rods,unit=units[l];
   const opened=high?(p.done?1:smooth(phase(t,p.open,Math.min(p.merge,p.drop)-.07))):0;
+  const join=n===6?smooth(phase(t,p.drop,p.merge)):opened;
   const moving=p.done?1:p.intro?0:phase(t,p.give,p.stop);
   const overlap=Math.max(1,Math.ceil(prod/8)),travel=moving*(prod+overlap-1);
   const given=Math.max(0,Math.floor(travel-overlap+1+1e-7));
@@ -283,7 +297,7 @@ const divisionFilm=(()=>{
    const counts=before.map(a=>a.length);
    note=!k?num+'＝'+qty(counts):(high?'剩':'')+qty(counts)
   }else if(high&&opened<1)note=high+units[l+1]+'＝'+high*10+unit;
-  else if(!moving&&high&&t<p.merge)note=high*10+unit+' ＋ '+digit+unit;
+  else if(!moving&&high&&t<p.merge)note=high*10+unit+(t>=p.drop?' ＋ '+digit+unit:'');
   else {
    const low=l===2?qty([num%10,Math.floor(num/10)%10,0]):l===1?qty([num%10,0,0]):'';
    note=(given&&remain?'剩':'')+(remain?remain+unit:burst&&!low?'分完了':'')+(low?'   '+low:'')
@@ -329,6 +343,8 @@ const divisionFilm=(()=>{
    if(old&&!opened)continue;
    const src=old?before[l+1][Math.floor(i/10)]:before[l][i-high*10];
    let origin=blend(old?[src[0]+(i%10-4.5)*2.7,src[1],.23]:src,after[l][i],opened);
+   // 拆开时留一段空隙，避免十根棕棒和原有六根蓝棒交叉。落数时再合拢。
+   if(n===6)origin[0]+=(old?-23:49)*opened*(1-join);
    if(unpack&&old){
     const index=i%10,u=clamp((opened-index/16)/(1-9/16));
     if(!u)continue;
@@ -383,11 +399,11 @@ const divisionFilm=(()=>{
   const name=(row,s,on,c=navy)=>{
    const falling=f.col==='fall'&&t>=p.drop&&t<p.drop+.86;
    const h=falling?line(y(row),s,26,c,832,126):line(y(row),s,29,c,819,150);
-   notes+=on?h:g(h,shade)
+   notes+=on?h:g(h,.5)
   };
   body+=list(3,i=>text(x(i),16,'百十个'[i],24,blue)+(i?seg(x(i)-26.5,33,x(i)-26.5,426,'#c5d8ec',2,'4 7'):''));
   body+=pathD('M541 '+(y(1)+24)+'Q558 '+y(1)+' 558 '+((y(0)+y(1))/2)+'H722','none',navy,4);
-  const outside=f.col==='outside';
+  const outside=f.col==='outside'||f.col==='equals';
   const divisor=text(ow,y(1),div,font,red);
   if(outside)bright+=zoomAt(ow,y(1),lit1(ow,y(1),42,font*1.04)+divisor,divisorBeat(n,t));else body+=divisor;
   if(outside)bright+=text(ow,y(1)+44,div+'份',24,blue);
@@ -399,7 +415,7 @@ const divisionFilm=(()=>{
    number(i,1,ds[i],blue,['hundreds','tens','ones'][i])
   }
   if(part0)number(first.i,1,first.part,blue,'',true);
-  name(1,'要分的',rv?part0:k===0&&f.label==='part',blue);
+  name(1,'要分的',rv?part0&&rv.selected===0:k===0&&['part','roof','outside',''].includes(f.col),blue);
   const given=p.done||t>=p.write&&!p.intro;
   if(whole)number(2,0,p.quotient,green,'answer');
   for(let j=0;j<=k;j++){
@@ -417,43 +433,37 @@ const divisionFilm=(()=>{
     if(showAll&&merged){
      number(i,row-1,part,blue,'part',true)
     }else{
-     if(high||showRest)number(i-1,row-1,high,green,'previous',prev||showRest,rv?.fill);
+     if(high)number(i-1,row-1,high,green,'previous',prev||showRest,rv?.fill);
      if(drop===1)number(i,row-1,digit,blue,'fall',current&&f.col==='fall');
      else if(drop>0){
       bright+=dropAround(x(i),y(1),y(row-1),722,drop,44,digit)
      }
     }
-    if(showRest)name(row-1,'还剩'+high+units[power+1],true,green);
-    else if(rv?.role==='part')name(row-1,'要分的',true,blue);
-    else if(merged)name(row-1,high?'还剩'+part+unit:'要分的',current&&f.label==='part',high?green:blue);
-    else name(row-1,high?'还剩'+high+units[power+1]:'分完了',prev,green)
+    if(drop===1)name(row-1,'要分的',rv?rv.role==='part'&&rv.selected===j:current&&['part','fall','roof','outside'].includes(f.col),blue);
+    else if(high)name(row-1,'还剩的',prev,green)
    }
    if(!hasProd)continue;
    const hot=rv?.role==='product'||current&&f.col==='product';
    number(i,row,prod,navy,'product',hot,rv?.fill);
-   name(row,'分掉'+prod+unit,hot);
+   name(row,'分掉的',hot&&(!rv||rv.selected===j));
    const y0=(y(row)+y(row+1))/2,x0=558;
    body+=seg(x0,y0,722,y0,navy,3.5);
    if(rv?.flash&&(rv.index<0?rv.selected===j:rv.index===j))
     bright+=g(box(x0-4,y0-7,727-x0,14,'#ffe58a','none',7)+seg(x0,y0,722,y0,navy,5),rv.flash);
-   if(hasRest&&current){
+   if(hasRest&&current&&n===4){
+    const a=1-smooth((t-p.fade)/.52);
+    if(a>0)bright+=g(lit1(x(i),y(row+1),45,46)+text(x(i),y(row+1),0,font,green)
+     +line(y(row+1),'分完了，没有剩的',31,green,759,266),a)
+   }else if(hasRest&&current){
     const hot=rv?.role==='rest'||f.col==='rest';
     number(i,row+1,r,green,'rest',hot,rv?.fill);
-    name(row+1,r?'还剩'+r+unit:rv?.role==='rest'?'还剩0根':'分完了',hot,green)
+    name(row+1,power?'还剩的':r?'余数':n===6?'全分完了':'分完了',hot,green)
    }
   }
   if(!rv&&f.col==='roof')name(0,'每份'+p.share+units[l],true,green);
   if(whole)name(0,'每份'+p.quotient+'个',true,green);
   if(!p.intro&&!p.done&&t<p.finish){
    const y0=466;
-   if(t>=p.minus){
-    const s=p.part+(t>=p.sub?'－'+p.prod:'')+(t>=p.diff?'＝'+p.r:'');
-    formula=g(line(y0,s,38,blue,704,378),t>=p.diff?.48:1)
-   }else if(t>=p.mul){
-    const on=f.col==='equals',a=t>=p.equal;
-    formula=g(text(590,y0,p.share,40,green)+text(637,y0,'×',36,blue)+text(684,y0,div,40,red),a?.35:1);
-    if(a)formula+=g(text(731,y0,'＝',37,blue),.5)+(on?lit1(792,y0,68,48):'')+g(text(792,y0,p.prod,40,navy),on?1:.35)
-   }else if(p.high&&t>=p.merge&&t<p.give)formula=g(line(y0,p.high*10+'＋'+p.digit+'＝'+p.part,37,blue,704,360),.5)
   }else if(!p.intro&&(t>=p.finish||n===7||n===29)){
    formula=line(464,p.answer,p.r?33:39,blue,704,377)
   }
@@ -506,7 +516,7 @@ const divisionFilm=(()=>{
    out+=text(369,42,num+'÷'+div+'＝'+q,55,navy)
     +text(575,42,'……',50,navy)+(rem?lit1(658,42,54,68):'')+text(658,42,r,55,red)
   }else{
-   if(ok)out+=matchTotals(290,42,136,450,291,240,132);
+   if(ok)out+=matchTotals(290,42,136,450,291,240,162);
    out+=text(290,42,num,57,blue)+text(450,42,'÷'+div+'＝',56,navy)+text(610,42,q,57,green)
   }
   if(!start){
@@ -533,11 +543,10 @@ const divisionFilm=(()=>{
   const x=j=>r?372-j*73:531-j*81;
   const y1=124,y2=194,y3=291;
   const current=calc.filter(a=>time>=a.from).pop();
-  let hot='',formula='';
+  let hot='';
   if(!later&&current&&!ok&&!mulOn&&!plus){
    const {a,raw,carry,factor,write,up,add,subtotal,reverse}=current;
    hot=time>=up?'carry':time>=write?'digit':time>=add?'add':(time>=factor)!==reverse?'factor':'a';
-   formula=(reverse?div+'×'+a:a+'×'+div)+(time>=add?'＋'+carry:'')+(time>=write?'＝'+(raw+carry):time>=subtotal&&time<add?'＝'+raw:'')
   }
   const mark=(u,v,w=53,h=58)=>lit1(u,v,w,h);
   if(hot==='factor')out+=mark(x(0),y2);
@@ -570,9 +579,8 @@ const divisionFilm=(()=>{
     else if(rem)out+=note(330,'剩下的 '+r+' 个没有分出去',red,35);
     if(n===33&&rem)out+=note(443,r+'＜'+div,green,50);
     if(done)out+=note(443,'算对了！',green,49)
-   }else if(formula)out+=note(235,formula,navy,46);
+   }
   }else if(done)out+=line(438,'算对了！',50,green);
-  else if(formula)out+=line(428,formula,45,navy);
   return out
  }
  // 十根收拢后保留第一捆，补齐十捆，再按后排、前排的顺序入箱。
@@ -654,7 +662,7 @@ const divisionFilm=(()=>{
     chant=true
    }
   }else if(n===19){
-   step=Y('接着分')?0:3;hot=Y('和二')?'upper':Y('个位')?'ones':''
+   step=3;hot=Y('和剩下的')?'upper':Y('个位')?'ones':''
   }else{
    const last=n===20;
    if(Y('减。')){
@@ -670,17 +678,12 @@ const divisionFilm=(()=>{
    }
   }
   const reached=(i,w)=>n>i||n===i&&Y(w);
-  const fall=n===19?P('落下来','，和二'):+(n===20);
+  const fall=n===19?P('落下来','，和剩下的'):+(n===20);
   if(fall>0&&fall<1)hot='fall';
   const beat=divisorBeat(n,t);
   if(beat)hot='outside';
   const h=370,x=450,u=530,outer=274,ys=[85,161,229,304,372,448];
   let out=text(450,-24,'148÷6',49,navy);
-  for(let j=0;j<4;j++){
-   const on=j===step,y=59+j*113,say=on&&chant;
-   out+=g(box(113,y-45,100,90,say?'#ffe58a':on?blue:'#edf4fd',say?sun:on?blue:'#aac6eb',19,3)
-    +text(163,y,words[j],on?62:55,on&&!say?'white':navy,700),on||step<0?1:.46)
-  }
   out+=list(3,i=>text(h+80*i,28,'百十个'[i],29,blue))
    +list(2,i=>seg(410+i*80,49,410+i*80,478,'#c5d8ec',2,'5 8'))
    +pathD('M303 196Q330 172 328 123H574','none',navy,5);
@@ -688,7 +691,9 @@ const divisionFilm=(()=>{
    const cy=ys[row];
    out+=zoomAt(cx,cy,(hot===key?lit1(cx,cy,59,64):'')+text(cx,cy,v,58,color),key==='outside'?beat:null)
   }
-  function note(row,s,c=navy){out+=text(706,ys[row],s,36,c)}
+  const rowNow=hot==='remainder'?5:hot==='lower'?4:hot==='rest'||hot==='upper'||hot==='qu'||n===20&&hot==='outside'?(n===20&&Y('四。四比')?5:3):hot==='product'?2:1;
+  function note(row,s,c=navy){out+=g(text(730,ys[row],s,38,c),rowNow===row?1:.48)}
+  note(1,'要分的',blue);
   if(reached(18,'二写在'))digit('qt',x,0,2,green);
   if(reached(20,'四写在'))digit('qu',u,0,4,green);
   if(hot==='first')out+=lit1(410,ys[1],140,64);
@@ -702,7 +707,7 @@ const divisionFilm=(()=>{
   if(reached(18,'二，这是')){
    if(hot==='upper')out+=lit1(490,ys[3],140,64);
    digit('rest',x,3,2);
-   if(fall===1)digit('fallen',u,3,8,blue);
+   if(fall===1){digit('fallen',u,3,8,blue);note(3,'要分的',blue)}
    else{
     note(3,'还剩的',green);
     if(fall>0){
@@ -717,9 +722,9 @@ const divisionFilm=(()=>{
   if(reached(20,'减。'))out+=seg(328,408,574,408,navy,4);
   if(reached(20,'四。四比')){
    digit('remainder',u,5,4,green);
-   note(5,Y('就是余数')?'余数':'还剩的',green)
+   note(5,'余数',green)
   }
-  return out
+  return put(-75,0,out)
  }
  // 点数由当前字音决定，拖回时可以逐个退掉。
  function remainder(t){
@@ -746,7 +751,7 @@ const divisionFilm=(()=>{
   const {yes:Y,prog:P,time:T}=cues(n,t);
   if(n===22){
    const add=Y('~再加')||Y('再加余数')&&!Y('~先乘');
-   let h=title('有余数的验算',55,49,navy);
+   let h=title('有余数，怎么办？',55,46,navy);
    for(let i=0;i<2;i++){
     const y=194+167*i,active=Y('先乘')&&+add===i;
     h+=box(68,y-62,764,124,active?'#ffe58a':'#eef5ff',active?sun:'#bbcee5',23,3)
@@ -762,10 +767,11 @@ const divisionFilm=(()=>{
   const left=mul||intro&&Y('一部分是分掉')&&!Y('一部分是剩下')||sum||extra;
   const right=intro&&Y('一部分是剩下')||plus||wrong&&!extra&&Y('这四个');
   let h='';
-  if(match)h+=g(pathD('M228 34H26V440H564V423H609','none',green,5)
+  if(match)h+=g(pathD('M228 34H192V73H26V440H564V423H609','none',green,5)
     +box(228,1,122,66,'#daf8e9',green,12,4)+box(609,390,191,66,'#daf8e9',green,12,4),glow);
   h+=g(text(289,34,148,52,blue),glow)+text(493,34,'÷ 6 ＝ 24',51,navy)
     +list(6,i=>dot(625+14*i,34,4,navy))+text(739,34,4,52,red);
+  if(intro&&!Y('不过'))return inverse(n,t,148,6);
   if(intro&&!split){
    return h+line(151,Y('倒过来')?'倒过来算一算':'算得对不对？',43,navy)
      +list(148,i=>fruit(139+i%28*23,238+Math.floor(i/28)*33))
@@ -787,7 +793,10 @@ const divisionFilm=(()=>{
     +text(476,174,'剩下的',28,red)+text(476,342,'4 个',30,red),split);
   for(let j=0;j<4;j++)rest+=fruit(mix(139+(144+j)%28*23,457+j%2*38,split),mix(403,240+Math.floor(j/2)*38,split));
   h+=put(shift,0,g(piles,left?glow:right?.34:1)+(extra?'':g(rest,right?glow:left?.3:1)));
-  if(intro)return h;
+  if(intro){
+   if(Y('乘出来的'))h+=line(464,Y('还要加上')?'分掉的 144 ＋ 剩下的 4 ＝ 148':'24 × 6 ＝ 144，只是分掉的',38,blue);
+   return h
+  }
   if(wrong){
    let a=extra?'每个年级多 4 个':Y('这四个')?'4 个只加一次':'先加 4，再乘 6 ？';
    h+=line(157,a,37,navy,700,358);
@@ -812,34 +821,150 @@ const divisionFilm=(()=>{
   if(sum)h+=line(465,'144 ＋ 4 ＝ 148'+(Y('算对了')?'　算对了！':''),32,green,284,460);
   return h
  }
+ // 小结三题共用 steps 的每一步，落下的数与余数放在同一行。
+ // 三句话共用 148÷6 的第一步，左边闪数，右边逐张出卡。
+ function threeRules(t){
+  const {yes:Y,time:T}=cues(38,t),done=Y('看完啦'),end=T('看完啦');
+  const a=['第一，','第二','第三'].map(T),two=Y('第二'),three=Y('第三');
+  let h=line(29,done?'看完啦！':'记住三句话',51,done?green:blue);
+  ['不够就看前两位','除到哪位，商写哪位','余数＜除数'].forEach((s,i)=>{
+   if(t<a[i])return;
+   h+=put(660,150+i*108,done||i<2&&t>=a[i+1]?box(-215,-41,430,82,sky,'#bfdaef',16,3)+line(0,s,40,navy,0,400)
+    :box(-215,-41,430,82,'#dff1ff',blue,16,6)+line(0,s,42,navy,0,400),1)
+  });
+  const X=i=>205+75*i,num=(x,y,v,c,at,to)=>flashNumber(x,y,v,c,at,to,t,60,62);
+  const first=T('先看被除数'),less=T('比除数小'),pair=T('就看前两位');
+  const digit=T('除到哪'),roof=T('商就写在'),left=T('余下的数'),must=T('必须比');
+  h+=pathD('M137 246Q168 220 166 172H410','none',navy,5);
+  h+=num(105,210,6,red,three?must:less,three?end:pair);
+  if(t>=pair&&t<a[1])h+=flashAt(242.5,210,140,72,text(-37.5,0,1,60,red)+text(37.5,0,4,60,red),pair,t);
+  else h+=num(X(0),210,1,blue,first,less)+num(X(1),210,4,blue,digit,roof);
+  h+=text(X(2),210,8,60,blue);
+  if(t>=roof)h+=num(X(1),132,2,green,roof,a[2]);
+  if(three)h+=text(X(0),282,1,60,navy)+text(X(1),282,2,60,navy)+seg(166,320,410,320,navy,4)
+   +num(X(1),360,2,green,left,must);
+  if(t>=must)h+=text(242,440,'2 ＜ 6',50,green);
+  return h+(done?line(480,'第 17、18 页　做一做',38,green,660,440):'')
+ }
+ function recap(n,t){
+  const {yes:Y,time:T}=cues(n,t);
+  if(n===38)return threeRules(t);
+  const rules=['从最左边分起，不够分就看前两位','分到哪一位，就写在哪一位的上面','每次剩下的，都要比份数小'];
+  if(n===25){
+   const fix=Y('上面的数'),cross=Y('说明')&&!fix,q=fix?2:1,r=14-q*6;
+   let h=line(23,'第三件　剩下的要比份数小',44,blue)
+    +pathD('M173 228Q202 201 201 148H391','none',navy,5)+seg(201,299,391,299,navy,4)
+    +text(147,192,6,61,red)+text(296,192,'1 4',60,blue)+text(296,262,fix?'1 2':'　6',60,navy)
+    +lit1(330,106,67,71)+text(330,106,q,60,fix?green:red)+text(330,341,r,60,green)
+    +text(480,192,'要分的',33,blue)+text(480,262,'分掉的',33,navy)+text(480,341,'还剩的',33,green)
+    +text(716,126,'14 分成 6 份',42,navy)+text(716,245,r+(fix?'＜':'＞')+'6',71,fix?green:red)
+    +text(716,358,fix?'每份分 2':'还能再分 1',43,fix?green:navy)
+    +line(452,fix?'14 － 12 ＝ 2':'14 － 6 ＝ 8',47,navy);
+   if(cross)h+=seg(301,78,360,132,red,7)+seg(360,78,301,132,red,7);
+   return h
+  }
+  const active=n===34?-1:n===37?2:['三十六','二百五十六','一百四十八'].filter(Y).length-1;
+  const headline=n===34?'除数是一位数的除法，记住三件事':'第'+'一二三'[n-35]+'件　'+rules[n-35];
+  let h=line(-25,headline,42,navy);
+  const scales=[0,1,2].map(i=>active<0?1:active===i?1.12:.94);
+  let edge=12;
+  for(const [j,[num,div]] of [[36,2],[256,2],[148,6]].entries()){
+   const st=steps(num,div),z=scales[j],on=active===j,mid=edge+146*z;
+   edge+=292*z;
+   const x=i=>-53+39*(i+3-String(num).length),y=i=>43*i;
+   const first=st[0].i,look=on&&n===35,write=on&&n===36,check=on&&n===37;
+   const both=look&&j===2&&Y('就看前两位');
+   const focus=look||write?1:check?Y('最后剩四')?5:3:-1;
+   const name=(r,s)=>g(text(91,y(r),s,25,navy),focus<0||focus===r?1:.5);
+   let a=line(-44,num+'÷'+div+'＝'+Math.floor(num/div)+(num%div?'……'+num%div:''),32,blue,0,275);
+   if(look)a+=lit1(x(0)+(both?19.5:0),43,both?76:36,38);
+   if(both)a+=box(x(0)-19,23,77,40,'none',red,6,2);
+   if(write){
+    const cue=j===2?'所以二写在':j?'~所以一写在':'所以一写在';
+    const f=smooth((t-T(cue))/.65),u=x(first);
+    a+=lit1(u,43*(1-f),36,38)+arrow(u+20,42,u+20,1,red,2.5);
+    if(j===2)a+=pathD('M-69 -18h32v36h-32Z','none',blue,2,'5 4')
+   }
+   if(check&&Y('剩二')){
+    const last=Y('最后剩四'),merged=Y('合成二十八')&&!last;
+    a+=lit1(x(last?2:1)+(merged?19.5:0),y(last?5:3),merged?76:36,38)
+   }
+   a+=pathD('M'+(x(0)-34)+' 64Q'+(x(0)-21)+' 47 '+(x(0)-22)+' 21H47','none',navy,3)
+    +text(x(0)-54,43,div,36,red)+name(1,'要分的')
+    +[...String(num)].map((v,i)=>text(x(i),43,v,35,blue)).join('');
+   for(const [k,{i,q,prod,r}] of st.entries()){
+    const row=2*k+2,last=k===st.length-1;
+    a+=text(x(i),0,q,35,green)+name(row,'分掉的')
+     +[...String(prod)].reverse().map((v,b)=>text(x(i-b),y(row),v,35,navy)).join('')
+     +seg(x(0)-22,y(row)+21,47,y(row)+21,navy,3);
+    if(r||last)a+=text(x(i),y(row+1),r,35,green);
+    if(!last)a+=text(x(i+1),y(row+1),st[k+1].digit,35,blue);
+    a+=name(row+1,last?r?'余数':'分完了':'要分的')
+   }
+   const note=look?j===2?both?'看前两位':'不够分':'够分':write?j===1?'写在百位':'写在十位':
+     check&&Y('二比六')?Y('四也比六')?'2＜6　4＜6':'2＜6':'';
+   if(note)a+=text(0,st.length===3?336:277,note,32,green);
+   if(check&&Y('就是余数'))a+=box(55,195,72,40,'none',green,9,3);
+   h+=put(mid,238-124*z,a,z,active<0||on?1:.37)
+  }
+  return h
+ }
+ // 看百位，再看前两位。方格只给得数的首位，不先写出答案。
+ function placesLesson(n,t){
+  const {yes:Y,time:T}=cues(n,t);
+  const sums=[[327,4],[325,5],[848,6],[349,7]];
+  if(n===72){
+   if(!Y('先看'))return lit1(450,235,454,112)+text(450,235,'商＝得数',77,navy);
+   let h=line(37,'商＝得数',48,green);
+   if(Y('得数是几位数'))h+=line(131,'得数是几位数？',47,navy)
+    +list(4,i=>put(119+i*220,201,vertical(...sums[i],-1),.96));
+   if(Y('在每道题'))h+=list(4,i=>text(119+i*220,346,'□ 位数',36,blue));
+   if(Y('再动笔'))h+=line(442,'再动笔算'+(Y('算完')?'，算完要验算':''),44,green);
+   return h
+  }
+  const pair=n===73,enough=n===80,from=Y(enough?'从百位':'从十位'),done=Y(pair?'得数都是':'得数是');
+  const ids=pair?[0,1]:[enough?2:3];
+  const swap=(w,next)=>(T(w)+T(next))/2;
+  const active=!pair?ids[0]:Y('从十位')?+(t>=swap('从十位','得数都是')):
+    Y('要看前两位')?+(t>=swap('要看前两位','从十位')):
+    Y('分成四份')?+Y('五份'):Y('百位都是')?+(t>=swap('百位都是','分成四份')):+Y('第二题');
+  const both=pair&&Y('要看前两位')||n===85&&Y('不够分')&&t>T('不够分')+.45;
+  const compare=Y(pair?'都不够分':enough?'够分':'不够分');
+  let h=line(-14,'得数是几位数？',48,blue);
+  ids.forEach((id,j)=>{
+   const [v,b]=sums[id],on=id===active,mid=pair?235+430*j:450;
+   const showBox=from&&(!pair||!j||active===1);
+   let a=list(3,i=>text(-35+i*52,-52,'百十个'[i],26,blue));
+   if(on&&!from)a+=lit1(both?-9:-35,50,both?98:46,47);
+   a+=vertical(v,b,-1);
+   if(showBox)a+=box((enough?-35:17)-20,-21,40,40,on?'#ffe58a':'white',green,4,3);
+   h+=put(mid,180,g(a,on||done?1:.56),1.43);
+   if(compare)h+=text(mid,347,String(v)[0]+(enough?' ＞ ':' ＜ ')+b+(enough?'，够分':'，不够分'),39,navy)
+  });
+  if(from)h+=line(449,(enough?'从百位写起':'从十位写起')+(done?(enough?'，得数是三位数':pair?'，得数都是两位数':'，得数是两位数'):''),43,green);
+  return h
+ }
  function draw(n,t){
+  if([72,73,80,85].includes(n))return placesLesson(n,t);
+  if(n===23)return whyDivide(n,t,256,2,'二百五十六','平均分给');
+  if(n===24)return whyDivide(n,t,148,6,'一百四十八','平均分给');
+  if(n===25||n>=34&&n<=38)return recap(n,t);
   if(large.has(n))return largeColumn(large.get(n),t);
   if(n===3)return pack(t);
-  if(n===12||n===13)return checkIntro(n,t,256,2,'每个年级','每个年级 128 篇','有 2 个年级');
+  if(n===12||n===13)return checkTitle()+checkIntro(n,t,256,2,'每个年级','每个年级 128 篇','有 2 个年级');
   if(n===29)return remainder(t);
-  if([30,31,32,33,22].includes(n))return fruitCheck(n,t);
+  if([30,31,32,33,22].includes(n))return checkTitle()+fruitCheck(n,t);
   if(n===8)return placeValues(t);
   if(n===9)return house(t);
   if(n>=17&&n<=20)return fourSteps(n,t);
-  if(checks.has(n))return verify(n,t);
+  if(checks.has(n))return checkTitle()+verify(n,t);
   const p=plans.get(n),f=focus(p,t);
   if(divisorBeat(n,t))f.col='outside';
-  let extra='';
-  if(n===37){
-   const {yes:Y}=cues(n,t);
-   extra=line(475,'剩下的要比份数小',32,blue,252,475);
-   if(Y('二比六'))extra+=line(475,Y('四也比')?'2＜6　4＜6':'2＜6',35,green,706,360)
-  }
-  if(n===38){
-   const {yes:Y}=cues(n,t);
-   if(Y('第十七'))return title('看完啦！',202,72,green)+line(322,'第 17、18 页　做一做',44,blue);
-   extra=line(474,Y('最后')?'剩下的还够分吗？':Y('写在')?'分到几，就写在那一位':Y('拆开')?'剩下的拆开再分':Y('先分')?'先分大的':'看完啦！',34,blue)
-  }
   return seg(501,9,501,482,'#c9dcef',2)
     +'<g data-side="rods">'+rodsFor(p,t,f)+'</g>'
-    +'<g data-side="column">'+column(p,t,f)+'</g>'+extra
+    +'<g data-side="column">'+column(p,t,f)+'</g>'
  }
- return {large,plans,checks,calculations,draw,has:n=>large.has(n)||[3,8,9,17,18,19,20,22].includes(n)||plans.has(n)||checks.has(n),pauses:()=>[]}
+ return {large,plans,checks,calculations,draw,has:n=>large.has(n)||[3,8,9,17,18,19,20,22,23,24,25,34,35,36,37,38,72,73,80,85].includes(n)||plans.has(n)||checks.has(n),pauses:()=>[]}
 })();
 const filmLength=n=>D[n].d;
 function audioPosition(n,t){return t}

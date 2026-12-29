@@ -1,8 +1,9 @@
 # 在后台开一个看不见的 Chrome（独立的临时资料夹，不碰平时用的 Chrome），给检查脚本用。只用自带的 Python
-import subprocess,tempfile,socket,json,base64,os,time,struct,urllib.request,shutil
+import atexit,subprocess,tempfile,socket,json,base64,os,time,struct,urllib.request,shutil
 class Page:
     def __init__(s,url,w=1280,h=800):
         s.dir=tempfile.mkdtemp(prefix='fangpian_'); s.p=subprocess.Popen(['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','--headless=new','--remote-debugging-port=0','--user-data-dir='+s.dir,'--mute-audio','--disable-audio-output','--autoplay-policy=no-user-gesture-required','--no-first-run','--disable-extensions',f'--window-size={w},{h}','about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        atexit.register(lambda p=s.p:p.poll() is None and p.terminate())   # 脚本中途出错也要关掉，不然家长的 Chrome 会打不开
         f=s.dir+'/DevToolsActivePort'
         for _ in range(150):
             if os.path.exists(f) and open(f).read().count('\n'): break

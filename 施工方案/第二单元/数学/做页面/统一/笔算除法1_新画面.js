@@ -25,20 +25,113 @@ function matchTotals(x,y,w,u,v,width,lane=157){
  return pathD('M'+(x-w/2)+' '+y+'H'+lane+'V'+v+'H'+(u-width/2),'none',green,5)
   +[[x,y,w],[u,v,width]].map(([a,b,c])=>box(a-c/2,b-35,c,70,'#daf8e9',green,13,4)).join('')
 }
+function checkTitle(){
+ return text(88,39,'验算',50,blue,800)
+}
+// 用除法 → 总数 → 份数 → 每份 → 复读整式。黄底先画，数字由各题的飞入动画叠上去。
+function divisionMeaning(c,first,second,repeat,rem=false){
+ const {yes:Y}=c;
+ if(!Y('用除法'))return '';
+ const total=Y('~总数'),parts=Y('除以份数'),each=Y('就等于每份'),again=Y(repeat);
+ const light=(x,y,w,h)=>box(x-w/2,y-h/2,w,h,'#ffe58a','none',14);
+ let h='';
+ if(!rem){
+  if(!total||again)h+=light(450,264,388,98);
+  else if(!parts)h+=light(first,264,first===339?122:170,95);
+  else if(!each)h+=light(second,264,84,95);
+  else h+=light(693,410,144,78)
+ }
+ h+=text(first===339?450:489,264,'÷',68,navy);
+ if(total)h+=text(207,410,'总数',53,blue);
+ if(parts)h+=text(328,410,'÷',53,navy)+text(450,410,'份数',53,red);
+ if(each)h+=text(572,410,'＝',53,navy)+text(693,410,'每份',53,green);
+ return h
+}
+// 总数与份数从题目原处各飞一次。保留题干，以便回指余数问题。
+function whyDivide(n,t,num,div,totalCue,partsCue){
+ const {yes:Y,time:T}=cues(n,t),books=num===208||num===216,fruit=num===148;
+ const fly=w=>smooth((t-T(w))/1.05);
+ const a=fly(totalCue),b=fly(partsCue),rem=fruit&&Y('就是还剩的');
+ const ask=!rem&&Y('求每份')&&!Y('用除法'),stage=rem?3:Y('用除法')?2:ask?-1:t>=T(partsCue)?1:t>=T(totalCue)?0:-1;
+ const units=books?'元':fruit?'个石榴':'篇读后感';
+ const data=[[164,num,units],[450,div,books?'套书':'个年级']];
+ let h='';
+ for(const [i,[x,v,label]] of data.entries()){
+  const on=i===stage,c=i?red:blue;
+  h+=box(x-129,9,258,88,on?'#ffe58a':sky,on?sun:'#a7c9eb',17,3)
+    +text(x-67,52,v,43,c)+text(x+49,52,label,32,navy)
+ }
+ if(ask)h+=box(books?632:602,fruit?1:24,books?210:270,fruit?46:56,'#ffe58a','none',12);
+ h+=text(737,fruit?25:52,books?'每套多少钱？':fruit?'每个年级多少个？':'每个年级多少篇？',32,navy);
+ if(fruit)h+=(rem?box(627,48,220,54,'#ffe58a','none',12):'')+text(737,75,'还剩几个？',35,red);
+ if(Y(books?'平均分成':'就是平均'))h+=text(450,159,books?'平均分成 2 份':'平均分给 '+div+' 个年级，就是分成 '+div+' 份',39,navy);
+ h+=divisionMeaning(cues(n,t),360,578,totalCue+'除以',rem);
+ for(const [i,[x,v]] of data.entries()){
+  const f=i?b:a;
+  if(f>0)h+=text(mix(x-67,i?578:360,f),mix(52,264,f),v,mix(43,74,f),i?red:blue)
+ }
+ return h
+}
+// 上下两条路径表示同一组数的分与合。余数不参与每份的乘法。
+function inverse(n,t,num,div){
+ const {yes:Y,s}=cues(n,t),q=Math.floor(num/div),r=num%div;
+ const full=num===36,back=full?Y('现在倒过来'):Y('倒过来');
+ const reveal=full?Y('每份的数'):Y('用乘法');
+ const split=s.includes('分的时候')?Y('分的时候'):full?Y('刚才'):!back;
+ let h=text(450,45,num+' ÷ '+div+' ＝ '+q+(r?'……'+r:''),49,navy);
+ if(full&&!Y('刚才'))return h+line(217,Y('倒过来算')?'倒过来算':Y('算得对')?'算得对不对？':'每个社区 18 人',50,blue);
+ h+=box(286,100,328,87,'#e6f2ff','#8ab7ec',19,3)+text(450,144,'总数 '+num,50,blue);
+ const w=Math.min(168,542/div);
+ h+=list(div,i=>{
+  const x=450+(i-(div-1)/2)*w;
+  return box(x-w/2+4,278,w-8,78,'#e4f8ee','#72bf9f',13,3)+text(x,317,q,41,green)
+ });
+ for(const i of [0,1]){
+  const x=i?769:131,on=i?back:split&&!back,c=i?green:blue;
+  h+=g(arrow(x,i?315:138,x,i?138:315,c,7)
+    +box(x-102,191,204,72,on?'#ffe58a':'white',on?sun:'#cedfea',16,3)
+    +text(x,227,i?'合起来 ×':'分开 ÷',39,c),on?1:.46)
+ }
+ h+=text(450,233,div+' 份，每份 '+q,38,navy);
+ if(reveal)h+=line(427,r?'每份 × 份数 ＋ 余数 ＝ 总数':'每份 × 份数 ＝ 总数',43,green);
+ return h
+}
 function checkIntro(n,t,num,div,phrase,label,group){
  const {yes:Y,s}=cues(n,t),q=num/div;
+ if(s.includes('用乘法')&&(!phrase||!s.includes(phrase)||!Y(phrase)))return inverse(n,t,num,div);
  let h=text(290,42,num,57,blue)+text(450,42,'÷'+div+'＝',56,navy)+text(610,42,q,57,green);
  if(phrase&&Y(phrase)){
   h+=line(180,label+(Y('有')?'，'+group:''),47,navy);
   if(Y('乘'))h+=line(322,q+' × '+div+' ＝ ？',62,green)
  }else if(Y('验算')){
-  h+=line(171,'验算',54,blue);
-  if(s.includes('倒过来')&&Y('倒过来'))h+=line(279,'倒过来算',53,navy);
-  if(s.includes('原来的总数')&&Y('看能不能'))h+=line(394,'能算回原来的总数吗？',45,green)
+  h+=line(217,'倒过来算',48,navy);
  }else if(s.includes('算得对')&&Y('算得对'))h+=line(217,'算得对不对？',49,navy);
  return h
 }
 // 共用板书结束
+// 第 4 句前半段。题目条和飞下来的数字共用起点，跳播时按原声时间还原。
+function communityDivision(c){
+ const {yes:Y,prog:P}=c;
+ const parts=Y('平均分给'),ask=Y('求每份'),formula=Y('用除法');
+ const a=P('六人','，'),b=P('两个社区','就是平均');
+ let h='',numbers='';
+ for(const [x,v,unit,color,on,f,to] of [
+  [155,36,'名志愿者',blue,!parts,a,339],
+  [424,2,'个社区',red,parts&&!ask,b,561]
+ ]){
+  const from=x-74;
+  h+=box(x-126,9,252,88,sky,'#a7c9eb',17,3)
+    +(on?box(x-112,20,77,66,'#ffe58a','none',12):'')
+    +text(from,52,v,43,color)+text(x+39,52,unit,32,navy);
+  // 先向下离开题目条，再往算式中间靠，避开单位文字。
+  if(f>0)numbers+=text(mix(from,to,f*f),mix(52,264,f),v,mix(43,74,f),color)
+ }
+ if(ask&&!formula)h+=box(568,24,304,56,'#ffe58a','none',12);
+ h+=text(720,52,'平均每个社区多少名？',31,navy);
+ if(b===1)h+=line(159,'平均分给 2 个社区，就是分成 2 份',39,navy);
+ h+=divisionMeaning(c,339,561,'三十六除以');
+ return put(0,-31,h+numbers)
+}
 const divisionFilm=(()=>{
  const plans=new Map(), exercises=[
   [24,68,2],[27,42,3],[30,78,2],[32,96,4],[35,84,6],[38,75,3],
@@ -97,10 +190,9 @@ const divisionFilm=(()=>{
     p.leftover=at('还多');p.q=at('写一');
     if(!(p.bundles[1]<p.leftover&&p.leftover<p.q))throw Error('分捆顺序');
    }else if(n===9){
-    // “根”字读完后才解开，利用逗号处的静音，等小棒排好再落 6。
-    p.open=[at('，和')+.02,at('落下')-.05];
-    p.drop=at('落下');p.merged=at('合起来');
-    p.explain=at('这个十六');
+    p.open=[at('拆成'),at('落。')];
+    p.drop=at('把个位的六');p.merged=at('合起来');
+    p.explain=at('是十六根');
     p.singles=[at('十六根分'),at('每份八根')+.32];
     p.empty=at('正好');p.q=at('写八');
     if(![...p.open,p.drop,p.merged,p.explain,...p.singles,p.empty,p.q,d].every((x,i,a)=>!i||x>a[i-1]))
@@ -116,6 +208,7 @@ const divisionFilm=(()=>{
    p.minus=at(s.lastIndexOf('。',m)+1);
    p.subtrahend=at(m+1);p.diff=at(eq+2);
    if(book&&!(p.explain<p.minus&&p.minus<p.diff))throw Error('减法顺序 '+n);
+   if(n===11)p.diff=at('最后写上零');
    if(second||k===7)p.answer=at('~等于')
   }
   p.duration=round(d);
@@ -270,7 +363,9 @@ const divisionFilm=(()=>{
    const f=smooth((travel-order)/width);
    const j=order%div,dest=start(j)+bw*q+5+(Math.floor(order/div)+.5)*dx;
    const y=mix(sy,cy(j),f),flying=f>0&&f<1;
-   const x=route(left?mix(from,ux(i),smooth(u)):from,dest,j,y,f);
+   // 十根先摊开，六根等讲到落数时再靠过来。
+   const join=n===9&&!unpacked?smooth((t-p.drop)/(p.merged-p.drop)):smooth(u);
+   const x=route(left?mix(from,ux(i),join):from,dest,j,y,f);
    // 回看时两份各有五根棕棒来自余捆。原地取出这十根，合拢后再沿原路拆回。
    if(p.review&&unpacked&&p.fold>0){
     const v=p.fold;
@@ -316,45 +411,53 @@ const divisionFilm=(()=>{
   let explanation='';
   const falling=p.pair&&drop>0&&drop<1;
   const name=(row,s,c=navy)=>{
-   // 8 落下时在数字和旁注之间留出通道。回看中间行可同时容纳原旁注和临时旁注。
-   const spare=n===25&&falling;
-   const extra=row===3&&p.extra;
-   const label=spare?text(835,ys[row],s,25,c):extra?text(808,ys[row]+17,s,26,c):text(808,ys[row],s,32,c);
-   if(extra)explanation+=text(808,ys[row]-15,extra,27,navy);
+   const spot=p.pair?.col;
+   const supporting=row===3&&p.extra&&!p.extra.startsWith('要分的');
+   const label=text(falling?834:808,ys[row]+(supporting?15:0),s,falling||supporting?28:33,c);
+   if(supporting)explanation+=text(808,ys[row]-16,p.extra,27,navy);
    if(p.review){
-    if(p.labels.includes(row)){explanation+=label;return ''}
+    const key=p.spots[Math.min(p.spots.length-1,Math.floor((t-(p.roleStart??t))/.8))];
+    if(coords[key]?.[1]===row){explanation+=label;return ''}
+    return g(label,p.dim===1?.52:1)
+   }
+   if(p.pair){
+    const active=p.pair.label||({qt:1,qu:3,drop:1,rt:3,all:3,pt:2,pu:4})[spot]||(k>=5?3:1);
+    if(row===active){explanation+=label;return ''}
     return label
    }
-   if(row!==p.pair?.label)return label;
-   explanation=label;
-   return ''
+   const active=t>=p.diff||p.flash?(k>=5?5:3):t>=p.subtrahend?(k>=5?4:2):k>=5?3:1;
+   return g(label,row===active?1:.52)
   };
   const rule=row=>seg(592,ys[row]+34,722,ys[row]+34,navy,3.5);
   body+=digit(outer,1,div,red)+digit(tensCol,1,tens,blue)+digit(onesCol,1,ones,blue);
-  if((!main||n>=6)&&(!falling||n===25))body+=name(1,'要分的',blue);
+  body+=name(1,'要分的',blue);
   if(qt)body+=digit(tensCol,0,q,green);
-  if(pt)body+=digit(tensCol,2,used)+rule(2)+(falling&&n!==25?'':name(2,'分掉'+used+'捆'));
+  if(pt)body+=digit(tensCol,2,used)+rule(2)+name(2,'分掉的');
   if(n===26||n===27){
    if(n===26)body+=rule(2)+rule(4)+[[0,0],[1,0],[0,2],[1,3],[0,4],[1,4],[1,5]].map(([x,j])=>box((x?onesCol:tensCol)-22,ys[j]-24,44,48,'none',blue,5,2)).join('');
    body+=box(tensCol-23,ys[3]-25,46,50,'none',blue,5,2)
   }
   if(rt){
    if(left)body+=digit(tensCol,3,left);
-   if(n===25){if(drop===1)body+=name(3,'要分的',blue)}
-   else if(!falling&&!((n===9||p.paired&&book)&&drop>0&&!merged))body+=name(3,merged?'还剩'+units+'根':left?'还剩'+left+'捆':'整捆分完',green)
+   else if(drop<1&&n!==26&&n!==27)body+=digit(tensCol,3,0,green);
+   body+=name(3,drop===1?'要分的':'还剩的',drop===1?blue:green)
   }
   // 先从个位右侧绕过横线，再向左落回个位。
   let fallingDigit='';
   if(drop>0){
+   if(n===9&&drop<1){
+    fallingDigit=dropAround(onesCol,ys[1],ys[3],722,drop,50,ones)
+   }else{
    const x=onesCol+(p.pair?64:45)*(1-smooth((drop-.8)/.2));
    const y=mix(ys[1],ys[3],smooth(drop/.8));
    const six=text(x,y,ones,48,blue);
    if(p.pair?.col==='drop')fallingDigit=g(mark(x,y)+six,n===25?1:smooth(drop/.12));
    else body+=g(six,smooth(drop/.12))
+   }
   }
   if(qu)body+=digit(onesCol,0,z,green);
-  if(pu)body+=(left?digit(tensCol,4,left):'')+digit(onesCol,4,ones)+rule(4)+name(4,'分掉'+units+'根');
-  if(ru)body+=digit(onesCol,5,0,green)+name(5,'分完了',green);
+  if(pu)body+=(left?digit(tensCol,4,left):'')+digit(onesCol,4,ones)+rule(4)+name(4,'分掉的');
+  if(ru)body+=digit(onesCol,5,0,green)+name(5,n===11?'全分完了':'分完了',green);
   const unit=k>=4;
   if(p.review){
    let bright='';
@@ -375,9 +478,9 @@ const divisionFilm=(()=>{
   }
   if(p.pair){
    const beat=divisorBeat(n,t,aligned[n]);
-   const key=beat?'outside':p.pair.col,spot=coords[key];
+   const key=beat||p.pair.col==='result'?'outside':p.pair.col,spot=coords[key];
    // 淡化原板书，再在同一坐标画出正在讲的数字，跨两列的 16 共用一块黄底。
-   let bright=fallingDigit,formula='';
+   let bright=fallingDigit;
    if(spot){
     const [x,row,w]=spot;
     const value={tens,ones,qt:q,qu:z,outside:div,rt:left,pt:used,all:ones,pu:ones}[key];
@@ -387,27 +490,14 @@ const divisionFilm=(()=>{
      w&&left?digit(tensCol,row,left)+digit(onesCol,row,ones,key==='all'?blue:navy):digit(x,row,value,color);
     bright=zoomAt(x,ys[row],mark(x,ys[row],w)+digits,beat)
    }
-   if(t>=p.mul){
-    const y=454,prod=unit?units:used,show=key==='result';
-    const factors=text(597,y,unit?z:q,42,green)+text(638,y,'×',38,blue)+text(679,y,div,42,red);
-    formula=g(factors,t>=p.equals ? .35 : 1);
-    if(t>=p.equals)formula+=g(text(724,y,'＝',38,blue),.45)
-     +(show?mark(783,y,unit?72:48):'')+g(text(783,y,prod,42,navy),show?1:.32)
-   }else if(key==='all'&&left&&n!==77){
-    formula=line(454,left*10+'＋'+ones+'＝'+units,40,blue,704,370);
-    if(explanation)formula=g(formula,.32)
-   }
    const shade=n===77 ? .42 : .32;
-   return '<g transform="translate(50 0) scale(.93 .89)">'+g(body,shade)+bright+explanation+'</g>'+formula
+   return '<g transform="translate(50 0) scale(.93 .89)">'+g(body,shade)+bright+explanation+'</g>'
   }
   if(t>=p.answer)eq=num+'÷'+div+'＝'+num/div;
   else if(t>=p.diff){
    hot=unit?['ru']:left?['rt']:[];
-   eq=unit?units+'－'+units+'＝0':tens+'－'+used+'＝'+left
   }else if(t>=p.minus){
    hot=[t>=p.subtrahend?(unit?'pu':'pt'):(unit?'all':'tens')];
-   const top=unit?units:tens;
-   eq=String(top)+(t>=p.subtrahend?'－'+(unit?units:used):'')
   }
   if(k===8||k===9)eq=num+'÷'+div+'＝'+num/div;
   if(t>=p.blank)hot=['rt'];
@@ -508,8 +598,23 @@ const divisionFilm=(()=>{
   return out
  }
  // 验算时横式位置固定。竖式的进位、小计和最后核对都按本句字音出现。
+ // 算对后认识三个名字。数、名字、小棒说的是同一件事。
+ function nameParts(t){
+  const {time:T}=cues(20,t),q=T('商，就是'),d=T('。除数，就是')+.1,m=T('被除数，就是');
+  const focus=t>=m?'num':t>=d?'div':t>=q?'q':'';
+  let h=productCards(20,t,45)+namedEquation(180,36,2,18,{q:[q,d],div:[d,m],num:[m,Infinity]},t);
+  for(const j of [0,1]){
+   const x=225+j*390,frame=focus==='div'||focus==='q'&&!j;
+   h+=box(x-175,325,350,140,frame?'#dff1ff':'#f6faff',frame?blue:'#aac5e4',16,frame?6:2.5);
+   const sticks=list(10,i=>seg(x-128+i*4,360,x-128+i*4,430,'#c47a34',3))+box(x-133,387,46,14,'#ef7a6d','none',3)
+    +list(8,i=>loneStick(x-55+i*27,395,70));
+   h+=g(sticks,focus==='div'||focus==='q'&&j?.3:1)
+  }
+  return h
+ }
  function verify(n,t){
   const {yes:Y,prog:P,s}=cues(n,t);
+  if(n===20&&Y('商乘除数'))return nameParts(t);
   const {num,div}=plans.get(n)||{num:36,div:2};
   const q=num/div,a=Math.floor(q/10),b=q%10,c=Math.floor(b*div/10);
   const checked=n===20?Y('和题目'):Y('正好'),done=Y('算对了');
@@ -525,7 +630,7 @@ const divisionFilm=(()=>{
   }
   const i=s.indexOf('。',s.indexOf('列竖式'))+1;
   const unit=t>=D[n].times[i],ten=t>=D[n].times[s.indexOf('乘',i)-1];
-  const write=Y('写'),carry=Y('进'),sum=Y('加'),result=t>=D[n].times[s.lastIndexOf('得')+1];
+  const write=Y('写'),carry=Y('进'),sum=Y('加'),result=t>=D[n].times[s.lastIndexOf('得',n===20?s.indexOf('等于三十六'):s.length)+1];
   const x=411,y=494;
   if(checked)out+=mark(452,375,133);
   else if(result)out+=mark(x,375);
@@ -540,8 +645,6 @@ const divisionFilm=(()=>{
   if(carry&&!result)out+=text(x,272,c,35,red);
   if(result)out+=text(x,375,Math.floor(num/10),60,blue);
   if(done)out+=line(466,'算对了！',50,green);
-  else if(ten&&!checked)out+=line(466,a+'×'+div+(sum?'＋'+c:'')+(result?'＝'+Math.floor(num/10):''),40,navy);
-  else if(unit&&!checked)out+=line(466,b+'×'+div+(write?'＝'+b*div:''),40,navy);
   return out
  }
  // 一捆里的十根与散棒逐根对应。闪动只改变棒的明暗，黄底留给竖式。
@@ -582,13 +685,12 @@ const divisionFilm=(()=>{
   const point=(spots,labels=[],rods='')=>{
    p.spots=spots;p.labels=labels;p.pair={rods};p.dim=.32
   };
-  let equation='',legend='';
+  let legend='';
   if(n===16){
    if(Y('横线下面')){
-    point(['rt'],[],'ten');p.extra='还剩1捆';p.fold=P('横线下面','就是还剩');
-    equation='3－2＝1'
+    point(['rt'],[],'ten');p.extra='还剩1捆';p.fold=P('横线下面','就是还剩')
    }else if(Y('三减二')){
-    point([]);equation='3－2'
+    point([Y('减二')?'pt':'tens'])
    }else if(Y('二，是分掉')){
     point(['pt'],[2],'bundles')
    }else if(Y('上面的三')){
@@ -602,7 +704,7 @@ const divisionFilm=(()=>{
    }
   }else if(n===17){
    if(Y('相减')){
-    point(['ru'],[5]);equation='16－16＝0'
+    point(['ru'],[5])
    }else if(Y('下面的十六')){
     point(['pu'],[4],'singles')
    }else if(Y('上面的十六')){
@@ -635,19 +737,16 @@ const divisionFilm=(()=>{
   return seg(507,14,507,476,'#c9dcef',2)
    +'<g data-side="rods">'+rodsFor(p,t)+legend+'</g>'
    +'<g data-side="column">'+column(p,t,false)+'</g>'
-   +(equation?line(456,equation,42,blue,704,370):'')
  }
  // 两道竖式共用同一组数位。四步用蓝色指示，黄底只跟随当前读到的一个数或一步。
  function fourSteps(n,t){
   const {yes:Y,prog:P}=cues(n,t);
-  const review=n===77,chant=review&&Y('跟我念'),back=review&&Y('再从分开始')&&!chant;
-  const steps=['分','乘','减','落'];
+  const review=n===77;
   let step=-1,hot='';
-  if(n===69||chant){
-   step=steps.filter(w=>Y('~'+w)).length-1;
-  }else if(review){
-   step=back?0:steps.filter(w=>Y(w+'，')).length-1;
-   if(!back)hot=['qt','pt','rt',Y('，再从')?'upper':'ones'][step];
+  if(n===69)hot='equation';
+  else if(review){
+   step=['先看','再算','减一减','最后把'].filter(Y).length-1;
+   hot=['qt','pt','rt',Y('，接着分')?'upper':'ones'][step]??'';
   }else if(n===70){
    step=0;hot=Y('二写在')?'qt':Y('五分成')?'tens':''
   }else if(n===71){
@@ -655,11 +754,11 @@ const divisionFilm=(()=>{
   }else if(n===72){
    step=2;hot=Y('二小')?'outside':Y('一比二')||Y('一，这是')?'rt':Y('四等于')?'pt':Y('五减四')?'tens':''
   }else if(n===73){
-   step=Y('接着分')?0:3;hot=Y('和一')?'upper':Y('个位')?'ones':''
+   step=3;hot=Y('和剩下的')?'upper':Y('个位')?'ones':''
   }else if(n===74){
    if(Y('五十二除以二'))hot='equation';
    else if(Y('减。')){
-    step=2;hot=Y('零')?'zero':Y('十二等于零')?'lower':'upper'
+    step=2;hot=Y('最后写上零')?'zero':Y('十二等于零')?'lower':'upper'
    }else if(Y('乘。')){
     step=1;hot=Y('写在下面')?'lower':Y('二等于十二')?'outside':'qu'
    }else{
@@ -672,22 +771,15 @@ const divisionFilm=(()=>{
   const tens=review?3:5,ones=review?6:2;
   const written=(i,word)=>n>i||n===i&&Y(word);
   const qt=written(70,'二写在'),pt=written(71,'写在五'),rt=written(72,'一，这是');
-  const qu=written(74,'六写在'),pu=written(74,'写在下面'),zero=written(74,'零');
+  const qu=written(74,'六写在'),pu=written(74,'写在下面'),zero=written(74,'最后写上零');
   // 小结先展示完整的 36÷2。重看十位时淡化后半段，读到“减”先只留下余数 1。
-  const tensReview=review&&Y('分，')&&!Y('再从分开始');
-  const fall=review?(Y('减，')?P('落下来','，再从'):1):n===73?P('落下来','，和一'):+(n===74);
+  const tensReview=review&&Y('先看')&&!Y('，接着分');
+  const fall=review?(Y('先看')?P('落下来','，接着分'):1):n===73?P('落下来','，和剩下的'):+(n===74);
   const moving=fall>0&&fall<1;
   if(moving)hot='fall';
   const answer=review||n===74&&Y('二十六');
   const equation=review?'36÷2＝18':answer?'52÷2＝26':'52÷2';
   let out=(hot==='equation'?lit1(450,-24,answer?308:184,62):'')+text(450,-24,equation,49,hot==='equation'?green:navy);
-  for(let j=0;j<4;j++){
-   const on=j===step,y=59+j*113,say=on&&(n===69||chant);
-   out+=g(box(113,y-45,100,90,say?'#ffe58a':on?blue:'#edf4fd',say?sun:on?blue:'#aac6eb',19,3)
-    +text(163,y,steps[j],on?62:55,on&&!say?'white':navy,700),on||step<0?1:.46)
-  }
-  if(back)out+=pathD('M102 398H74Q49 398 49 373V84Q49 59 74 59H99M83 43L100 59 83 75','none',blue,7);
-  if(chant)out+=text(163,-24,'跟我念',36,blue);
   out+=text(x,28,'十',29,blue)+text(u,28,'个',29,blue)+seg(450,49,450,478,'#c5d8ec',2,'5 8')
    +pathD('M343 196Q370 172 368 123H534','none',navy,5);
   function digit(key,cx,row,v,color=navy){
@@ -695,7 +787,8 @@ const divisionFilm=(()=>{
    out+=zoomAt(cx,cy,(hot===key?lit1(cx,cy,59,64):'')+text(cx,cy,v,58,color),key==='outside'?beat:null)
   }
   function note(row,s,c=navy){
-   out+=text(moving?711:666,ys[row],s,36,c)
+   const active=hot==='zero'?5:hot==='lower'?4:['rt','upper','qu'].includes(hot)||n===74&&hot==='outside'?3:hot==='pt'?2:1;
+   out+=g(text(690,ys[row],s,38,c),row===active||hot==='equation'?1:.48)
   }
   if(qt)digit('qt',x,0,review?1:2,green);
   if(qu){
@@ -703,7 +796,7 @@ const divisionFilm=(()=>{
    else digit('qu',u,0,review?8:6,green)
   }
   digit('outside',outer,1,2,red);digit('tens',x,1,tens,blue);digit('ones',u,1,ones,blue);
-  if(review)note(1,'要分的',blue);
+  note(1,'要分的',blue);
   if(pt){
    digit('pt',x,2,review?2:4);note(2,'分掉的')
   }
@@ -724,9 +817,9 @@ const divisionFilm=(()=>{
    digit('lowTen',x,4,1);digit('lowOne',u,4,ones);note(4,'分掉的')
   }
   if(written(74,'减。'))out+=seg(368,408,534,408,navy,4);
-  if(zero){digit('zero',u,5,0,green);note(5,'分完了',green)}
+  if(zero){digit('zero',u,5,0,green);note(5,n===74?'全分完了':'分完了',green)}
   if(tensReview)out+='</g>';
-  return out
+  return put(-55,0,out)
  }
  // 利用“验算。”后的原有静音，只补到约一秒。字幕、口型和换屏共用原声时间。
  const last=cues(22,0),from=last.time('。看完啦'),to=last.time('看完啦');
@@ -738,7 +831,7 @@ const divisionFilm=(()=>{
   if(Y('看完啦'))return title('看完啦！',222,76,green)
    +(Y('第十六页')?line(335,'第 16 页　做一做　1　2　3',40,blue):'');
   const check=Y('记得验算');
-  return (check?matchTotals(305,132,103,591,295,104,169):'')+text(305,132,36,65,navy)+text(505,132,'÷ 2 ＝ 18',64,navy)
+  return checkTitle()+(check?matchTotals(305,132,103,591,295,104,169):'')+text(305,132,36,65,navy)+text(505,132,'÷ 2 ＝ 18',64,navy)
    +(check?text(388,295,'18 × 2 ＝',63,green)+text(591,295,36,65,green):'')
  }
  function draw(n,t){
@@ -748,7 +841,7 @@ const divisionFilm=(()=>{
   if(n>=12&&n<=15)return compare(n,t);
   if(n>=16&&n<=18)return reviewColumn(n,t);
   if((n>=69&&n<=74)||n===77)return fourSteps(n,t);
-  if(n===19||n===20||n===60||plans.get(n)?.k===8)return verify(n,t);
+  if(n===19||n===20||n===60||plans.get(n)?.k===8)return checkTitle()+verify(n,t);
   if(n>=52&&n<=55){
    const p={n,num:36,div:2,k:4,tens:3,ones:6,left:1,used:2,units:16,flash:true};
    return rodsFor(p,t)+column({...p,k:8,flash:n===54||n===55&&t>=cues(n,t).time('第一条')},t,false)

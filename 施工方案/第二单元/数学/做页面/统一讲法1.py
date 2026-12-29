@@ -506,7 +506,44 @@ def render():
         r = final[n]
         if r:
             assert (ROOT/r['file']).is_file() and r['m'] and (n not in changed or abs(len(r['m'])/25-r['d']) < .041),n
-    assert '每份的数' not in page and '笔算除法，从十位算起' not in page
+    assert '每份的数' not in dumps(final) and '笔算除法，从十位算起' not in page
+    return page
+
+def why_divide(page):
+    import audioop
+    import 本地解码
+    from 统一讲法2 import align, pauses as voice_spans, mouth
+
+    # 在验算、补讲的版本核对之后，只换掉第 4 句。按本课的解码方式读原声。
+    rows, source = readrows(page)
+    old = readrows((BEFORE.parent.parent/'20261229_为什么除改前'/PAGE.name).read_text())[0]
+    assert rows == old and old[4]['id'] == 'C04'
+    key = 'U1_170'
+    words = base.lines('为什么除')[key]
+    file = f'录音_为什么除/{key}.mp3'
+    path = ROOT/file
+    raw = 本地解码.read(path)
+    d = round(len(raw)/48000, 3)
+    def envelope(size):
+        return [audioop.rms(raw[i:i+size], 2) for i in range(0,len(raw),size)]
+    amp = envelope(480)
+    times = align(words, voice_spans(words,amp))
+    lip = ''.join(str(sum(x>v for v in (60,160,460,1100))) for x in envelope(3840))
+    m = mouth(words,times,amp,d)
+    assert len(times) == len(words) and times == sorted(times) and times[-1] <= d
+    assert abs(len(m)/25-d) < .041 and set(m) == set('0123')
+    rows[4] = dict(page=old[4]['page'], id=key, s=words, board='36÷2　总数 ÷ 份数 = 每份',
+                   who='草莓', j=False, file=file, d=d, times=times, lip=lip, m=m,
+                   voiceKey=hashlib.md5(path.read_bytes()+words.encode()).hexdigest()[:10])
+    page = once(page, source, dumps(rows))
+    page = once(page, "[4,'分小棒']", "[4,'为什么用除法']")
+    # 前半段自带题目条。从“十根”起走原有的题目条、小棒和算式分镜。
+    page = once(page, ',h=divisionFilm.has(n)?', """;
+ if(n===4&&!c.yes('十根'))return svg(communityDivision(c),n);
+ let h=divisionFilm.has(n)?""")
+    assert page.count(file) == 1 and old[4]['file'] not in page and old[4]['s'] not in page
+    final = readrows(page)[0]
+    assert [i for i,r in enumerate(final) if r != old[i]] == [4]
     return page
 
 def build():
@@ -520,11 +557,23 @@ def build():
         base.对字.Y.pcm = lambda file: array.array('h', 本地解码.read(Path(file)))
         base.对字.at = lambda file, words: align_voice(original_at, file, words)
         page = render()
-        from 统一讲法2 import unified
+        from 统一讲法2 import unified, supplement, explain
         page = unified(page,'1',{148:19,149:20})
+        page = supplement(page,'1',{145:73,148:19})
+        page = once(page,"a=(n<=57?line(95,", "a=checkTitle()+(n<=57?line(95,")
         # 149 已包含原 60 的整段竖式。保留原数据，旧书签回到 20。
         page = once(page,'19,20,60,21,56','19,20,21,56')
         page = once(page,'enterVideo(seq.includes(n)?n:1)','enterVideo(n===60?20:seq.includes(n)?n:1)')
+        page = explain(why_divide(page),'1',{4:('U1_170',171)})
+        from 统一讲法3 import colloquial, flashcards
+        page = colloquial(page,'1',{9:('U1_09',172),11:('U1_11',173),29:('C29',174),74:('U1_146',175),20:('U1_149',177)})
+        page = flashcards(page,'divisionFilm')
+        # 旧版的独立对字表不能覆盖这四句新录音的时间。
+        aligned = json.JSONDecoder().raw_decode(page.split('const aligned=')[1])[0]
+        page = once(page,'const aligned='+dumps(aligned),'const aligned='+dumps(
+            {k:v for k,v in aligned.items() if int(k) not in {9,11,20,29,74}|set(range(69,78))}))
+        from 去口诀 import plain
+        page = plain(page,'1','divisionFilm')
     finally:
         base.对字.at = original_at
         base.取台词.pcm, base.对字.Y.pcm = measure_pcm, align_pcm
