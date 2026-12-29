@@ -1,0 +1,3 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#cfe8d0;display:flex;flex-wrap:wrap"><script>
+const P=(d,m)=>{const J=d=='年糕零件';return `<svg viewBox="180 40 520 670" width="310" height="400"><image href="../${d}/身体.png" width="876" height="710"/>`+(m?`<image href="../${d}/${m}.png" ${m=='眨眼'?(J?'x="325" y="290" width="230" height="75"':'x="330" y="255" width="230" height="90"'):(J?'x="373" y="364" width="130" height="90"':'x="377" y="339" width="130" height="95"')}/>`:'')+'</svg>'};
+document.body.innerHTML=['','嘴1','嘴2','嘴3','眨眼'].map(m=>P('年糕零件',m)).join('')+P('Q版零件','')+P('Q版零件','嘴2')</script>

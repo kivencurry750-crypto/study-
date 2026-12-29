@@ -2,7 +2,7 @@
 import subprocess,tempfile,socket,json,base64,os,time,struct,urllib.request,shutil
 class Page:
     def __init__(s,url,w=1280,h=800):
-        s.dir=tempfile.mkdtemp(prefix='fangpian_'); s.p=subprocess.Popen(['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','--headless=new','--remote-debugging-port=0','--user-data-dir='+s.dir,'--mute-audio','--autoplay-policy=no-user-gesture-required','--no-first-run','--disable-extensions',f'--window-size={w},{h}','about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        s.dir=tempfile.mkdtemp(prefix='fangpian_'); s.p=subprocess.Popen(['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','--headless=new','--remote-debugging-port=0','--user-data-dir='+s.dir,'--mute-audio','--disable-audio-output','--autoplay-policy=no-user-gesture-required','--no-first-run','--disable-extensions',f'--window-size={w},{h}','about:blank'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         f=s.dir+'/DevToolsActivePort'
         for _ in range(150):
             if os.path.exists(f) and open(f).read().count('\n'): break

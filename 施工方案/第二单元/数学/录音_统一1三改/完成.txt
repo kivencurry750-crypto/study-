@@ -1,0 +1,32 @@
+完成清单：录音清单_统一1三改.txt（共 25 句）
+音色：草莓老师（Zephyr, zh-CN）
+格式：24000 Hz，单声道，64 kbps MP3（libmp3lame）
+响度目标：-18 ~ -14 dBFS（中心 -16.0 dBFS）
+审听结果：25/25 全部逐字审听通过，无漏字、无多字、无重复、无多余语气词（U1_36 初版重复“全分完了”，已重录为 r2 并复审通过）
+
+文件明细：
+- U1_24.mp3 | 时长 19.128s | mean -16.5 dB | max -1.7 dB | 153261 bytes
+- U1_25.mp3 | 时长 22.224s | mean -16.5 dB | max -1.6 dB | 178029 bytes
+- U1_27.mp3 | 时长 18.480s | mean -16.5 dB | max -2.0 dB | 148077 bytes
+- U1_28.mp3 | 时长 29.856s | mean -16.5 dB | max -1.6 dB | 239085 bytes
+- U1_30.mp3 | 时长 19.776s | mean -16.4 dB | max 0.0 dB | 158445 bytes
+- U1_31.mp3 | 时长 29.808s | mean -16.4 dB | max -1.4 dB | 238701 bytes
+- U1_32.mp3 | 时长 19.296s | mean -16.5 dB | max -1.9 dB | 154605 bytes
+- U1_33.mp3 | 时长 26.016s | mean -16.5 dB | max -2.1 dB | 208365 bytes
+- U1_35.mp3 | 时长 18.648s | mean -16.4 dB | max -2.3 dB | 149421 bytes
+- U1_36.mp3 | 时长 28.128s | mean -16.5 dB | max -1.4 dB | 225261 bytes（重录 r2 通过）
+- U1_38.mp3 | 时长 16.272s | mean -16.7 dB | max -1.3 dB | 130413 bytes
+- U1_39.mp3 | 时长 28.152s | mean -16.6 dB | max -1.7 dB | 225453 bytes
+- U1_41.mp3 | 时长 19.848s | mean -16.4 dB | max -1.8 dB | 159021 bytes
+- U1_42.mp3 | 时长 30.576s | mean -16.5 dB | max -1.6 dB | 244845 bytes
+- U1_44.mp3 | 时长 18.840s | mean -16.6 dB | max -1.4 dB | 150957 bytes
+- U1_45.mp3 | 时长 29.904s | mean -16.5 dB | max -1.6 dB | 239469 bytes
+- U1_48.mp3 | 时长 20.424s | mean -16.5 dB | max -1.6 dB | 163629 bytes
+- U1_49.mp3 | 时长 30.528s | mean -16.5 dB | max -2.0 dB | 244461 bytes
+- U1_50.mp3 | 时长 18.912s | mean -16.5 dB | max -1.9 dB | 151533 bytes
+- U1_51.mp3 | 时长 31.128s | mean -16.4 dB | max -2.0 dB | 249261 bytes
+- U1_63.mp3 | 时长 10.920s | mean -16.7 dB | max -1.7 dB | 87597 bytes
+- U1_67.mp3 | 时长 9.504s | mean -16.5 dB | max -1.7 dB | 76269 bytes
+- U1_71.mp3 | 时长 9.864s | mean -16.5 dB | max -1.7 dB | 79149 bytes
+- U1_75.mp3 | 时长 11.472s | mean -16.4 dB | max -1.6 dB | 92013 bytes
+- U1_77.mp3 | 时长 36.072s | mean -16.4 dB | max -0.9 dB | 288813 bytes

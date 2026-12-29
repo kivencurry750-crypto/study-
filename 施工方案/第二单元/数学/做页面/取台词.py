@@ -19,10 +19,10 @@ def pcm(f):
     fmt=ASBD(24000,0x6c70636d,12,2,1,2,1,16,0)
     assert a.ExtAudioFileSetProperty(ref,0x63666d74,c.sizeof(fmt),c.byref(fmt))==0
     class Buff(c.Structure):
-        _fields_=[('n',u),('ch',u),('size',u),('data',p)]
+        _fields_=[('n',u),('pad',u),('ch',u),('size',u),('data',p)]
     data=c.create_string_buffer(24000*2*60)
     count=u(len(data)//2)
-    buf=Buff(1,1,len(data),c.addressof(data))
+    buf=Buff(1,0,1,len(data),c.addressof(data))
     assert a.ExtAudioFileRead(ref,c.byref(count),c.byref(buf))==0
     a.ExtAudioFileDispose(ref)
     return data.raw[:count.value*2]
