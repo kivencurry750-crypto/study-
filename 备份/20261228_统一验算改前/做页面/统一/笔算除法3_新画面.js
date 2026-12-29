@@ -1,0 +1,205 @@
+// 本课独立的板书。旧例 5 的题目、分钱、红字和比较仍使用原分镜。
+const fourFilm=(()=>{
+ const lit1=(x,y,w,h)=>box(x-w/2,y-h/2,w,h,'#ffe58a','none',10);
+ const lenOf=s=>[...s].reduce((a,c)=>a+(/[0-9 .×÷＝]/.test(c)?.64:1),0);
+ // 插入四步竖式
+ const large=new Map(),checks=new Map([[22,{num:208,div:2,q:104,r:0}]]);
+ for(const [base,starts] of [[50,[51,55,59,63]],[67,[68,73,77,81]],[85,[86,90,94,98]],[102,[103,107,111,114]]]){
+  sets[base].forEach(([num,div],j)=>{
+   const ids=steps(num,div).map((_,k)=>starts[j]+k);
+   checks.set(starts[j]+ids.length,addColumns(large,num,div,ids))
+  })
+ }
+ addColumns(large,216,2,[27,126,127]);
+ large.get(27).chant=['分、','乘、','减、','落。'].map(cues(27,0).time);
+ addColumns(large,650,5,[31,32,33]);
+ addColumns(large,245,8,[39,40]);
+ large.get(39).ready=true;
+ // 插入乘法验算
+
+ // 商中间是 0 时，暂留的数和下一位合在同一行。商的十位始终保留。
+ function columns(p,t){
+  const {st,k}=p;
+  if(st.length!==3||st[1].q)return largeColumn(p,t);
+  if(k<2)return largeColumn({...p,st:st.slice(0,2)},t);
+  return largeColumn({...p,k:1,st:[st[0],st[2]]},t)+text(450,85,0,58,green)
+ }
+
+ // 208 元分两套。钱从待分区逐个移入两套书，纸币和硬币均沿用原题图形。
+ function shareMoney(n,t,key){
+  const {prog:P,yes:Y}=cues(n,t);
+  const hundreds=n===16?P('分两套','百位上写'):1;
+  const coins=n<21?0:P('分两套','个位上写');
+  const tens=n===18||n===19||n===20&&!Y('再落下');
+  const one=key==='q0'||key==='q2',both=key==='outside';
+  const all=key==='answer',rest=key.startsWith('r');
+  const unit=n>=21||n===20&&Y('再落下');
+  const bright=(a,on)=>g(a,on||all?1:.29);
+  let out=line(29,n===18?'十位上的 0 除以 2，商是几？':'两套书共 208 元',n===18?30:34,n===18?red:blue,237,448);
+  const head=n===18?'想一想':tens?'没有 10 元纸币':rest?(unit?'1 元硬币分完了':'100 元纸币分完了'):
+   unit?'8 个 1 元':'2 张 100 元';
+  out+=line(79,head,30,rest?green:navy,237,432);
+  const cx=j=>122+j*228;
+  for(let j=0;j<2;j++){
+   const x=cx(j),on=both||one&&j===0||tens||all;
+   out+=box(x-106,198,212,232,on?'#e9f5ff':'#f6faff',on?blue:'#aac5e4',17,on?4:2)
+     +bright(put(x-65,236,shop.set(0),.52)+text(x+26,236,'第'+(j+1)+'套',29,blue),on);
+   if(tens&&n!==18)out+=text(x,356,'0 张 10 元',30,green);
+   if(all)out+=text(x,402,'104 元',30,green)
+  }
+  if(tens&&n!==18)out+=put(236,138,g(shop.n10,.42),1.25)+seg(178,166,294,109,red,5);
+  let flying='';
+  for(let i=0;i<2;i++){
+   const u=smooth(hundreds*2-i),x=mix(157+i*160,cx(i),u);
+   const a=put(x,mix(139,294,u),shop.n100(),1.15);
+   flying+=bright(a,!unit&&!tens&&!rest&&(!one||!i)&&!both)
+  }
+  for(let i=0;i<8;i++){
+   const u=smooth(coins*6-i*.7);
+   const x=mix(236+(i-3.5)*51,cx(i%2)+(Math.floor(i/2)-1.5)*47,u);
+   const y=mix(139,354,u);
+   const a=put(x,y,shop.c1,1.07);
+   if(unit)flying+=bright(a,!rest&&!both&&(!one||i%2===0))
+  }
+  return out+flying
+ }
+ function booksColumn(n,t){
+  const {yes:Y,prog:P}=cues(n,t);
+  const reached=(m,w)=>n>m||n===m&&Y(w);
+  const pos=(w,d=0)=>t>=D[n].times[D[n].s.indexOf(w)+d];
+  const drop=n===20?P('落下','八。'):n>20?1:0;
+  let key='',eq='';
+  function explain(a,v){
+   const product=v*2;
+   if(Y('减二')||Y('减八')){
+    const minus=a?'八减八':'二减二';
+    key=Y('等于零')&&pos('等于零',2)?'r'+a:pos(minus,2)?'p'+a:'d'+a;
+    eq=product+'－'+product+(key==='r'+a?'＝0':'')
+   }else if(Y('写在')){key='p'+a;eq=v+'×2＝'+product}
+   else if(Y('乘二')){
+    key=pos('乘二',1)?'outside':'q'+a;
+    eq=v+'×2'+(pos('等于',2)?'＝'+product:'')
+   }else if(Y('屋外'))key='outside';
+   else key='q'+a
+  }
+  if(n===16)key=Y('百位上写')&&pos('百位上写',4)?'q0':Y('百位上的')?'d0':'';
+  if(n===17)explain(0,1);
+  if(n===18)key='d1';
+  if(n===19)key=pos('十位上写零',4)?'q1':'d1';
+  if(n===20)key=Y('再落下')?'d2':pos('还是零',2)?'r1':pos('下面写零',3)?'p1':'tens';
+  if(n===21){
+   if(Y('等于一百零四'))key='answer';
+   else if(Y('屋顶'))explain(2,4);
+   else key=pos('个位上写四',4)?'q2':'d2'
+  }
+  let out=seg(474,10,474,488,'#c9dcef',2)+shareMoney(n,t,key);
+  const x=i=>579+57*i,y=j=>62+50*j;
+  const dim=h=>g(h,key&&key!=='answer'?.39:1);
+  const digit=(id,i,j,v,c=navy,yy=y(j))=>{
+   const a=text(x(i),yy,v,42,c);
+   out+=id===key?lit1(x(i),yy,43,45)+a:dim(a)
+  };
+  const note=(id,j,s,c=navy)=>{
+   const a=text(807,y(j),s,28,c);out+=id===key?a:dim(a)
+  };
+  out+=dim(list(3,i=>text(x(i),20,'百十个'[i],24,blue))
+    +list(2,i=>seg(x(i)+28.5,38,x(i)+28.5,434,'#c5d8ec',2,'4 7'))
+    +pathD('M537 135Q553 112 552 87H721','none',navy,4));
+  digit('outside',-1.24,1,2,red);
+  digit('d0',0,1,2,blue);digit('d1',1,1,0,blue);
+  digit(n===20&&drop===0?'d2':'ones',2,1,8,blue);
+  note(n<18?'d0':n<20?'d1':'ones',1,'要分的',blue);
+  const show=(i,w,d)=>n>i||n===i&&pos(w,d);
+  const roof=[show(16,'百位上写一',4),show(19,'十位上写零',4),show(21,'个位上写四',4)];
+  const product=[reached(17,'写在'),show(20,'下面写零',3),reached(21,'写在')];
+  const rule=[reached(17,'二减二'),reached(20,'减完'),reached(21,'八减八')];
+  const diff=[show(17,'等于零',2),show(20,'还是零',2),show(21,'等于零',2)];
+  for(let i=0;i<3;i++){
+   const row=2+2*i;
+   if(roof[i])digit('q'+i,i,0,'104'[i],green);
+   if(key==='q'+i)note(key,0,['每套100元','每套0个十','每套4元'][i],green);
+   if(product[i]){digit('p'+i,i,row,'208'[i]);note('p'+i,row,'分掉的')}
+   if(rule[i])out+=dim(seg(x(i)-25,y(row)+25,x(i)+25,y(row)+25,navy,3));
+   if(diff[i]&&(i===0?n<18:i===1?drop<1:true)){
+    digit('r'+i,i,row+1,0,green);note('r'+i,row+1,'还剩的',green)
+   }
+  }
+  if(n>=18)digit('tens',1,3,0,blue);
+  if(drop>0){
+   if(drop<1)out+=seg(x(2),136,x(2),y(5),blue,3,'6 7');
+   digit('d2',2,5,8,blue,mix(y(1),y(5),drop))
+  }
+  if(key==='answer')out+=lit1(680,465,369,54)+text(680,465,'208÷2＝104（元）',36,green);
+  else if(n===21&&Y('二百零八除以'))out+=text(680,465,'208÷2',37,blue);
+  else if(eq)out+=text(684,464,eq,37,blue);
+  return out
+ }
+
+ function checkBooks(t){
+  const {yes:Y}=cues(22,t);
+  if(Y('列竖式')){
+   const h=verify(22,t);
+   return Y('每套合')?h.replace('算对了！','每套合 104 元'):h
+  }
+  let h=title('208÷2＝104（元）',46,50,navy)+line(129,'上面的计算正确吗？请验算一下。',39,red);
+  if(Y('每套一百'))h+=line(225,'每套 104 元'+(Y('有两套')?'，有 2 套':''),41,navy);
+  if(Y('就是'))h+=line(313,'2 个 104 合起来',42,blue);
+  if(Y('用乘法'))h+=line(424,'104×2＝？',54,green);
+  return h
+ }
+ function checkRopes(t){
+  const {yes:Y}=cues(43,t);
+  const mul=Y('三十乘八'),written=Y('等于二百四十'),plus=Y('最后再加'),ok=Y('正好');
+  let h=line(39,'245÷8＝30（根）……5（元）',46,navy);
+  if(!mul){
+   h+=line(135,'上面的计算正确吗？请验算一下。',40,red);
+   if(Y('每根'))h+=line(233,'每根 8 元'+(Y('买三十根')?'，买 30 根':''),42,navy);
+   if(Y('就是'))h+=line(326,'30 个 8 合起来',42,blue);
+   if(Y('用乘法'))h+=line(426,'30×8＝？',50,green);
+   return h
+  }
+  const x=j=>365-73*j;
+  const number=(v,y,c=navy)=>[...String(v)].reverse().map((d,i)=>text(x(i),y,d,51,c)).join('');
+  const rule=y=>seg(125,y,410,y,navy,4);
+  h+=number(30,120,green)+text(152,188,'×',48,navy)+number(8,188,red)+rule(227);
+  if(written)h+=(plus?'':lit1(x(1),272,220,62))+number(240,272,blue)
+     +text(652,170,'先乘',35,blue)+text(652,222,'30×8＝240（元）',40,navy);
+  if(plus)h+=(ok?'':lit1(x(0),340,56,60))+text(152,340,'＋',48,navy)+number(5,340,red)+rule(378)
+     +text(652,305,'再加余数',35,red)+text(652,359,'240＋5'+(ok?'＝245（元）':''),39,navy);
+  if(ok)h+=lit1(x(1),425,228,60)+number(245,425,green);
+  if(Y('算对了'))h+=text(652,441,'算对了！',42,green);
+  return h
+ }
+ function draw(n,t){
+  const {yes:Y,time:T}=cues(n,t);
+  if(n===22)return checkBooks(t);
+  if(n===43)return checkRopes(t);
+  if(n<=21)return booksColumn(n,t);
+  if(checks.has(n))return verify(n,t);
+  if(n===30||n===38){
+   const first=n===30,p=large.get(n+1),equation=first?'六百五十除以五':'二百四十五除以八';
+   if(!Y('列竖式')){
+    let h=line(97,first?'每 5 元买 1 根':'每 8 元买 1 根',50,navy);
+    if(first&&Y('六百五十元'))h+=line(218,'650 元里有几个 5 元？',45,blue);
+    if(Y(equation))h+=line(345,p.num+'÷'+p.div,65,green);
+    return h
+   }
+   return columns({...p,ready:false,first:first?Infinity:T('先看百位'),join:T('就看前两位'),split:Infinity,write:Infinity,mul:Infinity,product:Infinity,minus:Infinity,diff:Infinity},t)
+  }
+  if(n===41){
+   const p=large.get(40);
+   const answer=Y('可以买')?'可以买 30 根'+(Y('还剩')?'，还剩 5 元':''):Y('余五')?'245÷8＝30……5':Y('等于')?'245÷8＝30……□':'245÷8';
+   return columns({...p,answer,finish:0},D[40].d)
+  }
+  const p=large.get(n);
+  if(n===33&&!Y('等于一百三十')||n===127&&!Y('等于一百零八'))return columns({...p,finish:Infinity},t);
+  if(n===33&&Y('可以买'))return columns({...p,answer:'可以买 130 根'},t);
+  if(n===127&&Y('每套一百'))return columns({...p,answer:'每套 108 元'},t);
+  return columns(p,t)
+ }
+ function frame(n,t){
+  const h=svg(draw(n,t),n);
+  return large.has(n)||[30,38,41].includes(n)?h.replace('0 0 900 500','0 -62 900 562').replace('height="500"','height="562"'):h
+ }
+ return {large,checks,calculations,frame,has:n=>large.has(n)||checks.has(n)||n>=16&&n<=21||[30,38,41,43].includes(n)}
+})();

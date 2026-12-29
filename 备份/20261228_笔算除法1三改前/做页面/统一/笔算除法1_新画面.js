@@ -1,0 +1,484 @@
+// 本页独用。所有动作都从句号和播放时间重建，拖到任意一帧无需重放前面的句子。
+const divisionFilm=(()=>{
+ const plans=new Map(), exercises=[
+  [24,68,2],[27,42,3],[30,78,2],[32,96,4],[35,84,6],[38,75,3],
+  [41,95,5],[44,76,4],[48,96,4],[50,96,6]
+ ];
+ const endOf=(a)=>a.length?a[a.length-1].shift:0;
+ const round=x=>Math.round(x*1000)/1000;
+ // k 按顺序表示读题、写十位、乘、减、拆和落、写个位、乘、减、验算、回看。
+ // 主课和练习把多步连在一句，时间点只从本句的实际录音取。
+ function plan(n,num,div,k){
+  const tens=Math.floor(num/10),ones=num%10,left=tens%div,used=tens-left,units=left*10+ones;
+  const main=n<=11,book=n>=24&&n<=51,first=k===1,second=k===5;
+  const {s,d}=D[n],times=aligned[n],pauses=[],focus=[];
+  const pos=w=>{
+   const i=typeof w==='number'?w:w.startsWith('~')?s.lastIndexOf(w.slice(1)):s.indexOf(w);
+   if(i<0||i>=s.length)throw Error(D[n].id+' 缺提示词 '+w);
+   return i
+  };
+  const at=w=>round(times[pos(w)]+endOf(pauses));
+  // 锚点取自本句音频。只在标点内短暂停音，余下的时间由小棒加快补足。
+  const p={n,num,div,k,tens,ones,left,used,units,focus,pauses,main,book};
+  function move(key,start,duration,before){
+   const i=pos(before),a=times[i-1],b=times[i],gap=b-a;
+   const extra=round(Math.max(0,Math.min(.78-gap,start+duration+1-at(before))));
+   if(extra>0&&gap>.12&&/[。，]/.test(s[i-1])){
+    const audio=round((a+b)/2),begin=round(audio+endOf(pauses));
+    if(begin>start)pauses.push({audio,start:begin,end:round(begin+extra),shift:round(endOf(pauses)+extra)});
+   }
+   const until=at(before),stop=round(Math.min(start+duration,until-1));
+   if(stop<=start)throw Error('没有足够时间分棒 '+n);
+   p[key]=[start,stop];
+   focus.push([Math.max(0,start-.12),round(stop+1)])
+  }
+  if(n===69)focus.push([0,d+1]);
+  if(n===26)p.blank=at('为什么');
+  if(first){
+   const start=at(pos('捆分')-1);
+   move('bundles',Math.max(.44,start),used*.56,'十位上写');
+   focus[0][0]=n===6?at('就是'):n===70?start:0;
+   p.q=at('写');
+   if(n===6)p.look=at('十位');
+  }
+  if(k===4||second&&(main||book)){
+   if(left){
+    const start=at('拆'),end=Math.min(start+1.18,at('落下')-.85);
+    if(end<=start)throw Error('拆捆时间 '+n);
+    p.open=[start,end];focus.push([0,at('落下')])
+   }
+   p.drop=at('落下');
+   p.merged=left?at('合起来'):at('分两份');
+  }
+  if(second){
+   const start=left?at(s.lastIndexOf('。',pos('根分'))+1):at('分两份');
+   move('singles',Math.max(.15,start),Math.max(2,units*.19),'个位上写');
+   p.q=at('写');
+  }
+  if(k===2||k===6||book&&(first||second)){
+   const mul=pos('~乘');
+   p.top=at(s.lastIndexOf('每',mul));
+   p.outside=at('有');
+   if(main){p.roofAgain=at('屋顶');p.outAgain=at('屋外')}
+   p.mul=at(mul-1);p.factor=at(mul+1);
+   p.equals=at(pos('等于')+2);
+   p.product=at('写在下面');
+  }
+  if(k===3||k===7||book&&(first||second)){
+   const m=pos('减'),eq=s.indexOf('等于',m);
+   p.minus=at(s.lastIndexOf('。',m)+1);
+   p.subtrahend=at(m+1);p.diff=at(eq+2);
+   if(second||k===7)p.answer=at(n===68?'就是十八':'~等于')
+  }
+  p.duration=round(d+endOf(pauses));
+  plans.set(n,p);
+ }
+ plan(5,36,2,-1);
+ [1,2,3,5,6,7].forEach((k,i)=>plan(i+6,36,2,k));
+ for(let i=0;i<16;i++)plan(61+i,i<8?36:52,2,i%8);
+ for(const [n,num,div] of exercises){
+  plan(n,num,div,1);plan(n+1,num,div,5);
+  if(n>=35&&n<=44)plan(n+2,num,div,8)
+ }
+ plan(26,42,3,0);
+ plan(29,42,3,9);
+ const active=(p,t)=>p.focus.some(([a,b])=>t>=a&&t<b);
+ const phase=(span,t,done)=>span?clamp((t-span[0])/(span[1]-span[0])):+done;
+ const mark=(x,y,w=48)=>lit1(x,y,w,54);
+ function house(t){
+  const at=w=>aligned[5][w[0]==='~'?D[5].s.lastIndexOf(w.slice(1)):D[5].s.indexOf(w)];
+  const travel=(a,b)=>smooth((t-at(a))/(at(b)-at(a)));
+  const h=travel('先画','小屋'),a=travel('住在','里。'),b=travel('站在','左边');
+  let out=(t>=at('~三十六除以二')&&t<at('每份')?mark(208,212,230):'')
+   +text(148,212,'36',56,blue)+text(220,212,'÷',56,navy)+text(282,212,'2',56,red);
+  if(h>0)out+='<path d="M542 257Q567 225 566 171H768" fill="none" stroke="'+navy+'" stroke-width="6" stroke-linecap="round" pathLength="1" stroke-dasharray="'+h+' 2"/>';
+  if(a>0)out+=text(mix(148,666,a),mix(212,218,a)-93*Math.sin(Math.PI*a),'36',56,blue);
+  if(b>0)out+=text(mix(282,506,b),mix(212,218,b)-55*Math.sin(Math.PI*b),'2',56,red);
+  if(t>=at('写在屋顶'))out+=box(620,82,92,71,'#eff9f5',green,12)+text(666,117,'？',49,green);
+  return out
+ }
+ // 棒区宽 500。上排保留待分的数，两排分框最多各三份。数量单独占一行。
+ function rodsFor(p,t){
+  const {n,k,div,tens,ones,left,used,units}=p;
+  const b=phase(p.bundles,t,k>1)*used,u=phase(p.open,t,k>4),r=phase(p.singles,t,k>5)*units;
+  const combined=u===1&&(p.merged==null||t>=p.merged),count=Math.floor(b+1e-8),given=Math.floor(r+1e-8);
+  const cols=div<=3?div:Math.ceil(div/2),w=486/cols,rows=Math.ceil(div/cols);
+  const bw=cols===2?37:33,dx=cols===2?12:11;
+  const cx=j=>254+(j%cols-(Math.min(cols,div-Math.floor(j/cols)*cols)-1)/2)*w;
+  const cy=j=>rows===1?272:203+Math.floor(j/cols)*128;
+  const q=used/div,z=units/div;
+  const start=j=>cx(j)-(bw*q+dx*z+5)/2;
+  const lineOne=(x,y,c,ww=5)=>seg(x,y-25,x,y+25,c,ww);
+  const stickColor='#b7722d';
+  const bundle=(x,y)=>list(10,i=>lineOne(x+(i-4.5)*2.9,y,stickColor,2.1))
+    +box(x-16,y-6,32,12,'#e97660','#bd4938',4,1.3);
+  const srcX=i=>184+(i-(tens-1)/2)*38,looseX=i=>422+(i-(ones-1)/2)*14;
+  const ux=i=>254+(i-(units-1)/2)*Math.min(22,452/units),sy=79;
+  let out='',moving='';
+  const startOnly=b===0&&!r&&!u;
+  if(startOnly)out+=text(250,23,p.num+'＝'+tens+'捆 '+ones+'根',32,blue);
+  if(p.flash)out+=pulse(mark((srcX(used)+srcX(tens-1))/2,sy,left*38+5));
+  for(let j=0;j<div;j++){
+   const x=cx(j),y=cy(j),a=Math.floor((count+div-1-j)/div),c=Math.floor((given+div-1-j)/div);
+   out+=box(x-w/2+5,y-41,w-10,110,'#f3f8ff','#a5c6e9',14,2.4);
+   const qty=a||c?(a?a+'捆':'')+(c?c+'根':''):'第'+(j+1)+(n>=48&&n<=51?'行':'份');
+   out+=text(x,y+44,qty,31,a?green:navy)
+  }
+  if(!combined&&!startOnly){
+   const remain=tens-count;
+   if(remain)out+=text(u?174:Math.min(295,(srcX(count)+srcX(tens-1))/2),23,u?remain+'捆＝'+remain*10+'根':(count===used?'剩':'')+remain+'捆',31,navy);
+   out+=text(422,23,ones+'根',31,blue)
+  }else if(combined){
+   out+=text(254,23,given===units?'分完了':(given?'剩':'')+(units-given)+'根',31,navy)
+  }
+  for(let i=0;i<tens;i++){
+   if(i>=used){
+    if(!u){
+     const stick=bundle(srcX(i),sy);
+     out+=p.blink?pulse(stick):stick
+    }
+    continue
+   }
+   const j=i%div,f=smooth(b-i),dest=start(j)+bw*(.5+Math.floor(i/div));
+   const y=mix(sy,cy(j),f);
+   const x=route(srcX(i),dest,j,y,f);
+   if(f>0&&f<1){
+    moving+=bundle(x,y);
+    // 用独立的计数行，横向跟随正在移动的一捆，避开上下两排实物。
+    const labelX=Math.max(61,Math.min(444,x));
+    moving+=box(labelX-55,430,110,42,'#fff3ee',red,11,2)+text(labelX,451,'第'+(i+1)+'捆',30,red)
+   }else out+=bundle(x,y)
+  }
+  for(let i=0;i<units;i++){
+   const unpacked=i<left*10;
+   if(unpacked&&!u)continue;
+   const from=unpacked?srcX(used+Math.floor(i/10))+(i%10-4.5)*2.9:looseX(i-left*10);
+   const order=i;
+   const j=order%div,f=smooth(r-order),dest=start(j)+bw*q+5+(Math.floor(order/div)+.5)*dx;
+   const y=mix(sy,cy(j),f),flying=f>0&&f<1;
+   const x=route(left?mix(from,ux(i),smooth(u)):from,dest,j,y,f);
+   const token=lineOne(x,y,flying?red:unpacked?stickColor:blue,flying?7:unpacked?mix(2.1,5,smooth(u)):5);
+   if(flying)moving+=token;else out+=token
+  }
+  return out+moving
+  // 去第二排时绕开第一排的计数，穿过两份之间的空隙。
+  function route(from,to,j,y,f){
+   if(j<cols)return mix(from,to,f);
+   const lane=11+Math.round((to-11)/w)*w;
+   const via=Math.max(19,Math.min(488,lane));
+   return mix(mix(from,via,smooth((y-sy)/122)),to,smooth((y-289)/42))
+  }
+ }
+ function column(p,t,dim){
+  const {n,num,div,k,tens,ones,left,used,units,main,book}=p;
+  const tensCol=626,onesCol=690,outer=549,ys=[82,155,220,294,359,434];
+  const q=used/div,z=units/div;
+  // 练习把写商、写积、写差放在同一句，主课和复习分别讲。
+  const reached=(step,key)=>{
+   if(k>step)return true;
+   const thisPart=book?(step<=3?1:5):step;
+   return k===thisPart&&t>=p[key]
+  };
+  const qt=reached(1,'q'),pt=reached(2,'product'),rt=reached(3,'diff');
+  const qu=reached(5,'q'),pu=reached(6,'product'),ru=reached(7,'diff');
+  const drop=p.drop!=null?smooth((t-p.drop)/Math.min(.8,p.merged-p.drop)):k>=5?1:0;
+  const merged=p.merged!=null?t>=p.merged:k>=5;
+  const guides=text(tensCol,25,'十',24,blue)+text(onesCol,25,'个',24,blue)
+    +seg(658,46,658,464,'#c5d8ec',2,'4 7');
+  let body=guides+pathD('M571 182Q593 162 592 118H722','none',navy,4);
+  let eq='',hot=[];
+  const coords={outside:[outer,1],tens:[tensCol,1],ones:[onesCol,1],qt:[tensCol,0],qu:[onesCol,0],
+   pt:[tensCol,2],rt:[tensCol,3],ru:[onesCol,5],all:[left?658:onesCol,3,left?112:48],pu:[left?658:onesCol,4,left?112:48]};
+  const digit=(x,row,v,c=navy)=>text(x,ys[row],v,48,c);
+  const name=(row,s,c=navy)=>text(808,ys[row],s,32,c);
+  const rule=row=>seg(595,ys[row]+34,718,ys[row]+34,navy,3.5);
+  body+=digit(outer,1,div,red)+digit(tensCol,1,tens,blue)+digit(onesCol,1,ones,blue);
+  if(!main||n>=7)body+=name(1,'要分的',blue);
+  if(qt)body+=digit(tensCol,0,q,green);
+  if(pt)body+=digit(tensCol,2,used)+rule(2)+name(2,'分掉'+used+'捆');
+  if(n===26||n===27){
+   if(n===26)body+=rule(2)+rule(4)+[[0,0],[1,0],[0,2],[1,3],[0,4],[1,4],[1,5]].map(([x,j])=>box((x?onesCol:tensCol)-22,ys[j]-24,44,48,'none',blue,5,2)).join('');
+   body+=box(tensCol-23,ys[3]-25,46,50,'none',blue,5,2)
+  }
+  if(rt){
+   if(left)body+=digit(tensCol,3,left);
+   body+=name(3,merged?'还剩'+units+'根':left?'还剩'+left+'捆':'整捆分完',green)
+  }
+  if(drop>0)body+=text(onesCol,mix(ys[1],ys[3],drop),ones,48,blue);
+  if(qu)body+=digit(onesCol,0,z,green);
+  if(pu)body+=(left?digit(tensCol,4,left):'')+digit(onesCol,4,ones)+rule(4)+name(4,'分掉'+units+'根');
+  if(ru)body+=digit(onesCol,5,0,green)+name(5,'分完了',green);
+  const unit=k>=4;
+  if(t>=p.answer)eq=num+'÷'+div+'＝'+num/div;
+  else if(t>=p.diff){
+   hot=unit?['ru']:left?['rt']:[];
+   eq=unit?units+'－'+units+'＝0':tens+'－'+used+'＝'+left
+  }else if(t>=p.minus){
+   hot=[t>=p.subtrahend?(unit?'pu':'pt'):(unit?'all':'tens')];
+   const top=unit?units:tens;
+   eq=String(top)+(t>=p.subtrahend?'－'+(unit?units:used):'')
+  }else if(t>=p.look&&t<p.q)hot=['tens'];
+  else if(t>=p.mul){
+   const prod=unit?units:used;
+   eq=String(unit?z:q)+(t>=p.factor?'×'+div:'')+(t>=p.equals?'＝'+prod:'');
+   hot=t>=p.product?[unit?'pu':'pt']:t>=p.equals?[]:t>=p.factor?['outside']:[unit?'qu':'qt']
+  }else if(t>=p.outAgain)hot=['outside'];
+  else if(t>=p.roofAgain)hot=[unit?'qu':'qt'];
+  else if(t>=p.outside)hot=['outside'];
+  else if(t>=p.top)hot=[unit?'qu':'qt'];
+  else if(t>=p.q)hot=[unit?'qu':'qt'];
+  else if(t>=p.drop){
+   hot=merged?['all']:drop<1?['ones']:[];
+   if(merged&&left)eq=left*10+'＋'+ones+'＝'+units
+  }
+  if(k===8||k===9)eq=num+'÷'+div+'＝'+num/div;
+  if(t>=p.blank)hot=['rt'];
+  if(k===9)hot=['rt'];
+  if(n>=52&&n<=55){
+   for(const [label,x,row] of [['①',565,3],['②',565,0],['③',626,5]]){
+    body+=text(x,ys[row],label,51,blue,700)
+   }
+   hot=n===55&&!p.flash?['qt']:[];
+  }
+  if(p.flash)hot=['rt'];
+  if(p.lit)hot=[p.lit];
+  const marks=dim&&!p.flash?'':hot.map(key=>{const [x,row,w]=coords[key];return pulse(mark(x,ys[row],w))}).join('');
+  return '<g transform="translate(50 0) scale(.93 .89)">'+marks+body+'</g>'+(eq?line(458,eq,40,blue,704,370):'')
+ }
+ const pulse=h=>'<g class="pulse">'+h+'</g>';
+ function compare(t){
+  const {yes:Y,prog:P}=cues(12,t);
+  const three=Y('个位'),cross=Y('方便吗'),eight=Y('不方便');
+  let out=pathD('M546 205Q571 183 570 134H790','none',navy,5)
+   +text(632,24,'十',28,blue)+text(734,24,'个',28,blue)
+   +text(506,180,2,60,red)+text(632,180,3,60,navy)+text(734,180,6,60,navy);
+  if(three){
+   const x=734+98*P('方便吗','不方便');
+   out+=text(x,83,3,58,cross?navy:green);
+   if(cross)out+=seg(x-24,110,x+24,56,red,6);
+   if(eight)out+=(Y('两位数')?'':mark(734,83,58))+text(632,83,1,58,green)+text(734,83,8,58,green);
+   out+=text(231,75,'6÷2＝3',48,blue)
+  }
+  if(eight)out+=text(231,165,'写好的数还要改，不方便',37,red);
+  const example=(y,title,num)=>{
+   const ds=String(num);
+   return text(296,y,title,40,navy)+text(592,y,2,44,red)
+    +pathD('M624 '+(y+30)+'q18 -20 18 -64h'+(ds.length*58+10),'none',navy,4)
+    +mark(677,y)+list(ds.length,i=>text(677+58*i,y,ds[i],45,blue))
+  };
+  if(Y('两位数'))out+=example(307,'两位数：从十位分起',36);
+  if(Y('三位数'))out+=example(428,'三位数：从百位分起',256);
+  return out
+ }
+ // 验算时横式位置固定。竖式的进位、小计和最后核对都按本句字音出现。
+ function verify(n,t){
+  const {yes:Y,prog:P,s}=cues(n,t);
+  const {num,div}=plans.get(n)||{num:36,div:2};
+  const q=num/div,a=Math.floor(q/10),b=q%10,c=Math.floor(b*div/10);
+  const checked=n!==19&&n!==20&&Y('正好'),done=Y('算对了');
+  let out=(checked?lit1(324,40,94,78):'')+text(324,40,num,65,blue)
+   +text(450,40,'÷'+div+'＝',64,navy)+text(576,40,q,65,green);
+  if(n===19||n===20){
+   if(n===20||Y('上面'))out+=line(131,'上面的计算正确吗？请验算一下。',46,red);
+   if(n===19)return out;
+   out+=line(207,'每个社区 18 人，2 个社区一共多少人？',38,navy);
+   const f=P('合起来','十八加');
+   for(let j=0;j<2;j++){
+    const x=450+(j?1:-1)*mix(239,152,f);
+    out+=box(x-142,256,284,124,'#eef6ff','#8db7ec',17,3)
+     +text(x,291,'社区 '+(j+1),30,navy)+text(x,345,'18 人',45,blue)
+   }
+   if(Y('用乘法'))out+=text(252,448,'18＋18',48,blue)+text(450,448,'→',46,navy)+text(646,448,'18×2＝？',48,green);
+   else if(Y('合起来'))out+=text(450,448,'18＋18',49,blue);
+   return out
+  }
+  if(n!==60&&!Y('列竖式')){
+   out+=line(132,'上面的计算正确吗？请验算一下。',40,red);
+   if(Y('每份'))out+=line(225,'每份 '+q+' 根'+(Y('有')?'，有 '+div+' 份':''),42,navy);
+   if(Y('就是'))out+=line(313,div+' 个 '+q+' 合起来',42,blue);
+   if(Y('用乘法'))out+=line(421,q+'×'+div+'＝？',56,green);
+   return out
+  }
+  const i=s.indexOf('。',s.indexOf('列竖式'))+1;
+  const unit=t>=D[n].times[i],ten=t>=D[n].times[s.indexOf('乘',i)-1];
+  const write=Y('写'),carry=Y('进'),sum=Y('加'),result=t>=D[n].times[s.lastIndexOf('得')+1];
+  const x=411,y=494;
+  if(checked)out+=lit1(452,375,147,70);
+  else if(result)out+=mark(x,375);
+  else if(sum)out+=lit1(x,272,42,46);
+  else if(ten||unit&&!write)out+=mark(ten?x:y,146,60)+mark(y,226,60);
+  else if(carry)out+=lit1(x,272,42,46);
+  else if(write)out+=mark(y,375);
+  out+=text(x,146,a,58,green)+text(y,146,b,58,green)+text(325,226,'×',53,navy)
+   +text(y,226,div,58,red)+seg(285,307,550,307,navy,5);
+  if(write)out+=text(y,375,num%10,60,blue);
+  if(carry&&!result)out+=text(x,272,c,35,red);
+  if(result)out+=text(x,375,Math.floor(num/10),60,blue);
+  if(done)out+=line(466,'算对了！',50,green);
+  else if(ten&&!checked)out+=line(466,a+'×'+div+(sum?'＋'+c:'')+(result?'＝'+Math.floor(num/10):''),40,navy);
+  else if(unit&&!checked)out+=line(466,b+'×'+div+(write?'＝'+b*div:''),40,navy);
+  return out
+ }
+ // 一捆里的十根与散棒逐根对应。闪动只改变棒的明暗，黄底留给竖式。
+ function ten(x,y,fold=1){
+  const dx=mix(40,6.4,fold);
+  return list(10,i=>{
+   const cx=x+(i-4.5)*dx,cy=y+(i%3-1)*12*(1-fold);
+   return seg(cx,cy-63,cx,cy+63,'#b7722d',mix(8,4.6,fold))
+  })+g(box(x-36,y-11,72,22,'#e97660','#bd4938',6,2),clamp((fold-.85)/.15))
+ }
+ function count36(t){
+  const {yes:Y,time:T,prog:P}=cues(78,t);
+  const three=Y('三捆'),point=Y('十位上的三');
+  // 第 5 句末尾的屋顶、问号和两个数保持原位。
+  const right=pathD('M542 257Q567 225 566 171H768','none',navy,6)
+   +box(620,82,92,71,'#eff9f5',green,12)+text(666,117,'？',49,green)
+   +(point?lit1(649,218,40,66):'')+text(666,218,'36',56,blue)+text(506,218,2,56,red);
+  let left='';
+  if(!three){
+   left=ten(241,212,P('捆成','捆，'));
+   if(Y('一捆就是'))left+=line(362,'1 捆 ＝ 10 根 ＝ 1 个十',36,navy,241,456)
+  }else{
+   const dt=t-T('三捆');
+   for(let i=0;i<3;i++){
+    const x=i===0?mix(241,106,smooth(dt/.37)):241+(i-1)*135,age=dt-i*.38;
+    if(age<0)continue;
+    const b=ten(x,212)+text(x,91,10*(i+1),43,blue);
+    left+=point?pulse(b):g(b,i?smooth(age/.18):1)
+   }
+   if(Y('三个十'))left+=line(362,'3 捆 ＝ 3 个十 ＝ 30 根',36,navy,241,456)
+  }
+  return left+right
+ }
+ function count52(p,t){
+  const {yes:Y,time:T}=cues(70,t);
+  const units=Y('两根'),start=T('五个十');
+  const lit=units?'ones':t>=start?'tens':null;
+  let rods='';
+  for(let i=0;i<5;i++){
+   const x=52+i*80,on=t>=start+i*.31;
+   rods+=g(ten(x,209),on&&!units?1:.26);
+   if(on)rods+=text(x,93,(i+1)*10,37,units?navy:blue)
+  }
+  rods+=g(list(2,i=>seg(444+i*22,146,444+i*22,272,blue,8)),units?1:.23);
+  if(Y('五捆'))rods+=line(351,'5 捆 ＝ 5 个十 ＝ 50 根',38,navy,250,484);
+  if(units)rods+=text(250,432,'52 ＝ 5 捆 2 根',38,blue);
+  return seg(507,14,507,476,'#c9dcef',2)+rods+column({...p,lit},t,false)
+ }
+ const steps=['分','乘','减','拆'];
+ // 两次回看共用同一竖式。每一行都按十位、个位对齐，落下来的 6 单独画。
+ function reviewColumn(x,y,stage,drop,hot,full=false){
+  const a=x-38,b=x+38;
+  const digit=(x,row,v,c=navy)=>text(x,y[row],v,56,c);
+  const rule=row=>seg(a-37,y[row]+35,b+37,y[row]+35,navy,4);
+  const roof=y[0]+36;
+  let out=pathD('M'+(a-62)+' '+(roof+66)+'q24 -21 24 -66h152','none',navy,5)
+   +digit(a-90,1,2,red)+digit(a,1,3,blue)+digit(b,1,6,blue);
+  if(stage>=0)out+=digit(a,0,1,green);
+  if(stage>=1)out+=digit(a,2,2)+rule(2);
+  if(stage>=2)out+=digit(a,3,1);
+  // 先在个位右侧落下，绕过横线再归位，避免两个 6 叠在一起。
+  if(drop>0){
+   const across=smooth((drop-.78)/.22),down=smooth(drop/.8);
+   out+=g(text(b+76*(1-across),mix(y[1],y[3],down),6,56,blue),smooth(drop/.12))
+  }
+  if(full)out+=digit(b,0,8,green)+digit(a,4,1)+digit(b,4,6)+rule(4)+digit(b,5,0,green);
+  const row=[0,2,3,3][hot];
+  return (hot>=0?lit1(hot===3?x:a,y[row],hot===3?132:56,62):'')+out
+ }
+ function recapSteps(t){
+  const {yes:Y,prog:P,time:T}=cues(77,t);
+  if(Y('跟我念')){
+   const again=Y('再来一遍');
+   const chant=D[77].s.indexOf('分，乘，减，拆',D[77].s.indexOf(again?'再来一遍':'跟我念'));
+   const now=steps.filter((_,i)=>t>=aligned[77][chant+i*2]).length-1;
+   return title(again?'再来一遍':'跟我念',106,47)+steps.map((w,i)=>{
+    const x=147+i*202,on=now===i;
+    return box(x-83,197,166,164,on?'#ffe58a':'#eff6ff',on?sun:'#bed5ef',24,3)
+     +text(x,279,w,on?112:98,on?red:navy)
+   }).join('')
+  }
+  const calls=steps.map(w=>T(w+'！')),step=calls.filter(v=>v<=t).length-1;
+  const written=step>=1?Math.min(step,2):Y('每份一捆')?0:-1;
+  const joined=Y('合起来'),drop=P('落下来','六根');
+  const hot=joined?3:step===written?step:-1;
+  const p={...plans.get(6),bundles:[calls[0],T('每份一捆')-1],open:[T('拆成'),T('十根')+.36],
+   merged:T('合起来'),blink:written===2&&!Y('拆成')};
+  const moving=[p.bundles,p.open].some(([a,b])=>t>=a&&t<b);
+  let eq='';
+  if(step===1&&Y('一乘二'))eq=Y('等于二')?'1 × 2 ＝ 2':'1 × 2';
+  if(step===2&&Y('三减二'))eq=Y('等于一')?'3 － 2 ＝ 1':'3 － 2';
+  if(joined)eq='10 ＋ 6 ＝ 16';
+  const word=step<0?'36 ÷ 2':steps[step];
+  const pop=step<0?1:1+.17*Math.sin(pi*clamp((t-calls[step])/.34));
+  return seg(507,14,507,476,'#c9dcef',2)
+   +'<g data-side="rods" transform="translate(0 36) scale(1 .94)">'+rodsFor(p,t)+'</g>'
+   +put(700,47,text(0,0,word,step<0?47:78,red),pop)
+   +'<g data-side="column" opacity="'+(moving ? .38 : 1)+'">'
+   +reviewColumn(730,[146,222,293,368],written,drop,hot)+'</g>'
+   +(eq?line(460,eq,42,blue,700,370):'')
+ }
+ // 利用“验算。”后的原有静音，只补到约一秒。字幕、口型和换屏共用原声时间。
+ const last=cues(22,0),from=last.time('。看完啦'),to=last.time('看完啦');
+ const holdAt=round((from+to)/2),extra=round(Math.max(0,1-(to-from)));
+ plans.set(22,{duration:round(D[22].d+extra),pauses:extra?
+  [{audio:holdAt,start:holdAt,end:round(holdAt+extra),shift:extra}]:[]});
+ function summary(t){
+  const {yes:Y}=cues(22,audioPosition(22,t));
+  if(Y('看完啦'))return title('看完啦！',222,76,green)
+   +(Y('第十六页')?line(335,'第 16 页　做一做　1　2　3',40,blue):'');
+  const count=steps.filter(w=>Y(w+'，')).length;
+  const check=Y('验算'),hot=Y('算完了')?-1:count-1;
+  const y=[23,99,168,242,311,385];
+  let out=reviewColumn(472,y,3,1,hot,true);
+  // “减”连十位的 1，“拆”从右边连整行的 16。线端停在数字外。
+  const labels=[[249,y[0],392],[249,y[2],392],[249,y[3]+20,392],[695,y[3],552]];
+  for(let i=0;i<count;i++){
+   const [x,cy,end]=labels[i],on=hot===i,row=[0,2,3,3][i];
+   const c=on?red:navy;
+   // 亮起时同一条底色贯穿字、连线和数。
+   if(on)out+=seg(x,cy,i===3?532:412,y[row],'#ffe58a',16);
+   out+=seg(x+(i===3?-43:43),cy,end,y[row],on?sun:'#92afcd',on?5:4)
+    +dot(end,y[row],5,on?sun:'#92afcd')
+    +box(x-43,cy-36,86,72,on?'#ffe58a':'#eff6ff',on?sun:'#bed5ef',16,3)
+    +text(x,cy,steps[i],54,c)
+  }
+  if(check)out+=line(473,'18×2＝36，算对了！',48,green);
+  return out
+ }
+ function draw(n,t){
+  if(n===5)return house(t);
+  if(n===78)return count36(t);
+  if(n===70&&t<plans.get(70).bundles[0])return count52(plans.get(70),t);
+  if(n===22)return summary(t);
+  if(n===12)return compare(t);
+  if(n===77)return recapSteps(t);
+  if(n===19||n===20||n===60||plans.get(n)?.k===8)return verify(n,t);
+  if(n>=52&&n<=55){
+   const p={n,num:36,div:2,k:4,tens:3,ones:6,left:1,used:2,units:16,flash:true};
+   return rodsFor(p,t)+column({...p,k:8,flash:n===54||n===55&&t>=cues(n,t).time('第一条')},t,false)
+  }
+  const p=plans.get(n),look=active(p,t);
+  if(n===29&&t>=aligned[n][D[n].s.indexOf('后两题')])return manyDiv([[78,2],[96,4]],0,1.24);
+  const flash=p.left&&((p.k===3||p.k===1)&&t>=p.diff||p.open&&t<p.open[0]);
+  const left=rodsFor({...p,flash},t);
+  const trees=(n===49||n===51)&&t>=aligned[n][D[n].s.lastIndexOf('棵')]+endOf(p.pauses);
+  const perRow=p.num/p.div;
+  const orchard=trees?list(96,i=>put(27+(i%perRow)*453/(perRow-1),55+Math.floor(i/perRow)*49,sapling,.78))
+    +text(254,370,'每行'+perRow+'棵',33,green):'';
+  return seg(507,14,507,476,'#c9dcef',2)
+   +(trees?'<g data-side="example">'+(orchard||left)+'</g>':'<g data-side="rods" opacity="'+(look||flash?1:.35)+'">'+left+'</g>')
+   +'<g data-side="column" opacity="'+(look&&!flash ? .35 : 1)+'">'+column({...p,flash},t,look)+'</g>'
+ }
+ return {draw,plans,active,has:n=>plans.has(n)||[12,19,20,52,53,54,55,60,77,78].includes(n),pauses:n=>plans.get(n)?.pauses||[]}
+})();
+const filmLength=n=>divisionFilm.plans.get(n)?.duration??D[n].d;
+function audioPosition(n,t){
+ let shift=0;
+ for(const p of divisionFilm.pauses(n)){
+  if(t<p.start)break;
+  if(t<p.end)return p.audio;
+  shift=p.shift
+ }
+ return t-shift
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三下预习 · 全部课程</title>
+<style>
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+html,body{height:100%}body{font-family:"PingFang SC",system-ui,sans-serif;background:#faf7f1;color:#2d2a26;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c,#7440c4);outline-offset:2px}
+#home{max-width:1120px;margin:auto;padding:28px 20px 60px}
+h1{font-size:28px}h1+p{margin-top:6px;color:#746d64;font-size:15px}
+nav{display:flex;gap:10px;margin:22px 0 8px;position:sticky;top:0;padding:10px 0;background:#faf7f1;z-index:1}
+nav button{flex:1;padding:13px 0;border-radius:14px;background:#fff;font-size:18px;font-weight:600;box-shadow:inset 0 0 0 1.5px #e9e2d6}
+nav button[aria-selected=true]{background:var(--c);color:#fff;box-shadow:none}
+h2{font-size:19px;margin:26px 0 12px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.k{display:flex;align-items:center;gap:12px;text-align:left;background:#fff;border-radius:14px;padding:14px;min-height:68px;box-shadow:inset 0 0 0 1.5px #e9e2d6}
+.k:hover{box-shadow:inset 0 0 0 2px var(--c)}
+.k i{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;color:#fff;background:var(--c)}
+.k b{display:block;font-size:17px;font-weight:600;line-height:1.35}.k small{display:block;margin-top:3px;color:#a34e12;font-size:13px}
+#play{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff}
+#bar{flex:none;display:flex;align-items:center;gap:8px;height:50px;padding:0 12px;background:#fff;border-bottom:1.5px solid #e9e2d6}
+#bar b{flex:1;text-align:center;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bar button{padding:8px 14px;border-radius:10px;background:#f3eee5;font-size:15px;white-space:nowrap}#bar button:disabled{opacity:.35;cursor:default}
+iframe{flex:1;width:100%;border:0}
+@media(max-width:600px){nav{gap:6px}nav button{font-size:16px}#bar button{padding:8px 10px;font-size:14px}}
+</style></head><body>
+<main id="home"><h1>三下预习 · 全部课程</h1><p>点一课就能看。话筒打卡请用 Chrome 打开。</p><nav role="tablist"></nav><div id="list"></div></main>
+<section id="play" hidden><div id="bar"><button id="back">全部课程</button><b></b><button id="pv">上一课</button><button id="nx">下一课</button></div></section>
+<script>
+const M='三下预习课_双击有声音.html#',U='施工方案/第',W='新界面预览/物理第';
+// [名字, 地址, 备注]。新做好的课在这里加一行
+const y1=n=>U+'一单元/语文/语文_'+n+'.html',y2=n=>U+'二单元/语文/语文_'+n+'.html',s1=n=>U+'一单元/数学/数学_'+n+'.html',s2=n=>U+'二单元/数学/数学_'+n+'.html',e1=n=>U+'一单元/英语/英语_'+n+'.html',e2=n=>U+'二单元/英语/英语_'+n+'.html',ph=(n,s='Claude')=>W+n+'课_'+s+'.html#kx1@l'+n,ing='还在改';
+const C={
+yw:['语文','#c2452d',{
+ '第一单元 可爱的生灵':[['古诗三首',M+'yw1@l1'],['燕子',M+'yw1@l2'],['荷花','正式课程/语文_荷花.html'],['昆虫备忘录',y1('昆虫备忘录')],['口语交际',y1('口语交际')],['习作',y1('习作')],['习作写作页',y1('习作写作页')],['语文园地一',y1('语文园地一')],['题型课一 · 字词句',M+'yw1@l7'],['题型课二 · 阅读',M+'yw1@l8'],['字词、习题和小测',M+'yw1']],
+ '第二单元 寓言故事':[['守株待兔',y2('守株待兔')],['会摇尾巴的狼',y2('会摇尾巴的狼')],['鹿角和鹿腿',y2('鹿角和鹿腿')],['池子与河流',y2('池子与河流')],['口语交际',y2('口语交际')],['习作',y2('习作')],['习作写作页',y2('习作写作页')],['语文园地二',y2('语文园地二')],['快乐读书吧',y2('快乐读书吧')]]}],
+sx:['数学','#1d6fb8',{
+ '第一单元 生活中的运动现象':[['轴对称',M+'sx1@l1'],['平移',M+'sx1@l2'],['旋转',s1('旋转')],['剪纸',s1('剪纸')],['练习一',s1('练习一')],['习题和小测',M+'sx1']],
+ '第二单元 除数是一位数的除法':[['口算除法 1','正式课程/数学_口算除法.html'],['口算除法 2',s2('口算除法2')],['练习二',s2('练习二')],['笔算除法 1',s2('笔算除法1'),ing],['练习三',s2('练习三')],['笔算除法 2',s2('笔算除法2'),ing],['练习四',s2('练习四')],['笔算除法 3',s2('笔算除法3'),ing],['练习五',s2('练习五')],['解决问题 1',s2('解决问题1')],['练习六',s2('练习六')],['解决问题 2',s2('解决问题2')],['练习七',s2('练习七')],['整理和复习',s2('整理和复习'),ing]]}],
+en:['英语','#7440c4',{
+ 'Unit 1 Meeting new people':[['Part A 单词和课文',M+'en1'],['Part B 单词',e1('PartB单词')],['Part B 课文',e1('PartB课文')],['Part C 海报',e1('PartC海报')],['Part C 故事',e1('PartC故事')],['每日打卡',M+'en1-map'],['单元小测',M+'en1-test']],
+ 'Unit 2':[['Part A 单词打卡',e2('PartA单词'),'等您看'],['Part A 课文',e2('PartA课文')],["Part A Let's spell 打卡",e2('PartA拼读'),'等您看'],['Part B 单词打卡',e2('PartB单词'),'等您看'],['Part B 课文',e2('PartB课文')],['Part C 思维导图',e2('PartC导图')],['Part C 短文',e2('PartC短文')]]}],
+wl:['物理','#17805a',{
+ '物理启蒙':[['水分子的变身',M+'kx1@l1'],['温度计与熔化凝固',M+'kx1@l2'],['蒸发与沸腾',M+'kx1@l3'],['液化、升华与凝华',ph(4,'草莓年糕')],['热是怎么跑的',ph(5)],['声音从哪来',ph(6)],['声音的三张脸',ph(7)],['回声与听不见的声音',ph(8)],['给噪声装上“消音器”',ph(9)]]}]};
+const $=s=>document.querySelector(s),nav=$('nav'),list=$('#list'),flat=k=>Object.values(C[k][2]).flat();
+let f=null,k='yw',cur=null;
+for(const s in C){const b=document.createElement('button');b.textContent=C[s][0];b.role='tab';b.dataset.s=s;b.style.setProperty('--c',C[s][1]);b.onclick=()=>{location.hash=s};nav.append(b)}
+function shelf(){for(const b of nav.children)b.setAttribute('aria-selected',b.dataset.s===k);list.style.setProperty('--c',C[k][1]);list.replaceChildren();let n=0;
+ for(const [u,L] of Object.entries(C[k][2])){const h=document.createElement('h2');h.textContent=u;const g=document.createElement('div');g.className='g';
+  L.forEach(([t,,m],i)=>{const b=document.createElement('button'),id=++n;b.className='k';b.innerHTML='<i>'+(i+1)+'</i><span><b></b></span>';b.querySelector('b').textContent=t;if(m){const s=document.createElement('small');s.textContent=m;b.lastChild.append(s)}b.onclick=()=>{location.hash=k+'-'+id};g.append(b)});list.append(h,g)}}
+function go(){const m=location.hash.slice(1).match(/^(yw|sx|en|wl)(?:-(\d+))?$/);k=m?m[1]:k;const L=flat(k),i=m&&m[2]?+m[2]-1:-1,on=!!L[i];
+ $('#home').hidden=on;$('#play').hidden=!on;f?.remove();f=null;document.title=on?L[i][0]+' · 全部课程':'三下预习 · 全部课程';if(!on)return shelf();
+ $('#bar b').textContent=C[k][0]+' · '+L[i][0];$('#pv').disabled=!i;$('#nx').disabled=i===L.length-1;$('#pv').onclick=()=>{location.hash=k+'-'+i};$('#nx').onclick=()=>{location.hash=k+'-'+(i+2)};$('#back').onclick=()=>{location.hash=k};
+ f=document.createElement('iframe');f.allow='microphone; fullscreen; autoplay';f.allowFullscreen=true;f.title=L[i][0];const [src,les]=L[i][1].split('@');f.src=src;$('#play').append(f);f.onload=()=>{const w=f?.contentWindow;if(!w)return;w.focus();if(les)unfold(w,les,30)}}
+// 展开这一课，露出“课前视频”和“课后”
+function unfold(w,les,n){let b;try{b=w.document.querySelector('[data-les='+les+'] .lt')}catch{return}if(!b){if(n)setTimeout(unfold,100,w,les,n-1);return}if(b.getAttribute('aria-expanded')!=='true')b.click();b.scrollIntoView({block:'center'})}
+addEventListener('hashchange',go);go();
+</script></body></html>
